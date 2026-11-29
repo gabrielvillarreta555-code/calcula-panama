@@ -7,8 +7,8 @@ Respaldo del 29 de noviembre de 2026.
 | Referencia | Commit | Contenido | Estado |
 |---|---|---|---|
 | `main` | `00a879d` | Versión estable publicada en https://calculapanama.com (43 URLs, PR #53) | En producción |
-| Etiqueta `respaldo-estable-2026-11-29` | `00a879d` | Respaldo de esa versión | — |
-| `feat/cp-seo-002-expansion-2027` | `d4385cb` | Calculadora de renta, impuesto de inmueble, pregunta de carnaval 2027, informe, capturas y estos documentos | **Sin publicar; pendiente de aprobación** |
+| Rama `respaldo/estable-2026-11-29` | `00a879d` | Respaldo de esa versión. La etiqueta `respaldo-estable-2026-11-29` se creó en local, pero el proxy de la sesión rechazó subirla; créala en GitHub (Releases → Draft a new release → tag en `00a879d`) si quieres además una etiqueta | — |
+| `feat/cp-seo-002-expansion-2027` | último commit de la rama | Calculadora de renta, impuesto de inmueble, pregunta de carnaval 2027, informe, capturas y estos documentos | **Sin publicar; pendiente de aprobación** |
 | `feat/cp-seo-002-enero-2027` | `9b9e86c` | Rama anterior más la actualización de títulos y textos a 2027 | **Publicar del 1 al 5 de enero de 2027, con aprobación** |
 | `docs/seo-crecimiento-dic-2026` | `415abb4` | Informe final de CP-SEO-001 | Solo documentación |
 | `docs/cp-seo-003-cierre` | `eb4d10b` | Informe final de CP-SEO-003 | Solo documentación |
