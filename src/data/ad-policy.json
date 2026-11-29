@@ -174,6 +174,14 @@
     "/vivienda/": {
       "tier": "stage1",
       "reason": "Página de sección con guía práctica, sin campos de usuario."
+    },
+    "/guias/renuncia-y-preaviso-en-panama/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario."
+    },
+    "/guias/declaracion-de-renta-2027/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario."
     }
   }
 }

@@ -1,0 +1,69 @@
+---
+/**
+ * Guía de renuncia y preaviso (crecimiento orgánico, diciembre de 2026). Verificado en el Código de Trabajo
+ * (copia del Órgano Judicial): arts. 210, 222, 223 y 224. Ejemplos calculados con el motor de la liquidación.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import LegalSources from '../../components/LegalSources.astro';
+import { GUIDES } from '../../data/site';
+import { calculateTermination } from '../../lib/calculations';
+import { formatMoney } from '../../lib/format';
+
+const guide = GUIDES.find(g => g.path === '/guias/renuncia-y-preaviso-en-panama/')!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+// Ejemplo: B/.1,000 al mes, contrato indefinido del 1-3-2023 al 31-1-2027, sin vacaciones pendientes de años anteriores.
+const input = { monthlySalary: 1000, startDate: '2023-03-01', endDate: '2027-01-31', contractType: 'indefinite' as const };
+const quit = calculateTermination({ ...input, reason: 'resignation' });
+const justified = calculateTermination({ ...input, reason: 'justified-resignation' });
+const weekly = 1000 * 12 / 52;
+const faq = [
+  { q: '¿Con cuántos días de anticipación debo avisar mi renuncia?', a: 'Con 15 días, por escrito (Código de Trabajo, art. 222). Si eres trabajador técnico, el aviso es de dos meses.' },
+  { q: '¿Qué pasa si renuncio sin dar el preaviso?', a: 'Debes al empleador una semana de salario, que puede descontarse de la prima de antigüedad si tienes derecho a ella (art. 222).' },
+  { q: '¿Me pagan prima de antigüedad si renuncio?', a: 'Sí, si tu contrato es por tiempo indefinido: el art. 224 la reconoce cualquiera que sea la causa de terminación. Es una semana de salario por cada año trabajado.' },
+  { q: '¿Cuándo me corresponde indemnización al renunciar?', a: 'Solo si renuncias con una causa justificada del art. 223, por ejemplo, la falta de pago del salario completo o la alteración unilateral de tus condiciones de trabajo. En ese caso cobras la indemnización del despido injustificado.' },
+];
+---
+<EditorialPage title="Renuncia en Panamá: preaviso de 15 días y qué te pagan" description="Cuánto preaviso exige el Código de Trabajo al renunciar, qué pasa si no avisas y qué incluye tu liquidación: vacaciones, décimo y prima de antigüedad." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="Renunciar tiene reglas claras: un aviso por escrito y una liquidación que incluye lo que ya ganaste. Esto dice el Código de Trabajo." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Renuncia y preaviso', path: guide.path }]} related={[
+  { label: 'Liquidación laboral', path: '/calculadoras/liquidacion-laboral/', note: 'Calcula lo que te corresponde al renunciar.' },
+  { label: 'Vacaciones', path: '/calculadoras/vacaciones/', note: 'Días acumulados y pago proporcional.' },
+  { label: 'Décimo tercer mes', path: '/calculadoras/decimo-tercer-mes/', note: 'La parte proporcional del período.' },
+  { label: 'Prima e indemnización', path: '/guias/prima-de-antiguedad-e-indemnizacion/', note: 'Diferencias y cálculo.' },
+  { label: 'Días hábiles y feriados', path: '/vida-cotidiana/dias-habiles-y-feriados/', note: 'Cuenta los días del aviso.' }
+]}>
+    <h2>El preaviso: 15 días por escrito</h2>
+    <p>El trabajador puede terminar la relación de trabajo sin causa justificada mediante <strong>notificación escrita al empleador con 15 días de anticipación</strong>. Si se trata de un trabajador técnico, el aviso debe darse con <strong>dos meses</strong> (Código de Trabajo, art. 222).</p>
+    <p>El mismo artículo indica que la notificación que no se firme con la intervención de una autoridad administrativa de trabajo o un delegado, o que no se ratifique ante ella, no podrá ser invocada después por el empleador. Conserva una copia firmada de tu carta.</p>
+    <h2>Si no das el preaviso</h2>
+    <p>Quien no avisa debe pagar al empleador <strong>una semana de salario</strong>, que puede descontarse de la prima de antigüedad cuando tengas derecho a ella (art. 222). Con un salario de {formatMoney(1000)} al mes, una semana equivale a unos {formatMoney(weekly)}.</p>
+    <AdSlot name="inArticle" />
+    <h2>Qué te pagan al renunciar</h2>
+    <ul>
+      <li><strong>Vacaciones</strong> pendientes y proporcionales.</li>
+      <li><strong>Décimo tercer mes</strong> proporcional del período en curso.</li>
+      <li><strong>Prima de antigüedad</strong>, si tu contrato es por tiempo indefinido: una semana de salario por cada año trabajado, cualquiera que sea la causa de terminación (art. 224).</li>
+      <li><strong>Indemnización</strong>, solo si renuncias con causa justificada (art. 223).</li>
+    </ul>
+    <h2>Ejemplo con cifras</h2>
+    <p>Salario de {formatMoney(1000)} al mes, contrato indefinido del 1 de marzo de 2023 al 31 de enero de 2027, sin vacaciones pendientes de años anteriores. Calculado con la <a href={href('/calculadoras/liquidacion-laboral/')}>calculadora de liquidación</a>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Concepto</th><th scope="col">Renuncia voluntaria</th><th scope="col">Renuncia con causa justificada</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vacaciones</th><td>{formatMoney(quit.vacation)}</td><td>{formatMoney(justified.vacation)}</td></tr>
+          <tr><th scope="row">Décimo proporcional</th><td>{formatMoney(quit.thirteenth)}</td><td>{formatMoney(justified.thirteenth)}</td></tr>
+          <tr><th scope="row">Prima de antigüedad</th><td>{formatMoney(quit.seniorityPremium)}</td><td>{formatMoney(justified.seniorityPremium)}</td></tr>
+          <tr><th scope="row">Indemnización</th><td>{formatMoney(quit.indemnity)}</td><td>{formatMoney(justified.indemnity)}</td></tr>
+          <tr><th scope="row">Total bruto</th><td><strong>{formatMoney(quit.total)}</strong></td><td><strong>{formatMoney(justified.total)}</strong></td></tr>
+        </tbody>
+        <caption>Estimación bruta, antes de los descuentos de CSS, Seguro Educativo e ISR. Vacaciones estimadas solo para el año de servicio en curso.</caption>
+      </table>
+    </div>
+    <h2>Renuncia con causa justificada</h2>
+    <p>El art. 223 enumera las causas que permiten renunciar con derecho a la indemnización por despido injustificado. Entre ellas: el engaño del empleador sobre las condiciones de trabajo, la falta de pago del salario completo, la alteración unilateral de las condiciones de trabajo y los malos tratos. Si estás en ese caso, consulta con MITRADEL antes de renunciar.</p>
+    <p><a class="button primary" href={href('/calculadoras/liquidacion-laboral/')}>Calcular mi liquidación</a></p>
+    <Faq items={faq} />
+    <LegalSources sources={['laborCodeResignation', 'mitradel']} reviewedOn="2026-11-29" />
+</EditorialPage>

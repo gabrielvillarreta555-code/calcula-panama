@@ -116,5 +116,17 @@ export const GUIDES = [
     topic: 'Vivienda',
     title: 'Gastos de comprar vivienda en Panamá',
     description: 'Abono, gastos de cierre, seguros e ITBI de la vivienda nueva: qué paga el comprador y qué el vendedor.'
+  },
+  {
+    path: '/guias/renuncia-y-preaviso-en-panama/',
+    topic: 'Trabajo',
+    title: 'Renuncia en Panamá: preaviso y qué te pagan',
+    description: 'Cuántos días de aviso exige el Código de Trabajo, qué pasa si no avisas y qué incluye tu liquidación al renunciar.'
+  },
+  {
+    path: '/guias/declaracion-de-renta-2027/',
+    topic: 'Impuestos',
+    title: 'Declaración de renta 2027 en Panamá: plazos y deducciones',
+    description: 'Quién presenta la declaración, hasta cuándo, qué gastos se deducen y cómo se calcula el impuesto de una persona natural.'
   }
 ] as const;

@@ -504,7 +504,7 @@ export const vehicleTools: Tool[] = [
   {
     id: 'car-cost', path: '/vehiculos/costo-mensual-de-un-auto/', category: 'Vehículos', title: 'Calculadora del costo mensual de un auto',
     seoTitle: 'Costo mensual de un auto en Panamá: calculadora',
-    description: 'Suma lo que cuesta mantener un carro cada mes en Panamá: letra, combustible, seguro, mantenimiento, placa, peajes y estacionamiento. Con desglose y costo por km.',
+    description: 'Suma lo que cuesta mantener un carro cada mes en Panamá: letra, combustible, seguro, mantenimiento, placa, peajes y estacionamiento, con costo por km.',
     intro: 'Descubre cuánto te cuesta tener un auto, más allá de la letra. Escribe tus gastos mensuales y anuales: la calculadora los convierte a un total por mes y por año.',
     fields: [
       { key: 'loanPayment', label: 'Letra del financiamiento al mes (B/., opcional)', value: '0', digits: 2 },

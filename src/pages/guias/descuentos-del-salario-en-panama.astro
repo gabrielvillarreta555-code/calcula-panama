@@ -13,7 +13,8 @@ const related = [
   { label: 'Décimo tercer mes', path: '/calculadoras/decimo-tercer-mes/', note: 'Partidas del 15 de abril, agosto y diciembre.' },
   { label: 'Vacaciones', path: '/calculadoras/vacaciones/', note: 'Días acumulados y pago proporcional.' },
   { label: 'Liquidación laboral', path: '/calculadoras/liquidacion-laboral/', note: 'Prima, indemnización y preaviso.' },
-  { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Tu dinero hasta el próximo pago.' }
+  { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Tu dinero hasta el próximo pago.' },
+  { label: 'Declaración de renta 2027', path: '/guias/declaracion-de-renta-2027/', note: 'Plazos y gastos deducibles.' }
 ];
 const base = import.meta.env.BASE_URL;
 const fortnight = calculateNetSalary({ grossPerPay: 600, frequency: 'fortnightly' });
@@ -24,7 +25,7 @@ const faq = [
   { q: '¿Cuánto debo ganar para pagar impuesto sobre la renta?', a: 'Más de B/.11,000 al año. Con 13 pagos (12 salarios y el décimo), equivale a un salario mensual fijo superior a B/.846.15.' }
 ];
 ---
-<EditorialPage title="Descuentos del salario en Panamá 2026: CSS 9.75%, Seguro Educativo e ISR" description="Qué te descuentan del salario en Panamá y por qué: Seguro Social 9.75%, Seguro Educativo 1.25% e impuesto sobre la renta. Tabla de salario neto y ejemplo quincenal." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="Tres descuentos explican casi todo tu talonario. Aquí verás cuánto es cada uno, sobre qué se calcula y desde qué salario empiezas a pagar impuesto." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Descuentos del salario', path: guide.path }]} meta={['Revisada con las normas citadas al final', 'Con tablas calculadas con el motor del sitio']} related={related}>
+<EditorialPage title="Descuentos del salario en Panamá 2026: CSS e ISR" description="Qué te descuentan del salario en Panamá: Seguro Social 9.75%, Seguro Educativo 1.25% e impuesto sobre la renta, con tabla de salario neto y ejemplo." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="Tres descuentos explican casi todo tu talonario. Aquí verás cuánto es cada uno, sobre qué se calcula y desde qué salario empiezas a pagar impuesto." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Descuentos del salario', path: guide.path }]} meta={['Revisada con las normas citadas al final', 'Con tablas calculadas con el motor del sitio']} related={related}>
     <h2>Resumen rápido</h2>
     <div class="table-wrap">
       <table>
