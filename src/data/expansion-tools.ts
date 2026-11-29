@@ -373,8 +373,6 @@ export const expansionTools: Tool[] = [
     example: 'En 2027, de lunes a viernes, hay 261 días laborables. Nueve fiestas nacionales caen en un día laborable, así que quedan 252 días hábiles.',
     limits: ['Incluye las fiestas y duelos nacionales del art. 46 del Código de Trabajo y el lunes de descanso del art. 47. No incluye los días puente que el Órgano Ejecutivo puede decretar (art. 46), los días compensatorios individuales del art. 47, feriados locales ni días de cierre de una institución.', 'No sirve para plazos judiciales ni administrativos, que tienen sus propias reglas de cómputo.', 'Intervalo de hasta 10 años, con fechas entre 2000 y 2100.'],
     context: [
-      'Fiestas y duelos nacionales que quedan en 2026:',
-      ...holidaysOf(2026).filter(h => h.day.includes('diciembre')).map(h => h.text),
       'Fiestas y duelos nacionales de 2027, según el Código de Trabajo:',
       ...holidaysOf(2027).map(h => h.text),
       'Cuando una fiesta nacional cae en domingo, el lunes siguiente es día de descanso obligatorio (art. 47). En 2027 ocurre con el 28 de noviembre: el descanso es el lunes 29.',
@@ -387,7 +385,6 @@ export const expansionTools: Tool[] = [
     faq: [
       { q: '¿Cuáles son los feriados de Panamá en 2027?', a: `Según el Código de Trabajo: ${holidaysOf(2027).map(h => h.day).join('; ')}.` },
       { q: '¿Qué pasa si un feriado cae en domingo?', a: 'El lunes siguiente es día de descanso obligatorio (Código de Trabajo, art. 47). Si coincide con otro día de descanso semanal obligatorio de la persona, el mismo artículo le da derecho a otro día libre de esa semana como compensación. Esta calculadora solo resta el lunes del domingo; no conoce tu día de descanso.' },
-      { q: '¿Cuáles son los feriados de diciembre de 2026?', a: `${holidaysOf(2026).filter(h => h.day.includes('diciembre')).map(h => h.text).join('; ')}.` },
       { q: '¿Cuándo son carnaval y Semana Santa en 2027?', a: `${holidaysOf(2027).filter(h => /carnaval|viernes santo/i.test(h.text)).map(h => h.text).join('; ')}. Son las fiestas que dependen de la fecha de Pascua, el 28 de marzo de 2027. Los demás días de carnaval y de Semana Santa no son fiestas nacionales, salvo que el Órgano Ejecutivo los decrete.` },
       { q: '¿Qué es un día puente?', a: 'Es el traslado de una fiesta o duelo nacional a un lunes, cuando el Órgano Ejecutivo lo decreta (Código de Trabajo, art. 46, según la Ley 65 de 2001): si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente. No es automático.' },
       { q: '¿El 4 de noviembre es feriado?', a: 'No figura entre las fiestas nacionales del artículo 46 del Código de Trabajo. Algunos años el Órgano Ejecutivo decreta días libres adicionales; esta herramienta no los incluye.' },
@@ -426,8 +423,8 @@ export const expansionTools: Tool[] = [
     ],
   },
   {
-    id: 'minwage', path: '/calculadoras/salario-minimo/', category: 'Trabajo', title: 'Calculadora del salario mínimo en Panamá 2026',
-    seoTitle: 'Salario mínimo en Panamá 2026: tabla y cálculo mensual',
+    id: 'minwage', path: '/calculadoras/salario-minimo/', category: 'Trabajo', title: 'Calculadora del salario mínimo en Panamá 2027',
+    seoTitle: 'Salario mínimo en Panamá 2027: tabla vigente y cálculo',
     description: 'Consulta el salario mínimo por hora de tu actividad y región según el Decreto Ejecutivo 13 de 2025, y calcula cuánto equivale por semana, quincena y mes.',
     intro: 'Elige tu actividad económica y tu región. Obtén la tasa mínima por hora vigente desde el 16 de enero de 2026 y su equivalente semanal, quincenal y mensual.',
     fields: [
@@ -446,7 +443,7 @@ export const expansionTools: Tool[] = [
       'El Código de Trabajo establece que el salario mínimo se revisa por lo menos cada dos años, con la recomendación de la Comisión Nacional de Salario Mínimo (art. 174).',
     ],
     tables: [{
-      title: 'Tabla del salario mínimo por hora (2026)',
+      title: 'Tabla del salario mínimo por hora vigente (Decreto Ejecutivo 13 de 2025)',
       caption: `Tasas por hora del ${MINIMUM_WAGE_SOURCE.decree}, con su equivalente mensual estimado para 48 horas semanales. «—»: sin tasa para esa región.`,
       headers: ['Actividad', 'Región 1 por hora', 'Región 2 por hora', 'Mensual estimado (Región 1)'],
       rows: MINIMUM_WAGES.filter(r => !r.monthly).map(r => [r.label, wageMoney(r.r1), r.r2 === null ? '—' : wageMoney(r.r2), wageMonthly(r.r1)]),
@@ -455,9 +452,9 @@ export const expansionTools: Tool[] = [
     sources: [{ title: `${MINIMUM_WAGE_SOURCE.decree}, ${MINIMUM_WAGE_SOURCE.gazette} (copia de LEGISPAN, Asamblea Nacional)`, url: MINIMUM_WAGE_SOURCE.url }, { title: 'Código de Trabajo, arts. 172 a 180 (salario mínimo), copia del Órgano Judicial', url: 'https://www.organojudicial.gob.pa/uploads/wp_repo/uploads/2016/11/c%C3%B3digo-detrabajo.pdf' }],
     related: [{ title: 'Calcular el salario neto', path: '/calculadoras/salario-neto/' }, { title: 'Calcular horas extras', path: '/calculadoras/horas-extras/' }, { title: 'Calcular el décimo tercer mes', path: '/calculadoras/decimo-tercer-mes/' }],
     faq: [
-      { q: '¿Cuál es el salario mínimo en Panamá en 2026?', a: 'No hay una sola cifra: el Decreto Ejecutivo 13 de 2025 fija una tasa por hora según la actividad, el tamaño de la empresa y la región. Va de B/.1.64 (agricultura, pequeña empresa) a B/.5.01 por hora (tripulantes de cabina de vuelos internacionales). El trabajo doméstico tiene un mínimo mensual de B/.350.00 en la Región 1 y B/.320.00 en la Región 2.' },
+      { q: '¿Cuál es el salario mínimo en Panamá en 2027?', a: 'El mismo de 2026: el Decreto Ejecutivo 13 de 2025 fija las tasas para el período 2026 y 2027, según sus considerandos. No hay una sola cifra: el Decreto Ejecutivo 13 de 2025 fija una tasa por hora según la actividad, el tamaño de la empresa y la región. Va de B/.1.64 (agricultura, pequeña empresa) a B/.5.01 por hora (tripulantes de cabina de vuelos internacionales). El trabajo doméstico tiene un mínimo mensual de B/.350.00 en la Región 1 y B/.320.00 en la Región 2.' },
       { q: '¿Cómo paso el salario mínimo por hora a mensual?', a: 'Multiplica la tasa por las horas semanales y luego por 52 ÷ 12. Con B/.3.02 por hora y 48 horas: 3.02 × 48 = B/.144.96 por semana; × 52 ÷ 12 = B/.628.16 al mes. El decreto no fija esta conversión: es una estimación.' },
-      { q: '¿Desde cuándo rige el salario mínimo de 2026?', a: 'Desde el 16 de enero de 2026, según el artículo 5 del Decreto Ejecutivo 13 de 31 de diciembre de 2025.' },
+      { q: '¿Desde cuándo rige el salario mínimo vigente?', a: 'Desde el 16 de enero de 2026, según el artículo 5 del Decreto Ejecutivo 13 de 31 de diciembre de 2025.' },
       { q: '¿Cómo sé si estoy en la Región 1 o en la Región 2?', a: 'Depende del distrito donde trabajas. El artículo 3 del decreto enumera los distritos de la Región 1; todos los demás son Región 2.' },
     ],
   },

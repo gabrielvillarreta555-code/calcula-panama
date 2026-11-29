@@ -109,10 +109,12 @@ test('calendario de quincenas 2027 y feriados de diciembre de 2026', async ({ pa
   await expect(page.locator('main table')).toContainText('viernes 15 de enero');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/vida-cotidiana/dias-habiles-y-feriados/');
-  await expect(page.locator('.tool-reading')).toContainText('lunes 21 de diciembre: lunes de descanso por una fiesta en domingo');
+  await expect(page.locator('.tool-reading')).toContainText('lunes 29 de noviembre');
+  await expect(page.locator('.tool-reading')).not.toContainText('quedan en 2026');
   await page.goto('/calculadoras/decimo-tercer-mes/');
-  await expect(page.locator('#tercera-partida-2026')).toBeVisible();
-  await expect(page.locator('main')).toContainText('martes 15 de diciembre de 2026');
+  await expect(page).toHaveTitle('Décimo tercer mes 2027 en Panamá: calculadora y partidas');
+  await expect(page.locator('#primera-partida-2027')).toBeVisible();
+  await expect(page.locator('main')).toContainText('jueves 15 de abril de 2027');
 });
 
 test('guía para administrar el décimo: cifras calculadas y enlaces a las calculadoras', async ({ page }) => {
