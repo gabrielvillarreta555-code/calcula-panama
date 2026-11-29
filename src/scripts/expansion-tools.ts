@@ -1,5 +1,6 @@
 import { affordability, mortgage, rentOrBuy } from '../lib/tools/housing';
 import { incomeTaxReturn } from '../lib/tools/income-tax-return';
+import { propertyTax, type PropertyExemption, type PropertyRegime } from '../lib/tools/property-tax';
 import { businessDays, creditCard, minimumWage, type CardMode, type WageRegion, type WorkWeek } from '../lib/tools/calculations';
 import { carFinancing, carMonthlyCost, compareUnits, decimal, electricity, fuelTrip, grades, itbms, promotion, savings, splitBill, type EfficiencyUnit, type Frequency, type ItbmsMode, type Promotion, type SplitRounding, type Unit } from '../lib/tools/calculations';
 /** Actividad fijada como monto mensual (trabajo doméstico): no usa horas. */
@@ -42,6 +43,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
     if (root.dataset.tool === 'minwage') {
       const monthly = isMonthlyRate(value('activity'));
       const input = field('hours'); input.disabled = monthly; input.closest<HTMLElement>('[data-field]')!.hidden = monthly;
+      return;
+    }
+    if (root.dataset.tool === 'inmueble') {
+      const visible = value('regime') === 'principal';
+      const input = field('exemption'); input.disabled = !visible; input.closest<HTMLElement>('[data-field]')!.hidden = !visible;
       return;
     }
     if (root.dataset.tool === 'card') {
@@ -227,6 +233,19 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
           line(`Tasa efectiva: ${number(r.effectiveRate)}% de tus ingresos; tasa marginal: ${number(r.marginalRate, 0)}%.${r.savedByDeductions > 0 ? ` Tus deducciones reducen el impuesto en ${money(r.savedByDeductions)}.` : ''}`);
           if (r.capped.length) line(`Se aplicó el tope legal a: ${r.capped.map(d => d.label.toLowerCase()).join('; ')}.`);
           details.append(scroll(table(['Concepto', 'Declarado', 'Deducible', 'Regla'], [['Ingresos gravables', money(r.gross), '', ''], ...r.deductions.filter(d => d.claimed > 0).map(d => [d.label, money(d.claimed), money(d.allowed), d.note]), ['Total de deducciones', '', money(r.totalDeductions), ''], ['Renta neta gravable', '', money(r.netTaxable), 'Tarifa del art. 700']], 'Desglose de la declaración')));
+          break;
+        }
+        case 'inmueble': {
+          const regime = value('regime') as PropertyRegime;
+          const r = propertyTax({ value: num('value'), regime, exemption: regime === 'principal' ? value('exemption') as PropertyExemption : 'none' });
+          line(r.annual === 0 ? 'Impuesto de inmueble anual: B/.0.00 (exento)' : `Impuesto de inmueble anual: ${money(r.annual)}`);
+          if (r.note) line(r.note);
+          if (r.annual > 0) {
+            line(r.installments.length === 1 ? `Se paga en una sola partida hasta el ${r.installments[0]!.due}.` : `En tres partidas: ${r.installments.map(i => `${money(i.amount)} hasta el ${i.due}`).join('; ')}.`);
+            line(`Si pagas todo hasta el último día de febrero: ${money(r.early)} (ahorras ${money(r.earlySaving)}). Una partida pagada tarde lleva un recargo del 10%.`);
+            line(`Equivale al ${number(r.effectiveRate, 4)}% del valor catastral.`);
+          }
+          if (r.tranches.length) details.append(scroll(table(['Tramo del valor catastral', 'Tarifa', 'Parte gravada', 'Impuesto'], r.tranches.map(t => [Number.isFinite(t.upTo) ? `${money(t.from, 0)} a ${money(t.upTo, 0)}` : `Más de ${money(t.from, 0)}`, `${number(t.rate)}%`, money(t.base), money(t.tax)]), r.exempt ? 'Cálculo sin la exoneración' : 'Impuesto por tramo')));
           break;
         }
         case 'split': {

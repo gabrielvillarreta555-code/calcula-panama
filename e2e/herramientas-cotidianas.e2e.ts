@@ -231,3 +231,28 @@ test('declaración de renta: topes legales, saldo a favor, dependientes y sin pe
   await expect(page.locator('main')).toContainText('Ley 37 de 2018');
   await expect(page.locator('main a[href$="/guias/declaracion-de-renta-2027/"]').first()).toBeVisible();
 });
+
+test('impuesto de inmueble: vivienda principal, otros inmuebles, exoneraciones y partidas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/impuestos/impuesto-de-inmueble/', { waitUntil: 'networkidle' });
+  const requests: string[] = []; page.on('request', r => requests.push(r.url()));
+  const result = page.locator('[data-result]');
+  await page.getByLabel('Valor catastral de la finca (B/.)').fill('180000'); await calculate(page);
+  await expect(result).toContainText('Impuesto de inmueble anual: B/.300.00');
+  await expect(result).toContainText('B/.100.00 hasta el 30 de abril; B/.100.00 hasta el 31 de agosto; B/.100.00 hasta el 31 de diciembre');
+  await expect(result).toContainText('Si pagas todo hasta el último día de febrero: B/.270.00');
+  await page.getByLabel('Exoneración especial de la vivienda principal').selectOption('first-home'); await calculate(page);
+  await expect(result).toContainText('B/.0.00 (exento)');
+  await expect(page.locator('[data-details] caption')).toContainText('Cálculo sin la exoneración');
+  // Otro inmueble: la exoneración se oculta y se aplica el art. 766-A.
+  await page.getByLabel('Tipo de inmueble').selectOption('general');
+  await expect(page.getByLabel('Exoneración especial de la vivienda principal')).toBeHidden();
+  await page.getByLabel('Valor catastral de la finca (B/.)').fill('600000'); await calculate(page);
+  await expect(result).toContainText('Impuesto de inmueble anual: B/.4,320.00');
+  await expect(page.locator('[data-details] tbody tr')).toHaveCount(4); // incluye el tramo exento hasta B/.30,000
+  await page.getByLabel('Valor catastral de la finca (B/.)').fill('31000'); await calculate(page);
+  await expect(result).toContainText('Se paga en una sola partida hasta el 31 de diciembre.');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(requests).toEqual([]);
+  await expect(page.locator('main')).toContainText('Ley 66 de 2017');
+});

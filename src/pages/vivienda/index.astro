@@ -11,6 +11,7 @@ const base = import.meta.env.BASE_URL;
 const href = (path: string) => `${base}${path.replace(/^\//, '')}`;
 const related = [
   { label: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/', note: 'Abono, cierre, seguros e ITBI.' },
+  { label: 'Impuesto de inmueble', path: '/impuestos/impuesto-de-inmueble/', note: 'Lo que pagarás cada año por tu vivienda.' },
   { label: 'Préstamos', path: '/finanzas/calculadora-prestamos/', note: 'Compara dos ofertas de préstamo.' },
   { label: 'Metas de ahorro', path: '/finanzas/meta-de-ahorro/', note: 'Ahorra para el abono.' }
 ];
@@ -27,6 +28,6 @@ const related = [
     <div class="ed-step"><span class="n">03</span><h3>Compara con alquilar</h3><p>Prueba tus supuestos en <a href={href('/vivienda/alquilar-o-comprar/')}>alquilar o comprar</a>.</p></div>
   </div>
   <h2 id="vivienda-guide-title">Los gastos de la compra</h2>
-  <p>El precio no es lo único que pagas. La <a href={href('/guias/gastos-de-comprar-vivienda/')}>guía de gastos de comprar vivienda</a> explica el abono, los gastos de cierre, los seguros y el impuesto de transferencia, que en la primera venta de una vivienda nueva le corresponde al vendedor (Ley 546 de 2026).</p>
+  <p>El precio no es lo único que pagas. La <a href={href('/guias/gastos-de-comprar-vivienda/')}>guía de gastos de comprar vivienda</a> explica el abono, los gastos de cierre, los seguros y el impuesto de transferencia, que en la primera venta de una vivienda nueva le corresponde al vendedor (Ley 546 de 2026). Después de comprar, calcula el <a href={href('/impuestos/impuesto-de-inmueble/')}>impuesto de inmueble</a> que pagarás cada año.</p>
   <p class="notes">Estas herramientas usan los datos que escribes y no consultan tasas de bancos. No calculan el interés preferencial: si tu compra puede acogerse a ese régimen, pide al banco la tasa y el plazo subsidiados. Los resultados son orientativos y no sustituyen la cotización por escrito del banco.</p>
 </EditorialPage>

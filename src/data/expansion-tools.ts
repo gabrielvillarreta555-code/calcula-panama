@@ -1,4 +1,4 @@
-export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'renta';
+export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'renta' | 'inmueble';
 export interface Field {
   key: string; label: string; value?: string; type?: 'date' | 'select';
   options?: { value: string; label: string }[]; optional?: boolean; digits?: number;
@@ -278,6 +278,57 @@ export const expansionTools: Tool[] = [
     ],
   },
   {
+    id: 'inmueble', path: '/impuestos/impuesto-de-inmueble/', category: 'Impuestos', title: 'Calculadora del impuesto de inmueble en Panamá',
+    seoTitle: 'Impuesto de inmueble en Panamá: calculadora y fechas de pago',
+    description: 'Calcula el impuesto de inmueble con la tarifa de la Ley 66 de 2017: vivienda principal u otros inmuebles, las tres partidas y el descuento por pagar en febrero.',
+    intro: 'Escribe el valor catastral de tu finca y elige si es tu vivienda principal. Obtienes el impuesto anual, cada una de las tres partidas y cuánto pagas si lo cancelas todo antes de que termine febrero.',
+    fields: [
+      { key: 'value', label: 'Valor catastral de la finca (B/.)', digits: 2 },
+      { key: 'regime', label: 'Tipo de inmueble', type: 'select', options: [{ value: 'principal', label: 'Vivienda principal o patrimonio familiar tributario' }, { value: 'general', label: 'Otro inmueble: segunda vivienda, local, terreno' }] },
+      { key: 'exemption', label: 'Exoneración especial de la vivienda principal', type: 'select', options: [{ value: 'none', label: 'Ninguna' }, { value: 'first-home', label: 'Primera compra, dentro de los primeros 3 años' }, { value: 'disability', label: 'Propietario con discapacidad acreditada por la SENADIS' }] },
+    ],
+    steps: ['Busca el valor catastral de tu finca en tu estado de cuenta de la DGI (e-Tax 2.0). No es el precio de mercado: lo fija la ANATI.', 'Elige «Vivienda principal» solo si la DGI ya te reconoció ese beneficio o el de patrimonio familiar tributario; si no, se aplica la tarifa general.', 'Si tu vivienda principal tiene una de las exoneraciones especiales de la ley, indícalo.'],
+    formula: 'Tarifa progresiva combinada: cada porcentaje se aplica solo a la parte del valor dentro de su tramo. Vivienda principal: 0% hasta B/.120,000; 0.50% hasta B/.700,000; 0.70% del excedente. Otros inmuebles: 0% hasta B/.30,000; 0.60% hasta B/.250,000; 0.80% hasta B/.500,000; 1% del excedente.',
+    example: 'Ejemplo hipotético: una vivienda principal con un valor catastral de B/.180,000 paga el 0.50% sobre B/.60,000: B/.300 al año, en tres partidas de B/.100. Pagando todo hasta el último día de febrero, son B/.270.',
+    limits: [
+      'Calcula con el valor catastral que escribes. El impuesto oficial es el que muestra tu estado de cuenta de la DGI, que puede incluir saldos, recargos o intereses anteriores.',
+      'El beneficio de vivienda principal o patrimonio familiar tributario se solicita a la DGI; sin esa solicitud aprobada se aplica la tarifa general.',
+      'No calcula otras exoneraciones de leyes especiales (fincas agropecuarias, mejoras nuevas con exoneración propia, zonas especiales) ni el régimen transitorio de propiedad horizontal.',
+      'Valor catastral hasta B/.100,000,000 con dos decimales.',
+    ],
+    context: [
+      'Desde 2019, la vivienda principal o el patrimonio familiar tributario con un valor catastral de hasta B/.120,000 no paga impuesto de inmueble. Si vale más, solo paga sobre el excedente (Código Fiscal, arts. 764-A y 766, según la Ley 66 de 2017).',
+      'El impuesto se puede pagar en tres partidas: hasta el 30 de abril, el 31 de agosto y el 31 de diciembre. Si el impuesto anual no pasa de B/.10, se paga en una sola partida hasta el 31 de diciembre (art. 786).',
+      'Si pagas a más tardar el último día de febrero, tienes un 10% de descuento. Una partida pagada después de su fecha lleva un recargo del 10% (art. 786).',
+      'Los inmuebles con un valor catastral de hasta B/.30,000 están exentos aunque no sean vivienda principal (art. 766-A).',
+    ],
+    tables: [{
+      title: 'Tarifas del impuesto de inmueble',
+      caption: 'Código Fiscal, arts. 766 y 766-A, según la Ley 66 de 2017; tabla publicada por la DGI. Cada porcentaje se aplica solo a la parte del valor dentro de su tramo',
+      headers: ['Valor catastral', 'Vivienda principal o patrimonio familiar', 'Otros inmuebles'],
+      rows: [
+        ['Hasta B/.30,000', '0%', '0%'],
+        ['De B/.30,000 a B/.120,000', '0%', '0.60%'],
+        ['De B/.120,000 a B/.250,000', '0.50%', '0.60%'],
+        ['De B/.250,000 a B/.500,000', '0.50%', '0.80%'],
+        ['De B/.500,000 a B/.700,000', '0.50%', '1.00%'],
+        ['Más de B/.700,000', '0.70%', '1.00%'],
+      ],
+    }],
+    checkedOn: '2026-11-29',
+    sources: [
+      { title: 'Ley 66 de 2017: impuesto de inmuebles, arts. 764, 764-A, 766, 766-A y 786 del Código Fiscal (Gaceta Oficial 28388-C, copia de LEGISPAN)', url: 'https://s3-legispan.asamblea.gob.pa/legispan/NORMAS/2010/2017/LEY/Administrador%20Legispan_28388-C_2017_10_17_ASAMBLEA%20NACIONAL_66.pdf' },
+      { title: 'DGI: impuesto de inmueble, exenciones y tabla de tarifas', url: 'https://dgi.mef.gob.pa/INM/INM' },
+    ],
+    related: [{ title: 'Ver la sección Vivienda', path: '/vivienda/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }, { title: 'Calcular la hipoteca de tu vivienda', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Calcular tu declaración de renta', path: '/impuestos/declaracion-de-renta/' }],
+    faq: [
+      { q: '¿Cuánto paga de impuesto de inmueble una vivienda principal?', a: 'Nada si su valor catastral es de hasta B/.120,000. Por encima, paga el 0.50% de la parte entre B/.120,000 y B/.700,000 y el 0.70% de lo que exceda B/.700,000. Una vivienda de B/.180,000 paga B/.300 al año.' },
+      { q: '¿Cuándo se paga el impuesto de inmueble?', a: 'En tres partidas, a más tardar el 30 de abril, el 31 de agosto y el 31 de diciembre. Si pagas hasta el último día de febrero, tienes un 10% de descuento.' },
+      { q: '¿El valor catastral es el precio de mi casa?', a: 'No. Lo determina la ANATI y suele ser menor que el precio de mercado. Lo encuentras en tu estado de cuenta de la DGI.' },
+      { q: '¿Cómo obtengo la tarifa de vivienda principal?', a: 'Presentando a la DGI la solicitud de patrimonio familiar tributario o de vivienda principal, con una declaración jurada sobre el uso del inmueble. Solo puedes tener un inmueble con ese beneficio.' },
+    ],
+  },
+  {
     id: 'split', path: '/compras/dividir-la-cuenta/', category: 'Compras', title: 'Calculadora para dividir la cuenta y la propina',
     seoTitle: 'Dividir la cuenta y la propina: calculadora',
     description: 'Divide la cuenta del restaurante entre varias personas, con propina sobre el consumo sin ITBMS y redondeo a monedas de 5 o 25 centésimos.',
@@ -435,7 +486,7 @@ export const expansionTools: Tool[] = [
       { title: 'Ley 481 de 2025, que modifica la Ley 468 de 2025 (régimen de interés preferencial), Gaceta Oficial 30361-C (copia de LEGISPAN)', url: 'https://s3-legispan.asamblea.gob.pa/legispan/NORMAS/2020/2025/LEY/JOSEPH%20VALENCIA_30361-C_2025_9_9_ASAMBLEA%20NACIONAL_481.pdf' },
       { title: 'Ley 546 de 2026, exención del ITBI en la primera venta de vivienda nueva, Gaceta Oficial 30601-B (copia de LEGISPAN)', url: 'https://s3-legispan.asamblea.gob.pa/legispan/GACETAS/2020/2026/30601-B_2026.pdf' },
     ],
-    related: [{ title: 'Ver la sección Vivienda', path: '/vivienda/' }, { title: 'Calcular cuánta vivienda puedes pagar', path: '/vivienda/capacidad-de-compra/' }, { title: 'Comparar alquilar o comprar', path: '/vivienda/alquilar-o-comprar/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }, { title: 'Comparar dos ofertas de préstamo', path: '/finanzas/calculadora-prestamos/' }],
+    related: [{ title: 'Ver la sección Vivienda', path: '/vivienda/' }, { title: 'Calcular cuánta vivienda puedes pagar', path: '/vivienda/capacidad-de-compra/' }, { title: 'Comparar alquilar o comprar', path: '/vivienda/alquilar-o-comprar/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }, { title: 'Calcular el impuesto de inmueble', path: '/impuestos/impuesto-de-inmueble/' }, { title: 'Comparar dos ofertas de préstamo', path: '/finanzas/calculadora-prestamos/' }],
     faq: [
       { q: '¿Cuánto debo tener ahorrado para comprar?', a: 'El abono más los gastos iniciales (avalúo, notaría, registro y comisión del banco). La calculadora te muestra el total que necesitas al inicio.' },
       { q: '¿La calculadora incluye el interés preferencial?', a: 'No. Calcula una hipoteca convencional con la tasa del banco. Si tu vivienda puede acogerse al régimen de interés preferencial, pide al banco la tasa y el plazo subsidiados.' },

@@ -123,6 +123,10 @@
       "tier": "stage2",
       "reason": "Ingresos, retenciones y gastos personales y familiares: datos financieros personales. Requiere calculadora aislada."
     },
+    "/impuestos/impuesto-de-inmueble/": {
+      "tier": "stage2",
+      "reason": "Valor catastral de un inmueble propio y su condición de vivienda principal: datos patrimoniales personales. Requiere calculadora aislada."
+    },
     "/impuestos/itbms/": {
       "tier": "stage1",
       "reason": "Solo importes de compras y tarifas del impuesto: no son datos personales."
