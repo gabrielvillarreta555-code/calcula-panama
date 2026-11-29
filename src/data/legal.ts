@@ -147,6 +147,18 @@ export const OFFICIAL_SOURCES = {
     detail: 'Tarifa general del ITBMS de 7% desde el 1 de julio de 2010; 10% para bebidas alcohólicas y hospedaje; 15% para productos derivados del tabaco.',
     url: 'https://dgi.mef.gob.pa/itbms/Normativa/Ley-8-15-marzo-2010.pdf'
   },
+  laborCodeResignation: {
+    institution: 'Órgano Judicial / MITRADEL (recopilación MITRADEL–OIT)',
+    title: 'Código de Trabajo: renuncia y terminación de la relación de trabajo',
+    detail: 'Art. 210 (causas de terminación, incluida la renuncia), art. 222 (renuncia sin causa: aviso escrito con 15 días de anticipación, dos meses para trabajadores técnicos; sin aviso, una semana de salario deducible de la prima de antigüedad), art. 223 (renuncia con causa justificada e indemnización) y art. 224 (prima de antigüedad).',
+    url: 'https://www.organojudicial.gob.pa/uploads/wp_repo/uploads/2016/11/c%C3%B3digo-detrabajo.pdf'
+  },
+  dgiIncomeTax: {
+    institution: 'Dirección General de Ingresos — MEF',
+    title: 'DGI: declaración jurada del impuesto sobre la renta',
+    detail: 'Persona natural: hasta el 15 de marzo siguiente al año fiscal, con prórroga hasta el 15 de abril (Código Fiscal, art. 710). Gastos deducibles: médicos, escolares, intereses hipotecarios sin interés preferencial, préstamos del IFARHU y fondo de jubilación privada. Refrendo de CPA si los ingresos brutos anuales superan B/.11,000 (Ley 280 de 2021).',
+    url: 'https://dgi.mef.gob.pa/DInforme/D-IsRenta'
+  },
   law546: {
     institution: 'Gaceta Oficial 30601-B (copia de LEGISPAN, Asamblea Nacional)',
     title: 'Ley 546 de 31 de agosto de 2026, que modifica el artículo 4 de la Ley 106 de 1974 (ITBI)',

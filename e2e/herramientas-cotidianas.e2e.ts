@@ -174,3 +174,18 @@ test('sección /vivienda/: enlaza las tres calculadoras y la guía, sin tasas pr
   await page.locator('main a[href="/vivienda/calculadora-de-hipoteca/"]').first().click();
   await expect(page).toHaveURL(/calculadora-de-hipoteca/);
 });
+
+test('guías nuevas: renuncia y preaviso, y declaración de renta 2027', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/guias/renuncia-y-preaviso-en-panama/');
+  await expect(page.locator('main')).toContainText('15 días de anticipación');
+  await expect(page.locator('main table')).toContainText('Prima de antigüedad');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/guias/declaracion-de-renta-2027/');
+  await expect(page.locator('main')).toContainText('15 de marzo de 2027');
+  await expect(page.locator('main')).toContainText('15 de abril de 2027');
+  await expect(page.locator('main table').nth(1)).toContainText('B/. 1,950.00');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/calculadoras/liquidacion-laboral/');
+  await expect(page.locator('main a[href="/guias/renuncia-y-preaviso-en-panama/"]')).toBeVisible();
+});

@@ -49,7 +49,7 @@ test('índice y búsqueda locales: abre, filtra, navega y cierra con Escape', as
 
 test('SEO y política se conservan: título, canónica, datos estructurados, CSP y sin AdSense', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Calcula Panamá: calculadoras de salario, finanzas, compras y autos');
+  await expect(page).toHaveTitle('Calcula Panamá: calculadoras de salario, finanzas y compras');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://calculapanama.com/');
   const types = await page.locator('script[type="application/ld+json"]').evaluateAll(s => s.map(n => JSON.parse(n.textContent!)['@type']));
   expect(types).toEqual(['WebSite', 'ItemList']);
