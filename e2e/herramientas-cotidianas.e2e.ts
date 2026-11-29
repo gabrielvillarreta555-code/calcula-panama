@@ -189,3 +189,45 @@ test('guías nuevas: renuncia y preaviso, y declaración de renta 2027', async (
   await page.goto('/calculadoras/liquidacion-laboral/');
   await expect(page.locator('main a[href="/guias/renuncia-y-preaviso-en-panama/"]')).toBeVisible();
 });
+
+test('declaración de renta: topes legales, saldo a favor, dependientes y sin peticiones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/impuestos/declaracion-de-renta/', { waitUntil: 'networkidle' });
+  const requests: string[] = []; page.on('request', r => requests.push(r.url()));
+  await page.getByLabel('Ingresos gravables por salario del año (B/.)').fill('30000');
+  await page.getByLabel('Impuesto sobre la renta que te retuvo el empleador (B/.)').fill('2850');
+  await page.getByLabel('Intereses hipotecarios de tu vivienda principal (B/.)').fill('18000');
+  await calculate(page);
+  const result = page.locator('[data-result]');
+  await expect(result).toContainText('Saldo a tu favor: B/.2,250.00');
+  await expect(result).toContainText('Impuesto causado: B/.600.00 sobre una renta neta gravable de B/.15,000.00');
+  await expect(result).toContainText('Se aplicó el tope legal a: intereses hipotecarios de la vivienda principal');
+  await expect(page.locator('[data-details] table')).toContainText('Hasta B/.15,000 al año');
+  // Dependientes: uno sobre el tope y otro con discapacidad, sin tope.
+  await page.getByLabel('Intereses hipotecarios de tu vivienda principal (B/.)').fill('0');
+  await page.getByLabel('Ingresos gravables por salario del año (B/.)').fill('40000');
+  await page.getByLabel('Impuesto sobre la renta que te retuvo el empleador (B/.)').fill('4350');
+  const rows = page.locator('[data-rows] .tool-row');
+  await rows.nth(0).getByLabel('Gastos escolares del año (B/.)').fill('5000');
+  await page.getByRole('button', { name: 'Añadir dependiente' }).click();
+  await rows.nth(1).getByLabel('Gastos escolares del año (B/.)').fill('6000');
+  await rows.nth(1).getByLabel('¿Discapacidad que le impide asistir a un aula regular?').selectOption('yes');
+  await calculate(page);
+  await expect(result).toContainText('Saldo a tu favor: B/.1,440.00'); // 9,600 deducidos × 15%
+  await expect(page.locator('[data-details] table')).toContainText('B/.9,600.00');
+  // Sin dependientes y con impuesto a pagar.
+  await page.getByRole('button', { name: 'Eliminar dependiente 2' }).click();
+  await page.getByRole('button', { name: 'Eliminar dependiente 1' }).click();
+  await page.getByLabel('Ingresos gravables por salario del año (B/.)').fill('15000');
+  await page.getByLabel('Otros ingresos gravables, menos sus gastos (B/.)').fill('5000');
+  await page.getByLabel('Impuesto sobre la renta que te retuvo el empleador (B/.)').fill('600');
+  await calculate(page);
+  await expect(result).toContainText('Impuesto a pagar: B/.750.00');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByLabel('Ingresos gravables por salario del año (B/.)').fill('0');
+  await page.getByLabel('Otros ingresos gravables, menos sus gastos (B/.)').fill('0'); await calculate(page);
+  await expect(page.locator('[data-error]')).toContainText('Escribe tus ingresos gravables del año.');
+  expect(requests).toEqual([]);
+  await expect(page.locator('main')).toContainText('Ley 37 de 2018');
+  await expect(page.locator('main a[href$="/guias/declaracion-de-renta-2027/"]').first()).toBeVisible();
+});

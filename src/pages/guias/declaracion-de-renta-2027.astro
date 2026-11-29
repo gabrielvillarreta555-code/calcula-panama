@@ -23,6 +23,7 @@ const faq = [
 ];
 ---
 <EditorialPage title="Declaración de renta 2027 en Panamá: plazos y deducciones" description="Plazos de la declaración de renta 2027 en Panamá, prórroga al 15 de abril, quién declara, gastos deducibles y tarifa del ISR para personas naturales." canonicalPath={guide.path} kicker="Guía · Impuestos" heading={guide.title} lede="La declaración del año fiscal 2026 se presenta en 2027. Estos son los plazos, los gastos deducibles y la tarifa, según la DGI y el Código Fiscal." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Declaración de renta 2027', path: guide.path }]} related={[
+  { label: 'Calculadora de declaración de renta', path: '/impuestos/declaracion-de-renta/', note: 'Deducciones, impuesto y saldo a favor.' },
   { label: 'Salario neto', path: '/calculadoras/salario-neto/', note: 'ISR retenido en tu salario.' },
   { label: 'Descuentos del salario', path: '/guias/descuentos-del-salario-en-panama/', note: 'CSS, Seguro Educativo e ISR.' },
   { label: 'Calculadora de ITBMS', path: '/impuestos/itbms/', note: 'El otro impuesto de cada día.' },
@@ -45,12 +46,14 @@ const faq = [
     <AdSlot name="inArticle" />
     <h2>Gastos deducibles</h2>
     <ul>
-      <li>Gastos médicos relacionados con la salud.</li>
-      <li>Gastos escolares (devolución de hasta 15% de los gastos).</li>
-      <li>Intereses hipotecarios de préstamos sin interés preferencial.</li>
-      <li>Intereses de préstamos con el IFARHU.</li>
-      <li>Aportes a un fondo de jubilación privada.</li>
+      <li>Gastos médicos en Panamá, incluidas las primas de seguro de hospitalización, sin tope.</li>
+      <li>Gastos escolares de tus dependientes: hasta B/.3,600 al año por cada uno, o la totalidad si tiene una discapacidad que le impide asistir a un aula regular (Ley 37 de 2018).</li>
+      <li>Intereses hipotecarios de tu vivienda principal, hasta B/.15,000 al año, si el préstamo no tiene interés preferencial.</li>
+      <li>Intereses de préstamos educativos y del IFARHU.</li>
+      <li>Aportes a un fondo de jubilación: hasta el 10% de tu ingreso bruto o B/.15,000, lo que sea menor.</li>
+      <li>B/.800 si declaras en forma conjunta con tu cónyuge.</li>
     </ul>
+    <p>Una deducción reduce la renta sobre la que se calcula el impuesto. Por eso, según tu tramo, recuperas hasta el 15% o el 25% de lo que deduces, como indica la DGI para los gastos escolares.</p>
     <p>Guarda las facturas y certificaciones: la DGI puede pedir los comprobantes de cada deducción.</p>
     <h2>La tarifa del impuesto</h2>
     <p>El impuesto se aplica a la renta neta gravable anual (Código Fiscal, art. 700): 0% hasta B/.11,000; 15% sobre el excedente de B/.11,000 hasta B/.50,000; y B/.5,850 más 25% sobre el excedente de B/.50,000.</p>
@@ -62,7 +65,7 @@ const faq = [
       </table>
     </div>
     <h2>Retenciones y devolución</h2>
-    <p>Si eres asalariado, tu empleador retiene cada mes una parte del ISR. En la declaración se compara el impuesto del año con lo retenido: si te retuvieron de más, puedes solicitar la devolución. Estima tu retención mensual con la <a href={href('/calculadoras/salario-neto/')}>calculadora de salario neto</a>.</p>
+    <p>Si eres asalariado, tu empleador retiene cada mes una parte del ISR. En la declaración se compara el impuesto del año con lo retenido: si te retuvieron de más, puedes solicitar la devolución. Estima tu retención mensual con la <a href={href('/calculadoras/salario-neto/')}>calculadora de salario neto</a>, y tu declaración completa, con deducciones y saldo, con la <a href={href('/impuestos/declaracion-de-renta/')}>calculadora de declaración de renta</a>.</p>
     <Faq items={faq} />
-    <LegalSources sources={['dgiIncomeTax', 'incomeTax']} reviewedOn="2026-11-29" />
+    <LegalSources sources={['dgiIncomeTax', 'dgiReturnGuide', 'law37of2018', 'incomeTax']} reviewedOn="2026-11-29" />
 </EditorialPage>

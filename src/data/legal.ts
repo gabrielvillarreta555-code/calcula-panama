@@ -159,6 +159,18 @@ export const OFFICIAL_SOURCES = {
     detail: 'Persona natural: hasta el 15 de marzo siguiente al año fiscal, con prórroga hasta el 15 de abril (Código Fiscal, art. 710). Gastos deducibles: médicos, escolares, intereses hipotecarios sin interés preferencial, préstamos del IFARHU y fondo de jubilación privada. Refrendo de CPA si los ingresos brutos anuales superan B/.11,000 (Ley 280 de 2021).',
     url: 'https://dgi.mef.gob.pa/DInforme/D-IsRenta'
   },
+  dgiReturnGuide: {
+    institution: 'Dirección General de Ingresos — MEF',
+    title: 'DGI: instructivo de la declaración jurada de renta de persona natural',
+    detail: 'Deducciones personales (líneas 84 a 89): cónyuges B/.800 en declaración conjunta; gastos médicos; intereses hipotecarios de la vivienda principal hasta B/.15,000, salvo préstamos con interés preferencial; intereses de préstamos educativos y del IFARHU; gastos escolares. Fondos de jubilación (línea 91): hasta el 10% del ingreso bruto o B/.15,000, lo menor (Ley 10 de 1993, art. 6). Retenciones por salarios e impuesto a pagar o a favor (líneas 103 a 108).',
+    url: 'https://dgi.mef.gob.pa/DC/PDF/InstructivoLlenarDeclaraci%C3%B3nJuradaRentaPersonaNatural.pdf'
+  },
+  law37of2018: {
+    institution: 'Gaceta Oficial 28541-B (copia de la DGI)',
+    title: 'Ley 37 de 5 de junio de 2018: gastos escolares (Código Fiscal, art. 709, num. 9)',
+    detail: 'Matrícula, mensualidad, útiles, uniformes y transporte escolar de los dependientes, y matrícula y horas crédito universitarias: hasta B/.3,600 al año por dependiente. Sin tope para dependientes con una discapacidad que les impida asistir a un aula regular (art. 2). Vigente desde el período fiscal 2019.',
+    url: 'https://dgi.mef.gob.pa/DC/PDF/LEY-37-2018.pdf'
+  },
   law546: {
     institution: 'Gaceta Oficial 30601-B (copia de LEGISPAN, Asamblea Nacional)',
     title: 'Ley 546 de 31 de agosto de 2026, que modifica el artículo 4 de la Ley 106 de 1974 (ITBI)',

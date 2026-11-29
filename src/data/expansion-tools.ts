@@ -1,4 +1,4 @@
-export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy';
+export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'renta';
 export interface Field {
   key: string; label: string; value?: string; type?: 'date' | 'select';
   options?: { value: string; label: string }[]; optional?: boolean; digits?: number;
@@ -206,6 +206,75 @@ export const expansionTools: Tool[] = [
       { q: '¿Cuál es la tarifa del ITBMS en Panamá?', a: 'La tarifa general es 7%. La ley aplica 10% a las bebidas alcohólicas y al hospedaje, y 15% a los productos derivados del tabaco (Código Fiscal, artículo 1057-V, parágrafo 6, según la Ley 8 de 2010).' },
       { q: '¿Cómo saco el ITBMS de un precio que ya lo incluye?', a: 'Divide el precio entre 1.07 para obtener la base; la diferencia es el impuesto. B/.53.50 ÷ 1.07 = B/.50.00 de base y B/.3.50 de ITBMS. Restar el 7% del total da un resultado incorrecto.' },
       { q: '¿Todos los productos pagan ITBMS?', a: 'No. El Código Fiscal enumera operaciones exentas en el mismo artículo 1057-V. Si un producto de tu factura no muestra ITBMS, puede estar exento; esta herramienta no lo determina.' },
+    ],
+  },
+  {
+    id: 'renta', path: '/impuestos/declaracion-de-renta/', category: 'Impuestos', title: 'Calculadora de declaración de renta de persona natural',
+    seoTitle: 'Calculadora de renta anual en Panamá: a pagar o devolución',
+    description: 'Calcula tu declaración de renta: deducciones con sus topes legales, impuesto del art. 700 y si te toca pagar o tienes saldo a favor. Año fiscal 2026.',
+    intro: 'Estima tu declaración jurada de renta como persona natural. Escribe tus ingresos del año, lo que te retuvo tu empleador y tus gastos deducibles; obtienes el impuesto y si te toca pagar o tienes saldo a favor.',
+    fields: [
+      { key: 'salary', label: 'Ingresos gravables por salario del año (B/.)', digits: 2 },
+      { key: 'withheld', label: 'Impuesto sobre la renta que te retuvo el empleador (B/.)', value: '0', digits: 2 },
+      { key: 'otherIncome', label: 'Otros ingresos gravables, menos sus gastos (B/.)', value: '0', digits: 2 },
+      { key: 'joint', label: '¿Declaras en forma conjunta con tu cónyuge?', type: 'select', options: [{ value: 'no', label: 'No' }, { value: 'yes', label: 'Sí: deducción de B/.800' }] },
+      { key: 'medical', label: 'Gastos médicos y primas de seguro de salud (B/.)', value: '0', digits: 2 },
+      { key: 'mortgage', label: 'Intereses hipotecarios de tu vivienda principal (B/.)', value: '0', digits: 2 },
+      { key: 'education', label: 'Intereses de préstamos educativos o del IFARHU (B/.)', value: '0', digits: 2 },
+      { key: 'pension', label: 'Aportes a fondos de jubilación (B/.)', value: '0', digits: 2 },
+    ],
+    rowLabel: 'Dependiente', rowCount: 1, minRows: 0,
+    rowFields: [
+      { key: 'school', label: 'Gastos escolares del año (B/.)', value: '0', digits: 2 },
+      { key: 'disability', label: '¿Discapacidad que le impide asistir a un aula regular?', type: 'select', options: [{ value: 'no', label: 'No: tope de B/.3,600' }, { value: 'yes', label: 'Sí: sin tope (Ley 37 de 2018, art. 2)' }] },
+    ],
+    steps: ['Copia de la certificación de salarios de tu empleador el total de ingresos gravables del año y el impuesto que te retuvo.', 'Añade tus gastos deducibles del año con sus facturas: médicos, intereses hipotecarios, préstamos educativos y fondos de jubilación. Deja en cero lo que no tengas.', 'Añade un dependiente por cada hijo o persona a tu cargo con gastos escolares. Elimínalo si no tienes. La calculadora aplica los topes de la ley.'],
+    formula: 'Renta neta gravable = ingresos gravables − deducciones permitidas. Impuesto (art. 700): 0% hasta B/.11,000; 15% sobre el exceso de B/.11,000 hasta B/.50,000; B/.5,850 más 25% sobre el exceso de B/.50,000. Saldo = impuesto − retenciones: positivo, a pagar; negativo, a favor.',
+    example: 'Ejemplo hipotético: salario de B/.30,000 con B/.2,850 retenidos y B/.18,000 de intereses hipotecarios. Se deducen B/.15,000 (el tope), la renta neta es de B/.15,000 y el impuesto, B/.600: quedan B/.2,250 a favor.',
+    limits: [
+      'Es una estimación. La declaración oficial se presenta en e-Tax 2.0 de la DGI, que puede pedir datos que aquí no se incluyen.',
+      'No incluye donaciones, gastos de representación, arrastre de pérdidas, incentivos fiscales (turismo, Casco Antiguo y otros) ni la declaración estimada del año siguiente.',
+      'En «otros ingresos» escribe la renta ya neta de sus costos y gastos: la calculadora no determina qué gastos de un negocio o profesión son deducibles.',
+      'El tope del fondo de jubilación se calcula con los ingresos que escribes; la ley lo mide sobre el ingreso bruto anual.',
+      'Cada deducción exige comprobantes (facturas a nombre del contribuyente, del estudiante o del acudiente). La calculadora no verifica que tus gastos cumplan esos requisitos.',
+      'Importes hasta B/.10,000,000 con dos decimales; hasta 20 dependientes.',
+    ],
+    context: [
+      'La declaración del año fiscal 2026 vence el 15 de marzo de 2027. Hasta esa fecha puedes pedir a la DGI una prórroga, que extiende el plazo al 15 de abril de 2027 (Código Fiscal, art. 710).',
+      'Según la DGI, quien solo recibe salario de un empleador que le retiene el impuesto no está obligado a declarar, pero puede hacerlo para recuperar el impuesto que corresponda a sus deducciones, como los gastos escolares. Ese derecho prescribe a los cinco años.',
+      'Los intereses de un préstamo hipotecario con interés preferencial no son deducibles: la deducción solo aplica a préstamos sin ese beneficio, según el instructivo de la DGI.',
+      'El Seguro Educativo y las cuotas del Seguro Social no se deducen: la deducción por Seguro Educativo se derogó en 2010 (Ley 8 de 2010, art. 24).',
+    ],
+    tables: [{
+      title: 'Deducciones de la persona natural y sus topes',
+      caption: 'Código Fiscal, art. 709, y Ley 10 de 1993 (fondos de jubilación), según el instructivo de la DGI',
+      headers: ['Deducción', 'Tope anual', 'Base legal'],
+      rows: [
+        ['Cónyuges con declaración conjunta', 'B/.800 fijos', 'Art. 709, num. 2'],
+        ['Gastos médicos en Panamá no cubiertos por seguro, y primas de seguro de hospitalización', 'Sin tope', 'Art. 709, num. 7'],
+        ['Intereses hipotecarios de la vivienda principal (sin interés preferencial)', 'B/.15,000', 'Art. 709, num. 5'],
+        ['Intereses de préstamos educativos y del IFARHU', 'Sin tope', 'Art. 709, num. 6'],
+        ['Gastos escolares por dependiente: matrícula, mensualidad, útiles, uniformes y transporte', 'B/.3,600 por dependiente', 'Art. 709, num. 9 (Ley 37 de 2018)'],
+        ['Gastos escolares de dependientes con discapacidad', 'Sin tope', 'Ley 37 de 2018, art. 2'],
+        ['Aportes a fondos de jubilación', '10% del ingreso bruto o B/.15,000, lo que sea menor', 'Ley 10 de 1993, art. 6'],
+      ],
+    }],
+    checkedOn: '2026-11-29',
+    sources: [
+      { title: 'DGI: instructivo para llenar la declaración jurada de renta de persona natural (líneas 84 a 108)', url: 'https://dgi.mef.gob.pa/DC/PDF/InstructivoLlenarDeclaraci%C3%B3nJuradaRentaPersonaNatural.pdf' },
+      { title: 'Ley 8 de 2010: tarifa del art. 700 y deducción de los cónyuges del art. 709 del Código Fiscal (Gaceta Oficial 26489-A, copia de la DGI)', url: 'https://dgi.mef.gob.pa/itbms/Normativa/Ley-8-15-marzo-2010.pdf' },
+      { title: 'Código Fiscal, art. 709: intereses hipotecarios, préstamos educativos y gastos médicos (texto compilado del Órgano Judicial)', url: 'https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/3auhhns8pg-codigo-fiscal.pdf' },
+      { title: 'Ley 37 de 2018: deducción de gastos escolares, art. 709, num. 9 (Gaceta Oficial 28541-B, copia de la DGI)', url: 'https://dgi.mef.gob.pa/DC/PDF/LEY-37-2018.pdf' },
+      { title: 'DGI: devolución de impuestos por gastos escolares', url: 'https://dgi.mef.gob.pa/DC/DIGE' },
+      { title: 'DGI: declaración del impuesto sobre la renta, plazos y prórroga (art. 710)', url: 'https://dgi.mef.gob.pa/DInforme/D-IsRenta' },
+    ],
+    related: [{ title: 'Guía de la declaración de renta 2027', path: '/guias/declaracion-de-renta-2027/' }, { title: 'Calcular el salario neto y la retención', path: '/calculadoras/salario-neto/' }, { title: 'Descuentos del salario: CSS e ISR', path: '/guias/descuentos-del-salario-en-panama/' }, { title: 'Calcular la hipoteca de tu vivienda', path: '/vivienda/calculadora-de-hipoteca/' }],
+    faq: [
+      { q: '¿Tengo que declarar renta si solo recibo salario?', a: 'Según la DGI, si tu único ingreso es el salario de un empleador que te retiene el impuesto, no estás obligado. Te conviene declarar si tienes deducciones, como gastos escolares o intereses hipotecarios: pueden generarte un saldo a favor.' },
+      { q: '¿Cuánto puedo deducir por gastos escolares?', a: 'Hasta B/.3,600 al año por dependiente: matrícula, mensualidad, útiles, uniformes y transporte escolar en Panamá, desde el primer nivel hasta la universidad (matrícula y horas crédito) y hasta los 25 años. Si el dependiente tiene una discapacidad que le impide asistir a un aula regular, se deduce la totalidad (Ley 37 de 2018).' },
+      { q: '¿Son deducibles los intereses de mi hipoteca?', a: 'Sí, hasta B/.15,000 al año, si el préstamo es para tu vivienda principal en Panamá. No lo son los intereses de un préstamo con interés preferencial.' },
+      { q: '¿Cuándo vence la declaración de renta de 2026?', a: 'El 15 de marzo de 2027. Si pides la prórroga a la DGI antes de esa fecha, el plazo se extiende al 15 de abril de 2027.' },
+      { q: '¿Cómo recibo el saldo a favor?', a: 'Si eres asalariado, presentas la declaración y luego una solicitud a la DGI con la certificación de salarios de tu empleador y los comprobantes de tus gastos. La DGI resuelve la devolución y la acredita en una cuenta a tu nombre.' },
     ],
   },
   {

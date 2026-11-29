@@ -1,4 +1,5 @@
 import { affordability, mortgage, rentOrBuy } from '../lib/tools/housing';
+import { incomeTaxReturn } from '../lib/tools/income-tax-return';
 import { businessDays, creditCard, minimumWage, type CardMode, type WageRegion, type WorkWeek } from '../lib/tools/calculations';
 import { carFinancing, carMonthlyCost, compareUnits, decimal, electricity, fuelTrip, grades, itbms, promotion, savings, splitBill, type EfficiencyUnit, type Frequency, type ItbmsMode, type Promotion, type SplitRounding, type Unit } from '../lib/tools/calculations';
 /** Actividad fijada como monto mensual (trabajo doméstico): no usa horas. */
@@ -217,6 +218,16 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
           line(`${value('mode') === 'add' ? 'Total con ITBMS' : 'Precio sin ITBMS'}: ${money(value('mode') === 'add' ? r.total : r.base)}`);
           line(`ITBMS (${r.rate}%): ${money(r.tax)}.`);
           details.append(table(['Concepto', 'Importe'], [['Base sin impuesto', money(r.base)], [`ITBMS ${r.rate}%`, money(r.tax)], ['Total con ITBMS', money(r.total)]], 'Desglose del ITBMS')); break;
+        }
+        case 'renta': {
+          const school = [...rows!.querySelectorAll('.tool-row')].map(row => ({ amount: num('school', row), disability: field('disability', row).value === 'yes' }));
+          const r = incomeTaxReturn({ salary: num('salary'), withheld: num('withheld'), otherIncome: num('otherIncome'), joint: value('joint') === 'yes', medical: num('medical'), mortgageInterest: num('mortgage'), educationInterest: num('education'), pension: num('pension'), school });
+          line(r.toPay > 0 ? `Impuesto a pagar: ${money(r.toPay)}` : r.inFavor > 0 ? `Saldo a tu favor: ${money(r.inFavor)}` : 'Sin saldo: tus retenciones cubren exactamente el impuesto');
+          line(`Impuesto causado: ${money(r.tax)} sobre una renta neta gravable de ${money(r.netTaxable)}. Retenciones: ${money(r.withheld)}.`);
+          line(`Tasa efectiva: ${number(r.effectiveRate)}% de tus ingresos; tasa marginal: ${number(r.marginalRate, 0)}%.${r.savedByDeductions > 0 ? ` Tus deducciones reducen el impuesto en ${money(r.savedByDeductions)}.` : ''}`);
+          if (r.capped.length) line(`Se aplicó el tope legal a: ${r.capped.map(d => d.label.toLowerCase()).join('; ')}.`);
+          details.append(scroll(table(['Concepto', 'Declarado', 'Deducible', 'Regla'], [['Ingresos gravables', money(r.gross), '', ''], ...r.deductions.filter(d => d.claimed > 0).map(d => [d.label, money(d.claimed), money(d.allowed), d.note]), ['Total de deducciones', '', money(r.totalDeductions), ''], ['Renta neta gravable', '', money(r.netTaxable), 'Tarifa del art. 700']], 'Desglose de la declaración')));
+          break;
         }
         case 'split': {
           const people = num('people');

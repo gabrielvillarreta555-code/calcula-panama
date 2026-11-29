@@ -119,6 +119,10 @@
       "tier": "never",
       "reason": "Página interna de ensayo con datos ficticios; noindex y fuera del sitemap."
     },
+    "/impuestos/declaracion-de-renta/": {
+      "tier": "stage2",
+      "reason": "Ingresos, retenciones y gastos personales y familiares: datos financieros personales. Requiere calculadora aislada."
+    },
     "/impuestos/itbms/": {
       "tier": "stage1",
       "reason": "Solo importes de compras y tarifas del impuesto: no son datos personales."
