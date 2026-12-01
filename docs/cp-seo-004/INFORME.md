@@ -51,3 +51,9 @@ Comprobar primero en Search Console; solicitar indexación solo si procede. No s
 
 1. https://calculapanama.com/guias/calendario-de-quincenas-2027/
 2. https://calculapanama.com/calculadoras/decimo-tercer-mes/
+
+## Comparación y capturas
+
+Antes, la introducción enumeraba fechas habituales sin diferenciar en primer plano calendario estatal y CSS; después responde que hay 24 fechas bajo el supuesto de dos pagos mensuales y remite a las fuentes correspondientes. La tabla y URL se conservan. El título de la calculadora del décimo se actualiza de una referencia a la tercera partida de 2026 a una descripción que también permite encontrar 2027; se conserva su funcionamiento. [Antes móvil](capturas/antes-movil.png) · [Después móvil](capturas/despues-movil.png). Capturas reales en Chromium: producción y compilación local, respectivamente.
+
+[Google Search Central: títulos](https://developers.google.com/search/docs/appearance/title-link) y [descripciones](https://developers.google.com/search/docs/appearance/snippet): Google puede generar sus propios títulos y fragmentos; estos cambios no garantizan presentación, indexación o posición.
