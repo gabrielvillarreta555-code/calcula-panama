@@ -189,3 +189,11 @@ test('guías nuevas: renuncia y preaviso, y declaración de renta 2027', async (
   await page.goto('/calculadoras/liquidacion-laboral/');
   await expect(page.locator('main a[href="/guias/renuncia-y-preaviso-en-panama/"]')).toBeVisible();
 });
+
+test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ page }) => {
+  await page.goto('/guias/calendario-de-quincenas-2027/');
+  await expect(page.getByText('El 15 y el último día son fechas de referencia', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'calendario de pagos del MEF y la Contraloría' })).toHaveAttribute('href', 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/');
+  await expect(page.getByRole('link', { name: 'sección oficial de calendarios de la CSS' })).toHaveAttribute('href', 'https://www.css.gob.pa/descargas/calendarios/');
+  await expect(page.getByText('Es un calendario institucional y no demuestra las fechas', { exact: false })).toBeVisible();
+});
