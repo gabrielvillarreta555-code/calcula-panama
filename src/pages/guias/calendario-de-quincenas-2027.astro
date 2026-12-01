@@ -32,15 +32,20 @@ const faq = [
   { q: '¿Qué días se paga la quincena en Panamá?', a: 'Lo habitual es el 15 y el último día de cada mes, pero el Código de Trabajo no fija esas fechas: solo exige que el salario no se pague en plazos mayores de una quincena (art. 148). Tu contrato o el reglamento de tu empresa indican el día exacto.' },
   { q: '¿Qué pasa si el día de pago cae en fin de semana o feriado?', a: 'El Código de Trabajo no lo regula. Muchas empresas adelantan el pago al día hábil anterior, pero no es una regla general: confirma con tu empleador. En la tabla te indicamos el día hábil anterior solo como referencia.' },
   { q: '¿Cuántas quincenas tiene 2027?', a: `Veinticuatro: dos por mes. En 2027, ${shifted.length} de las fechas habituales caen en sábado, domingo o feriado.` },
+  { q: '¿Es este el calendario oficial de pagos del Gobierno para 2027?', a: 'No. Esta tabla muestra fechas de referencia para organizarse. El calendario del sector público depende de la institución y debe consultarse en las publicaciones oficiales del MEF y la Contraloría.' },
+  { q: '¿Dónde consulto el calendario de pagos a jubilados y pensionados?', a: 'Consulta la sección de calendarios de la Caja de Seguro Social y el documento que corresponda a tu centro de pago. Esta tabla de quincenas no es el calendario de la CSS.' },
   { q: '¿Se pagan en la quincena las horas extras?', a: 'Sí. El pago del salario debe incluir las horas extraordinarias trabajadas hasta cinco días laborables antes del día de pago del período (Código de Trabajo, art. 37).' },
 ];
 ---
-<EditorialPage title="Calendario de quincenas 2027 en Panamá: fechas de pago" description="Las 24 fechas habituales de pago de quincena en Panamá en 2027 (15 y fin de mes), cuáles caen en fin de semana o feriado y qué dice el Código de Trabajo." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="Las fechas habituales de pago del 15 y fin de mes, con las que caen en sábado, domingo o feriado nacional." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Quincenas 2027', path: guide.path }]} related={[
+<EditorialPage title="Calendario de quincenas 2027 en Panamá: fechas y fuentes" description="Consulta las 24 fechas de referencia de 2027, los fines de semana y feriados, y dónde buscar calendarios oficiales del Gobierno y la CSS." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="En 2027 hay 24 quincenas si se paga dos veces al mes. El 15 y el último día son fechas de referencia, no un calendario oficial del Gobierno ni de la CSS. Confirma el día de pago con tu empleador o institución." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Quincenas 2027', path: guide.path }]} related={[
   { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Tu dinero hasta el próximo pago.' },
   { label: 'Salario neto', path: '/calculadoras/salario-neto/', note: 'Cuánto recibes por quincena.' },
   { label: 'Días hábiles y feriados', path: '/vida-cotidiana/dias-habiles-y-feriados/', note: 'Feriados de 2027 y días laborables.' },
   { label: 'Metas de ahorro', path: '/finanzas/meta-de-ahorro/', note: 'Aportes el 15 y fin de mes.' }
 ]}>
+    <h2>Calendario de pagos del Gobierno y de la CSS en 2027</h2>
+    <p>Si trabajas en el sector público, consulta el <a href="https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/">calendario de pagos del MEF y la Contraloría</a> para conocer el documento aplicable a tu institución y semestre. Las fechas de la tabla siguiente no sustituyen ese calendario. Para jubilados y pensionados, revisa la <a href="https://www.css.gob.pa/descargas/calendarios/">sección oficial de calendarios de la CSS</a> y el centro de pago que corresponda.</p>
+    <p>El <a href="https://www.udelas.ac.pa/wp-content/uploads/2026/10/027-2026-A.-Adm-Calendario-de-Pago.pdf">acuerdo administrativo 027-2026 de UDELAS</a> aprueba un calendario de 2027 para su propio personal. Es un calendario institucional y no demuestra las fechas de todas las entidades públicas. Consulta de fuentes: 1 de diciembre de 2026.</p>
     <h2>Qué dice la ley</h2>
     <p>El Código de Trabajo <strong>no fija días de pago</strong>. Establece que, cualquiera que sea la forma de pago, el salario no puede pagarse en plazos que excedan de una quincena (art. 148), que se paga en el lugar donde se presta el servicio y durante las horas de trabajo (art. 153), y que debe incluir las horas extras trabajadas hasta cinco días laborables antes del día de pago (art. 37). Pagar el 15 y el último día del mes es la práctica habitual de muchas empresas, no una obligación legal: tu contrato o el reglamento interno indican tu fecha.</p>
 
@@ -57,7 +62,7 @@ const faq = [
     <p>En {year}, {shifted.length} de las 24 fechas habituales no son días hábiles: {shifted.map(p => label(p.date)).join('; ')}. Si tu empresa paga por transferencia, el dinero puede reflejarse en tu cuenta en otra fecha según el banco.</p>
 
     <h2>El décimo tercer mes en {year}</h2>
-    <p>Las tres partidas se pagan el 15 de abril, el 15 de agosto y el 15 de diciembre (Decreto de Gabinete 221 de 1971, art. 3). En {year}, el 15 de agosto cae en domingo. Consulta los períodos y ejemplos en la <a href={`${base}guias/fechas-de-pago-del-decimo-tercer-mes/`}>guía de fechas del décimo</a>.</p>
+    <p>En el sector privado las fechas legales son el 15 de abril, el 15 de agosto y el 15 de diciembre (Decreto de Gabinete 221 de 1971 y su modificación por el Decreto de Gabinete 52 de 1972). El calendario del sector público puede diferir y debe consultarse con la institución. En {year}, el 15 de agosto cae en domingo. Consulta los períodos y ejemplos en la <a href={`${base}guias/fechas-de-pago-del-decimo-tercer-mes/`}>guía de fechas del décimo</a>.</p>
 
     <h2>Organiza tu quincena</h2>
     <p>Usa <a href={`${base}finanzas/mi-quincena/`}>Mi Quincena</a> para repartir tu dinero hasta el próximo pago y la <a href={`${base}finanzas/meta-de-ahorro/`}>calculadora de metas de ahorro</a> para programar aportes el 15 y fin de mes.</p>

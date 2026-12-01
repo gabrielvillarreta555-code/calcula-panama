@@ -305,8 +305,8 @@ export const expansionTools: Tool[] = [
     ],
   },
   {
-    id: 'minwage', path: '/calculadoras/salario-minimo/', category: 'Trabajo', title: 'Calculadora del salario mínimo en Panamá 2026',
-    seoTitle: 'Salario mínimo en Panamá 2026: tabla y cálculo mensual',
+    id: 'minwage', path: '/calculadoras/salario-minimo/', category: 'Trabajo', title: 'Calculadora del salario mínimo en Panamá',
+    seoTitle: 'Salario mínimo Panamá 2026–2027: tabla y calculadora',
     description: 'Consulta el salario mínimo por hora de tu actividad y región según el Decreto Ejecutivo 13 de 2025, y calcula cuánto equivale por semana, quincena y mes.',
     intro: 'Elige tu actividad económica y tu región. Obtén la tasa mínima por hora vigente desde el 16 de enero de 2026 y su equivalente semanal, quincenal y mensual.',
     fields: [
@@ -319,13 +319,13 @@ export const expansionTools: Tool[] = [
     example: `Ejemplo: en el comercio al por menor de una gran empresa en la Región 1, la tasa es B/.3.02 por hora. Con 48 horas semanales: B/.144.96 por semana, unos ${wageMonthly(3.02)} al mes y B/.314.08 por quincena.`,
     limits: ['El decreto fija tasas por hora y no establece cómo convertirlas a un salario mensual. El equivalente mensual usa 4⅓ semanas por mes; tu empleador puede usar otro criterio.', 'Es el mínimo legal por hora ordinaria: no incluye horas extras, recargos, comisiones ni descuentos de la CSS o el ISR.', 'Si tu actividad no aparece o dudas de la clasificación de tu empresa, consulta al MITRADEL.', 'Admite de 1 a 48 horas ordinarias por semana. Las horas por encima de la jornada son extraordinarias.'],
     context: [
-      `El ${MINIMUM_WAGE_SOURCE.decree} (${MINIMUM_WAGE_SOURCE.gazette}) fija las tasas mínimas por hora según actividad, ocupación, tamaño de empresa y región. Rige desde el 16 de enero de 2026 y derogó el Decreto Ejecutivo 1 de 2024.`,
+      `El ${MINIMUM_WAGE_SOURCE.decree} (${MINIMUM_WAGE_SOURCE.gazette}) fija las tasas mínimas por hora según actividad, ocupación, tamaño de empresa y región. Rige desde el 16 de enero de 2026 y derogó el Decreto Ejecutivo 1 de 2024. En sus considerandos, el decreto recoge la recomendación de tasas para el período 2026 y 2027. Consulta a MITRADEL si se han aprobado cambios antes de tomar una decisión laboral.`,
       `Región 1: distritos de ${REGION_1_DISTRICTS.join(', ')}. Región 2: el resto de los distritos del país.`,
       'Las actividades marcadas como nacionales tienen la misma tasa en las dos regiones. Para el trabajo doméstico, el decreto mantiene un monto mensual: B/.350.00 en la Región 1 y B/.320.00 en la Región 2.',
       'El Código de Trabajo establece que el salario mínimo se revisa por lo menos cada dos años, con la recomendación de la Comisión Nacional de Salario Mínimo (art. 174).',
     ],
     tables: [{
-      title: 'Tabla del salario mínimo por hora (2026)',
+      title: 'Tabla del salario mínimo por hora (Decreto 13 de 2025)',
       caption: `Tasas por hora del ${MINIMUM_WAGE_SOURCE.decree}, con su equivalente mensual estimado para 48 horas semanales. «—»: sin tasa para esa región.`,
       headers: ['Actividad', 'Región 1 por hora', 'Región 2 por hora', 'Mensual estimado (Región 1)'],
       rows: MINIMUM_WAGES.filter(r => !r.monthly).map(r => [r.label, wageMoney(r.r1), r.r2 === null ? '—' : wageMoney(r.r2), wageMonthly(r.r1)]),
