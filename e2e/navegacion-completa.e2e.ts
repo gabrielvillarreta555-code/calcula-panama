@@ -9,12 +9,14 @@ async function routes(page: Page) {
 
 for (const [width, label] of [[390, 'móvil'], [1440, 'escritorio']] as const) {
   test(`navegación completa desde la portada (${label})`, async ({ page }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(180_000); // provisional: se recalcula abajo según el número de rutas
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(`${page.url()}: ${e.message}`));
     page.on('console', m => { if (m.type() === 'error') errors.push(`${page.url()}: ${m.text()}`); });
     const targets = await routes(page);
+    // CP-ECON-002: el recorrido crece con el sitemap (65 rutas); 6 s por ruta cubre WebKit en CI sin saltar ninguna.
+    test.setTimeout(60_000 + targets.length * 6_000);
     expect(targets.length).toBeGreaterThanOrEqual(25);
     for (const target of targets) {
       await page.goto('/');

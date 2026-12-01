@@ -88,7 +88,7 @@ Ninguna tiene restricciones adicionales. El autor y la licencia aparecen en cada
 | `npm run check:app`, `build:app`, `verify:app` | Correcto: la app sin publicidad no cambia (4 páginas) |
 | `npm run test:e2e` (Chromium) | **145/145** (125 anteriores + 20 nuevas) |
 | `npm run test:isolation` | 9/9 |
-| Firefox y WebKit (`playwright.browsers.config.ts`) | No se ejecutaron en local: no hay esos navegadores. Se ejecutan en la CI del PR |
+| Firefox y WebKit (`playwright.browsers.config.ts`) | En CI (ejecución manual sobre la rama): la primera pasada falló solo «navegación completa» en WebKit iPhone por tiempo (el límite fijo de 3 min no alcanzaba para 65 rutas). El límite ahora escala con el número de rutas |
 
 **Qué comprueban las pruebas e2e nuevas**
 - **Portada:** 12 indicadores, 15 tarjetas, 5 categorías y ninguna petición externa.
