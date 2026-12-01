@@ -103,7 +103,7 @@ export const GUIDES = [
     path: '/guias/calendario-de-quincenas-2027/',
     topic: 'Trabajo',
     title: 'Calendario de quincenas 2027 en Panamá',
-    description: 'Las 24 fechas habituales de pago del 15 y fin de mes, cuáles caen en fin de semana o feriado y qué dice el Código de Trabajo.'
+    description: 'Las 24 quincenas de 2027, cuáles caen en fin de semana o feriado, y cómo paga el Gobierno por grupos según el calendario oficial del MEF.'
   },
   {
     path: '/guias/como-administrar-el-decimo/',

@@ -10,6 +10,7 @@ import Faq from '../../components/Faq.astro';
 import LegalSources from '../../components/LegalSources.astro';
 import { GUIDES } from '../../data/site';
 import { holidayLabel } from '../../lib/tools/calculations';
+import { PAY_GROUP_LABELS, PUBLIC_PAY_2026_H2, PUBLIC_PAY_GROUPS, PUBLIC_PAY_SOURCE, type PayGroup } from '../../data/public-pay-calendar';
 
 const guide = GUIDES.find(g => g.path === '/guias/calendario-de-quincenas-2027/')!;
 const base = import.meta.env.BASE_URL;
@@ -28,30 +29,55 @@ const paydays = MONTHS.flatMap((month, m) => [15, new Date(Date.UTC(year, m + 1,
   return { month, n: m * 2 + i + 1, date, holiday, weekend, prev: weekend || holiday ? previousWorkday(date) : null };
 }));
 const shifted = paydays.filter(p => p.prev);
+const isoLabel = (d: string) => label(new Date(`${d}T00:00:00Z`));
+const dayOf = (d: string) => Number(d.slice(8, 10));
+const PAY_GROUPS: PayGroup[] = ['jubilados', 'grupo1', 'grupo2', 'grupo3'];
+const december = PUBLIC_PAY_2026_H2.at(-1)!;
 const faq = [
   { q: '¿Qué días se paga la quincena en Panamá?', a: 'Lo habitual es el 15 y el último día de cada mes, pero el Código de Trabajo no fija esas fechas: solo exige que el salario no se pague en plazos mayores de una quincena (art. 148). Tu contrato o el reglamento de tu empresa indican el día exacto.' },
   { q: '¿Qué pasa si el día de pago cae en fin de semana o feriado?', a: 'El Código de Trabajo no lo regula. Muchas empresas adelantan el pago al día hábil anterior, pero no es una regla general: confirma con tu empleador. En la tabla te indicamos el día hábil anterior solo como referencia.' },
   { q: '¿Cuántas quincenas tiene 2027?', a: `Veinticuatro: dos por mes. En 2027, ${shifted.length} de las fechas habituales caen en sábado, domingo o feriado.` },
-  { q: '¿Es este el calendario oficial de pagos del Gobierno para 2027?', a: 'No. Esta tabla muestra fechas de referencia para organizarse. El calendario del sector público depende de la institución y debe consultarse en las publicaciones oficiales del MEF y la Contraloría.' },
+  { q: '¿Ya salió el calendario de pagos del Gobierno para 2027?', a: 'Al 1 de diciembre de 2026 el MEF no lo había publicado. En años anteriores, el calendario del primer semestre apareció entre noviembre y diciembre del año previo. Mientras tanto, la tabla de 24 quincenas de esta página es solo una referencia, no el calendario oficial.' },
+  { q: '¿Cuándo pagan a los funcionarios públicos en diciembre de 2026?', a: `Según el calendario oficial del MEF y la Contraloría, la primera quincena se paga el ${dayOf(december.dates.grupo1[0])}, ${dayOf(december.dates.grupo2[0])} o ${dayOf(december.dates.grupo3[0])} de diciembre según el grupo de la institución, y la segunda el ${dayOf(december.dates.grupo1[1])}, ${dayOf(december.dates.grupo2[1])} o ${dayOf(december.dates.grupo3[1])}. Los jubilados cobran el ${dayOf(december.dates.jubilados[0])} y el ${dayOf(december.dates.jubilados[1])}, y el décimo tercer mes figura con fecha aproximada del ${dayOf(december.thirteenth!)} de diciembre.` },
   { q: '¿Dónde consulto el calendario de pagos a jubilados y pensionados?', a: 'Consulta la sección de calendarios de la Caja de Seguro Social y el documento que corresponda a tu centro de pago. Esta tabla de quincenas no es el calendario de la CSS.' },
   { q: '¿Se pagan en la quincena las horas extras?', a: 'Sí. El pago del salario debe incluir las horas extraordinarias trabajadas hasta cinco días laborables antes del día de pago del período (Código de Trabajo, art. 37).' },
 ];
 ---
-<EditorialPage title="Calendario de quincenas 2027 en Panamá: fechas y fuentes" description="Consulta las 24 fechas de referencia de 2027, los fines de semana y feriados, y dónde buscar calendarios oficiales del Gobierno y la CSS." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="En 2027 hay 24 quincenas si se paga dos veces al mes. El 15 y el último día son fechas de referencia, no un calendario oficial del Gobierno ni de la CSS. Confirma el día de pago con tu empleador o institución." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Quincenas 2027', path: guide.path }]} related={[
+<EditorialPage title="Calendario de pago 2027 en Panamá: quincenas y Gobierno" description="Las 24 quincenas de 2027 con feriados, y cómo paga el Gobierno por grupos según el calendario oficial del MEF, con las fechas de diciembre de 2026." canonicalPath={guide.path} kicker="Guía · Trabajo" heading={guide.title} lede="En 2027 hay 24 quincenas si se paga dos veces al mes. El 15 y el último día son fechas de referencia, no un calendario oficial del Gobierno ni de la CSS. Confirma el día de pago con tu empleador o institución." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Quincenas 2027', path: guide.path }]} related={[
   { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Tu dinero hasta el próximo pago.' },
   { label: 'Salario neto', path: '/calculadoras/salario-neto/', note: 'Cuánto recibes por quincena.' },
   { label: 'Días hábiles y feriados', path: '/vida-cotidiana/dias-habiles-y-feriados/', note: 'Feriados de 2027 y días laborables.' },
   { label: 'Metas de ahorro', path: '/finanzas/meta-de-ahorro/', note: 'Aportes el 15 y fin de mes.' }
 ]}>
-    <h2>Calendario de pagos del Gobierno y de la CSS en 2027</h2>
-    <p>Si trabajas en el sector público, consulta el <a href="https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/">calendario de pagos del MEF y la Contraloría</a> para conocer el documento aplicable a tu institución y semestre. Las fechas de la tabla siguiente no sustituyen ese calendario. Para jubilados y pensionados, revisa la <a href="https://www.css.gob.pa/descargas/calendarios/">sección oficial de calendarios de la CSS</a> y el centro de pago que corresponda.</p>
-    <p>El <a href="https://www.udelas.ac.pa/wp-content/uploads/2026/10/027-2026-A.-Adm-Calendario-de-Pago.pdf">acuerdo administrativo 027-2026 de UDELAS</a> aprueba un calendario de 2027 para su propio personal. Es un calendario institucional y no demuestra las fechas de todas las entidades públicas. Consulta de fuentes: 1 de diciembre de 2026.</p>
+    <h2>Calendario de pagos del Gobierno en 2027</h2>
+    <p><strong>Al 1 de diciembre de 2026, el MEF aún no ha publicado el calendario de pagos del sector público para 2027.</strong> En años anteriores, el del primer semestre apareció entre noviembre y diciembre del año previo en la <a href={PUBLIC_PAY_SOURCE.index}>sección de calendarios de pago del MEF</a>. Cuando se publique, ese documento es el que vale.</p>
+    <p>El Gobierno no paga el 15 y el último día del mes. El calendario vigente, firmado por el MEF y la Contraloría, reparte las instituciones en <strong>tres grupos</strong> que cobran en días hábiles consecutivos, hacia mediados y finales de cada mes. Los jubilados pagados por esa planilla cobran a principios y a mediados de mes.</p>
+    <h3 id="diciembre-2026">Pagos del Gobierno en diciembre de 2026</h3>
+    <ul>
+      <li><strong>Primera quincena:</strong> Grupo 1, {isoLabel(december.dates.grupo1[0])}; Grupo 2, {isoLabel(december.dates.grupo2[0])}; Grupo 3, {isoLabel(december.dates.grupo3[0])}.</li>
+      <li><strong>Segunda quincena:</strong> Grupo 1, {isoLabel(december.dates.grupo1[1])}; Grupo 2, {isoLabel(december.dates.grupo2[1])}; Grupo 3, {isoLabel(december.dates.grupo3[1])}.</li>
+      <li><strong>Jubilados:</strong> {isoLabel(december.dates.jubilados[0])} y {isoLabel(december.dates.jubilados[1])}.</li>
+      <li><strong>Décimo tercer mes:</strong> fecha aproximada, {isoLabel(december.thirteenth!)}.</li>
+    </ul>
+    <div class="table-wrap">
+      <table id="tabla-pagos-gobierno">
+        <thead><tr><th scope="col">Mes de 2026</th>{PAY_GROUPS.map(g => <th scope="col">{PAY_GROUP_LABELS[g]}</th>)}</tr></thead>
+        <tbody>{PUBLIC_PAY_2026_H2.map(m => <tr><th scope="row">{m.month}</th>{PAY_GROUPS.map(g => <td>{dayOf(m.dates[g][0])} y {dayOf(m.dates[g][1])}</td>)}</tr>)}</tbody>
+        <caption>Días de pago de la primera y la segunda quincena, segundo semestre de 2026. Fuente: <a href={PUBLIC_PAY_SOURCE.url}>calendario de registro y pago de salarios del MEF y la Contraloría</a>. Gastos de representación: mismas fechas que jubilados. El décimo figura con fecha aproximada del 6 de agosto y del 4 de diciembre.</caption>
+      </table>
+    </div>
+    <details>
+      <summary>¿En qué grupo está mi institución?</summary>
+      {(['grupo1', 'grupo2', 'grupo3'] as const).map(g => <p><strong>{PAY_GROUP_LABELS[g]}:</strong> {PUBLIC_PAY_GROUPS[g].join(', ')}.</p>)}
+      <p>Según el documento, las entidades a las que la Contraloría presta el servicio de emisión de pago cobran en la fecha del grupo que encabeza su sector. Los grupos pueden cambiar en el calendario de 2027.</p>
+    </details>
+    <p>Para jubilados y pensionados de la CSS, revisa la <a href="https://www.css.gob.pa/descargas/calendarios/">sección oficial de calendarios de la CSS</a> y el centro de pago que corresponda. El <a href="https://www.udelas.ac.pa/wp-content/uploads/2026/10/027-2026-A.-Adm-Calendario-de-Pago.pdf">acuerdo administrativo 027-2026 de UDELAS</a> fija un calendario de 2027 solo para su propio personal. Consulta de fuentes: 1 de diciembre de 2026.</p>
     <h2>Qué dice la ley</h2>
     <p>El Código de Trabajo <strong>no fija días de pago</strong>. Establece que, cualquiera que sea la forma de pago, el salario no puede pagarse en plazos que excedan de una quincena (art. 148), que se paga en el lugar donde se presta el servicio y durante las horas de trabajo (art. 153), y que debe incluir las horas extras trabajadas hasta cinco días laborables antes del día de pago (art. 37). Pagar el 15 y el último día del mes es la práctica habitual de muchas empresas, no una obligación legal: tu contrato o el reglamento interno indican tu fecha.</p>
 
     <h2>Las 24 quincenas de {year}</h2>
     <div class="table-wrap">
-      <table>
+      <table id="tabla-quincenas">
         <thead><tr><th scope="col">Quincena</th><th scope="col">Fecha habitual</th><th scope="col">Observación</th></tr></thead>
         <tbody>{paydays.map(p => <tr><th scope="row">{p.n}</th><td>{label(p.date)}</td><td>{p.holiday ? `Feriado: ${p.holiday}. Día hábil anterior: ${label(p.prev!)}` : p.weekend ? `Fin de semana. Día hábil anterior: ${label(p.prev!)}` : 'Día hábil'}</td></tr>)}</tbody>
         <caption>Fechas del 15 y último día de cada mes. El «día hábil anterior» es solo una referencia: el Código no indica qué hacer cuando la fecha cae en fin de semana o feriado.</caption>
@@ -59,7 +85,7 @@ const faq = [
     </div>
     <AdSlot name="inArticle" />
     <h2>Fechas que caen en fin de semana o feriado</h2>
-    <p>En {year}, {shifted.length} de las 24 fechas habituales no son días hábiles: {shifted.map(p => label(p.date)).join('; ')}. Si tu empresa paga por transferencia, el dinero puede reflejarse en tu cuenta en otra fecha según el banco.</p>
+    <p>En {year}, {shifted.length} de las 24 fechas habituales no son días hábiles: {shifted.map(p => label(p.date)).join('; ')}. Si tu empresa paga por transferencia, el dinero puede reflejarse en tu cuenta en otra fecha según el banco. El Órgano Ejecutivo también puede decretar días puente durante el año (Código de Trabajo, art. 46); no están en esta tabla porque se anuncian por decreto.</p>
 
     <h2>El décimo tercer mes en {year}</h2>
     <p>En el sector privado las fechas legales son el 15 de abril, el 15 de agosto y el 15 de diciembre (Decreto de Gabinete 221 de 1971 y su modificación por el Decreto de Gabinete 52 de 1972). El calendario del sector público puede diferir y debe consultarse con la institución. En {year}, el 15 de agosto cae en domingo. Consulta los períodos y ejemplos en la <a href={`${base}guias/fechas-de-pago-del-decimo-tercer-mes/`}>guía de fechas del décimo</a>.</p>

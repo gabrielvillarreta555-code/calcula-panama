@@ -105,8 +105,9 @@ test('calendario de quincenas 2027 y feriados de diciembre de 2026', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.locator('h1')).toHaveText('Calendario de quincenas 2027 en Panamá');
-  await expect(page.locator('main table tbody tr')).toHaveCount(24);
-  await expect(page.locator('main table')).toContainText('viernes 15 de enero');
+  await expect(page.locator('#tabla-quincenas tbody tr')).toHaveCount(24);
+  await expect(page.locator('#tabla-quincenas')).toContainText('viernes 15 de enero');
+  await expect(page.locator('#tabla-pagos-gobierno tbody tr')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/vida-cotidiana/dias-habiles-y-feriados/');
   await expect(page.locator('.tool-reading')).toContainText('lunes 21 de diciembre: lunes de descanso por una fiesta en domingo');
@@ -193,9 +194,12 @@ test('guías nuevas: renuncia y preaviso, y declaración de renta 2027', async (
 test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ page }) => {
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.getByText('El 15 y el último día son fechas de referencia', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'calendario de pagos del MEF y la Contraloría' })).toHaveAttribute('href', 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/');
+  await expect(page.getByRole('link', { name: 'sección de calendarios de pago del MEF' })).toHaveAttribute('href', 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/');
+  await expect(page.getByText('el MEF aún no ha publicado el calendario de pagos del sector público para 2027', { exact: false })).toBeVisible();
+  await expect(page.locator('#diciembre-2026 + ul')).toContainText('Grupo 1, viernes 11 de diciembre; Grupo 2, lunes 14 de diciembre; Grupo 3, martes 15 de diciembre');
+  await expect(page.locator('#tabla-pagos-gobierno a')).toHaveAttribute('href', /mef\.gob\.pa\/.+Segundo-semestre-del-2026\.pdf$/);
   await expect(page.getByRole('link', { name: 'sección oficial de calendarios de la CSS' })).toHaveAttribute('href', 'https://www.css.gob.pa/descargas/calendarios/');
-  await expect(page.getByText('Es un calendario institucional y no demuestra las fechas', { exact: false })).toBeVisible();
+  await expect(page.getByText('fija un calendario de 2027 solo para su propio personal', { exact: false })).toBeVisible();
 });
 
 test('salario y calculadoras conectan fuentes y guías según la intención', async ({ page }) => {
