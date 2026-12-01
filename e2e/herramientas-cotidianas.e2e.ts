@@ -200,12 +200,24 @@ test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ p
 
 test('salario y calculadoras conectan fuentes y guías según la intención', async ({ page }) => {
   await page.goto('/calculadoras/salario-minimo/');
-  await expect(page).toHaveTitle(/2026 y 2027/);
-  await expect(page.getByText('El decreto se dictó para el período 2026 y 2027', { exact: false })).toBeVisible();
+  await expect(page).toHaveTitle(/2026–2027/);
+  await expect(page.getByText('el decreto recoge la recomendación de tasas para el período 2026 y 2027', { exact: false })).toBeVisible();
   await page.goto('/calculadoras/decimo-tercer-mes/');
   await expect(page.getByRole('link', { name: 'fechas y períodos del décimo en 2027' })).toHaveAttribute('href', '/guias/fechas-de-pago-del-decimo-tercer-mes/');
   await page.goto('/calculadoras/horas-extras/');
   await expect(page.getByRole('link', { name: 'guía de horas extras, domingos y feriados' })).toHaveAttribute('href', '/guias/horas-extras-en-panama/');
   await page.goto('/calculadoras/liquidacion-laboral/');
   await expect(page.getByRole('link', { name: 'prima de antigüedad e indemnización', exact: true })).toHaveAttribute('href', '/guias/prima-de-antiguedad-e-indemnizacion/');
+});
+
+test('décimo conserva diciembre 2026 y distingue las fechas privadas de 2027', async ({ page }) => {
+  for (const path of ['/calculadoras/decimo-tercer-mes/', '/guias/fechas-de-pago-del-decimo-tercer-mes/']) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/2026.*2027/);
+    await expect(page.locator('article').getByText('15 de diciembre de 2026', { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /fechas y períodos del décimo en 2027|calendario del MEF y la Contraloría/ }).first()).toBeVisible();
+  }
+  await page.goto('/calculadoras/decimo-tercer-mes/');
+  await expect(page.getByText('15 de abril, el 15 de agosto y el 15 de diciembre de 2027', { exact: false })).toBeVisible();
+  await expect(page.getByText('El sector público puede tener un calendario propio.', { exact: false })).toBeVisible();
 });

@@ -108,3 +108,12 @@ Riesgos pendientes: datos reales de rendimiento/indexación y consultas por URL 
 - Playwright Chromium: 123/123; prueba adicional de enlaces y metadatos: 1/1 (el primer selector de prueba sobre `<title>` no devolvía texto y se corrigió a `toHaveTitle`).
 - Aislamiento: 9/9; `check:app`, `build:app` y `verify:app` correctos; cuatro páginas privadas de app con CSP/noindex verificadas por el script.
 - Cambios realizados después de la ejecución completa: únicamente la prueba adicional y esta documentación; se ejecutó la prueba adicional por separado.
+
+## Revisión editorial final autorizada por el CEO
+
+Consulta de fuentes oficiales el 1-12-2026: la [Procuraduría identifica el Decreto Ejecutivo 13 de 31-12-2025](https://infojuridica.procuraduria-admon.gob.pa/norma_screen.php?numsec=66662) y su vigencia desde el 16-01-2026; la [Gaceta 30438](https://www.gacetaoficial.gob.pa/storage/gacetas/2026/01/30438/GacetaNo_30438_20260106.pdf) recoge en sus considerandos la recomendación de tasas para 2026 y 2027. Se corrigió el texto que atribuía directamente ese período al decreto: ahora lo atribuye a la recomendación y pide comprobar modificaciones con MITRADEL. La tabla, tasas y fórmulas permanecen iguales. La vigencia futura debe comprobarse de nuevo antes de publicar.
+
+- La guía de quincenas conserva su tabla orientativa y remite a MEF/Contraloría, CSS y al calendario institucional de UDELAS; su título y descripción dejan claro el carácter de referencia.
+- La calculadora y guía del décimo conservan diciembre de 2026 para el sector privado e incorporan de forma explícita abril, agosto y diciembre de 2027. Se advierte que el sector público puede seguir otro calendario. La calculadora conserva el ejemplo y su motor; la guía explica fechas y períodos. No se crean páginas.
+- Se incorporaron títulos y metadescripciones descriptivos sin garantizar CTR ni cómo Google mostrará los fragmentos. La comprobación sobre canibalización sigue pendiente de datos por consulta y página en Search Console.
+- [MEF: calendarios del sector público](https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/), [CSS: calendarios de jubilados](https://www.css.gob.pa/descargas/calendarios/) y [Gaceta: distinción de décimo público y privado](https://www.gacetaoficial.gob.pa/storage/gacetas/2024/02/29975_A/103126.pdf). El calendario MEF/Contraloría del segundo semestre de 2026 se ofrece en PDF, pero su tabla no pudo extraerse de forma fiable en esta sesión; no se afirma una fecha concreta de pago público de diciembre de 2026.
