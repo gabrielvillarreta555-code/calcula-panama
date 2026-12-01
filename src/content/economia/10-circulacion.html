@@ -1,0 +1,49 @@
+<!--META {"slug": "como-circula-el-dinero", "cat": "claves", "short": "Cómo circula el dinero", "q": "¿Cómo circula el dinero dentro de la economía panameña?", "title": "Cómo circula el dinero en Panamá: el viaje de un dólar entre hogares, empresas, bancos, Estado y el exterior", "seo": "Cómo circula el dinero en la economía de Panamá", "lede": "Cada dólar que gastas es el ingreso de alguien más. Seguir ese recorrido explica por qué un despido en Colón afecta a una tienda en Penonomé, por qué los impuestos vuelven como servicios y por qué en Panamá buena parte del dinero se escapa al exterior.", "read": 9, "asof": "2025", "photo": "circula", "alt": "Peatones en la Avenida Central de la ciudad de Panamá", "figs": [["B/. 90,463 M", "PIB a precios corrientes, 2025 (INEC)"], ["B/. 101,817 M", "depósitos en el sistema bancario nacional, dic. 2025 (SBP)"], ["B/. 28,203 M", "importaciones de bienes, 2025 (INEC)"], ["B/. 15,614 M", "ingresos del sector público, 2025 (MEF)"]], "tools": [["Mi Quincena", "/finanzas/mi-quincena/"], ["Meta de ahorro", "/finanzas/meta-de-ahorro/"], ["ITBMS", "/impuestos/itbms/"]], "desc": "Cómo circula el dinero en Panamá entre hogares, empresas, bancos, Estado y exterior, con datos de 2025 y un simulador del multiplicador."} -->
+<h2>El circuito básico</h2>
+<div class="read">
+<p>La economía funciona como un circuito. Los <strong>hogares</strong> trabajan para las <strong>empresas</strong> y reciben salarios; con esos salarios compran bienes y servicios a las mismas empresas. El <strong>Estado</strong> cobra impuestos a hogares y empresas y los devuelve en salarios públicos, compras, obras y transferencias. Los <strong>bancos</strong> reciben el dinero que no se gasta y lo prestan a quien quiere comprar una casa, un auto o ampliar un negocio. Y el <strong>exterior</strong> compra lo que Panamá vende, como los servicios del Canal, y vende lo que Panamá compra, como combustible, alimentos y autos.</p>
+<p>Lo que entra al circuito, como las exportaciones, la inversión o el gasto público, lo acelera. Lo que sale, como el ahorro sin prestar, los impuestos no gastados o las importaciones, lo frena. El PIB, 90,462.6 millones de balboas en 2025, es el tamaño de ese circuito en un año.</p>
+</div>
+<div class="flow" aria-label="Diagrama del circuito económico">
+<div><b>Hogares</b>Reciben salarios y transferencias; gastan en consumo, pagan impuestos y ahorran. Crédito a hogares en 2025: 35,375.2 millones.</div>
+<div><b>Empresas</b>Venden, pagan salarios, compran insumos (muchos importados) e invierten. Crédito corporativo en 2025: 27,313.6 millones.</div>
+<div><b>Estado</b>Ingresó 15,614.4 millones en 2025 y gastó 18,935.2; la diferencia la cubrió con deuda.</div>
+<div><b>Bancos</b>Guardaron 101,817.0 millones en depósitos en el sistema nacional a diciembre de 2025 y prestaron 90,042.2.</div>
+<div><b>Exterior</b>Compró 21,989.0 millones en servicios y vendió 28,202.8 millones en bienes; recibió 8,136.0 millones en rentas.</div>
+</div>
+<p class="simnote">Cifras de 2025 del MEF, la Superintendencia de Bancos y el INEC (balanza de pagos). Los flujos no suman entre sí porque miden cosas distintas.</p>
+
+<h2>Las fugas: por qué Panamá «retiene» poco</h2>
+<div class="read">
+<p>En una economía pequeña y abierta como la panameña, una parte grande de cada dólar gastado sale del país. Panamá importó bienes por 28,202.8 millones en 2025, el equivalente al 31 % del PIB, y pagó 8,136.0 millones en intereses, dividendos y utilidades a no residentes. Las remesas enviadas al exterior (607.0 millones) superaron a las recibidas (561.2 millones). Cuanto mayor es esa fuga, menos se multiplica dentro del país un aumento del gasto.</p>
+<p>A cambio, Panamá recibe mucho del exterior: vendió servicios por 21,989.0 millones, sobre todo del Canal, el transporte, los puertos y el turismo. Ese superávit de servicios es lo que permite pagar las importaciones sin que el país se quede sin dólares.</p>
+</div>
+<figure class="ch"><h3 class="ch-t">Panamá compra más bienes de los que vende, y lo compensa con servicios</h3>
+<div data-chart='{"type":"bars","unit":" M","dec":1,"rows":[["Servicios",16322.8,1],["Transferencias",-222.3],["Rentas",-3776.2],["Bienes",-12493.3]]}'></div>
+<figcaption>Saldo de la cuenta corriente por componente, 2025, millones de balboas. El total fue un déficit de 169.0 millones. Fuente: INEC, en el Informe Económico y Social 2025 del MEF, cuadro 9.</figcaption></figure>
+
+<h3>El multiplicador: cuánto rinde un dólar gastado</h3>
+<div class="sim"><div>
+<label for="mc">De cada dólar que reciben, los hogares gastan: <output id="mco"></output></label><input id="mc" type="range" min="0.4" max="0.95" step="0.05" value="0.8">
+<label for="mm">De lo que gastan, se va en importaciones: <output id="mmo"></output></label><input id="mm" type="range" min="0" max="0.7" step="0.05" value="0.4">
+<label for="mt">Impuestos sobre el ingreso: <output id="mto"></output></label><input id="mt" type="range" min="0" max="0.3" step="0.01" value="0.1">
+</div><div><div class="big" id="mo"></div><p class="simnote" id="mtx"></p></div></div>
+<script>{const C=document.getElementById('mc'),M=document.getElementById('mm'),T=document.getElementById('mt');const f=()=>{const c=+C.value,m=+M.value,t=+T.value,k=1/(1-c*(1-t)*(1-m));document.getElementById('mco').textContent=Math.round(c*100)+' %';document.getElementById('mmo').textContent=Math.round(m*100)+' %';document.getElementById('mto').textContent=Math.round(t*100)+' %';document.getElementById('mo').textContent='B/. '+(100*k).toFixed(0);document.getElementById('mtx').textContent='Ingreso total generado dentro del país por 100 dólares de gasto nuevo (multiplicador '+k.toFixed(2)+'). Sin importaciones sería B/. '+(100/(1-c*(1-t))).toFixed(0)+'.'};[C,M,T].forEach(e=>e.oninput=f);f()}</script>
+<p class="simnote">Modelo de enseñanza con parámetros hipotéticos que puedes mover. No son estimaciones para Panamá: el multiplicador real depende de muchos más factores, como el ahorro de las empresas y la respuesta de los bancos.</p>
+
+<h2>El papel especial de los bancos</h2>
+<div class="read">
+<p>Cuando depositas tu quincena, el banco no la guarda en una bóveda: presta la mayor parte. Así, el ahorro de unos se convierte en la hipoteca, el préstamo de auto o el capital de trabajo de otros. En Panamá, como no hay banco central que emita dinero, todo el dólar que circula llega del exterior o de lo que los bancos prestan con base en sus depósitos. Por eso la confianza en los bancos y la entrada de dólares por el Canal, el turismo y la inversión son tan importantes.</p>
+</div>
+<div class="note"><b>Ejemplo hipotético, no estadístico</b>Pedro cobra 800 balboas. Paga 80 en impuestos y cuotas, gasta 560 y ahorra 160 en el banco. De los 560, unos 220 se van en productos importados; los 340 restantes son ingresos de comercios y servicios locales, que a su vez pagan sueldos y compran a otros. Sus 160 de ahorro se prestan a una vecina que compra un refrigerador, importado, a crédito. Cada decisión de Pedro alimenta una parte distinta del circuito.</div>
+<h2>Conclusiones</h2>
+<div class="read"><p>El dinero en Panamá circula rápido pero se escapa mucho: el país importa casi todo lo que consume y paga al exterior una parte importante de sus rentas. Lo compensa vendiendo servicios, sobre todo del Canal. Entender el circuito ayuda a leer cualquier noticia económica: siempre hay que preguntar de dónde viene el dinero y a dónde va.</p></div>
+<!--METHOD-->
+<h2>Metodología, fórmulas y referencias</h2>
+<p><strong>Multiplicador simple con impuestos e importaciones.</strong> <code>k = 1 ÷ (1 − c × (1 − t) × (1 − m))</code>, donde c es la propensión a consumir, t la tasa de impuestos y m la proporción importada del consumo. Con c = 0.8, t = 0.1 y m = 0.4: k = 1 ÷ (1 − 0.432) = 1.76. Es un modelo de libro de texto con parámetros ilustrativos.</p>
+<p><strong>Importaciones sobre PIB.</strong> <code>28,202.8 ÷ 90,462.6 = 31.2 %</code>. Incluye importaciones de zonas francas y puertos, parte de las cuales se reexportan.</p>
+<ol class="refs">
+<li>INEC. <i>Avance de cifras del PIB 2025</i>, cuadro 1.</li>
+<li>MEF. <i>Informe Económico y Social Anual 2025</i>, cuadros 4, 5, 6 y 9.</li>
+<li>Superintendencia de Bancos de Panamá, indicadores del Sistema Bancario Nacional a diciembre de 2025.</li>
+</ol>

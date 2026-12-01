@@ -5,8 +5,10 @@
 import { CALCULATORS, GUIDES } from '../data/site';
 import { expansionTools, vehicleTools } from '../data/expansion-tools';
 import { OVERTIME_TOOL } from '../data/launch';
+import { ECON_ARTICLES } from './economia';
 
-export interface SearchEntry { t: string; p: string; c: string }
+import type { SearchEntry } from './search-match';
+export { normalizeSearch, searchEntries, type SearchEntry } from './search-match';
 
 export function searchIndex(href: (path: string) => string): SearchEntry[] {
   return [
@@ -18,15 +20,9 @@ export function searchIndex(href: (path: string) => string): SearchEntry[] {
     { t: 'Modo Pasillo', p: '/compras/modo-pasillo/', c: 'Compras' },
     ...expansionTools.map(t => ({ t: t.title, p: t.path, c: t.category })),
     ...vehicleTools.map(t => ({ t: t.title, p: t.path, c: t.category })),
-    ...GUIDES.map(g => ({ t: g.title, p: g.path, c: 'Guía' }))
+    ...GUIDES.map(g => ({ t: g.title, p: g.path, c: 'Guía' })),
+    // CP-ECON-002: investigaciones de la sección Economía.
+    { t: 'Economía de Panamá: indicadores e investigaciones', p: '/economia/', c: 'Economía' },
+    ...ECON_ARTICLES.map(a => ({ t: a.short, p: a.path, c: 'Economía' }))
   ].map(item => ({ ...item, p: href(item.p) }));
-}
-
-export const normalizeSearch = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-/** Coincidencias de todas las palabras de la consulta, sin tildes ni mayúsculas. */
-export function searchEntries(entries: readonly SearchEntry[], query: string, limit = 8): SearchEntry[] {
-  const words = normalizeSearch(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
-  return entries.filter(e => { const n = normalizeSearch(`${e.t} ${e.c}`); return words.every(w => n.includes(w)); }).slice(0, limit);
 }

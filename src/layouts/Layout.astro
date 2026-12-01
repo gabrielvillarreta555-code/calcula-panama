@@ -22,9 +22,13 @@ interface Props {
   disableAds?: boolean;
   /** Único origen que la página puede incrustar en un iframe (p. ej., la app para el traslado). Se añade a la CSP estricta. */
   frameSrc?: string;
+  /** Imagen para redes (og:image). Sin ella se usa la imagen social por defecto. Ruta relativa a la base. */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** og:type: «website» por defecto; «article» en las investigaciones de Economía. */
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, schema, noindex = false, disableAds = false, frameSrc, variant } = Astro.props;
+const { title, description, schema, noindex = false, disableAds = false, frameSrc, variant, image, ogType = 'website' } = Astro.props;
 // CP-DESIGN-008: todo el sitio usa Midnight Edition. Editorial (portada, guías, categorías e información) con cabecera
 // y colofón propios en los slots «masthead» y «colophon»; Functional (herramientas) en cualquier otro caso.
 const editorial = variant === 'editorial';
@@ -58,13 +62,13 @@ const adsense = !disableAds && adsAllowed(relativePath);
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:locale" content="es_PA" />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('og-default.jpg', siteRoot).toString()} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Calcula Panamá: herramientas gratuitas de salario, décimo, liquidación, vacaciones e ITBMS" />
+  <meta property="og:image" content={new URL((image?.src ?? 'og-default.jpg').replace(/^\//, ''), siteRoot).toString()} />
+  <meta property="og:image:width" content={String(image?.width ?? 1200)} />
+  <meta property="og:image:height" content={String(image?.height ?? 630)} />
+  <meta property="og:image:alt" content={image?.alt ?? 'Calcula Panamá: herramientas gratuitas de salario, décimo, liquidación, vacaciones e ITBMS'} />
   <meta name="twitter:card" content="summary_large_image" />
   {schemas.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   {adsense && (

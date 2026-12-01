@@ -1,0 +1,52 @@
+<!--META {"slug": "deuda-publica", "cat": "estado", "short": "La deuda pública y tu bolsillo", "q": "¿Cuánto debe Panamá y cómo afecta esa deuda a los ciudadanos?", "title": "Cuánto debe Panamá y por qué esa deuda termina en el bolsillo de cada ciudadano", "seo": "Deuda pública de Panamá: cuánto es y cómo te afecta", "lede": "La deuda del sector público llegó a 62,778 millones de dólares en septiembre de 2026, unos 14,000 por habitante. Su costo ya no es abstracto: en 2025 los intereses consumieron 2,718 millones, nueve veces lo que el Ministerio de Salud invirtió en infraestructura.", "read": 10, "asof": "septiembre de 2026", "photo": "deuda", "alt": "Edificio de la Asamblea Nacional de Panamá", "figs": [["B/. 62,778 M", "deuda pública, septiembre de 2026 (MEF)"], ["B/. 2,718 M", "intereses pagados en 2025 (MEF)"], ["4.97 %", "costo promedio de la deuda en 2025 (MEF)"], ["82 %", "de la deuda es externa (MEF)"]], "tools": [["Calculadora de préstamos", "/finanzas/calculadora-prestamos/"], ["Tarjeta de crédito", "/finanzas/tarjeta-de-credito/"], ["Meta de ahorro", "/finanzas/meta-de-ahorro/"]], "desc": "Cuánto debe Panamá, cuánto paga en intereses y cómo afecta la deuda pública a los servicios, los impuestos y el crédito. Con simulador."} -->
+<h2>Cuánto se debe</h2>
+<div class="read">
+<p>Al cierre de 2025, la deuda del sector público no financiero sumaba 59,349.3 millones de balboas, un 10.4 % más que un año antes. En septiembre de 2026 ya llegaba a 62,777.7 millones, y el MEF proyecta unos 64,000 millones para 2027. El 82 % es deuda externa, contratada sobre todo en bonos internacionales y préstamos de bancos y organismos multilaterales; el resto es deuda interna.</p>
+<p>La deuda crece porque el Estado gasta más de lo que ingresa: en 2025, el déficit del sector público fue de 3,320.8 millones. Además, cada año vencen bonos y préstamos que hay que refinanciar. En 2025 se desembolsaron 12,228.1 millones y se pagaron 6,976.4 millones de capital: se pidió prestado para cubrir el déficit y para pagar deudas viejas.</p>
+</div>
+<figure class="ch"><h3 class="ch-t">La deuda aumentó 9,000 millones en 21 meses</h3>
+<div data-chart='{"type":"cols","unit":" millones","dec":1,"aria":"Saldo de la deuda pública","rows":[["dic 2024",53736.7],["dic 2025",59349.3],["sep 2026",62777.7,1],["2027 (proy.)",64000,0,1]]}'></div>
+<figcaption>Saldo de la deuda del sector público no financiero, millones de balboas. 2027: proyección del MEF en su plan estratégico. Fuentes: MEF, Informe Económico y Social 2025 (cuadro 8); septiembre de 2026 según el MEF, vía Infobae; proyección vía La Estrella de Panamá.</figcaption></figure>
+
+<h2>¿Es mucho o es poco?</h2>
+<div class="read">
+<p>La deuda se suele medir en relación con el tamaño de la economía. Con el PIB de 2025 (90,462.6 millones a precios corrientes), la deuda de fin de año equivale al 65.6 % del PIB, un cálculo propio. El MEF estima cerca de 61 % para 2026 con su propia medición, y el FMI usa otra cobertura que en 2025 daba 59.5 %. Las diferencias vienen de qué entidades se incluyen y de qué PIB se usa como base, y conviene no mezclarlas.</p>
+<p>Hay países con más deuda y sin problemas, y países con menos que han entrado en crisis. Lo que importa es si el Estado puede pagarla: cuánto crece la economía, qué tasa de interés paga y si tiene un plan creíble para reducir el déficit. En octubre de 2026, el FMI consideró la deuda «sostenible en la proyección de base», pero advirtió sobre el rápido aumento de la deuda en monedas distintas al dólar, como el euro y el franco suizo, cuyo encarecimiento sumó 243.2 millones a la deuda en 2025.</p>
+</div>
+
+<h2>El costo que se paga cada año</h2>
+<div class="read">
+<p>En 2025, el pago de intereses ascendió a 2,717.6 millones de balboas, un 7.9 % más que en 2024. Es el 14.4 % de todo el gasto del sector público no financiero y casi lo mismo que el Gobierno Central invirtió en obras y equipos ese año (2,717.5 millones). El costo promedio de la deuda bajó de 5.27 % a 4.97 % en 2025 y a 4.66 % en agosto de 2026, gracias a operaciones de refinanciamiento, pero el saldo crece más rápido de lo que baja la tasa.</p>
+</div>
+<figure class="ch"><h3 class="ch-t">Los intereses superan con creces la inversión en salud y carreteras</h3>
+<div data-chart='{"type":"bars","unit":" M","dec":1,"rows":[["Intereses de la deuda",2717.6,1],["Inversión del MOP en carreteras",721.1],["Inversión de la CSS",317.6],["Inversión del Minsa",300.1]]}'></div>
+<figcaption>Millones de balboas, 2025. Fuente: MEF, Informe Económico y Social 2025, secciones E.1 y E.2.</figcaption></figure>
+
+<h3>Simula el costo de la deuda</h3>
+<div class="sim"><div>
+<label for="ds">Saldo de la deuda: <output id="dso"></output></label><input id="ds" type="range" min="40000" max="80000" step="0.1" value="62777.7">
+<label for="dr">Tasa de interés promedio: <output id="dro"></output></label><input id="dr" type="range" min="3" max="8" step="0.01" value="4.97">
+</div><div><div class="big" id="dout"></div><p class="simnote" id="dtxt"></p></div></div>
+<script>{const S=document.getElementById('ds'),R=document.getElementById('dr'),POP=4.5;const f=()=>{const s=+S.value,r=+R.value,i=s*r/100;document.getElementById('dso').textContent=Math.round(s).toLocaleString('en-US')+' M';document.getElementById('dro').textContent=r.toFixed(2)+' %';document.getElementById('dout').textContent='B/. '+Math.round(i).toLocaleString('en-US')+' M';document.getElementById('dtxt').textContent='Intereses al año. Equivalen a unos '+Math.round(i/POP).toLocaleString('en-US')+' dólares por habitante y a '+(i/300.1).toFixed(1)+' veces la inversión del Minsa en 2025.'};S.oninput=f;R.oninput=f;f()}</script>
+<p class="simnote">Cálculo simple: saldo por tasa promedio. No considera vencimientos, comisiones ni cambios de moneda. Población de referencia: 4.5 millones (FMI).</p>
+
+<h2>Cómo llega a tu bolsillo</h2>
+<div class="read">
+<p>Un ciudadano no paga la deuda pública con un recibo, pero la paga de cuatro maneras. Primero, con <strong>servicios que no se hacen</strong>: cada dólar de intereses es un dólar que no va a escuelas, hospitales o calles. Segundo, con <strong>impuestos futuros</strong>: si el déficit no se corrige, tarde o temprano habrá que subir ingresos. Tercero, con <strong>crédito más caro</strong>: cuando el Estado paga más por endeudarse, los bancos también suben las tasas a empresas y familias, porque el riesgo país es la base de todas las tasas. Y cuarto, con <strong>empleo</strong>: un ajuste fiscal brusco, como el recorte de inversión de 2025, frena las obras y los contratos.</p>
+</div>
+<div class="note"><b>Ejemplo hipotético, no estadístico</b>Si la tasa promedio de la deuda subiera un punto, de 4.97 % a 5.97 %, sobre un saldo de 62,778 millones, el Estado pagaría unos 628 millones más al año: más de dos veces lo que el Minsa invirtió en infraestructura en 2025.</div>
+<h2>Conclusiones</h2>
+<div class="read"><p>Panamá debe más que nunca y paga cada año en intereses casi lo mismo que invierte. La deuda es sostenible según el FMI, pero su costo ya compite con los servicios públicos. Reducir el déficit, como exige la Ley de Responsabilidad Social Fiscal, no es un objetivo contable: es lo que decide cuánto del presupuesto futuro irá a los ciudadanos y cuánto a los acreedores.</p></div>
+<!--METHOD-->
+<h2>Metodología, fórmulas y referencias</h2>
+<p><strong>Deuda sobre PIB (cálculo propio).</strong> <code>59,349.3 ÷ 90,462.6 = 65.6 %</code>, con el PIB corriente de 2025 del INEC. Las cifras del MEF (≈61 % en 2026) y del FMI (59.5 % en 2025) usan otras coberturas o bases.</p>
+<p><strong>Por habitante.</strong> <code>62,777.7 M ÷ 4.5 M ≈ 13,950 dólares</code>, con la población de 2024 que publica el FMI; es una referencia.</p>
+<p><strong>Intereses.</strong> <code>intereses ≈ saldo × tasa promedio</code>; <code>62,777.7 × 1 % ≈ 628 M</code>.</p>
+<p><strong>Peso de los intereses.</strong> <code>2,717.6 ÷ 18,935.2 = 14.4 %</code> del gasto total del SPNF en 2025.</p>
+<ol class="refs">
+<li>MEF. <i>Informe Económico y Social Anual 2025</i>, cuadros 6, 7 y 8.</li>
+<li>MEF, saldo de la deuda a septiembre de 2026 y costo promedio a agosto de 2026 (vía Infobae y Crprensa, octubre de 2026).</li>
+<li>MEF, proyecciones de deuda 2026-2027 (vía La Estrella de Panamá).</li>
+<li>INEC. <i>Avance de cifras del PIB 2025</i>, cuadro 1.</li>
+<li>FMI. Informe de país 25/245; Declaración final del Artículo IV 2026.</li>
+</ol>
