@@ -65,3 +65,38 @@ Antes, la introducción enumeraba fechas habituales sin diferenciar en primer pl
 - Playwright: 122/122 antes de añadir la nueva prueba; prueba específica de distinción de calendarios: 1/1.
 - Aislamiento: 9/9 con `CHROMIUM_PATH=/usr/bin/chromium`. El primer intento sin esa variable falló porque el Chromium descargado de Playwright no estaba instalado; se repitió con el navegador del sistema.
 - Capturas a 390 px; sin pruebas en dispositivos físicos ni mediciones de campo.
+
+## Continuación ejecutiva: búsqueda pública y asignación de intenciones
+
+Consulta del 1-12-2026. Autocomplete de Google (`hl=es`, `gl=pa`, sin sesión) devolvió «cálculo de liquidación laboral panamá», «formato de liquidación laboral panamá», «vacaciones proporcionales cálculo panamá», «horas extras nocturnas panamá», «horas extras domingo panamá», «tabla de horas extras panamá» y «calculadora de horas extras panamá». No devolvió sugerencias para las consultas probadas de calendario 2027, décimo 2027, salario mínimo 2027 o jubilados 2027; esto no prueba ausencia de demanda. Sugerencias evidencian formulaciones, no volumen ni origen exclusivo de Panamá. Los datos de Search Console siguen siendo los registros entregados, sin acceso directo para detectar consultas compartidas o canibalización real.
+
+| Búsquedas o necesidad | URL preferente | Página complementaria y separación |
+|---|---|---|
+| calendario de pago 2027, Panamá, primer/segundo semestre, funcionarios, cuántas quincenas | `/guias/calendario-de-quincenas-2027/` | Fuente MEF/Contraloría para fechas oficiales; la tabla propia es orientativa. |
+| pago CSS 2027, jubilados y pensionados, ACH o cheque | `/guias/calendario-de-quincenas-2027/` sección de fuentes | [CSS calendarios](https://www.css.gob.pa/descargas/calendarios/); no inventar cronograma ni publicar página vacía. |
+| décimo tercer mes 2027, cuándo pagan, fechas, períodos, sector privado y público | `/guias/fechas-de-pago-del-decimo-tercer-mes/` | `/calculadoras/decimo-tercer-mes/` para estimar; reglas de sector público se distinguen, no se extrapolan. |
+| calcular décimo proporcional, salario variable, descuentos | `/calculadoras/decimo-tercer-mes/` | Guía de fechas explica períodos; herramienta calcula. |
+| salario mínimo por hora, actividad, distrito/región, 2027 | `/calculadoras/salario-minimo/` | Decreto 13 de 2025; no una tasa nacional única. |
+| salario neto/quincenal, CSS, seguro educativo e ISR | `/calculadoras/salario-neto/` | `/guias/descuentos-del-salario-en-panama/` explica conceptos y ejemplos. |
+| calcular liquidación, renuncia, despido, contrato de prueba | `/calculadoras/liquidacion-laboral/` | `/guias/renuncia-y-preaviso-en-panama/` explica renuncia; `/guias/prima-de-antiguedad-e-indemnizacion/` compara conceptos. |
+| prima de antigüedad frente a indemnización | `/guias/prima-de-antiguedad-e-indemnizacion/` | Resultado aproximado en calculadora de liquidación, sujeto a condiciones. |
+| vacaciones proporcionales, cómo calcular vacaciones | `/calculadoras/vacaciones/` | Liquidación cuando termina la relación; no duplicar una calculadora de vacaciones proporcionales. |
+| horas extra, nocturnas, domingo, jornada mixta y feriados | `/calculadoras/horas-extras/` | `/guias/horas-extras-en-panama/` explica recargos y límites; se agregó enlace directo desde la calculadora. |
+| feriados 2027, Carnaval, Semana Santa, días entre fechas y laborables | `/vida-cotidiana/dias-habiles-y-feriados/` | Guía de quincenas solo usa feriados como contexto de fechas de referencia. |
+
+El mapa por página de las 43 URLs está en [AUDITORIA-PAGINAS.md](AUDITORIA-PAGINAS.md). En títulos editoriales y páginas institucionales, el objetivo de búsqueda es una hipótesis de utilidad y marca, no una propuesta de optimización masiva.
+
+## Verificación adicional de fuentes
+
+La [Gaceta Oficial 30438, Decreto Ejecutivo 13](https://www.gacetaoficial.gob.pa/storage/gacetas/2026/01/30438/GacetaNo_30438_20260106.pdf) identifica en sus considerandos el período 2026–2027; sus tasas rigen desde el 16 de enero de 2026. Se actualizó el título de la calculadora a 2026 y 2027 y se advierte comprobar posibles modificaciones. No se cambiaron tasas ni tabla. [DGI, tarifa](https://dgi.mef.gob.pa/DInforme/Tarifa) aporta el marco de ISR de personas naturales; [CSS, Ley 51](https://w3.css.gob.pa/wp-content/wdocs/LEY%2051%20jul%202021.pdf) recoge la contribución especial del décimo. La [Gaceta sobre décimo](https://www.gacetaoficial.gob.pa/storage/gacetas/2024/02/29975_A/103126.pdf) distingue los sectores. La revisión de fuentes no equivale a dictamen profesional ni acredita cada excepción y fórmula del sitio.
+
+## Auditoría completa técnicamente realizada
+
+- 43 URLs públicas del sitemap respondieron HTTP 200 sin redirección ni `X-Robots-Tag` restrictivo en la consulta; `robots.txt` permite rastreo y apunta al sitemap.
+- Compilación local: 43 URLs, títulos y descripciones únicos, un H1 por página, canonical correspondiente y Open Graph de título/descripcion presentes; JSON-LD presente analizado sintácticamente. No se garantiza elegibilidad de resultados enriquecidos ni validez semántica total.
+- Análisis estático de enlaces internos: no se detectaron destinos sin archivo entre URLs del sitemap y recursos locales. Se excluyeron parámetros, fragmentos, enlaces externos y contenido generado dinámicamente; no es comprobación exhaustiva de anclas.
+- Chromium 360 × 780 en localhost: 43 páginas, sin desbordamiento horizontal ni controles visibles sin etiqueta detectados por la regla automática; no sustituye revisión manual, contraste completo, lector de pantalla o dispositivos físicos. Las mediciones locales no representan Core Web Vitals de usuarios.
+- No se encontraron duplicados exactos de títulos/descripciones. Las parejas guía/calculadora de décimo, salario, horas extras y liquidación tienen intención explicativa frente a cálculo; se reforzaron enlaces y distinción, sin poder demostrar o descartar canibalización en las SERP sin datos por consulta y página.
+- Se reforzaron enlaces desde décimo a fechas y quincenas, horas extras a su guía y feriados, y liquidación a prima/indemnización. Se respeta el enlace existente a renuncia.
+
+Riesgos pendientes: datos reales de rendimiento/indexación y consultas por URL en Search Console; evaluación manual y legal de supuestos excepcionales de las calculadoras; auditoría de recursos y enlaces externos, variantes con parámetros y anclas; reglas de feriados sujetas a decretos; confirmación de normas antes del lanzamiento. No se creó contenido nuevo porque la necesidad de pagos ya está atendida y un calendario oficial completo no ha sido confirmado.
