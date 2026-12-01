@@ -197,3 +197,15 @@ test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ p
   await expect(page.getByRole('link', { name: 'sección oficial de calendarios de la CSS' })).toHaveAttribute('href', 'https://www.css.gob.pa/descargas/calendarios/');
   await expect(page.getByText('Es un calendario institucional y no demuestra las fechas', { exact: false })).toBeVisible();
 });
+
+test('salario y calculadoras conectan fuentes y guías según la intención', async ({ page }) => {
+  await page.goto('/calculadoras/salario-minimo/');
+  await expect(page).toHaveTitle(/2026 y 2027/);
+  await expect(page.getByText('El decreto se dictó para el período 2026 y 2027', { exact: false })).toBeVisible();
+  await page.goto('/calculadoras/decimo-tercer-mes/');
+  await expect(page.getByRole('link', { name: 'fechas y períodos del décimo en 2027' })).toHaveAttribute('href', '/guias/fechas-de-pago-del-decimo-tercer-mes/');
+  await page.goto('/calculadoras/horas-extras/');
+  await expect(page.getByRole('link', { name: 'guía de horas extras, domingos y feriados' })).toHaveAttribute('href', '/guias/horas-extras-en-panama/');
+  await page.goto('/calculadoras/liquidacion-laboral/');
+  await expect(page.getByRole('link', { name: 'prima de antigüedad e indemnización', exact: true })).toHaveAttribute('href', '/guias/prima-de-antiguedad-e-indemnizacion/');
+});

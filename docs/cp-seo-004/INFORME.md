@@ -100,3 +100,11 @@ La [Gaceta Oficial 30438, Decreto Ejecutivo 13](https://www.gacetaoficial.gob.pa
 - Se reforzaron enlaces desde décimo a fechas y quincenas, horas extras a su guía y feriados, y liquidación a prima/indemnización. Se respeta el enlace existente a renuncia.
 
 Riesgos pendientes: datos reales de rendimiento/indexación y consultas por URL en Search Console; evaluación manual y legal de supuestos excepcionales de las calculadoras; auditoría de recursos y enlaces externos, variantes con parámetros y anclas; reglas de feriados sujetas a decretos; confirmación de normas antes del lanzamiento. No se creó contenido nuevo porque la necesidad de pagos ya está atendida y un calendario oficial completo no ha sido confirmado.
+
+### Resultados de la continuación
+
+- `npm run check`: 0 errores y 0 advertencias, 10 sugerencias; `npm test`: 344/344.
+- `npm run build` y `verify:seo`: 45 páginas compiladas y 43 URLs del sitemap válidas.
+- Playwright Chromium: 123/123; prueba adicional de enlaces y metadatos: 1/1 (el primer selector de prueba sobre `<title>` no devolvía texto y se corrigió a `toHaveTitle`).
+- Aislamiento: 9/9; `check:app`, `build:app` y `verify:app` correctos; cuatro páginas privadas de app con CSP/noindex verificadas por el script.
+- Cambios realizados después de la ejecución completa: únicamente la prueba adicional y esta documentación; se ejecutó la prueba adicional por separado.
