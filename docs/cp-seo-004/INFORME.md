@@ -57,3 +57,11 @@ Comprobar primero en Search Console; solicitar indexación solo si procede. No s
 Antes, la introducción enumeraba fechas habituales sin diferenciar en primer plano calendario estatal y CSS; después responde que hay 24 fechas bajo el supuesto de dos pagos mensuales y remite a las fuentes correspondientes. La tabla y URL se conservan. El título de la calculadora del décimo se actualiza de una referencia a la tercera partida de 2026 a una descripción que también permite encontrar 2027; se conserva su funcionamiento. [Antes móvil](capturas/antes-movil.png) · [Después móvil](capturas/despues-movil.png). Capturas reales en Chromium: producción y compilación local, respectivamente.
 
 [Google Search Central: títulos](https://developers.google.com/search/docs/appearance/title-link) y [descripciones](https://developers.google.com/search/docs/appearance/snippet): Google puede generar sus propios títulos y fragmentos; estos cambios no garantizan presentación, indexación o posición.
+
+## Resultados locales
+
+- Vitest: 344/344; Astro check: 0 errores, 0 advertencias y 3 sugerencias previas.
+- Build: 45 páginas; `verify:seo`: 43 URLs en sitemap, canonical y robots correctos según el verificador.
+- Playwright: 122/122 antes de añadir la nueva prueba; prueba específica de distinción de calendarios: 1/1.
+- Aislamiento: 9/9 con `CHROMIUM_PATH=/usr/bin/chromium`. El primer intento sin esa variable falló porque el Chromium descargado de Playwright no estaba instalado; se repitió con el navegador del sistema.
+- Capturas a 390 px; sin pruebas en dispositivos físicos ni mediciones de campo.
