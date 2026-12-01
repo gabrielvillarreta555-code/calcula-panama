@@ -21,7 +21,7 @@ describe('calendario de pagos del sector público, segundo semestre de 2026 (MEF
   });
 
   it('los grupos 1, 2 y 3 cobran en ese orden en cada quincena', () => {
-    for (const m of PUBLIC_PAY_2026_H2) for (const q of [0, 1]) expect(m.dates.grupo1[q] < m.dates.grupo2[q] && m.dates.grupo2[q] < m.dates.grupo3[q]).toBe(true);
+    for (const m of PUBLIC_PAY_2026_H2) for (const q of [0, 1] as const) expect(m.dates.grupo1[q] < m.dates.grupo2[q] && m.dates.grupo2[q] < m.dates.grupo3[q]).toBe(true);
   });
 
   it('coincide con fechas publicadas: segunda quincena de octubre del 27 al 29 y diciembre del 28 al 30', () => {
