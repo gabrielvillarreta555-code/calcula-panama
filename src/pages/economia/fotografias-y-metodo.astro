@@ -1,0 +1,29 @@
+---
+/** Créditos fotográficos y método editorial de la sección Economía. */
+import '../../styles/economia.css';
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import { ECON_PHOTOS } from '../../data/economia';
+import { ECON_ARTICLES } from '../../lib/economia';
+const uses = (key: string) => key === 'portada' ? 'Portada de Economía' : ECON_ARTICLES.filter(a => a.photo === key).map(a => a.short).join(', ');
+---
+<EditorialPage title="Fotografías y método de la sección Economía | Calcula Panamá" description="Autores y licencias de las fotografías de la sección Economía, y cómo distinguimos hechos, estimaciones, hipótesis y proyecciones."
+  canonicalPath="/economia/fotografias-y-metodo/" kicker="Economía · Método" heading="Fotografías y método"
+  lede="Todas las fotografías son reales, proceden de Wikimedia Commons y se usan según su licencia. Ninguna fue generada con inteligencia artificial."
+  crumbs={[{ label: 'Economía', path: '/economia/' }, { label: 'Fotografías y método', path: '/economia/fotografias-y-metodo/' }]} wide>
+  <div class="econ">
+    <div class="read">
+      <p>Las licencias se verificaron en la página de cada archivo mediante la API de Wikimedia Commons el 1 de diciembre de 2026. Las licencias CC BY y CC BY-SA exigen citar al autor y la licencia, como se hace en cada pie de foto. Las imágenes se redimensionaron y se convirtieron a AVIF y WebP para cargar más rápido; no se modificó su contenido.</p>
+      <p>El artículo sobre Cobre Panamá se presenta sin fotografía porque no se encontró una imagen real de la mina con licencia libre y encuadre neutral.</p>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Uso</th><th scope="col">Archivo</th><th scope="col">Autor</th><th scope="col">Licencia</th></tr></thead>
+      <tbody>{Object.values(ECON_PHOTOS).map(p => <tr><td>{uses(p.key)}</td><td><a href={p.page} rel="noopener noreferrer">{p.file}</a></td><td>{p.author}</td><td><a href={p.licenseUrl} rel="noopener noreferrer">{p.license}</a></td></tr>)}</tbody>
+    </table></div>
+    <h2>Cómo distinguimos los datos</h2>
+    <div class="read">
+      <p><span class="tag">Hecho</span>cifra publicada por una fuente oficial o multilateral. <span class="tag">Estimación</span>cálculo de terceros (gremios, empresas) o propio, siempre explicado. <span class="tag">Hipótesis</span>ejemplo ilustrativo, marcado en un recuadro. <span class="tag">Proyección</span>valor futuro de un organismo, con su fecha.</p>
+      <p>Cuando dos fuentes miden lo mismo de forma distinta, no se mezclan en un mismo gráfico y la diferencia se explica en la metodología. Los números usan el formato de Panamá: punto decimal y coma para los miles. «B/.» y «$» son equivalentes.</p>
+      <p>Los simuladores calculan en tu navegador: no guardan ni envían lo que escribes.</p>
+    </div>
+  </div>
+</EditorialPage>

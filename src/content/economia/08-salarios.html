@@ -1,0 +1,47 @@
+<!--META {"slug": "crecimiento-y-salarios", "cat": "hogares", "short": "Por qué crecer no sube los salarios", "q": "¿Por qué el crecimiento económico no siempre se traduce en mejores salarios?", "title": "Por qué Panamá crece pero los salarios no: seis años de economía en expansión y sueldos estancados", "seo": "Por qué el crecimiento de Panamá no sube los salarios", "lede": "Entre 2019 y 2025, el PIB real por habitante creció 12 %. En ese mismo período, la mediana salarial, descontada la inflación, prácticamente no se movió. No hay una sola causa: influyen la informalidad, los sectores que crecen y la productividad.", "read": 10, "asof": "2025", "photo": "salarios", "alt": "Interior de una estación del Metro de Panamá", "figs": [["+12.0 %", "PIB real por habitante, 2019 a 2025 (INEC)"], ["−0.4 %", "mediana salarial real, 2019 a 2025 (cálculo con INEC)"], ["B/. 755.80", "mediana salarial mensual de 2025 (INEC)"], ["47.1 %", "informalidad en 2025 (INEC)"]], "tools": [["Salario neto", "/calculadoras/salario-neto/"], ["Salario mínimo", "/calculadoras/salario-minimo/"], ["Horas extras", "/calculadoras/horas-extras/"], ["Descuentos del salario", "/guias/descuentos-del-salario-en-panama/"]], "desc": "Por qué el crecimiento económico de Panamá no se traduce en mejores salarios: informalidad, sectores, productividad y datos del INEC."} -->
+<h2>Los números</h2>
+<div class="read">
+<p>La mediana del salario mensual de los empleados, el sueldo que divide a la mitad de los asalariados que gana más de la mitad que gana menos, era de unos 722 balboas en 2019, según el INEC. En 2024 había llegado a 734.01 y en 2025 a 755.80, el mayor aumento desde la pandemia. Pero entre 2019 y 2025 los precios subieron cerca de un 5 % acumulado. Descontada esa inflación, la mediana de 2025 equivale a unos 719 balboas de 2019: <strong>prácticamente lo mismo que seis años antes</strong>.</p>
+<p>En ese mismo período, el PIB real creció 22.1 % y el PIB real por habitante, 12.0 %. La economía produce más por persona que antes de la pandemia, pero el sueldo típico compra lo mismo: en 2024 incluso compraba un 3.4 % menos. En octubre de 2026, el FMI resumió el problema en su evaluación anual: el empleo y los salarios reales crecieron por debajo de la producción.</p>
+</div>
+<figure class="ch"><h3 class="ch-t">La economía por habitante creció 12 %; el salario típico real, nada</h3>
+<div data-chart='{"type":"pair","series":["PIB real por habitante","Mediana salarial real"],"unit":"","dec":1,"max":115,"rows":[["2019",100,100],["2024",109.5,96.6],["2025",112.0,99.6]]}'></div>
+<figcaption>Índices, 2019 = 100. PIB por habitante en volumen encadenado (INEC, cuadro 4). Mediana salarial mensual de los empleados deflactada con el IPC (cálculo de Calcula Panamá; fórmula en la metodología). La mediana de 2019 es aproximada (≈722 balboas, gráfica del INEC).</figcaption></figure>
+
+<h2>Por qué ocurre</h2>
+<div class="read">
+<p><strong>Los sectores que crecen emplean poco.</strong> En 2025, el transporte creció 14.5 %, impulsado por el Canal, y las finanzas 5.2 %. Son actividades muy productivas pero con pocos empleados. El crecimiento se concentra en lugares donde un aumento de la producción no se reparte entre muchos trabajadores.</p>
+<p><strong>La informalidad.</strong> En 2025, el 47.1 % de los ocupados no agrícolas trabajaba en la informalidad: sin contrato, sin seguro social y con ingresos que dependen del día. Bajó a 45.8 % en agosto de 2026. Un trabajador informal tiene poco poder para negociar su sueldo y queda fuera de los aumentos del salario mínimo.</p>
+<p><strong>Más personas buscando trabajo.</strong> La participación laboral subió de 60.4 % en 2021 a 64.0 % en 2025, el aumento más largo de la serie. Cuando la oferta de trabajadores crece más rápido que los puestos, los salarios suben despacio, sobre todo en los empleos de menor calificación.</p>
+<p><strong>La productividad y la educación.</strong> Los salarios altos siguen a la productividad de cada puesto, y esta depende de las habilidades, la tecnología y la organización. Muchas empresas reportan dificultades para encontrar personal calificado, mientras miles de jóvenes no consiguen su primer empleo: 1.8 de los 10.4 puntos de desempleo de 2025 eran personas que nunca habían trabajado.</p>
+<p><strong>Quién se queda con el valor.</strong> Una parte creciente de la riqueza va a las ganancias de las empresas, a los intereses y a los dividendos que salen del país (8,136 millones en rentas pagadas al exterior en 2025), y a los ingresos del Estado por el Canal. Ese reparto entre trabajo y capital no aparece en el PIB, pero decide los sueldos.</p>
+</div>
+<div class="note"><b>Un dato llamativo</b>En 2025, la mediana salarial de las mujeres (770.15 balboas) superó a la de los hombres (745.94), según el INEC. No significa que a las mujeres se les pague más por el mismo trabajo: refleja que las asalariadas se concentran en ocupaciones profesionales y del sector público, mientras muchos hombres trabajan en empleos asalariados de menor calificación. La desigualdad aparece en otro lado: el desempleo femenino (13.2 % en 2025) es mucho mayor.</div>
+
+<h3>¿Tu salario creció de verdad?</h3>
+<div class="sim"><div>
+<label for="w19">Tu salario mensual en 2019 (B/.)</label><input id="w19" type="number" min="0" step="10" value="722">
+<label for="w25">Tu salario mensual en 2025 (B/.)</label><input id="w25" type="number" min="0" step="10" value="755.80">
+</div><div><div class="big" id="wo"></div><p class="simnote" id="wt"></p></div></div>
+<script>{const F=1.05146,A=document.getElementById('w19'),B=document.getElementById('w25');const f=()=>{const a=+A.value,b=+B.value;if(!(a>0)||!(b>=0)){document.getElementById('wo').textContent='—';document.getElementById('wt').textContent='Escribe salarios mayores que cero.';return}const r=(b/F/a-1)*100;document.getElementById('wo').textContent=(r>=0?'+':'')+r.toFixed(1)+' %';document.getElementById('wt').textContent='Cambio real de tu poder de compra. Tu salario de 2025 equivale a B/. '+(b/F).toFixed(2)+' de 2019.'};A.oninput=f;B.oninput=f;f()}</script>
+<p class="simnote">Deflactor acumulado del IPC 2019-2025: 1.0515. Compara salarios brutos; para ver lo que recibes después de descuentos, usa la calculadora de salario neto.</p>
+
+<h2>Qué puede cambiarlo</h2>
+<div class="read">
+<p>No hay una palanca única. Las que más se discuten son la formalización del empleo (que exige reglas simples y costos laborales razonables para las pequeñas empresas), la educación técnica alineada con lo que demandan los sectores que crecen, la productividad de las pymes, y que la riqueza del Canal y de la logística se traduzca en mejores servicios públicos. El salario mínimo protege el piso, pero no puede subir por encima de la productividad sin empujar más empleo a la informalidad.</p>
+</div>
+<h2>Conclusiones</h2>
+<div class="read"><p>Panamá creció entre 2019 y 2025, pero el salario típico real se quedó donde estaba. La explicación está en dónde se genera el crecimiento, en la informalidad y en la productividad, no en un solo culpable. Para el trabajador, la herramienta inmediata es conocer sus números: cuánto gana neto, cuánto le corresponde por horas extras y cuánto ha cambiado su poder de compra.</p></div>
+<!--METHOD-->
+<h2>Metodología, fórmulas y referencias</h2>
+<p><strong>Deflactor del IPC.</strong> <code>F = (1 − 0.016) × (1 + 0.016) × (1 + 0.029) × (1 + 0.015) × (1 + 0.008) × (1 − 0.001) = 1.0515</code>, con la inflación promedio de 2020 a 2025 (INEC, CEPAL y FMI).</p>
+<p><strong>Salario real.</strong> <code>salario real 2025 = 755.80 ÷ 1.0515 = 718.8</code>; <code>718.8 ÷ 722 − 1 = −0.4 %</code>. El índice de 2024 usa el deflactor hasta 2024 (1.0525): 734.01 ÷ 1.0525 ÷ 722 = 0.966, es decir, 96.6. La mediana real cayó en 2024 y se recuperó en 2025.</p>
+<p><strong>PIB por habitante.</strong> <code>18,431.1 ÷ 16,451.4 = 1.120</code> (INEC, cuadro 4). 2024: 18,010.7 ÷ 16,451.4 = 1.095.</p>
+<p><strong>Limitaciones.</strong> La mediana de 2019 se lee de una gráfica del INEC (entre 721.7 y 722.1 según la serie), y las encuestas se hicieron en meses distintos. La mediana es de los empleados asalariados no indígenas; no incluye a los independientes.</p>
+<ol class="refs">
+<li>MEF. <i>Informe Económico y Social Anual 2025</i>, sección I y gráfica 29 (mediana salarial, con datos del INEC).</li>
+<li>INEC. <i>Avance de cifras del PIB 2025</i>, cuadros 3 y 4.</li>
+<li>INEC, IPC; CEPAL, <i>Balance preliminar</i> (inflación de 2020 y 2021); FMI, Informe 25/245, cuadro 1 (2022 a 2024).</li>
+<li>FMI. Declaración final de la misión del Artículo IV 2026.</li>
+<li>INEC. Encuesta de Mercado Laboral, agosto de 2026 (vía La Estrella de Panamá).</li>
+</ol>

@@ -1,0 +1,51 @@
+<!--META {"slug": "dolarizacion", "cat": "estado", "short": "El dólar: ventajas y límites", "q": "¿Qué ventajas y limitaciones tiene utilizar el dólar en Panamá?", "title": "Más de un siglo con el dólar: qué le da a Panamá y qué le quita", "seo": "Dolarización en Panamá: ventajas, límites y tu bolsillo", "lede": "Panamá usa el dólar desde 1904. Eso le ha dado una de las inflaciones más bajas de América Latina y un centro bancario de primer nivel. A cambio, renunció a tener política monetaria propia y a un banco central que la rescate en una crisis.", "read": 9, "asof": "2026", "photo": "dolar", "alt": "Moneda de un balboa de 2011 con la efigie de Vasco Núñez de Balboa", "figs": [["1904", "año del Convenio Monetario con Estados Unidos"], ["−0.1 %", "inflación promedio de 2025 (INEC)"], ["0", "bancos centrales emisores en Panamá"], ["2.8 %", "inflación interanual, septiembre de 2026 (INEC)"]], "tools": [["Calculadora de préstamos", "/finanzas/calculadora-prestamos/"], ["Meta de ahorro", "/finanzas/meta-de-ahorro/"], ["Hipoteca", "/vivienda/calculadora-de-hipoteca/"]], "desc": "Qué ventajas y límites tiene usar el dólar en Panamá desde 1904: inflación baja, sin banco central y la disciplina fiscal necesaria."} -->
+<h2>Cómo empezó</h2>
+<div class="read">
+<p>Pocos meses después de su separación de Colombia, Panamá firmó el 20 de junio de 1904 un convenio monetario con Estados Unidos. El dólar pasó a ser moneda de curso legal y se creó el balboa, la unidad nacional, a la par con el dólar. Desde entonces, Panamá acuña monedas de balboa, que circulan junto a las de Estados Unidos, pero no emite billetes propios: los billetes que usas son dólares. Hubo intentos de crear un banco central, pero ninguno llegó a operar.</p>
+<p>Por eso, en los precios, «B/.» y «$» significan lo mismo. El Banco Nacional de Panamá es un banco del Estado que actúa como agente financiero del Gobierno y participa en la compensación de pagos, pero no emite moneda ni fija tasas de interés.</p>
+</div>
+
+<h2>Las ventajas</h2>
+<div class="read">
+<p><strong>Inflación baja y estable.</strong> Sin un banco central que pueda imprimir dinero para financiar al Gobierno, Panamá no ha vivido las hiperinflaciones ni las devaluaciones que golpearon a buena parte de la región. Entre 2020 y 2025, la inflación promedio anual se movió entre −1.6 % y 2.9 %.</p>
+<p><strong>Sin riesgo cambiario.</strong> Quien ahorra, se endeuda o invierte en Panamá lo hace en la misma moneda en que gana. Un préstamo hipotecario a 30 años no se encarece de golpe por una devaluación, y un inversionista extranjero sabe cuánto valdrán sus ganancias.</p>
+<p><strong>Integración financiera.</strong> El dólar es una de las bases del centro bancario y del comercio de la Zona Libre y el Canal: las empresas y los bancos operan sin convertir monedas.</p>
+</div>
+<figure class="ch"><h3 class="ch-t">La inflación se ha mantenido en un rango estrecho</h3>
+<div data-chart='{"type":"bars","unit":" %","dec":1,"rows":[["2020",-1.6],["2021",1.6],["2022",2.9,1],["2023",1.5],["2024",0.8],["2025",-0.1],["sep 2026 (interanual)",2.8,1]]}'></div>
+<figcaption>Variación del índice de precios al consumidor, %. Fuentes: 2020 a 2025, promedio anual (INEC, CEPAL y FMI). Septiembre de 2026: variación interanual (INEC, vía La Estrella de Panamá).</figcaption></figure>
+
+<h2>Las limitaciones</h2>
+<div class="read">
+<p><strong>Sin política monetaria propia.</strong> Panamá no puede bajar las tasas de interés para estimular la economía ni devaluar para ganar competitividad. Las tasas locales siguen a las de la Reserva Federal de Estados Unidos más el riesgo país: cuando la Fed las subió en 2022 y 2023, los créditos en Panamá también se encarecieron, aunque la economía panameña no lo necesitara.</p>
+<p><strong>Sin prestamista de última instancia.</strong> Si un banco sano sufre una corrida, no hay banco central que le preste dólares. Por eso los bancos mantienen mucha liquidez, lo que encarece el crédito. En 2026, el FMI recomendó crear un mecanismo público de liquidez para emergencias.</p>
+<p><strong>La disciplina fiscal es indispensable.</strong> El FMI lo resumió en 2025: la dolarización hace aún más importantes la sostenibilidad fiscal y la estabilidad financiera. Un gobierno dolarizado no puede imprimir dinero para pagar sus deudas; si pierde la confianza de los mercados, solo puede ajustar el gasto o subir impuestos.</p>
+<p><strong>El ajuste va por el empleo.</strong> Cuando un país con moneda propia sufre un golpe, la devaluación abarata sus exportaciones. En Panamá, el ajuste llega por otro camino: menos empleo y salarios que suben más despacio, como ocurrió tras la pandemia y el cierre de la mina.</p>
+</div>
+
+<h3>Lo que Panamá evita: una devaluación hipotética</h3>
+<div class="sim"><div>
+<label for="vd">Devaluación hipotética de una moneda propia: <output id="vdo"></output></label><input id="vd" type="range" min="0" max="50" step="5" value="20">
+<label for="vm">Parte de tu gasto en productos importados: <output id="vmo"></output></label><input id="vm" type="range" min="0" max="90" step="5" value="50">
+<label for="vg">Tu gasto mensual (B/.)</label><input id="vg" type="number" min="0" step="10" value="900">
+</div><div><div class="big" id="vo"></div><p class="simnote" id="vt"></p></div></div>
+<script>{const D=document.getElementById('vd'),M=document.getElementById('vm'),G=document.getElementById('vg');const f=()=>{const d=+D.value/100,m=+M.value/100,g=+G.value;document.getElementById('vdo').textContent=Math.round(d*100)+' %';document.getElementById('vmo').textContent=Math.round(m*100)+' %';if(!(g>=0)){document.getElementById('vo').textContent='—';return}const up=g*m*d;document.getElementById('vo').textContent='+B/. '+up.toFixed(2);document.getElementById('vt').textContent='Aumento mensual de tu gasto si los precios importados subieran en la misma proporción que la devaluación: '+(m*d*100).toFixed(1)+' % más.'};[D,M,G].forEach(e=>e.oninput=f);f()}</script>
+<p class="simnote">Ejercicio hipotético: Panamá no tiene moneda propia que pueda devaluarse. Supone que la devaluación se traslada por completo a los precios importados y nada a los locales; en la realidad el traspaso es parcial y desigual.</p>
+
+<h2>Cómo llega al bolsillo</h2>
+<div class="read">
+<p>Para el ciudadano, la dolarización significa que su sueldo y sus ahorros no pierden valor de golpe y que puede planificar a largo plazo, por ejemplo una hipoteca a 25 o 30 años. Pero también significa que el costo del crédito depende de decisiones que se toman en Washington y de la salud fiscal del país, y que cuando la economía se debilita lo nota primero en el empleo. Las tasas que paga por un préstamo de auto o una tarjeta dependen de la Fed, del riesgo país y de la competencia entre bancos.</p>
+</div>
+<div class="note"><b>Ejemplo hipotético, no estadístico</b>Una familia con una hipoteca de 120,000 dólares a 25 años no corre el riesgo de que una devaluación duplique su cuota, como pasó en otros países de la región. Pero si las tasas internacionales suben y su préstamo es de tasa variable, su cuota sí puede aumentar. Puedes simular ese escenario en la calculadora de hipoteca cambiando la tasa.</div>
+<h2>Conclusiones</h2>
+<div class="read"><p>El dólar le ha dado a Panamá estabilidad de precios, confianza financiera y un lugar en el comercio y la banca internacional. El precio de esa estabilidad es renunciar a la política monetaria y depender de la disciplina fiscal y de la solidez de los bancos. La dolarización no es buena ni mala por sí misma: funciona mientras el país cuide sus finanzas públicas.</p></div>
+<!--METHOD-->
+<h2>Metodología, fórmulas y referencias</h2>
+<p><strong>Tasas de interés.</strong> La tasa activa promedio pasó de 7.7 % en 2022 a 8.5 % en 2023 y 8.7 % en 2024, según el cuadro 1 del Informe 25/245 del FMI.</p>
+<p><strong>Simulador.</strong> <code>aumento = gasto × proporción importada × devaluación</code>. Con 900, 50 % y 20 %: 900 × 0.5 × 0.2 = 90 dólares al mes. Supone un traspaso completo, que en la práctica es menor.</p>
+<ol class="refs">
+<li>Convenio Monetario entre Panamá y Estados Unidos, 20 de junio de 1904 (vía La Estrella de Panamá, «Refrescando la memoria histórica sobre la dolarización panameña»).</li>
+<li>INEC, IPC (promedio de 2025, en el Informe Económico y Social 2025 del MEF; septiembre de 2026 vía La Estrella de Panamá).</li>
+<li>CEPAL, <i>Balance preliminar de las economías de América Latina y el Caribe</i> (inflación de 2020 y 2021); FMI, Informe 25/245 (2022 a 2024).</li>
+<li>FMI. Comunicado 25/279 y Declaración final del Artículo IV 2026.</li>
+</ol>

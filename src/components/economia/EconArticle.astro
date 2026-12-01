@@ -1,0 +1,63 @@
+---
+/**
+ * Plantilla de una investigación de Economía (CP-ECON-002) sobre la página editorial de Midnight Edition.
+ * El cuerpo viene de src/content/economia/*.html: prosa, gráficos [data-chart] y simuladores con su propio script en línea
+ * (la CSP estricta admite 'unsafe-inline'; ningún simulador guarda ni envía datos).
+ */
+import '../../styles/economia.css';
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import EconPhoto from './EconPhoto.astro';
+import { ECON_ARTICLES, econArticle, econCategory, econCategoryPath, econRelated } from '../../lib/economia';
+import { ECON_DATA_DATE, ECON_PHOTOS } from '../../data/economia';
+import { SITE } from '../../data/site';
+interface Props { slug: string }
+const a = econArticle(Astro.props.slug);
+const cat = econCategory(a.cat);
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const prev = ECON_ARTICLES[a.n - 2], next = ECON_ARTICLES[a.n];
+const photo = a.photo ? ECON_PHOTOS[a.photo] : undefined;
+const site = Astro.site ?? new URL(base, Astro.url.origin);
+const abs = (p: string) => new URL(p.replace(/^\//, ''), site).toString();
+const image = photo ? { src: `/economia/fotos/${photo.key}-1200.webp`, alt: a.alt ?? a.title, width: photo.width, height: photo.height } : undefined;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.lede.replace(/<[^>]+>/g, ''),
+  url: abs(a.path), mainEntityOfPage: abs(a.path), inLanguage: 'es-PA', articleSection: `Economía · ${cat.name}`,
+  dateModified: ECON_DATA_DATE, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
+  isAccessibleForFree: true, ...(image ? { image: abs(image.src) } : {}),
+  about: a.q
+};
+const related = [
+  ...a.tools.map(([label, path]) => ({ label, path, note: 'Calculadora o guía de Calcula Panamá' })),
+  ...econRelated(a.slug).map(r => ({ label: r.short, path: r.path, note: r.q }))
+];
+---
+<EditorialPage title={a.seo} description={a.desc} canonicalPath={a.path} schema={schema} image={image} ogType="article"
+  kicker={`Economía · ${cat.name} · ${a.n} de ${ECON_ARTICLES.length}`} heading={a.title} lede={a.lede}
+  crumbs={[{ label: 'Economía', path: '/economia/' }, { label: cat.name, path: econCategoryPath(a.cat) }, { label: a.short, path: a.path }]}
+  meta={[`Lectura de ${a.read} minutos`, `Datos hasta ${a.asof}`, 'Fuentes oficiales al final']}
+  related={related} relatedTitle="Calcula tu caso y sigue leyendo">
+  <div class="econ" data-econ-article={a.slug}>
+    {photo ? <EconPhoto name={photo.key} alt={a.alt ?? ''} eager /> : (
+      <div class="econ-nophoto" role="img" aria-label="Portada editorial sin fotografía">
+        <b>{a.short}</b>
+        <span>Presentación editorial sin fotografía: aún no se dispone de una imagen real de la mina con licencia libre verificable y encuadre neutral.</span>
+      </div>
+    )}
+    <div class="figs" aria-label="Cifras clave">{a.figs.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>
+    <Fragment set:html={a.body} />
+    <section class="econ-tools" aria-labelledby="econ-tools-t">
+      <h2 id="econ-tools-t" style="margin:0;padding:0;border:0;font-size:1.6rem">Calcula tu caso</h2>
+      <ul>{a.tools.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
+    </section>
+    <section class="econ-method" aria-label="Metodología y referencias"><Fragment set:html={a.method} /></section>
+    <nav class="econ-pn" aria-label="Más investigaciones">
+      {prev ? <a href={href(prev.path)} rel="prev"><small>Anterior</small><span>{prev.short}</span></a> : <span />}
+      {next && <a class="next" href={href(next.path)} rel="next"><small>Siguiente</small><span>{next.short}</span></a>}
+    </nav>
+    <p class="simnote"><a href={href('/economia/')}>Volver a Economía</a> · <a href={href(econCategoryPath(a.cat))}>Más en {cat.name}</a> · <a href={href('/economia/fotografias-y-metodo/')}>Fotografías y método</a></p>
+  </div>
+</EditorialPage>
+<script>
+  import '../../scripts/econ-charts';
+</script>

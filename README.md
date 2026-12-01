@@ -68,6 +68,13 @@ Los flujos compilan con `SITE_URL=https://calculapanama.com/` y `BASE_PATH=/`, a
 - Validar los parámetros legales con un profesional panameño y registrar la fecha en `src/data/legal.ts`.
 - Recomendado: dominio propio (mejor para SEO y necesario para `ads.txt`) y alta en Google Search Console con el sitemap `sitemap-index.xml`.
 
+## Sección Economía (CP-ECON-002)
+
+- 15 investigaciones en `src/content/economia/*.html`: cabecera `<!--META {json} -->`, cuerpo y metodología tras `<!--METHOD-->`. Cada página en `src/pages/economia/` es un archivo de tres líneas que usa `EconArticle.astro`, para que el sitemap y la política de publicidad las incluyan solas.
+- Gráficos sin librerías en `src/scripts/econ-charts.ts` (`[data-chart]` con JSON); los simuladores son scripts en línea del propio artículo y no guardan ni envían datos.
+- Categorías, indicadores nacionales y créditos fotográficos en `src/data/economia.ts`; fotos reales de Wikimedia Commons en `public/economia/fotos/` (AVIF y WebP).
+- Para actualizar una cifra: cámbiala en el artículo y en su metodología, y ajusta `tests/economia.test.ts`, que recalcula las cifras derivadas desde los datos de origen.
+
 ## Actualizar reglas
 
 Modifica primero `src/data/legal.ts`, actualiza o añade casos en `src/lib/calculations.test.ts` y ejecuta la validación completa. Las limitaciones deliberadas deben mantenerse hasta contar con una regla verificable: relaciones anteriores a la Ley 44 de 1995, causas económicas o renuncias justificadas en contratos definidos, fueros y recargos.

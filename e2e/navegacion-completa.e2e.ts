@@ -20,8 +20,9 @@ for (const [width, label] of [[390, 'móvil'], [1440, 'escritorio']] as const) {
       await page.goto('/');
       let link = page.locator(`a[href="${target}"]:visible`).first();
       if (!(await link.count())) {
-        // Segundo nivel: a través del directorio de herramientas o del índice de guías, enlazados desde la portada.
-        const hub = target.startsWith('/guias/') ? '/guias/' : '/herramientas/';
+        // Segundo nivel: a través del directorio de herramientas, del índice de guías o de la portada de Economía
+        // (CP-ECON-002), enlazados desde la portada.
+        const hub = target.startsWith('/guias/') ? '/guias/' : target.startsWith('/economia/') ? '/economia/' : '/herramientas/';
         await page.locator(`a[href="${hub}"]:visible`).first().click();
         link = page.locator(`a[href="${target}"]:visible`).first();
       }
