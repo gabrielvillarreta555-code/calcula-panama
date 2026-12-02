@@ -28,7 +28,7 @@ function hover(box: HTMLElement, el: Element, text: string) {
   el.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); let x = (e as PointerEvent).clientX - r.left + 12; if (x > r.width - 190) x -= 210; t.style.left = Math.max(0, x) + 'px'; t.style.top = ((e as PointerEvent).clientY - r.top - 38) + 'px'; });
   el.addEventListener('pointerleave', () => { t.hidden = true; }); el.addEventListener('blur', () => { t.hidden = true; });
 }
-const legend = (names?: string[]) => names && names.length > 1 ? `<div class="econ-key">${names.map((s, i) => `<span><i style="background:${COL[i]}"></i>${esc(s)}</span>`).join('')}</div>` : '';
+const legend = (names?: string[], colors: (string | undefined)[] = []) => names && names.length > 1 ? `<div class="econ-key">${names.map((s, i) => `<span><i style="background:${colors[i] ?? COL[i]}"></i>${esc(s)}</span>`).join('')}</div>` : '';
 const seriesNames = (c: ChartSpec) => (c.series ?? []).map(s => (typeof s === 'string' ? s : s.name));
 
 export function renderBars(el: HTMLElement, c: ChartSpec) {
@@ -62,7 +62,7 @@ function svgBox(c: ChartSpec) {
 }
 export function renderLine(el: HTMLElement, c: ChartSpec) {
   const series = (c.series ?? []).filter((s): s is Exclude<typeof s, string> => typeof s !== 'string');
-  const box = svgBox(c); el.innerHTML = legend(series.map(s => s.name)); el.append(box);
+  const box = svgBox(c); el.innerHTML = legend(series.map(s => s.name), series.map(s => s.color)); el.append(box);
   const d = c.dec ?? 1, u = c.unit ?? '';
   const draw = () => {
     const W = box.clientWidth, H = box.clientHeight, L = 42, R = 18, T = 22, B = 30;

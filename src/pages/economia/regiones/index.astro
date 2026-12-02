@@ -1,0 +1,32 @@
+---
+/** CP-REG-001 · Índice de observatorios económicos regionales. Solo lista regiones publicadas (con datos verificados). */
+import '../../../styles/economia.css';
+import EditorialPage from '../../../layouts/EditorialPage.astro';
+import EconPhoto from '../../../components/economia/EconPhoto.astro';
+import { PUBLISHED_REGIONS, regionPath } from '../../../data/regiones';
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const site = Astro.site ?? new URL(base, Astro.url.origin);
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Observatorios económicos regionales de Panamá', inLanguage: 'es-PA', url: new URL('economia/regiones/', site).toString(),
+  mainEntity: { '@type': 'ItemList', numberOfItems: PUBLISHED_REGIONS.length, itemListElement: PUBLISHED_REGIONS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(regionPath(r.key).replace(/^\//, ''), site).toString(), name: `Observatorio Económico de ${r.name}` })) } };
+---
+<EditorialPage title="Economía regional de Panamá: observatorios por distrito" description="Cuánto produce cada región de Panamá, cuánto pesa en su provincia y cómo llega a los hogares: observatorios con datos oficiales, estimaciones explicadas y escenarios."
+  canonicalPath="/economia/regiones/" schema={schema} kicker="Economía · Regiones" heading="Regiones"
+  lede="La economía de Panamá no es solo la de la capital. Cada observatorio reúne los datos oficiales de un distrito, estima lo que no se publica con un método abierto y explica qué significa para el bolsillo de quienes viven allí."
+  crumbs={[{ label: 'Economía', path: '/economia/' }, { label: 'Regiones', path: '/economia/regiones/' }]}
+  meta={[`${PUBLISHED_REGIONS.length} ${PUBLISHED_REGIONS.length === 1 ? 'observatorio' : 'observatorios'}`, 'Datos oficiales y estimaciones rotuladas']} wide>
+  <div class="econ">
+    <div class="econ-cards">{PUBLISHED_REGIONS.map(r => (
+      <a class="econ-card" href={href(regionPath(r.key))}>
+        <EconPhoto name={r.photos.hero.key} alt={r.photos.hero.alt} credit={false} cls="econ-card-photo" sizes="(min-width: 980px) 30vw, 100vw" />
+        <small>{r.province} · Actualizado el {r.asof}</small>
+        <h3>{r.name}</h3>
+        <p>{r.lede}</p>
+      </a>
+    ))}</div>
+    <div class="read">
+      <p>Publicamos un observatorio solo cuando sus cifras están verificadas en las fuentes oficiales. Lo que no existe a escala de distrito, como la producción o el valor de la vivienda, se estima con un método explicado, se muestra con su intervalo o no se publica.</p>
+    </div>
+    <p class="simnote"><a href={href('/economia/')}>Volver a Economía</a> · <a href={href('/economia/fotografias-y-metodo/')}>Fotografías y método</a></p>
+  </div>
+</EditorialPage>

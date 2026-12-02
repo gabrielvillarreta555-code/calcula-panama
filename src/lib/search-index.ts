@@ -6,6 +6,7 @@ import { CALCULATORS, GUIDES } from '../data/site';
 import { expansionTools, vehicleTools } from '../data/expansion-tools';
 import { OVERTIME_TOOL } from '../data/launch';
 import { ECON_ARTICLES } from './economia';
+import { PUBLISHED_REGIONS, regionPath } from '../data/regiones';
 
 import type { SearchEntry } from './search-match';
 export { normalizeSearch, searchEntries, type SearchEntry } from './search-match';
@@ -23,6 +24,9 @@ export function searchIndex(href: (path: string) => string): SearchEntry[] {
     ...GUIDES.map(g => ({ t: g.title, p: g.path, c: 'Guía' })),
     // CP-ECON-002: investigaciones de la sección Economía.
     { t: 'Economía de Panamá: indicadores e investigaciones', p: '/economia/', c: 'Economía' },
-    ...ECON_ARTICLES.map(a => ({ t: a.short, p: a.path, c: 'Economía' }))
+    ...ECON_ARTICLES.map(a => ({ t: a.short, p: a.path, c: 'Economía' })),
+    // CP-REG-001: observatorios económicos regionales publicados.
+    ...(PUBLISHED_REGIONS.length ? [{ t: 'Economía regional: observatorios por distrito', p: '/economia/regiones/', c: 'Economía' }] : []),
+    ...PUBLISHED_REGIONS.map(r => ({ t: `Economía de ${r.name}: producción, empleo y 2035`, p: regionPath(r.key), c: 'Economía' }))
   ].map(item => ({ ...item, p: href(item.p) }));
 }
