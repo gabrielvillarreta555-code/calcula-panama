@@ -62,6 +62,7 @@ test.describe('infraestructura', () => {
       expect(r.headers()['strict-transport-security']).toContain('max-age=');
       expect(r.headers()['permissions-policy']).toContain('camera=()');
       expect(r.headers()['referrer-policy']).toBe('no-referrer');
+      expect(r.headers()['cache-control']).toContain('no-transform');
     }
     for (const path of ['/no-existe-cp-ads-004/', '/ads.txt']) expect((await request.get(`${APP}${path}`)).status(), path).toBe(404);
   });
