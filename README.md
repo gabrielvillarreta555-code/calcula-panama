@@ -75,6 +75,12 @@ Los flujos compilan con `SITE_URL=https://calculapanama.com/` y `BASE_PATH=/`, a
 - Categorías, indicadores nacionales y créditos fotográficos en `src/data/economia.ts`; fotos reales de Wikimedia Commons en `public/economia/fotos/` (AVIF y WebP).
 - Para actualizar una cifra: cámbiala en el artículo y en su metodología, y ajusta `tests/economia.test.ts`, que recalcula las cifras derivadas desde los datos de origen.
 
+### Observatorios regionales (CP-REG-001)
+
+- `/economia/regiones/<clave>/`: datos oficiales por provincia en `src/data/regiones/cocle.ts`, fuentes en `sources.ts`, configuración e interpretación por región en `src/data/regiones/<clave>.ts`, modelo puro en `src/lib/regiones.ts`, plantilla `RegionObservatory.astro` y simuladores en `src/scripts/region-sims.ts`.
+- La producción distrital es una **estimación** con intervalo (no hay PIB oficial por distrito); el método se muestra en la página.
+- Para añadir una región: su archivo de datos y textos, una página de tres líneas en `src/pages/economia/regiones/`, su entrada `never` en `ad-policy.json` y sus pruebas en `tests/regiones.test.ts`, que recalcula cada cifra del texto. Antes de publicar otro distrito de Coclé, asignar la energía por ubicación de las centrales (ver `docs/cp-reg-001/INFORME.md`).
+
 ## Actualizar reglas
 
 Modifica primero `src/data/legal.ts`, actualiza o añade casos en `src/lib/calculations.test.ts` y ejecuta la validación completa. Las limitaciones deliberadas deben mantenerse hasta contar con una regla verificable: relaciones anteriores a la Ley 44 de 1995, causas económicas o renuncias justificadas en contratos definidos, fueros y recargos.

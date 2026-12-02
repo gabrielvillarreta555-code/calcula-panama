@@ -80,7 +80,7 @@ describe('estructura de la sección Economía', () => {
         expect(p.page).toBe('/economia/fotografias-y-metodo/');
         for (const a of ECON_ARTICLES.filter(x => x.photo === p.key)) expect(a.alt, a.slug).toMatch(/ilustración generada con IA/);
       } else {
-        expect(p.license).toMatch(/^(CC0|CC BY 4\.0|CC BY-SA [34]\.0)$/);
+        expect(p.license).toMatch(/^(CC0|CC BY [34]\.0|CC BY-SA [34]\.0)$/);
         expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       }
       for (const w of [800, 1200]) for (const ext of ['avif', 'webp']) expect(existsSync(`public/economia/fotos/${p.key}-${w}.${ext}`), `${p.key}-${w}.${ext}`).toBe(true);

@@ -4,7 +4,9 @@ import '../../styles/economia.css';
 import EditorialPage from '../../layouts/EditorialPage.astro';
 import { ECON_PHOTOS } from '../../data/economia';
 import { ECON_ARTICLES } from '../../lib/economia';
-const uses = (key: string) => key === 'portada' ? 'Portada de Economía' : ECON_ARTICLES.filter(a => a.photo === key).map(a => a.short).join(', ');
+import { PUBLISHED_REGIONS } from '../../data/regiones';
+const regionUse = (key: string) => PUBLISHED_REGIONS.filter(r => Object.values(r.photos).some(p => p.key === key)).map(r => `Observatorio de ${r.name}`);
+const uses = (key: string) => key === 'portada' ? 'Portada de Economía' : [...ECON_ARTICLES.filter(a => a.photo === key).map(a => a.short), ...regionUse(key)].join(', ');
 ---
 <EditorialPage title="Fotografías y método de la sección Economía | Calcula Panamá" description="Autores y licencias de las fotografías de la sección Economía, procedencia de sus ilustraciones con IA y cómo distinguimos hechos, estimaciones e hipótesis."
   canonicalPath="/economia/fotografias-y-metodo/" kicker="Economía · Método" heading="Fotografías y método"

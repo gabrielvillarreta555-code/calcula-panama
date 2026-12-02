@@ -291,6 +291,14 @@
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
+    "/economia/regiones/": {
+      "tier": "never",
+      "reason": "Observatorios regionales (CP-REG-001): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
+    "/economia/regiones/penonome/": {
+      "tier": "never",
+      "reason": "Observatorios regionales (CP-REG-001): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
     "/guias/deuda-con-tarjetas-de-credito-en-panama/": {
       "tier": "stage1",
       "reason": "Artículo original sin campos de usuario (CP-ED-001)."

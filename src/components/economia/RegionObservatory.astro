@@ -1,0 +1,191 @@
+---
+/**
+ * CP-REG-001 · Plantilla de un observatorio económico regional (Midnight Edition, sección Economía).
+ * Reutilizable: todo lo que cambia entre regiones viene de `src/data/regiones/*`. Las cifras oficiales se muestran con su
+ * fuente; las estimaciones se calculan en `src/lib/regiones.ts` y se rotulan como tales. Gráficos con econ-charts y
+ * simuladores con region-sims (calculan en el navegador; no guardan ni envían datos).
+ */
+import '../../styles/economia.css';
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import EconPhoto from './EconPhoto.astro';
+import { regionPath, type Region } from '../../data/regiones';
+import { COCLE_CENSUS_TOTAL, COCLE_DISTRICTS, COCLE_GDP, COCLE_LABOR_2025, COCLE_SECTORS_2024, PANAMA_CENSUS, PANAMA_GDP_2024, PENONOME_CABECERA_INCOME, PENONOME_CORREGIMIENTOS, RESTO_URBANO_BASKET, WIND_2025 } from '../../data/regiones/cocle';
+import { REGION_SOURCES } from '../../data/regiones/sources';
+import { estimateDistrictGdp, runScenarios, shareOf, householdIncomeMass } from '../../lib/regiones';
+import { SITE } from '../../data/site';
+interface Props { region: Region }
+const { region: r } = Astro.props;
+const d = COCLE_DISTRICTS.find(x => x.key === r.district)!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const site = Astro.site ?? new URL(base, Astro.url.origin);
+const abs = (p: string) => new URL(p.replace(/^\//, ''), site).toString();
+const f0 = (n: number) => Math.round(n).toLocaleString('en-US');
+const f1 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pct = (n: number) => f1(n * 100);
+const chart = (spec: Record<string, unknown>) => JSON.stringify(spec);
+
+const gdp2024 = COCLE_GDP.current.at(-1)!;
+const est = estimateDistrictGdp(d, COCLE_DISTRICTS, COCLE_SECTORS_2024, gdp2024, r.energyConcentrated);
+const perCapita = est.central * 1e6 / d.pop2024;
+const years = [2024, 2026, 2028, 2030, 2032, 2035];
+const scen = runScenarios(2024, est.central, d.pop2024, r.scenarios, years);
+const sh = (pick: (x: typeof d) => number) => shareOf(d, COCLE_DISTRICTS, pick);
+const growth2010 = d.pop2023 / d.pop2010 - 1;
+const pctOf = (n: number) => n / d.dwellings * 100;
+const pctCocle = (n: number) => n / COCLE_CENSUS_TOTAL.dwellings * 100;
+const basketNow = RESTO_URBANO_BASKET.restoUrbano.at(-1)!;
+const simData = { basket: basketNow, basketCapital: RESTO_URBANO_BASKET.panamaSanMiguelito.at(-1)!, medianHousehold: d.medianIncomeHousehold, gdp: est.central, low: est.low, high: est.high, pop: d.pop2024, scenarios: r.scenarios };
+
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: `Observatorio Económico de ${r.name}`, description: r.desc, inLanguage: 'es-PA',
+  url: abs(regionPath(r.key)), mainEntityOfPage: abs(regionPath(r.key)), articleSection: 'Economía · Regiones', dateModified: '2026-12-02',
+  image: abs(`/economia/fotos/${r.photos.hero.key}-1200.webp`), isAccessibleForFree: true,
+  author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
+  about: { '@type': 'Place', name: `${r.name}, ${r.province}, Panamá` }
+}];
+const t = r.texts;
+---
+<EditorialPage title={r.seo} description={r.desc} canonicalPath={regionPath(r.key)} schema={schema} ogType="article"
+  image={{ src: `/economia/fotos/${r.photos.hero.key}-1200.webp`, alt: r.photos.hero.alt, width: 960, height: 640 }}
+  kicker={`Economía · Regiones · ${r.province}`} heading={`Observatorio Económico de ${r.name}`} lede={r.lede}
+  crumbs={[{ label: 'Economía', path: '/economia/' }, { label: 'Regiones', path: '/economia/regiones/' }, { label: r.name, path: regionPath(r.key) }]}
+  meta={[`Actualizado el ${r.asof}`, 'Datos oficiales y estimaciones rotuladas', 'Método y fuentes al final']}
+  related={r.related.map(([slug, label]) => ({ label, path: `/economia/${slug}/`, note: 'Investigación nacional de Calcula Panamá' }))} relatedTitle="Para entender el contexto nacional">
+  <div class="econ region" data-region={r.key}>
+    <EconPhoto name={r.photos.hero.key} alt={r.photos.hero.alt} eager />
+    <div class="figs" aria-label="Cifras clave">
+      <div><b>{f0(d.pop2023)}</b><span>habitantes, Censo 2023 <span class="tag">Oficial</span></span></div>
+      <div><b>≈ B/. {f0(est.central)} M</b><span>producción estimada en 2024 (intervalo {f0(est.low)}–{f0(est.high)}) <span class="tag">Estimación</span></span></div>
+      <div><b>{pct(est.centralShare)} %</b><span>de la producción de {r.province} <span class="tag">Estimación</span></span></div>
+      <div><b>{f0(d.employed)}</b><span>personas ocupadas, {pct(sh(x => x.employed))} % de {r.province} <span class="tag">Oficial</span></span></div>
+      <div><b>B/. {f0(d.medianIncomeHousehold)}</b><span>mediana del ingreso mensual del hogar, Censo 2023 <span class="tag">Oficial</span></span></div>
+      <div><b>{f0(WIND_2025.totalMw)} MW</b><span>de energía eólica, {f1(WIND_2025.shareGenerationPct)} % de la generación del país en 2025 <span class="tag">Oficial</span></span></div>
+    </div>
+    <nav class="region-toc" aria-label="Contenido del observatorio">
+      <a href="#peso">Peso en {r.province}</a><a href="#produccion">Producción</a><a href="#estructura">Estructura</a><a href="#energia">Energía</a><a href="#bolsillo">Bolsillo</a><a href="#urbano">Crecimiento</a><a href="#infraestructura">Infraestructura</a><a href="#proyecciones">2030 y 2035</a><a href="#metodo">Método y fuentes</a>
+    </nav>
+
+    <h2 id="peso">{t.importance.title}</h2>
+    <div class="read" set:html={t.importance.html} />
+    <figure class="ch"><h3 class="ch-t">Qué parte de {r.province} es {r.name}</h3>
+      <div data-chart={chart({ type: 'bars', unit: ' %', dec: 1, max: 100, rows: [['Territorio', d.area / COCLE_CENSUS_TOTAL.area * 100], ['Población 2023', sh(x => x.pop2023) * 100], ['Viviendas ocupadas', sh(x => x.dwellings) * 100], ['Ingreso de los hogares', sh(householdIncomeMass) * 100], ['Personas ocupadas', sh(x => x.employed) * 100], ['Ocupados agropecuarios', sh(x => x.employedAgro) * 100], ['Producción (estimada)', est.centralShare * 100, 1]] })}></div>
+      <figcaption>Participación de {r.name} en el total de {r.province}, %. «Ingreso de los hogares»: viviendas ocupadas × mediana del ingreso del hogar de cada distrito. Fuentes: INEC, Censos 2023 (cuadros 10, 1 y 4 de Coclé); producción: estimación de Calcula Panamá.</figcaption></figure>
+    <div class="pair">
+      <figure class="ch"><h3 class="ch-t">Población de los distritos de {r.province}, 2023</h3>
+        <div data-chart={chart({ type: 'bars', dec: 0, rows: [...COCLE_DISTRICTS].sort((a, b) => b.pop2023 - a.pop2023).map(x => [x.name, x.pop2023, x.key === d.key ? 1 : 0]) })}></div>
+        <figcaption>Habitantes. Fuente: INEC, Censos 2023, cuadro 10.</figcaption></figure>
+      <figure class="ch"><h3 class="ch-t">Población de {r.name}, 2000-2024</h3>
+        <div data-chart={chart({ type: 'cols', dec: 0, aria: `Población de ${r.name} en 2000, 2010, 2023 y 2024`, h: 260, rows: [['2000', d.pop2000], ['2010', d.pop2010], ['2023', d.pop2023, 1], ['2024 (proy.)', d.pop2024, 0, 1]] })}></div>
+        <figcaption>Censos de 2000, 2010 y 2023 y proyección del INEC al 1 de julio de 2024 (barra clara). Crecimiento 2010-2023: {pct(growth2010)} % (Panamá: {pct(PANAMA_CENSUS.pop2023 / PANAMA_CENSUS.pop2010 - 1)} %). Fuente: INEC.</figcaption></figure>
+    </div>
+
+    <h2 id="produccion">{t.production.title}</h2>
+    <EconPhoto name={r.photos.commerce.key} alt={r.photos.commerce.alt} sizes="(min-width: 980px) 58vw, 100vw" />
+    <div class="read" set:html={t.production.html} />
+    <figure class="ch"><h3 class="ch-t">Seis maneras de medir la producción de {r.name} (2024)</h3>
+      <div data-chart={chart({ type: 'bars', unit: ' M', dec: 0, rows: est.methods.map(m => [m.label, m.value, m.key === 'sector-central' ? 1 : 0]) })}></div>
+      <figcaption>Millones de balboas a precios corrientes de 2024. Cada método aplica la parte de {r.name} en un indicador al PIB de {r.province} (B/. {f1(gdp2024)} millones, INEC, cifra estimada). En naranja, el punto central. Estimación de Calcula Panamá; no es una cifra oficial.</figcaption></figure>
+    <figure class="ch"><h3 class="ch-t">Producción por habitante, 2024</h3>
+      <div data-chart={chart({ type: 'bars', dec: 0, rows: [['Panamá', PANAMA_GDP_2024.perCapitaCurrent], [r.province, COCLE_GDP.perCapitaCurrent2024], [`${r.name} (estimación)`, perCapita, 1]] })}></div>
+      <figcaption>Balboas por habitante a precios corrientes. Panamá y Coclé: INEC (cifras estimadas de 2024). {r.name}: producción central estimada ÷ proyección de población del INEC de 2024.</figcaption></figure>
+    <figure class="ch"><h3 class="ch-t">La producción de {r.province} cayó en 2020 y ya supera la de 2018</h3>
+      <div data-chart={chart({ type: 'line', dec: 1, unit: ' M', tdec: 0, ymin: 1500, aria: `PIB de ${r.province} en volumen, 2018-2024`, labels: 'all', series: [{ name: '', pts: COCLE_GDP.years.map((y, i) => [String(y), COCLE_GDP.volume[i]]) }] })}></div>
+      <figcaption>PIB de {r.province} en medidas de volumen encadenadas (año de referencia 2018), millones de balboas; 2023 preliminar y 2024 estimado. Fuente: INEC, PIB provincial 2018-24, cuadro 1.</figcaption></figure>
+
+    <h2 id="estructura">{t.structure.title}</h2>
+    <div class="read" set:html={t.structure.html} />
+    <figure class="ch"><h3 class="ch-t">Valor agregado por actividad: {r.province} y estimación para {r.name}</h3>
+      <div data-chart={chart({ type: 'pair', dec: 0, series: [r.province, `${r.name} (estimación)`], rows: [...est.bySector].sort((a, b) => b.province - a.province).map(s => [s.label, s.province, s.district]) })}></div>
+      <figcaption>Millones de balboas de 2024. {r.province}: estructura del valor agregado de 2024 en volumen (INEC, cuadro 3) escalada al PIB a precios corrientes. {r.name}: reparto según su parte en el empleo de cada actividad (Censo 2023); en electricidad, el punto medio entre su parte en el empleo y el 100 %.</figcaption></figure>
+
+    <h2 id="energia">{t.energy.title}</h2>
+    <div class="read" set:html={t.energy.html} />
+    <figure class="ch"><h3 class="ch-t">Generación de las centrales eólicas, 2025</h3>
+      <div data-chart={chart({ type: 'bars', unit: ' GWh', dec: 1, rows: WIND_2025.plants.map(p => [`${p.name} (${p.mw} MW)`, p.gwh]) })}></div>
+      <figcaption>Gigavatios hora de generación bruta en 2025. Total: {f1(WIND_2025.totalGwh)} GWh de {f0(WIND_2025.nationalGwh)} GWh del país. Fuente: ASEP, Estadísticas del sector eléctrico 2025, oferta. Ubicación: estudios de impacto ambiental del MiAmbiente.</figcaption></figure>
+
+    <h2 id="bolsillo">{t.pocket.title}</h2>
+    <div class="read" set:html={t.pocket.html} />
+    <figure class="ch"><h3 class="ch-t">Mediana del ingreso mensual por distrito, 2023</h3>
+      <div data-chart={chart({ type: 'pair', dec: 0, series: ['Persona ocupada', 'Hogar'], rows: [[`${r.name} (cabecera)`, PENONOME_CABECERA_INCOME.medianIncomeWorker, PENONOME_CABECERA_INCOME.medianIncomeHousehold], ...[...COCLE_DISTRICTS].sort((a, b) => b.medianIncomeHousehold - a.medianIncomeHousehold).map(x => [x.name, x.medianIncomeWorker, x.medianIncomeHousehold]), [`${r.province} (provincia)`, COCLE_CENSUS_TOTAL.medianIncomeWorker, COCLE_CENSUS_TOTAL.medianIncomeHousehold]] })}></div>
+      <figcaption>Balboas al mes: mediana del ingreso de la población ocupada de 10 y más años y del hogar. Ingresos declarados en el censo. Fuente: INEC, Censos 2023, cuadro 4 de Coclé.</figcaption></figure>
+    <figure class="ch"><h3 class="ch-t">La canasta del interior urbano sube más rápido que la de la capital</h3>
+      <div data-chart={chart({ type: 'line', dec: 2, tdec: 0, ymin: 320, ymax: 380, aria: 'Costo de la canasta básica de alimentos, agosto de 2025 a agosto de 2026', series: [{ name: 'Resto urbano (incluye Penonomé)', pts: RESTO_URBANO_BASKET.months.map((m, i) => [m, RESTO_URBANO_BASKET.restoUrbano[i]]) }, { name: 'Panamá y San Miguelito', pts: RESTO_URBANO_BASKET.months.map((m, i) => [m, RESTO_URBANO_BASKET.panamaSanMiguelito[i]]) }], labels: [0, 12] })}></div>
+      <figcaption>Costo calórico mensual de la canasta básica familiar de alimentos, balboas por hogar. El «Resto Urbano» del MEF incluye los distritos de Colón, La Chorrera, Arraiján, Penonomé, Aguadulce, Chitré, Las Tablas, Santiago, David y Changuinola; no existe una canasta oficial solo de Penonomé. Fuente: MEF, Canasta Básica Familiar de Alimentos, agosto de 2026, anexos 1 y 2.</figcaption></figure>
+    <h3>¿Cuánto de tu ingreso se va en la canasta?</h3>
+    <div class="sim" data-region-sim="basket" data-sim={JSON.stringify(simData)}><div>
+      <label for="rb-inc">Ingreso mensual del hogar (B/.)</label><input id="rb-inc" type="number" min="1" step="10" value={d.medianIncomeHousehold} inputmode="decimal">
+      <label for="rb-ref">Canasta de referencia</label>
+      <select id="rb-ref"><option value="interior">Resto urbano, {RESTO_URBANO_BASKET.latest} (B/. {basketNow.toFixed(2)})</option><option value="capital">Panamá y San Miguelito (B/. {simData.basketCapital.toFixed(2)})</option></select>
+    </div><div><div class="big" data-out="share">—</div><p class="simnote" data-out="note" aria-live="polite"></p></div></div>
+    <p class="simnote">El valor inicial es la mediana del ingreso del hogar del distrito en el censo de 2023; la canasta es de {RESTO_URBANO_BASKET.latest}, así que la comparación es aproximada. El cálculo ocurre en tu navegador y no se guarda.</p>
+    <figure class="ch"><h3 class="ch-t">Mercado laboral de {r.province} frente al país, septiembre de 2025</h3>
+      <div data-chart={chart({ type: 'pair', unit: ' %', dec: 1, series: [r.province, 'Panamá'], rows: [['Desempleo', COCLE_LABOR_2025.unemploymentPct, COCLE_LABOR_2025.panamaUnemploymentPct], ['Informalidad (no agrícola)', COCLE_LABOR_2025.informalityPct, COCLE_LABOR_2025.panamaInformalityPct]] })}></div>
+      <figcaption>Porcentaje. Mediana del salario mensual de los asalariados: B/. {f1(COCLE_LABOR_2025.medianWageEmployees)} en {r.province} y B/. {f1(COCLE_LABOR_2025.panamaMedianWageEmployees)} en el país. No hay datos de la encuesta por distrito. Fuente: INEC, Encuesta de Mercado Laboral de septiembre de 2025, cuadros 3, 7 y 26.</figcaption></figure>
+
+    <h2 id="urbano">{t.urban.title}</h2>
+    <EconPhoto name={r.photos.growth.key} alt={r.photos.growth.alt} sizes="(min-width: 980px) 58vw, 100vw" />
+    <div class="read" set:html={t.urban.html} />
+    <figure class="ch"><h3 class="ch-t">Habitantes por corregimiento, 2023</h3>
+      <div data-chart={chart({ type: 'bars', dec: 0, rows: PENONOME_CORREGIMIENTOS.map(c => [c.created2022 ? `${c.name} *` : c.name, c.pop2023, c.name.includes('cabecera') ? 1 : 0]) })}></div>
+      <figcaption>* Corregimientos creados por la Ley 296 de 2022, con territorio segregado de otros; por eso no se comparan con el censo de 2010 por corregimiento. Fuente: INEC, Censos 2023, cuadro 10.</figcaption></figure>
+    <figure class="ch"><h3 class="ch-t">Viviendas con carencias: {r.name} frente a {r.province}</h3>
+      <div data-chart={chart({ type: 'pair', unit: ' %', dec: 1, series: [r.name, r.province], rows: [['Sin acceso a internet', pctOf(d.noInternet), pctCocle(COCLE_CENSUS_TOTAL.noInternet)], ['Cocinan con leña', pctOf(d.firewood), pctCocle(COCLE_CENSUS_TOTAL.firewood)], ['Piso de tierra', pctOf(d.dirtFloor), pctCocle(COCLE_CENSUS_TOTAL.dirtFloor)], ['Sin luz eléctrica', pctOf(d.noPower), pctCocle(COCLE_CENSUS_TOTAL.noPower)], ['Sin agua potable', pctOf(d.noWater), pctCocle(COCLE_CENSUS_TOTAL.noWater)], ['Sin servicio sanitario', pctOf(d.noSanitation), pctCocle(COCLE_CENSUS_TOTAL.noSanitation)]] })}></div>
+      <figcaption>Porcentaje de las viviendas particulares ocupadas ({f0(d.dwellings)} en {r.name} y {f0(COCLE_CENSUS_TOTAL.dwellings)} en {r.province}). Fuente: INEC, Censos 2023, cuadro 1 de viviendas.</figcaption></figure>
+
+    <h2 id="infraestructura">{t.infrastructure.title}</h2>
+    <div class="read" set:html={t.infrastructure.html} />
+    <h2>{t.opportunities.title}</h2>
+    <div class="read" set:html={t.opportunities.html} />
+    <EconPhoto name={r.photos.heritage.key} alt={r.photos.heritage.alt} sizes="(min-width: 980px) 58vw, 100vw" />
+
+    <h2 id="proyecciones">{t.outlook.title}</h2>
+    <div class="read" set:html={t.outlook.html} />
+    <figure class="ch"><h3 class="ch-t">Producción estimada de {r.name} según tres escenarios</h3>
+      <div data-chart={chart({ type: 'line', dec: 0, unit: ' M', tdec: 0, ymin: 800, aria: `Producción de ${r.name} de 2024 a 2035 en tres escenarios`, labels: [0, 3, 5], series: [...scen].reverse().map((s, i) => ({ name: s.label, pts: years.map(y => [String(y), s.gdp[y]]), ...(i === 1 ? {} : { dash: true, color: i === 0 ? 'var(--econ-a)' : 'var(--silver)' }) })) })}></div>
+      <figcaption>Millones de balboas de 2024, sin inflación, a partir de la estimación central de 2024. Proyección de Calcula Panamá: no es un pronóstico oficial.</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Escenario</th><th scope="col">Crecimiento anual</th><th scope="col">Producción 2030</th><th scope="col">Producción 2035</th><th scope="col">Habitantes 2035</th><th scope="col">Por habitante 2035</th></tr></thead>
+      <tbody>{scen.map(s => <tr><th scope="row">{s.label}</th><td>{f1(s.gdpRate * 100)} % producción · {f1(s.popRate * 100)} % población</td><td>B/. {f0(s.gdp[2030]!)} M</td><td>B/. {f0(s.gdp[2035]!)} M</td><td>{f0(s.pop[2035]!)}</td><td>B/. {f0(s.perCapita[2035]!)}</td></tr>)}</tbody>
+    </table></div>
+    <ul class="region-why">{scen.map(s => <li><strong>{s.label}.</strong> {s.why}</li>)}</ul>
+    <h3>Construye tu propio escenario</h3>
+    <div class="sim" data-region-sim="scenario" data-sim={JSON.stringify(simData)}><div>
+      <label for="rs-g">Crecimiento real de la producción: <output id="rs-go">4.1 %</output></label><input id="rs-g" type="range" min="-2" max="8" step="0.1" value="4.1">
+      <label for="rs-p">Crecimiento de la población: <output id="rs-po">1.5 %</output></label><input id="rs-p" type="range" min="0" max="3" step="0.1" value="1.5">
+    </div><div><div class="big" data-out="gdp">—</div><p class="simnote" data-out="note" aria-live="polite"></p></div></div>
+    <p class="simnote">Parte de la producción central estimada de 2024 (B/. {f0(est.central)} millones) y de {f0(d.pop2024)} habitantes. Balboas de 2024. El cálculo ocurre en tu navegador.</p>
+
+    <h2>{t.limits.title}</h2>
+    <div class="read" set:html={t.limits.html} />
+    <section class="econ-tools" aria-labelledby="rg-tools-t">
+      <h2 id="rg-tools-t" style="margin:0;padding:0;border:0;font-size:1.6rem">Calcula tu caso</h2>
+      <ul>
+        <li><a href={href('/vivienda/alquilar-o-comprar/')}>Alquilar o comprar</a></li>
+        <li><a href={href('/vivienda/capacidad-de-compra/')}>Capacidad de compra de vivienda</a></li>
+        <li><a href={href('/vehiculos/combustible-por-viaje/')}>Combustible por viaje</a></li>
+        <li><a href={href('/calculadoras/salario-minimo/')}>Salario mínimo</a></li>
+        <li><a href={href('/compras/precio-por-unidad/')}>Precio por unidad</a></li>
+      </ul>
+    </section>
+
+    <section class="econ-method" id="metodo" aria-label="Metodología y fuentes">
+      <h2>Metodología, fórmulas y fuentes</h2>
+      <p><span class="tag">Oficial</span>cifra publicada por una institución pública y leída en el documento original. <span class="tag">Estimación</span>cálculo de Calcula Panamá con método explicado aquí. <span class="tag">Prensa</span>dato periodístico pendiente de confirmación oficial.</p>
+      <p><strong>Producción del distrito (2024).</strong> <code>PIB distrito = Σ (VA actividad × parte del distrito en su indicador) ÷ Σ VA × PIB provincial</code>. Indicadores: ocupados agropecuarios ({pct(sh(x => x.employedAgro))} %) para el agro; ocupados no agropecuarios ({pct(shareOf(d, COCLE_DISTRICTS, x => x.employed - x.employedAgro))} %) para el resto; para electricidad, agua y saneamiento, entre esa parte y el 100 %, porque las centrales eólicas de la provincia están en el distrito. Estructura de actividades: INEC, 2024 en volumen; total: B/. {f1(gdp2024)} millones a precios corrientes.</p>
+      <p><strong>Intervalo.</strong> Mínimo y máximo de seis métodos: {est.methods.map(m => `${m.label.toLowerCase()} ${pct(m.share)} %`).join('; ')}. Resultado: B/. {f0(est.low)} a {f0(est.high)} millones; punto central B/. {f0(est.central)} millones ({pct(est.centralShare)} %).</p>
+      <p><strong>Por habitante.</strong> <code>{f0(est.central)} millones ÷ {f0(d.pop2024)} = B/. {f0(perCapita)}</code>.</p>
+      <p><strong>Masa de ingresos de los hogares.</strong> <code>{f0(d.dwellings)} viviendas × B/. {d.medianIncomeHousehold} × 12 = B/. {f1(householdIncomeMass(d) * 12 / 1e6)} millones</code>, con la mediana como aproximación y las viviendas ocupadas como aproximación de los hogares.</p>
+      <p><strong>Escenarios.</strong> <code>valor 2024 × (1 + tasa)^(año − 2024)</code>. Tasas: crecimiento anual compuesto del PIB de Coclé en volumen 2018-2024 y 2022-2024, variación 2024; de la población, entre censos.</p>
+      <p><strong>Rendimiento eólico.</strong> <code>{f1(WIND_2025.totalGwh)} GWh ÷ ({WIND_2025.totalMw} MW × 8,760 h) = {f1(WIND_2025.totalGwh / (WIND_2025.totalMw * 8.76) * 100)} %</code>.</p>
+      <ol class="refs">{REGION_SOURCES.map(s => <li><span class="tag">{s.kind === 'oficial' ? 'Oficial' : 'Prensa'}</span>{s.org}. <a href={s.url} rel="noopener noreferrer">{s.title}</a>. {s.consulted}.</li>)}</ol>
+      <p>Fotografías: Wikimedia Commons, con su autor y licencia en cada pie; detalle en <a href={href('/economia/fotografias-y-metodo/')}>Fotografías y método</a>.</p>
+    </section>
+    <p class="simnote"><a href={href('/economia/regiones/')}>Todas las regiones</a> · <a href={href('/economia/')}>Volver a Economía</a></p>
+  </div>
+</EditorialPage>
+<script>
+  import '../../scripts/econ-charts';
+  import '../../scripts/region-sims';
+</script>

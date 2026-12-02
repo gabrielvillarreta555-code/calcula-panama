@@ -49,7 +49,13 @@ const COMMONS_PHOTOS: Record<string, EconPhoto> = Object.fromEntries(([
   ['costo', 'Mercado de Mariscos (Ciudad de Panamá, Panamá).jpg', 'Virpana', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://commons.wikimedia.org/wiki/File:Mercado_de_Mariscos_(Ciudad_de_Panam%C3%A1,_Panam%C3%A1).jpg', 1200, 900],
   ['dolar', '1-balboa-panamc3a1-2011.jpg', 'Selan 26', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:1-balboa-panamc3a1-2011.jpg', 533, 526],
   ['sectores', 'Balboa Panama Port.jpg', 'Editorpana', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Balboa_Panama_Port.jpg', 1200, 674],
-  ['desempleo', 'Avenida Central San Felipe Panamá.jpg', 'Danelet', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Avenida_Central_San_Felipe_Panam%C3%A1.jpg', 1200, 800]
+  ['desempleo', 'Avenida Central San Felipe Panamá.jpg', 'Danelet', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Avenida_Central_San_Felipe_Panam%C3%A1.jpg', 1200, 800],
+  // CP-REG-001: Observatorio de Penonomé. Licencias verificadas en la API de Wikimedia Commons el 2 de diciembre de 2026 (obras propias de sus autores).
+  ['penonome-catedral', '02-004 San Juan Bautista (2).jpg', 'Jaime Massot Hernández', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:02-004_San_Juan_Bautista_(2).jpg', 960, 640],
+  ['penonome-centro', 'Penonomé 15.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_15.jpg', 1200, 904],
+  ['penonome-comercio', 'Penonomé 25.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_25.jpg', 1200, 904],
+  ['penonome-crecimiento', 'Penonomé 30.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_30.jpg', 1200, 904],
+  ['penonome-museo', 'Museo de Penonome.jpg', 'Ayaita', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/', 'https://commons.wikimedia.org/wiki/File:Museo_de_Penonome.jpg', 1200, 799]
 ] as const).map(([key, file, author, license, licenseUrl, page, width, height]) => [key, { key, file, author, license, licenseUrl, page, width, height }]));
 
 /**

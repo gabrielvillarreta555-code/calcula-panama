@@ -106,3 +106,13 @@ body.ed .econ .econ-cal td:empty { background: transparent; }
 body.ed .econ .econ-cal td.ach { background: var(--econ-a); color: var(--obsidian); font-weight: 600; }
 body.ed .econ .econ-cal td.chq { background: var(--econ-b); color: var(--obsidian); font-weight: 600; }
 body.ed .econ .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Observatorios regionales (CP-REG-001): índice de secciones y lista de supuestos. */
+body.ed .econ .region-toc { display: flex; flex-wrap: wrap; gap: 8px; }
+body.ed .econ .region-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hair-strong); border-radius: 999px; color: var(--ivory); text-decoration: none; font-size: 14px; }
+body.ed .econ .region-toc a:hover { border-color: var(--econ-b); color: var(--econ-b); }
+body.ed .econ .region-why, body.ed .econ .read ul { display: grid; gap: 8px; padding-left: 20px; margin: 0; font-size: 15px; color: #c7d0da; }
+body.ed .econ .figs .tag { margin: 4px 0 0; }
+body.ed .econ [id] { scroll-margin-top: 80px; }
+/* Foto de tarjeta para páginas que listan tarjetas sin EconCard (índice de Economía y de Regiones). */
+.econ-card-photo { margin: 0; }
+.econ-card-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; height: auto; }
