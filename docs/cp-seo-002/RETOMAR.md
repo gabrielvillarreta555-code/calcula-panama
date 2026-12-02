@@ -1,5 +1,8 @@
 # Cómo retomar Calcula Panamá en una nueva sesión
 
+> **Desactualizado.** La guía vigente está en `docs/RETOMAR.md` de la rama `docs/respaldo-2026-12-02` (2 de diciembre de 2026). Este archivo se conserva como registro del 29 de noviembre.
+
+
 Respaldo del 29 de noviembre de 2026.
 
 ## 1. Estado guardado en GitHub
