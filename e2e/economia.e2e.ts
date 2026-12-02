@@ -8,14 +8,14 @@ const ECON_ARTICLES = readdirSync('src/content/economia').filter(f => f.endsWith
 // CP-ECON-002: sección Economía integrada en Midnight Edition. Rutas, gráficos, simuladores, SEO, menú y móvil.
 const SITE = 'https://calculapanama.com';
 
-test('portada de Economía: indicadores, categorías, 15 investigaciones y sin peticiones externas', async ({ page }) => {
+test('portada de Economía: indicadores, categorías, 17 investigaciones y sin peticiones externas', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const external: string[] = [];
   page.on('request', r => { const u = new URL(r.url()); if (u.origin !== 'http://127.0.0.1:4329') external.push(u.origin); });
   await page.goto('/economia/');
   await expect(page.locator('h1')).toHaveText('Economía');
   await expect(page.locator('.econ-ind > div')).toHaveCount(12);
-  await expect(page.locator('.econ-card')).toHaveCount(15);
+  await expect(page.locator('.econ-card')).toHaveCount(17);
   for (const c of ECON_CATEGORIES) await expect(page.locator(`a[href="/economia/tema/${c.slug}/"]`).first()).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/economia/`);
   await expect(page.locator('body')).toHaveClass(/\bed\b/);
@@ -85,8 +85,9 @@ test('categorías, créditos, menú, buscador y sitemap', async ({ page, request
     await expect(page.locator('.econ-card')).toHaveCount(ECON_ARTICLES.filter(a => a.cat === c.key).length);
   }
   await page.goto('/economia/fotografias-y-metodo/');
-  await expect(page.locator('tbody tr')).toHaveCount(15);
-  await expect(page.locator('tbody')).not.toContainText('IA');
+  await expect(page.locator('tbody tr')).toHaveCount(17);
+  // Solo las dos portadas de CP-ED-DIC-001 son ilustraciones IA, y se identifican como tales.
+  await expect(page.locator('tbody tr', { hasText: 'Ilustración IA' })).toHaveCount(2);
   // Menú de las herramientas (Midnight Functional) y cabecera editorial en escritorio.
   await page.goto('/calculadoras/salario-neto/');
   await page.locator('[data-fx-toggle="fx-menu"]').click();

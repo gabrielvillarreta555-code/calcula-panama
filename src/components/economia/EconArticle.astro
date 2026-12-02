@@ -44,7 +44,7 @@ const related = [
         <span>Presentación editorial sin fotografía: aún no se dispone de una imagen real de la mina con licencia libre verificable y encuadre neutral.</span>
       </div>
     )}
-    <div class="figs" aria-label="Cifras clave">{a.figs.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>
+    {a.figs.length > 0 && <div class="figs" aria-label="Cifras clave">{a.figs.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>}
     <Fragment set:html={a.body} />
     <section class="econ-tools" aria-labelledby="econ-tools-t">
       <h2 id="econ-tools-t" style="margin:0;padding:0;border:0;font-size:1.6rem">Calcula tu caso</h2>

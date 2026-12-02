@@ -6,18 +6,19 @@ import { ECON_PHOTOS } from '../../data/economia';
 import { ECON_ARTICLES } from '../../lib/economia';
 const uses = (key: string) => key === 'portada' ? 'Portada de Economía' : ECON_ARTICLES.filter(a => a.photo === key).map(a => a.short).join(', ');
 ---
-<EditorialPage title="Fotografías y método de la sección Economía | Calcula Panamá" description="Autores y licencias de las fotografías de la sección Economía, y cómo distinguimos hechos, estimaciones, hipótesis y proyecciones."
+<EditorialPage title="Fotografías y método de la sección Economía | Calcula Panamá" description="Autores y licencias de las fotografías de la sección Economía, procedencia de sus ilustraciones con IA y cómo distinguimos hechos, estimaciones e hipótesis."
   canonicalPath="/economia/fotografias-y-metodo/" kicker="Economía · Método" heading="Fotografías y método"
-  lede="Todas las fotografías son reales, proceden de Wikimedia Commons y se usan según su licencia. Ninguna fue generada con inteligencia artificial."
+  lede="Las fotografías son reales, proceden de Wikimedia Commons y se usan según su licencia. Dos portadas son ilustraciones generadas con inteligencia artificial y se identifican como tales."
   crumbs={[{ label: 'Economía', path: '/economia/' }, { label: 'Fotografías y método', path: '/economia/fotografias-y-metodo/' }]} wide>
   <div class="econ">
     <div class="read">
       <p>Las licencias se verificaron en la página de cada archivo mediante la API de Wikimedia Commons el 1 de diciembre de 2026. Las licencias CC BY y CC BY-SA exigen citar al autor y la licencia, como se hace en cada pie de foto. Las imágenes se redimensionaron y se convirtieron a AVIF y WebP para cargar más rápido; no se modificó su contenido.</p>
+      <p>Las portadas de los artículos sobre la deuda con tarjetas de crédito y sobre la Ley 64 son ilustraciones generadas con inteligencia artificial por Blue Lab Studios con OpenAI, como consta en sus credenciales de contenido (C2PA). No son fotografías, no muestran documentos reales y su pie lo indica. La tabla recoge la huella SHA-256 de cada archivo original.</p>
       <p>El artículo sobre Cobre Panamá se presenta sin fotografía porque no se encontró una imagen real de la mina con licencia libre y encuadre neutral.</p>
     </div>
     <div class="scroll"><table>
       <thead><tr><th scope="col">Uso</th><th scope="col">Archivo</th><th scope="col">Autor</th><th scope="col">Licencia</th></tr></thead>
-      <tbody>{Object.values(ECON_PHOTOS).map(p => <tr><td>{uses(p.key)}</td><td><a href={p.page} rel="noopener noreferrer">{p.file}</a></td><td>{p.author}</td><td><a href={p.licenseUrl} rel="noopener noreferrer">{p.license}</a></td></tr>)}</tbody>
+      <tbody>{Object.values(ECON_PHOTOS).map(p => <tr><td>{uses(p.key)}</td><td>{p.ai ? <span>{p.file}<br><small>Ilustración IA · {p.ai.generator} · {p.ai.created} · SHA-256 {p.ai.sha256.slice(0, 16)}…</small></span> : <a href={p.page} rel="noopener noreferrer">{p.file}</a>}</td><td>{p.author}</td><td><a href={p.licenseUrl} rel="noopener noreferrer">{p.ai ? 'Uso propio (términos de OpenAI)' : p.license}</a></td></tr>)}</tbody>
     </table></div>
     <h2>Cómo distinguimos los datos</h2>
     <div class="read">
