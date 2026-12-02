@@ -270,6 +270,26 @@
     "/economia/tema/trabajo-y-hogares/": {
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
+    "/guias/deuda-con-tarjetas-de-credito-en-panama/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario (CP-ED-001)."
+    },
+    "/guias/interes-de-tarjeta-de-credito-en-panama/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario (CP-ED-001)."
+    },
+    "/guias/pagar-solo-el-minimo-de-la-tarjeta/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario (CP-ED-001)."
+    },
+    "/guias/cuanto-cuesta-financiar-un-auto-en-panama/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario (CP-ED-001)."
+    },
+    "/guias/como-calcular-los-intereses-de-una-deuda/": {
+      "tier": "stage1",
+      "reason": "Artículo original sin campos de usuario (CP-ED-001)."
     }
   }
 }
