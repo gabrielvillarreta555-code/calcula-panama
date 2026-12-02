@@ -1,7 +1,7 @@
 /** Análisis de los archivos de src/content/economia (sin dependencias de Vite, para usarlo también en las pruebas e2e). */
 export interface EconArticleMeta {
   slug: string; cat: string; short: string; q: string; title: string; seo: string; lede: string;
-  desc: string; read: number; asof: string; photo: string | null; alt?: string; figs: [string, string][]; tools: [string, string][];
+  desc: string; read: number; asof: string; photo: string | null; alt?: string; nophoto?: string; figs: [string, string][]; tools: [string, string][];
 }
 export interface EconArticle extends EconArticleMeta { n: number; path: string; body: string; method: string }
 
