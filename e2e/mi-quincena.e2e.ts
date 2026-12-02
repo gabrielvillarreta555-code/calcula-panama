@@ -1,7 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 
+// CP-ADS-005: Mi Quincena funciona en la app (compilación de app.calculapanama.com servida en el puerto 4330).
+export const APP_QUINCENA = 'http://127.0.0.1:4330/quincena/';
+
 async function setup(page: Page) {
-  await page.goto('/finanzas/mi-quincena/');
+  await page.goto(APP_QUINCENA);
   const dates = await page.evaluate(() => { const d = new Date(); const fmt = (v: Date) => `${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(v.getDate()).padStart(2,'0')}`; const start = fmt(d); d.setDate(d.getDate() + 12); return { start, end: fmt(d) }; });
   await page.locator('#budget-start').fill(dates.start);
   await page.locator('#budget-payday').fill(dates.end);
@@ -12,7 +15,7 @@ async function add(page: Page, name: string, amount: string) { await page.locato
 
 test('presupuesto, edición, pago, eliminación y recuperación en móvil', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  const external: string[] = []; page.on('request', request => { if (new URL(request.url()).origin !== 'http://127.0.0.1:4329') external.push(new URL(request.url()).origin); });
+  const external: string[] = []; page.on('request', request => { if (new URL(request.url()).origin !== 'http://127.0.0.1:4330') external.push(new URL(request.url()).origin); });
   await setup(page); await add(page, 'Servicios', '180');
   await expect(page.locator('[data-result=free]')).toHaveText('B/.220.00');
   await expect(page.locator('[data-result=daily]')).toHaveText('B/.18.33');
@@ -47,7 +50,7 @@ test('saldo cero y fecha vencida no producen división por cero', async ({ page 
 
 test('si el almacenamiento está bloqueado, informa que solo usa memoria', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }); });
-  await page.goto('/finanzas/mi-quincena/'); await expect(page.locator('#storage-status')).toContainText('solo estará en memoria');
+  await page.goto(APP_QUINCENA); await expect(page.locator('#storage-status')).toContainText('solo estará en memoria');
 });
 
 for (const viewport of [{ width: 375, height: 812, name: 'movil' }, { width: 1440, height: 900, name: 'escritorio' }]) {
@@ -57,3 +60,12 @@ for (const viewport of [{ width: 375, height: 812, name: 'movil' }, { width: 144
     await page.screenshot({ path: `test-results/mi-quincena/${viewport.name}.png`, fullPage: true, animations: 'disabled' });
   });
 }
+
+test('el sitio principal ya no aloja Mi Quincena: presenta la app y no guarda presupuestos', async ({ page }) => {
+  await page.goto('/finanzas/mi-quincena/');
+  await expect(page.locator('h1')).toHaveText('Mi Quincena');
+  await expect(page.getByRole('link', { name: 'Abrir Mi Quincena' })).toHaveAttribute('href', 'https://app.calculapanama.com/quincena/');
+  await expect(page.locator('#budget-opening')).toHaveCount(0);
+  await expect(page.locator('[data-migration-panel]')).toBeHidden();
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cp-mi-quincena')))).toEqual([]);
+});

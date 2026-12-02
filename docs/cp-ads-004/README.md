@@ -120,4 +120,4 @@ Resultados: ver §Resultados.
 
 1. Desactivar Cloudflare Web Analytics en el proyecto `calcula-panama-app` (Cloudflare → Workers & Pages → calcula-panama-app → Metrics/Web Analytics → Disable).
 2. Probar en un iPhone real (Safari) el traslado y Mi Quincena.
-3. Autorización del CEO para `quincenaMoved: true` y, después, `active: true`.
+3. ~~`quincenaMoved: true`~~ hecho en CP-ADS-005 (2 de diciembre de 2026): Mi Quincena funciona solo en app.calculapanama.com y `/finanzas/mi-quincena/` presenta la app y ofrece el traslado. Falta solo la autorización del CEO para `active: true`.
