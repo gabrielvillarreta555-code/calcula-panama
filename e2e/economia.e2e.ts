@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { parseEconArticle } from '../src/lib/economia-parse';
-import { ECON_CATEGORIES } from '../src/data/economia';
+import { ECON_CATEGORIES, ECON_PHOTOS } from '../src/data/economia';
+import { PUBLISHED_REGIONS } from '../src/data/regiones';
 
 const ECON_ARTICLES = readdirSync('src/content/economia').filter(f => f.endsWith('.html')).sort().map((f, i) => { const a = parseEconArticle(readFileSync(`src/content/economia/${f}`, 'utf8')); return { ...a, n: i + 1, path: `/economia/${a.slug}/` }; });
 
@@ -15,7 +16,9 @@ test('portada de Economía: indicadores, categorías, 20 investigaciones y sin p
   await page.goto('/economia/');
   await expect(page.locator('h1')).toHaveText('Economía');
   await expect(page.locator('.econ-ind > div')).toHaveCount(12);
-  await expect(page.locator('.econ-card')).toHaveCount(20);
+  // Una tarjeta por investigación y otra por observatorio regional publicado (CP-REG-001).
+  await expect(page.locator('.econ-card')).toHaveCount(ECON_ARTICLES.length + PUBLISHED_REGIONS.length);
+  await expect(page.locator('#regiones .econ-card')).toHaveCount(PUBLISHED_REGIONS.length);
   for (const c of ECON_CATEGORIES) await expect(page.locator(`a[href="/economia/tema/${c.slug}/"]`).first()).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/economia/`);
   await expect(page.locator('body')).toHaveClass(/\bed\b/);
@@ -87,7 +90,7 @@ test('categorías, créditos, menú, buscador y sitemap', async ({ page, request
     await expect(page.locator('.econ-card')).toHaveCount(ECON_ARTICLES.filter(a => a.cat === c.key).length);
   }
   await page.goto('/economia/fotografias-y-metodo/');
-  await expect(page.locator('tbody tr')).toHaveCount(17);
+  await expect(page.locator('tbody tr')).toHaveCount(Object.keys(ECON_PHOTOS).length);
   // Solo las dos portadas de CP-ED-DIC-001 son ilustraciones IA, y se identifican como tales.
   await expect(page.locator('tbody tr', { hasText: 'Ilustración IA' })).toHaveCount(2);
   // Menú de las herramientas (Midnight Functional) y cabecera editorial en escritorio.
