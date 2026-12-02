@@ -23,6 +23,9 @@ const abs = (p: string) => new URL(p.replace(/^\//, ''), site).toString();
 const f0 = (n: number) => Math.round(n).toLocaleString('en-US');
 const f1 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const pct = (n: number) => f1(n * 100);
+const [gdpCur, gdpPrev] = [COCLE_GDP.current[COCLE_GDP.current.length - 1] ?? NaN, COCLE_GDP.current[COCLE_GDP.current.length - 2] ?? NaN];
+const [volCur, volPrev] = [COCLE_GDP.volume[COCLE_GDP.volume.length - 1] ?? NaN, COCLE_GDP.volume[COCLE_GDP.volume.length - 2] ?? NaN];
+const nominalGrowth = (gdpCur / gdpPrev - 1) * 100, realGrowth = (volCur / volPrev - 1) * 100;
 const chart = (spec: Record<string, unknown>) => JSON.stringify(spec);
 
 const gdp2024 = COCLE_GDP.current.at(-1)!;
@@ -177,7 +180,7 @@ const t = r.texts;
       <p><strong>Rango entre métodos.</strong> Mínimo y máximo de seis métodos: {est.methods.map(m => `${m.label.toLowerCase()} ${pct(m.share)} %`).join('; ')}. Resultado: B/. {f0(est.low)} a {f0(est.high)} millones; punto central B/. {f0(est.central)} millones ({pct(est.centralShare)} %). No es un intervalo de confianza estadístico: mide la sensibilidad a los supuestos, y el valor real podría quedar fuera. Fuentes de incertidumbre no cuantificadas: el censo cuenta a los ocupados por lugar de residencia, no de trabajo; la composición por actividades de 2024 está en volumen y se lleva a precios corrientes; las partes del censo de 2023 se aplican a 2024; y el PIB provincial de 2024 es una cifra estimada del INEC.</p>
       <p><strong>Por habitante.</strong> <code>{f0(est.central)} millones ÷ {f0(d.pop2024)} = B/. {f0(perCapita)}</code>.</p>
       <p><strong>Masa de ingresos de los hogares.</strong> <code>{f0(d.dwellings)} viviendas × B/. {d.medianIncomeHousehold} × 12 = B/. {f1(householdIncomeMass(d) * 12 / 1e6)} millones</code>, con la mediana como aproximación y las viviendas ocupadas como aproximación de los hogares. Es una cota baja de los ingresos (la media supera a la mediana cuando el reparto es desigual) y no equivale a la producción: no se puede restar de ella para medir cuánto valor sale del distrito.</p>
-      <p><strong>Precios corrientes y reales.</strong> La producción de 2024 está a precios corrientes. Las tasas de los escenarios son reales (serie en volumen encadenada, referencia 2018), así que las proyecciones están en balboas de 2024. En {r.province}, la producción creció {f1((COCLE_GDP.current.at(-1)! / COCLE_GDP.current.at(-2)! - 1) * 100)} % a precios corrientes y {f1((COCLE_GDP.volume.at(-1)! / COCLE_GDP.volume.at(-2)! - 1) * 100)} % en volumen en 2024. La canasta y los ingresos del censo son nominales.</p>
+      <p><strong>Precios corrientes y reales.</strong> La producción de 2024 está a precios corrientes. Las tasas de los escenarios son reales (serie en volumen encadenada, referencia 2018), así que las proyecciones están en balboas de 2024. En {r.province}, la producción creció {f1(nominalGrowth)} % a precios corrientes y {f1(realGrowth)} % en volumen en 2024. La canasta y los ingresos del censo son nominales.</p>
       <p><strong>Escenarios.</strong> <code>valor 2024 × (1 + tasa)^(año − 2024)</code>. Tasas: crecimiento anual compuesto del PIB de Coclé en volumen 2018-2024 y 2022-2024, variación 2024; de la población, entre censos.</p>
       <p><strong>Rendimiento eólico.</strong> <code>{f1(WIND_2025.totalGwh)} GWh ÷ ({WIND_2025.totalMw} MW × 8,760 h) = {f1(WIND_2025.totalGwh / (WIND_2025.totalMw * 8.76) * 100)} %</code>.</p>
       <ol class="refs">{REGION_SOURCES.map(s => <li><span class="tag">{s.kind === 'oficial' ? 'Oficial' : 'Prensa'}</span>{s.org}. <a href={s.url} rel="noopener noreferrer">{s.title}</a>. {s.consulted}.</li>)}</ol>
