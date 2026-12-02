@@ -1,6 +1,6 @@
 /**
  * CP-ECON-002: verificación de la sección Economía.
- * 1) Estructura: 17 investigaciones, metadatos SEO, gráficos válidos, simuladores, enlaces y fotografías con crédito.
+ * 1) Estructura: 20 investigaciones, metadatos SEO, gráficos válidos, simuladores, enlaces y fotografías con crédito.
  * 2) Verificación independiente: cada cifra derivada que publican los artículos se recalcula aquí desde los datos
  *    de origen (INEC, MEF, FMI, SBP, ACP, Acodeco) y se comprueba que el texto muestre el mismo valor redondeado.
  */
@@ -17,9 +17,9 @@ const has = (slug: string, s: string) => expect(text(slug), `${slug} debe mostra
 const pageExists = (path: string) => { const p = path.replace(/^\//, '').replace(/\/$/, ''); return existsSync(`src/pages/${p}.astro`) || existsSync(`src/pages/${p}/index.astro`); };
 
 describe('estructura de la sección Economía', () => {
-  it('tiene 17 investigaciones con slugs, títulos y descripciones únicos y de longitud adecuada', () => {
-    expect(ECON_ARTICLES).toHaveLength(17);
-    for (const key of ['slug', 'seo', 'desc', 'title'] as const) expect(new Set(ECON_ARTICLES.map(a => a[key])).size).toBe(17);
+  it('tiene 20 investigaciones con slugs, títulos y descripciones únicos y de longitud adecuada', () => {
+    expect(ECON_ARTICLES).toHaveLength(20);
+    for (const key of ['slug', 'seo', 'desc', 'title'] as const) expect(new Set(ECON_ARTICLES.map(a => a[key])).size).toBe(20);
     for (const a of ECON_ARTICLES) {
       expect(a.seo.length, a.slug).toBeLessThanOrEqual(60);
       expect(a.desc.length, a.slug).toBeGreaterThanOrEqual(110);
@@ -37,7 +37,7 @@ describe('estructura de la sección Economía', () => {
       expect(existsSync(`src/pages/economia/tema/${c.slug}.astro`), c.slug).toBe(true);
     }
   });
-  it('incluye 35 gráficos con JSON válido y 12 simuladores', () => {
+  it('incluye 38 gráficos con JSON válido y 12 simuladores', () => {
     let charts = 0, sims = 0;
     for (const a of ECON_ARTICLES) {
       for (const m of a.body.matchAll(/data-chart='([^']+)'/g)) {
@@ -50,7 +50,7 @@ describe('estructura de la sección Economía', () => {
       }
       sims += (a.body.match(/class="sim"/g) ?? []).length;
     }
-    expect(charts).toBe(35);
+    expect(charts).toBe(38);
     expect(sims).toBe(12);
   });
   it('cada gráfico tiene fuente en su pie y cada ejemplo hipotético está marcado', () => {
@@ -68,7 +68,7 @@ describe('estructura de la sección Economía', () => {
   });
   it('usa solo fotografías con crédito, licencia libre y archivos en public/', () => {
     for (const a of ECON_ARTICLES) {
-      if (!a.photo) { expect(a.slug).toBe('cobre-panama'); continue; }
+      if (!a.photo) { expect(a.slug === 'cobre-panama' || !!a.nophoto, a.slug).toBe(true); continue; }
       expect(ECON_PHOTOS[a.photo], a.slug).toBeTruthy();
       expect(a.alt, a.slug).toBeTruthy();
     }

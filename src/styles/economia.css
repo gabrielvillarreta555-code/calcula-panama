@@ -97,3 +97,12 @@ body.ed .econ-sec > h2 { margin-top: 28px; padding-top: 22px; border-top: 1px so
   body.ed .econ table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { body.ed .econ * { scroll-behavior: auto; } }
+/* Calendario de pagos (CP-ED-DIC-002): tabla accesible, sin JavaScript */
+body.ed .econ .econ-cal { width: 100%; max-width: 440px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin-top: 6px; }
+body.ed .econ .econ-cal th { font-size: 12px; font-weight: 500; color: var(--muted); padding: 4px 0; text-align: center; }
+body.ed .econ .econ-cal abbr { text-decoration: none; }
+body.ed .econ .econ-cal td { text-align: center; padding: 8px 0; font-size: 14px; font-variant-numeric: tabular-nums; color: #c7d0da; background: var(--midnight); }
+body.ed .econ .econ-cal td:empty { background: transparent; }
+body.ed .econ .econ-cal td.ach { background: var(--econ-a); color: var(--obsidian); font-weight: 600; }
+body.ed .econ .econ-cal td.chq { background: var(--econ-b); color: var(--obsidian); font-weight: 600; }
+body.ed .econ .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

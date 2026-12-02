@@ -279,6 +279,18 @@
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
+    "/economia/nueva-factura-electrica-2027/": {
+      "tier": "never",
+      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
+    "/economia/subsidio-de-combustible-diciembre-2026/": {
+      "tier": "never",
+      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
+    "/economia/pagos-jubilados-css-diciembre-2026/": {
+      "tier": "never",
+      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
     "/guias/deuda-con-tarjetas-de-credito-en-panama/": {
       "tier": "stage1",
       "reason": "Artículo original sin campos de usuario (CP-ED-001)."

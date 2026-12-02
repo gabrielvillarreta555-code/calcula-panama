@@ -41,7 +41,7 @@ const related = [
     {photo ? <EconPhoto name={photo.key} alt={a.alt ?? ''} eager /> : (
       <div class="econ-nophoto" role="img" aria-label="Portada editorial sin fotografía">
         <b>{a.short}</b>
-        <span>Presentación editorial sin fotografía: aún no se dispone de una imagen real de la mina con licencia libre verificable y encuadre neutral.</span>
+        <span>{a.nophoto ?? 'Presentación editorial sin fotografía: aún no se dispone de una imagen real de la mina con licencia libre verificable y encuadre neutral.'}</span>
       </div>
     )}
     {a.figs.length > 0 && <div class="figs" aria-label="Cifras clave">{a.figs.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>}
