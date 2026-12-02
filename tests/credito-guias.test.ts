@@ -39,7 +39,7 @@ describe('cálculos de las guías de crédito', () => {
     expect(minimumOnlyPlan(8, 21.9, 1.67, 10).months).toBe(1);
     // Sin interés, el mínimo sigue amortizando.
     expect(minimumOnlyPlan(100, 0, 1.67, 10).interest).toBe(0);
-    for (const bad of [[0, 21.9, 1.67, 10], [100, -1, 1.67, 10], [100, 21.9, 0, 10]] as const) expect(() => minimumOnlyPlan(...bad)).toThrow();
+    for (const [b, r, pct, floor] of [[0, 21.9, 1.67, 10], [100, -1, 1.67, 10], [100, 21.9, 0, 10]]) expect(() => minimumOnlyPlan(b!, r!, pct!, floor!)).toThrow();
   });
   it('pagos fijos de la comparación (motor de la calculadora de tarjeta)', () => {
     const f = (p: number) => creditCard({ balance: 2000, annualRate: 21.9, mode: 'fixed', payment: p, minPercent: 0 });
