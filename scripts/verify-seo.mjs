@@ -100,6 +100,8 @@ for (const file of htmlFiles('dist')) {
   const head = html.split('</head>')[0];
   const tier = policy.pages[path]?.tier ?? 'never';
   const shouldHaveAds = Boolean(policy.active && isolation.quincenaMoved && client && tier === 'stage1');
+  // CP-ADS-006: la etiqueta de verificación de AdSense va una sola vez en el <head> de cada página del sitio principal.
+  if (client && (head.match(/<meta name="google-adsense-account" content="([^"]+)"/g) ?? []).join() !== `<meta name="google-adsense-account" content="${client}"`) errors.push(`Falta o está duplicada la verificación de AdSense en ${path}`);
   const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/g) ?? [];
   if (csp.length !== 1) errors.push(`Debe haber exactamente una CSP en ${path}`);
   if (shouldHaveAds) {
