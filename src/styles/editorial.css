@@ -55,7 +55,7 @@ body.ed .photo figcaption a { text-decoration: underline; text-underline-offset:
 
 /* ----------------------------------------------------------- PORTADA */
 body.ed .ed-hero-photo { height: clamp(260px, 58vh, 640px); }
-body.ed .ed-hero-photo img { height: 100%; }
+body.ed .ed-hero-photo img { height: 100%; object-position: 72% 60%; }
 body.ed .ed-hero { padding-block: clamp(28px, 5vw, 64px) clamp(48px, 8vw, 110px); row-gap: 28px; }
 body.ed .ed-hero h1 { grid-column: 1 / -1; font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 10.5vw, 10.5rem); line-height: .86; letter-spacing: -.025em; }
 body.ed .ed-hero h1 em { display: block; color: var(--silver); }
