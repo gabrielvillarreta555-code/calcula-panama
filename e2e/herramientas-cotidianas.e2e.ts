@@ -105,8 +105,9 @@ test('calendario de quincenas 2027 y feriados de diciembre de 2026', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.locator('h1')).toHaveText('Calendario de quincenas 2027 en Panamá');
-  await expect(page.locator('main table tbody tr')).toHaveCount(24);
-  await expect(page.locator('main table')).toContainText('viernes 15 de enero');
+  await expect(page.locator('#tabla-quincenas tbody tr')).toHaveCount(24);
+  await expect(page.locator('#tabla-quincenas')).toContainText('viernes 15 de enero');
+  await expect(page.locator('#tabla-pagos-gobierno tbody tr')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/vida-cotidiana/dias-habiles-y-feriados/');
   await expect(page.locator('.tool-reading')).toContainText('lunes 21 de diciembre: lunes de descanso por una fiesta en domingo');
@@ -255,4 +256,39 @@ test('impuesto de inmueble: vivienda principal, otros inmuebles, exoneraciones y
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(requests).toEqual([]);
   await expect(page.locator('main')).toContainText('Ley 66 de 2017');
+});
+
+test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ page }) => {
+  await page.goto('/guias/calendario-de-quincenas-2027/');
+  await expect(page.getByText('El 15 y el último día son fechas de referencia', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'sección de calendarios de pago del MEF' })).toHaveAttribute('href', 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/');
+  await expect(page.getByText('el MEF aún no ha publicado el calendario de pagos del sector público para 2027', { exact: false })).toBeVisible();
+  await expect(page.locator('#diciembre-2026 + ul')).toContainText('Grupo 1, viernes 11 de diciembre; Grupo 2, lunes 14 de diciembre; Grupo 3, martes 15 de diciembre');
+  await expect(page.locator('#tabla-pagos-gobierno a')).toHaveAttribute('href', /mef\.gob\.pa\/.+Segundo-semestre-del-2026\.pdf$/);
+  await expect(page.getByRole('link', { name: 'sección oficial de calendarios de la CSS' })).toHaveAttribute('href', 'https://www.css.gob.pa/descargas/calendarios/');
+  await expect(page.getByText('fija un calendario de 2027 solo para su propio personal', { exact: false })).toBeVisible();
+});
+
+test('salario y calculadoras conectan fuentes y guías según la intención', async ({ page }) => {
+  await page.goto('/calculadoras/salario-minimo/');
+  await expect(page).toHaveTitle(/2026–2027/);
+  await expect(page.getByText('el decreto recoge la recomendación de tasas para el período 2026 y 2027', { exact: false })).toBeVisible();
+  await page.goto('/calculadoras/decimo-tercer-mes/');
+  await expect(page.getByRole('link', { name: 'fechas y períodos del décimo en 2027' })).toHaveAttribute('href', '/guias/fechas-de-pago-del-decimo-tercer-mes/');
+  await page.goto('/calculadoras/horas-extras/');
+  await expect(page.getByRole('link', { name: 'guía de horas extras, domingos y feriados' })).toHaveAttribute('href', '/guias/horas-extras-en-panama/');
+  await page.goto('/calculadoras/liquidacion-laboral/');
+  await expect(page.getByRole('link', { name: 'prima de antigüedad e indemnización', exact: true })).toHaveAttribute('href', '/guias/prima-de-antiguedad-e-indemnizacion/');
+});
+
+test('décimo conserva diciembre 2026 y distingue las fechas privadas de 2027', async ({ page }) => {
+  for (const path of ['/calculadoras/decimo-tercer-mes/', '/guias/fechas-de-pago-del-decimo-tercer-mes/']) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/2026.*2027/);
+    await expect(page.getByText('15 de diciembre de 2026', { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /fechas y períodos del décimo en 2027|calendario del MEF y la Contraloría/ }).first()).toBeVisible();
+  }
+  await page.goto('/calculadoras/decimo-tercer-mes/');
+  await expect(page.getByText('15 de abril, el 15 de agosto y el 15 de diciembre de 2027', { exact: false })).toBeVisible();
+  await expect(page.getByText('El sector público puede tener un calendario propio.', { exact: false })).toBeVisible();
 });

@@ -1,5 +1,5 @@
 import isolation from './isolation.json';
-export { BUDGET_KEY, MIGRATED_FLAG_KEY } from '../lib/finance/storage-keys';
+export { BUDGET_KEY, MIGRATED_FLAG_KEY, BACKUP_KEY } from '../lib/finance/storage-keys';
 
 const env = (name: string): string | undefined => (typeof process !== 'undefined' ? process.env[name] : undefined);
 

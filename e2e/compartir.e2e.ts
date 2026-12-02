@@ -57,7 +57,7 @@ test('décimo, vacaciones y liquidación solo incluyen resultados con autorizaci
 });
 
 test('Mi Quincena, préstamo y productos seleccionados no filtran datos por defecto', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 }); await page.goto('/finanzas/mi-quincena/');
+  await page.setViewportSize({ width: 320, height: 740 }); await page.goto('http://127.0.0.1:4330/quincena/');
   const end = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate()+12); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; });
   await page.locator('#budget-payday').fill(end); await page.locator('#budget-opening').fill('500');
   await page.locator('#move-name').fill('Privado123'); await page.locator('#move-amount').fill('80'); await page.getByRole('button', { name: 'Añadir movimiento' }).click();

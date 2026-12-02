@@ -81,9 +81,9 @@ const guides = GUIDES;
   <Fragment slot="masthead">
     <EdMasthead home />
     <figure class="photo ed-hero-photo">
-      <EdPicture name="hero" dir="fotos" height={567} eager sizes="100vw" alt="Rascacielos de la ciudad de Panamá iluminados al anochecer, reflejados en la bahía." />
+      <EdPicture name="hero" dir="fotos" height={900} eager sizes="100vw" alt="Rascacielos iluminados al anochecer junto a la bahía y un paseo costero con palmeras." />
     </figure>
-    <div class="wrap"><div class="photo"><figcaption><span>Ciudad de Panamá al anochecer · Fotografía real</span><span>Elemaki · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener noreferrer" target="_blank">CC BY 3.0</a></span></figcaption></div></div>
+    <div class="wrap"><div class="photo"><figcaption><span>Bahía al anochecer · Imagen ilustrativa</span><span>Recurso de Calcula Panamá</span></figcaption></div></div>
   </Fragment>
 
   <section class="wrap grid ed-hero">
@@ -146,6 +146,7 @@ const guides = GUIDES;
       <p class="lede">Salario neto, décimo tercer mes, vacaciones y liquidación, con la norma que respalda cada regla.</p>
       <ul class="toollist">{byId.trabajo!.tools.map(t => <li><a href={href(t.path)}><span class="n">{t.n}</span><strong>{t.name}</strong><i aria-hidden="true">→</i><small>{t.desc}</small></a></li>)}</ul>
       <p class="label" id="decimo-next"><a href={href('/guias/fechas-de-pago-del-decimo-tercer-mes/')}>Décimo: pagos el 15 de abril, agosto y diciembre →</a></p>
+      <p class="label"><a href={href('/guias/calendario-de-quincenas-2027/')}>Calendario de pago 2027: quincenas y Gobierno →</a></p>
     </div>
   </section>
 
@@ -187,6 +188,7 @@ const guides = GUIDES;
         </div>
       </article>
       {guides.slice(1).map(g => <article><span class="label">Guía · {g.topic}</span><h3><a href={href(g.path)}>{g.title}</a></h3><p>{g.description}</p></article>)}
+      <article><span class="label">Nueva sección · Economía</span><h3><a href={href('/economia/')}>La economía de Panamá explicada en 20 investigaciones</a></h3><p>El Canal, el cobre, la deuda, los salarios, los bancos y el dólar: cómo llegan a tu bolsillo, con datos oficiales y simuladores.</p></article>
       <article><span class="label">Principios</span><h3><a href={href('/sobre-nosotros/')}>Privado, con fuentes y sin falsa precisión</a></h3><p>Los cálculos ocurren en tu navegador; cada regla cita su norma.</p></article>
     </div>
   </section>

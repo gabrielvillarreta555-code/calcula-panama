@@ -20,7 +20,7 @@ const sections = [
     <div><span class="label">Finanzas</span><a href={href('/finanzas/calculadora-prestamos/')}>Préstamos</a><a href={href('/finanzas/meta-de-ahorro/')}>Ahorro</a><a href={href('/finanzas/mi-quincena/')}>Mi Quincena</a><a href={href('/finanzas/tarjeta-de-credito/')}>Tarjeta de crédito</a></div>
     <div><span class="label">Trabajo</span><a href={href('/calculadoras/salario-neto/')}>Salario neto</a><a href={href('/calculadoras/decimo-tercer-mes/')}>Décimo</a><a href={href('/calculadoras/vacaciones/')}>Vacaciones</a><a href={href('/calculadoras/liquidacion-laboral/')}>Liquidación</a><a href={href('/calculadoras/horas-extras/')}>Horas extras</a><a href={href('/calculadoras/salario-minimo/')}>Salario mínimo</a><a href={href('/impuestos/declaracion-de-renta/')}>Declaración de renta</a></div>
     <div><span class="label">Hogar y compras</span><a href={href('/compras/modo-pasillo/')}>Modo Pasillo</a><a href={href('/compras/descuentos-y-promociones/')}>Descuentos</a><a href={href('/compras/precio-por-unidad/')}>Precio por unidad</a><a href={href('/vida-cotidiana/consumo-electrico/')}>Electricidad</a><a href={href('/impuestos/itbms/')}>ITBMS</a><a href={href('/compras/dividir-la-cuenta/')}>Dividir la cuenta</a><a href={href('/vida-cotidiana/dias-habiles-y-feriados/')}>Días hábiles y feriados</a><a href={href('/vivienda/calculadora-de-hipoteca/')}>Hipoteca</a><a href={href('/vivienda/alquilar-o-comprar/')}>Alquilar o comprar</a><a href={href('/impuestos/impuesto-de-inmueble/')}>Impuesto de inmueble</a></div>
-    <div><span class="label">Revista</span><a href={href('/guias/')}>Guías</a><a href={href('/educacion/promedio-de-notas/')}>Educación</a><a href={href('/herramientas/')}>Todas las herramientas</a></div>
+    <div><span class="label">Revista</span><a href={href('/economia/')}>Economía</a><a href={href('/guias/')}>Guías</a><a href={href('/educacion/promedio-de-notas/')}>Educación</a><a href={href('/herramientas/')}>Todas las herramientas</a></div>
     <div><span class="label">Calcula Panamá</span><a href={href('/sobre-nosotros/')}>Sobre nosotros</a><a href={href('/contacto/')}>Contacto</a><a href={href('/privacidad/')}>Privacidad</a><a href={href('/terminos/')}>Términos</a></div>
   </div>
   <div class="fine"><span>Una plataforma de Blue Lab Studios</span><span>© {new Date().getFullYear()} {SITE.name}. Resultados orientativos. No somos una entidad del Gobierno de Panamá.</span></div>
@@ -34,6 +34,7 @@ const sections = [
     <ol>
       {sections.map(s => <li><a href={`${prefix}#${s.id}`}><span class="num">{s.num}</span><span class="name">{s.name}</span></a></li>)}
       <li><a href={`${prefix}#revista`}><span class="num">—</span><span class="name">Revista</span></a></li>
+      <li><a href={href('/economia/')}><span class="num">—</span><span class="name">Economía</span></a></li>
     </ol>
     <div class="secondary"><a href={href('/herramientas/')}>Todas las herramientas</a><a href={href('/sobre-nosotros/')}>Sobre nosotros</a><a href={href('/contacto/')}>Contacto</a><a href={href('/privacidad/')}>Privacidad</a></div>
   </div>
@@ -41,7 +42,7 @@ const sections = [
 <script type="application/json" id="ed-search-index" set:html={JSON.stringify(index)} />
 
 <script>
-  import { searchEntries, type SearchEntry } from '../../lib/search-index';
+  import { searchEntries, type SearchEntry } from '../../lib/search-match';
   const overlay = document.getElementById('overlay')!;
   const openers = document.querySelectorAll<HTMLButtonElement>('[data-open]');
   let lastOpener: HTMLButtonElement | null = null;

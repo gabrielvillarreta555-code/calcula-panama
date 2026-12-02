@@ -1,0 +1,6 @@
+---
+/** CP-REG-001 · Observatorio Económico de Penonomé. Los datos están en src/data/regiones/; la plantilla es reutilizable. */
+import RegionObservatory from '../../../components/economia/RegionObservatory.astro';
+import { regionByKey } from '../../../data/regiones';
+---
+<RegionObservatory region={regionByKey('penonome')} />

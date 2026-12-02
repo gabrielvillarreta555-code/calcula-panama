@@ -1,0 +1,118 @@
+/* Sección Economía (CP-ECON-002) sobre Midnight Edition: mismos tokens, tipografías y filetes que las guías. */
+body.ed { --econ-a: #5b93d6; --econ-b: #d08a55; --econ-note: #17140d; }
+body.ed .econ { display: grid; gap: 18px; min-width: 0; }
+body.ed .econ > *, body.ed .econ-ind > *, body.ed .econ .figs > *, body.ed .econ-sec > *, body.ed .econ-cards > *, body.ed .econ-card > * { min-width: 0; }
+body.ed .econ-card h3, body.ed .econ-card .ph { overflow-wrap: anywhere; }
+body.ed .econ .read p, body.ed .econ-method p { margin: 0 0 16px; }
+body.ed .econ .read p:last-child { margin-bottom: 0; }
+body.ed .econ h2 { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--hair); font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: .98; color: var(--ivory); }
+body.ed .econ h3 { font-weight: 500; font-size: 1.12rem; color: var(--ivory); margin: 6px 0 0; }
+body.ed .econ strong { color: var(--ivory); font-weight: 500; }
+body.ed .econ a { color: var(--ivory); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-strong); }
+/* Foto principal y portada sin foto */
+body.ed .econ-photo { margin: 0; }
+body.ed .econ-photo img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; }
+body.ed .econ-photo figcaption, body.ed .econ-credit { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+body.ed .econ-nophoto { border: 1px solid var(--hair-strong); padding: clamp(22px, 4vw, 40px); display: grid; gap: 10px; background: linear-gradient(135deg, rgba(208,138,85,.14), rgba(16,24,36,.6)); }
+body.ed .econ-nophoto b { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 4rem); line-height: .95; color: var(--ivory); }
+body.ed .econ-nophoto span { font-size: 13px; color: var(--muted); }
+/* Cifras clave */
+body.ed .econ .figs, body.ed .econ-ind { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5em), 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); }
+body.ed .econ .figs div, body.ed .econ-ind div { background: var(--obsidian); padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+body.ed .econ .figs b, body.ed .econ-ind b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 4.4vw, 2.3rem); line-height: 1.05; color: var(--ivory); white-space: nowrap; }
+body.ed .econ .figs span, body.ed .econ-ind span, body.ed .econ-ind small { font-size: 13px; color: var(--muted); line-height: 1.45; }
+/* Gráficos */
+body.ed .econ figure.ch { margin: 10px 0; padding-top: 14px; border-top: 1px solid var(--hair); }
+body.ed .econ .ch-t { font-size: 1rem; font-weight: 500; color: var(--ivory); margin: 0 0 8px; }
+body.ed .econ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+body.ed .econ-rows { display: grid; gap: 9px; margin-top: 8px; }
+body.ed .econ-row { display: grid; grid-template-columns: minmax(6.5em, 11em) minmax(0, 1fr) 6.2em; gap: 10px; align-items: center; font-size: 14px; color: #c7d0da; }
+body.ed .econ-track { position: relative; height: 22px; }
+body.ed .econ-track i { position: absolute; top: 0; height: 100%; display: block; }
+body.ed .econ-track.two { height: 30px; display: flex; flex-direction: column; gap: 2px; }
+body.ed .econ-track.two i, body.ed .econ-track.stk i { position: static; height: 14px; }
+body.ed .econ-track.stk { display: flex; gap: 2px; }
+body.ed .econ-track.stk i { height: 100%; }
+body.ed .econ-zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--hair-strong); }
+body.ed .econ-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ivory); }
+body.ed .econ-n.two { line-height: 1.15; }
+body.ed .econ-key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+body.ed .econ-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+body.ed .econ-svg { position: relative; height: 320px; }
+body.ed .econ-svg > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+body.ed .econ-svg text { font: 12px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--obsidian); stroke-width: 4px; }
+body.ed .econ-svg text.v { fill: var(--ivory); font-weight: 600; }
+body.ed .econ-svg [tabindex]:focus { outline: 2px solid var(--ivory); outline-offset: 2px; }
+body.ed .econ-tip { position: absolute; pointer-events: none; background: var(--midnight); border: 1px solid var(--hair-strong); color: var(--ivory); padding: 6px 9px; font-size: 13px; white-space: nowrap; z-index: 3; }
+/* Diagramas, notas y simuladores */
+body.ed .econ .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+body.ed .econ .flow div { border: 1px solid var(--hair); background: var(--midnight); padding: 14px; font-size: 15px; }
+body.ed .econ .flow b { display: block; color: var(--econ-b); font-weight: 500; }
+body.ed .econ .note { background: var(--econ-note); border-left: 3px solid var(--econ-b); padding: 14px 16px; font-size: 15px; }
+body.ed .econ .note b:first-child { display: block; margin-bottom: 4px; color: var(--ivory); font-weight: 500; }
+body.ed .econ .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+body.ed .econ .sim { border: 1px solid var(--hair-strong); background: var(--midnight); padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; align-items: center; }
+body.ed .econ .sim label { display: block; font-size: 15px; font-weight: 500; color: var(--ivory); margin-top: 8px; }
+body.ed .econ .sim input[type=range] { width: 100%; accent-color: var(--econ-b); height: 44px; }
+body.ed .econ .sim input[type=number], body.ed .econ .sim select { font: 16px var(--sans); padding: 10px; width: 100%; max-width: 16em; min-height: 44px; border: 1px solid var(--hair-strong); background: var(--obsidian); color: var(--ivory); }
+body.ed .econ .sim output { font-variant-numeric: tabular-nums; color: var(--econ-b); }
+body.ed .econ .big { font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1; color: var(--ivory); }
+body.ed .econ .simnote { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+body.ed .econ .scroll { overflow-x: auto; }
+body.ed .econ table { width: 100%; border-collapse: collapse; font-size: 15px; }
+body.ed .econ th, body.ed .econ td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: #c7d0da; }
+body.ed .econ .tag { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border: 1px solid var(--hair-strong); color: var(--silver); margin-right: 6px; }
+/* Calculadoras, metodología, navegación */
+body.ed .econ-tools { border: 1px solid var(--hair-strong); padding: 18px; display: grid; gap: 10px; }
+body.ed .econ-tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+body.ed .econ-tools a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hair-strong); color: var(--ivory); text-decoration: none; font-size: 15px; }
+body.ed .econ-tools a:hover { border-color: var(--ivory); }
+body.ed .econ-method { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--hair-strong); font-size: 15px; color: #c7d0da; display: grid; gap: 6px; }
+body.ed .econ-method h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.4rem); color: var(--ivory); margin: 18px 0 8px; }
+body.ed .econ-method code { font-size: 14px; background: var(--midnight); padding: 2px 5px; overflow-wrap: anywhere; color: var(--ivory); }
+body.ed .econ-method ol { padding-left: 22px; display: grid; gap: 6px; font-size: 14px; }
+body.ed .econ-method li { overflow-wrap: anywhere; }
+body.ed .econ-pn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 12px; }
+body.ed .econ-pn a { display: grid; gap: 4px; border: 1px solid var(--hair-strong); padding: 14px 16px; color: var(--ivory); text-decoration: none; }
+body.ed .econ-pn small { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+body.ed .econ-pn span { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
+body.ed .econ-pn .next { text-align: right; }
+/* Portada y categorías */
+body.ed .econ-cats { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+body.ed .econ-cats a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hair-strong); border-radius: 999px; color: var(--ivory); text-decoration: none; font-size: 15px; }
+body.ed .econ-cats a[aria-current] { border-color: var(--econ-b); color: var(--econ-b); }
+body.ed .econ-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px; }
+body.ed .econ-card { display: grid; gap: 8px; align-content: start; padding-top: 14px; border-top: 1px solid var(--hair-strong); color: var(--ivory); text-decoration: none; }
+body.ed .econ-card img, body.ed .econ-card .ph { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+body.ed .econ-card .ph { display: grid; place-items: end start; padding: 16px; background: linear-gradient(135deg, rgba(208,138,85,.18), rgba(16,24,36,.9)); font-family: var(--serif); font-size: 1.6rem; color: var(--ivory); }
+body.ed .econ-card small { color: var(--silver); font-size: 12px; letter-spacing: .08em; }
+body.ed .econ-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.04; margin: 0; }
+body.ed .econ-card p { color: var(--muted); font-size: 15px; margin: 0; }
+body.ed .econ-card:hover h3 { color: var(--silver); }
+body.ed .econ-sec { display: grid; gap: 18px; }
+body.ed .econ-sec > h2 { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--hair); font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: .98; color: var(--ivory); }
+@media (max-width: 600px) {
+  body.ed .econ-row { grid-template-columns: minmax(5.2em, 7.5em) minmax(0, 1fr) 5em; font-size: 13px; }
+  body.ed .econ-svg { height: 270px; }
+  body.ed .econ table { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { body.ed .econ * { scroll-behavior: auto; } }
+/* Calendario de pagos (CP-ED-DIC-002): tabla accesible, sin JavaScript */
+body.ed .econ .econ-cal { width: 100%; max-width: 440px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin-top: 6px; }
+body.ed .econ .econ-cal th { font-size: 12px; font-weight: 500; color: var(--muted); padding: 4px 0; text-align: center; }
+body.ed .econ .econ-cal abbr { text-decoration: none; }
+body.ed .econ .econ-cal td { text-align: center; padding: 8px 0; font-size: 14px; font-variant-numeric: tabular-nums; color: #c7d0da; background: var(--midnight); }
+body.ed .econ .econ-cal td:empty { background: transparent; }
+body.ed .econ .econ-cal td.ach { background: var(--econ-a); color: var(--obsidian); font-weight: 600; }
+body.ed .econ .econ-cal td.chq { background: var(--econ-b); color: var(--obsidian); font-weight: 600; }
+body.ed .econ .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Observatorios regionales (CP-REG-001): índice de secciones y lista de supuestos. */
+body.ed .econ .region-toc { display: flex; flex-wrap: wrap; gap: 8px; }
+body.ed .econ .region-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hair-strong); border-radius: 999px; color: var(--ivory); text-decoration: none; font-size: 14px; }
+body.ed .econ .region-toc a:hover { border-color: var(--econ-b); color: var(--econ-b); }
+body.ed .econ .region-why, body.ed .econ .read ul { display: grid; gap: 8px; padding-left: 20px; margin: 0; font-size: 15px; color: #c7d0da; }
+body.ed .econ .figs .tag { margin: 4px 0 0; }
+body.ed .econ [id] { scroll-margin-top: 80px; }
+/* Foto de tarjeta para páginas que listan tarjetas sin EconCard (índice de Economía y de Regiones). */
+.econ-card-photo { margin: 0; }
+.econ-card-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; height: auto; }

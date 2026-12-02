@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { BUDGET_KEY, MIGRATED_FLAG_KEY } from '../../src/lib/finance/storage-keys';
+import { BACKUP_KEY, BUDGET_KEY, MIGRATED_FLAG_KEY } from '../../src/lib/finance/storage-keys';
 import { OTHER_BUDGET, SAMPLE_BUDGET } from './sample-budget';
 
 const policy = JSON.parse(readFileSync('src/data/ad-policy.json', 'utf8')) as { pages: Record<string, { tier: string }> };
@@ -39,14 +39,15 @@ async function seed(page: Page, origin: string, value: string) {
   await page.evaluate(([k, v]) => localStorage.setItem(k!, v!), [BUDGET_KEY, value]);
 }
 const stored = (page: Page) => page.evaluate(k => localStorage.getItem(k), BUDGET_KEY);
+const backup = (page: Page) => page.evaluate(k => localStorage.getItem(k), BACKUP_KEY);
 
-test('primera etapa: AdSense se carga en las 23 páginas y no encuentra datos financieros, aunque el usuario use Mi Quincena en la app', async ({ page }) => {
+test('primera etapa: AdSense se carga en las 28 páginas y no encuentra datos financieros, aunque el usuario use Mi Quincena en la app', async ({ page }) => {
   await seed(page, APP, SAMPLE_BUDGET);
   await page.goto(`${APP}/quincena/`);
   await expect(page.locator('#budget-opening')).toHaveValue('842.50');
   const hits = await spyOnAds(page);
   const stage1 = pagesByTier('stage1');
-  expect(stage1).toHaveLength(23);
+  expect(stage1).toHaveLength(28);
   for (const path of stage1) {
     await page.goto(`${MAIN}${path}`);
     await page.waitForFunction(() => (window as any).__adSpy, null, { timeout: 5000 });
@@ -56,7 +57,7 @@ test('primera etapa: AdSense se carga en las 23 páginas y no encuentra datos fi
     expect(spy.frames.every((f: string) => f === 'blocked'), path).toBe(true);
     expect(await page.locator('html').getAttribute('data-ads'), path).toBe('loaded');
   }
-  expect(hits).toHaveLength(23);
+  expect(hits).toHaveLength(28);
 });
 
 test('segunda etapa, Mi Quincena, páginas legales y 404: nunca cargan AdSense y mantienen la CSP estricta', async ({ page }) => {
@@ -83,7 +84,7 @@ test('guardia: con un presupuesto antiguo en el dominio principal, AdSense no se
   expect(await stored(page)).toBe(SAMPLE_BUDGET);
 });
 
-test('traslado completo: llega idéntico a la app, se borra del dominio principal y después la publicidad no ve nada', async ({ page }) => {
+test('traslado completo: llega idéntico a la app, el original queda como respaldo sin borrarse y la publicidad no se carga hasta que el usuario lo borra', async ({ page }) => {
   await seed(page, MAIN, SAMPLE_BUDGET);
   const thirdParty: string[] = [];
   page.on('request', r => { const o = new URL(r.url()).origin; if (o !== MAIN && o !== APP) thirdParty.push(r.url()); });
@@ -92,8 +93,17 @@ test('traslado completo: llega idéntico a la app, se borra del dominio principa
   await expect(page.locator('[data-migration-download]')).toHaveAttribute('download', 'mi-quincena-copia.json');
   await page.getByRole('button', { name: 'Trasladar mi presupuesto' }).click();
   await expect(page.locator('[data-migration-done]')).toBeVisible();
+  // El presupuesto deja de estar activo aquí, pero no se borra: queda como respaldo idéntico (sin duplicarse en la app).
   expect(await stored(page)).toBeNull();
+  expect(await backup(page)).toBe(SAMPLE_BUDGET);
+  await expect(page.locator('[data-backup]')).toBeVisible();
+  await expect(page.locator('[data-backup-download]')).toHaveAttribute('download', 'mi-quincena-respaldo.json');
   expect(await page.evaluate(k => localStorage.getItem(k), MIGRATED_FLAG_KEY)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  // Al volver, no se ofrece trasladar otra vez (sin duplicados) y el respaldo sigue disponible.
+  await page.reload();
+  await expect(page.locator('[data-migration-panel]')).toBeHidden();
+  await expect(page.locator('[data-backup]')).toBeVisible();
+  expect(page.url()).not.toMatch(/842|openingCents|budget/i);
   expect(thirdParty).toEqual([]);
 
   await page.goto(`${APP}/quincena/`);
@@ -102,10 +112,44 @@ test('traslado completo: llega idéntico a la app, se borra del dominio principa
   await expect(page.locator('#movement-list li')).toHaveCount(2);
 
   const hits = await spyOnAds(page);
+  // Con el respaldo en el dominio principal, la guardia no carga la publicidad.
+  await page.goto(`${MAIN}/`);
+  expect(await page.locator('html').getAttribute('data-ads')).toBe('blocked');
+  await expect(page.locator('[data-legacy-notice]')).toBeVisible();
+  expect(hits).toHaveLength(0);
+  // Solo el usuario borra el respaldo, y tras confirmarlo.
+  await page.goto(`${MAIN}/finanzas/mi-quincena/`);
+  page.once('dialog', d => d.dismiss());
+  await page.getByRole('button', { name: 'Borrar la copia de respaldo' }).click();
+  expect(await backup(page)).toBe(SAMPLE_BUDGET);
+  page.once('dialog', d => d.accept());
+  await page.getByRole('button', { name: 'Borrar la copia de respaldo' }).click();
+  await expect(page.locator('[data-backup-status]')).toContainText('borrada');
+  expect(await backup(page)).toBeNull();
   await page.goto(`${MAIN}/`);
   await page.waitForFunction(() => (window as any).__adSpy);
   expect(JSON.stringify(await page.evaluate(() => (window as any).__adSpy))).not.toMatch(FINANCIAL);
   expect(hits).toHaveLength(1);
+});
+
+test('traslado interrumpido tras guardar el respaldo: el original se conserva y repetirlo no duplica', async ({ page }) => {
+  await seed(page, MAIN, SAMPLE_BUDGET);
+  // Simula un corte justo después de guardar el respaldo: removeItem de la clave activa falla una vez.
+  await page.addInitScript(([key]) => {
+    const orig = Storage.prototype.removeItem; let failed = false;
+    Storage.prototype.removeItem = function (k: string) { if (k === key && !failed && location.pathname.includes('mi-quincena')) { failed = true; throw new Error('corte'); } return orig.call(this, k); };
+  }, [BUDGET_KEY]);
+  await page.goto(`${MAIN}/finanzas/mi-quincena/`);
+  await page.getByRole('button', { name: 'Trasladar mi presupuesto' }).click();
+  await expect(page.locator('[data-migration-status]')).toContainText('el original sigue guardado');
+  expect(await stored(page)).toBe(SAMPLE_BUDGET);
+  // Segundo intento: la app ya tiene el mismo presupuesto y lo confirma sin crear otro.
+  await page.getByRole('button', { name: 'Trasladar mi presupuesto' }).click();
+  await expect(page.locator('[data-migration-done]')).toBeVisible();
+  expect(await backup(page)).toBe(SAMPLE_BUDGET);
+  await page.goto(`${APP}/quincena/`);
+  expect(await stored(page)).toBe(SAMPLE_BUDGET);
+  await expect(page.locator('#movement-list li')).toHaveCount(2);
 });
 
 test('si la app no responde, los datos se conservan en el dominio principal', async ({ page }) => {

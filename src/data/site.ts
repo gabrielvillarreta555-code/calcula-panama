@@ -103,7 +103,7 @@ export const GUIDES = [
     path: '/guias/calendario-de-quincenas-2027/',
     topic: 'Trabajo',
     title: 'Calendario de quincenas 2027 en Panamá',
-    description: 'Las 24 fechas habituales de pago del 15 y fin de mes, cuáles caen en fin de semana o feriado y qué dice el Código de Trabajo.'
+    description: 'Las 24 quincenas de 2027, cuáles caen en fin de semana o feriado, y cómo paga el Gobierno por grupos según el calendario oficial del MEF.'
   },
   {
     path: '/guias/como-administrar-el-decimo/',
@@ -128,5 +128,35 @@ export const GUIDES = [
     topic: 'Impuestos',
     title: 'Declaración de renta 2027 en Panamá: plazos y deducciones',
     description: 'Quién presenta la declaración, hasta cuándo, qué gastos se deducen y cómo se calcula el impuesto de una persona natural.'
+  },
+  {
+    path: '/guias/deuda-con-tarjetas-de-credito-en-panama/',
+    topic: 'Finanzas',
+    title: 'Aumenta la deuda con tarjetas de crédito en Panamá: cifras y evolución',
+    description: 'Saldos, crecimiento y morosidad de las tarjetas, los préstamos de autos y el consumo según la Superintendencia de Bancos, octubre de 2026.'
+  },
+  {
+    path: '/guias/interes-de-tarjeta-de-credito-en-panama/',
+    topic: 'Finanzas',
+    title: '¿Cuánto interés cobra una tarjeta de crédito en Panamá?',
+    description: 'Tasa promedio, tasa nominal y efectiva, cómo se cobran los intereses según la Ley 81 de 2009 y ejemplos en dólares.'
+  },
+  {
+    path: '/guias/pagar-solo-el-minimo-de-la-tarjeta/',
+    topic: 'Finanzas',
+    title: '¿Qué pasa si solo pagas el mínimo de tu tarjeta de crédito?',
+    description: 'Cuántos años y cuántos intereses cuesta pagar solo el mínimo, comparado con pagos fijos, con un ejemplo de B/.2,000.'
+  },
+  {
+    path: '/guias/cuanto-cuesta-financiar-un-auto-en-panama/',
+    topic: 'Finanzas',
+    title: '¿Cuánto cuesta financiar un automóvil en Panamá?',
+    description: 'Cuota, intereses y costo total de un auto de B/.25,000 según el abono, la tasa y el plazo, más FECI y seguros.'
+  },
+  {
+    path: '/guias/como-calcular-los-intereses-de-una-deuda/',
+    topic: 'Finanzas',
+    title: '¿Cómo calcular los intereses de una deuda bancaria?',
+    description: 'Interés simple, tasa nominal y efectiva, cuota fija y tabla de amortización, con fórmulas y ejemplos paso a paso.'
   }
 ] as const;

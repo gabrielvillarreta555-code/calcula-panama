@@ -1,0 +1,18 @@
+---
+/** Tarjeta de una investigación de Economía: foto (o portada tipográfica si no hay foto autorizada), pregunta, título y entrada. */
+import EconPhoto from './EconPhoto.astro';
+import type { EconArticle } from '../../lib/economia';
+interface Props { a: EconArticle }
+const { a } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<a class="econ-card" href={`${base}${a.path.replace(/^\//, '')}`}>
+  {a.photo ? <EconPhoto name={a.photo} alt={a.alt ?? ''} credit={false} cls="econ-card-photo" sizes="(min-width: 980px) 30vw, 100vw" /> : <span class="ph" aria-hidden="true">{a.short}</span>}
+  <small>{String(a.n).padStart(2, '0')} · {a.q}</small>
+  <h3>{a.short}</h3>
+  <p set:html={a.lede} />
+</a>
+<style>
+  .econ-card-photo { margin: 0; }
+  .econ-card-photo :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; height: auto; }
+</style>

@@ -72,6 +72,6 @@ describe('activación de la publicidad', () => {
   it('la compilación real usa los orígenes de producción y no acepta interruptores de prueba', () => {
     if (process.env.MAIN_ORIGIN) return;
     expect(MAIN_ORIGIN).toBe('https://calculapanama.com'); expect(APP_ORIGIN).toBe('https://app.calculapanama.com');
-    expect(IS_TEST_BUILD).toBe(false); expect(QUINCENA_MOVED).toBe(false);
+    expect(IS_TEST_BUILD).toBe(false); expect(QUINCENA_MOVED).toBe(true);
   });
 });

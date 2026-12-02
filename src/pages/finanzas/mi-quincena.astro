@@ -21,13 +21,18 @@ const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
       <article class="container article" id="quincena-migration" data-app-origin={APP_ORIGIN}>
         <section class="notice" data-migration-panel hidden>
           <h2>Tienes un presupuesto guardado en la dirección anterior</h2>
-          <p>Mi Quincena ahora funciona en <strong>{new URL(APP_ORIGIN).host}</strong>, una dirección propia sin publicidad. Traslada tu presupuesto para seguir usándolo: se copia desde este navegador a la nueva dirección, se comprueba que llegó completo y solo entonces se borra de aquí. No pasa por ningún servidor.</p>
+          <p>Mi Quincena ahora funciona en <strong>{new URL(APP_ORIGIN).host}</strong>, una dirección propia sin publicidad. Traslada tu presupuesto para seguir usándolo: se copia desde este navegador a la nueva dirección y se comprueba que llegó completo. El original no se borra: queda como copia de respaldo en este navegador hasta que tú decidas borrarla. No pasa por ningún servidor.</p>
           <p><button class="button primary" type="button" data-migration-move>Trasladar mi presupuesto</button> <a class="button secondary" data-migration-download href="#">Descargar una copia</a></p>
           <p role="status" data-migration-status></p>
         </section>
         <section class="notice" data-migration-done hidden>
           <h2>Tu presupuesto ya está en la nueva dirección</h2>
-          <p>Este navegador ya no guarda tu presupuesto en la dirección anterior. <a href={appUrl}>Continuar en Mi Quincena</a>.</p>
+          <p><a href={appUrl}>Continuar en Mi Quincena</a>.</p>
+          <div data-backup hidden>
+            <p>Este navegador conserva una copia de respaldo de tu presupuesto en la dirección anterior. Mientras exista, las páginas de esta dirección no muestran publicidad. Cuando compruebes que todo está bien en la nueva dirección, puedes borrarla.</p>
+            <p><a class="button secondary" data-backup-download href="#">Descargar la copia de respaldo</a> <button class="button secondary" type="button" data-backup-delete>Borrar la copia de respaldo</button></p>
+            <p role="status" data-backup-status></p>
+          </div>
         </section>
         <h2>Qué puedes hacer</h2>
         <ul>

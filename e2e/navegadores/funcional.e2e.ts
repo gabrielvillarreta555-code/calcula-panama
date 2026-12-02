@@ -3,11 +3,12 @@ import { test, expect, type Page } from '@playwright/test';
 // CP-DESIGN-007: comprobaciones de Midnight Functional que se ejecutan también en Firefox y WebKit (Safari)
 // con playwright.browsers.config.ts. Solo usan APIs estándar para funcionar igual en los tres motores.
 const ORIGIN = 'http://127.0.0.1:4329';
+const APP_ORIGIN = 'http://127.0.0.1:4330'; // Mi Quincena: compilación de la app (CP-ADS-005)
 function watch(page: Page) {
   const errors: string[] = [], external: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('request', r => { const o = new URL(r.url()).origin; if (o !== ORIGIN && !o.startsWith('data:')) external.push(o); });
+  page.on('request', r => { const o = new URL(r.url()).origin; if (o !== ORIGIN && o !== APP_ORIGIN && !o.startsWith('data:')) external.push(o); });
   return { errors, external };
 }
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -34,7 +35,7 @@ for (const width of [390, 1280]) {
   test(`Mi Quincena registra gastos y avisa en ámbar con saldo negativo (${width} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const w = watch(page);
-    await page.goto('/finanzas/mi-quincena/');
+    await page.goto('http://127.0.0.1:4330/quincena/');
     await expect(page.getByText('Dinero inicial', { exact: true })).toBeVisible();
     await page.locator('#budget-start').fill(day(0));
     await page.locator('#budget-payday').fill(day(10));

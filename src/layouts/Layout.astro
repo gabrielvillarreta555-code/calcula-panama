@@ -7,7 +7,7 @@ import FxHeader from '../components/fx/FxHeader.astro';
 import FxFooter from '../components/fx/FxFooter.astro';
 import { ADSENSE, SITE } from '../data/site';
 import { ADS_CSP, STRICT_CSP, adsAllowed } from '../data/ad-policy';
-import { BUDGET_KEY } from '../data/isolation';
+import { BACKUP_KEY, BUDGET_KEY } from '../data/isolation';
 
 interface Props {
   title: string;
@@ -22,9 +22,13 @@ interface Props {
   disableAds?: boolean;
   /** Único origen que la página puede incrustar en un iframe (p. ej., la app para el traslado). Se añade a la CSP estricta. */
   frameSrc?: string;
+  /** Imagen para redes (og:image). Sin ella se usa la imagen social por defecto. Ruta relativa a la base. */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** og:type: «website» por defecto; «article» en las investigaciones de Economía. */
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, schema, noindex = false, disableAds = false, frameSrc, variant } = Astro.props;
+const { title, description, schema, noindex = false, disableAds = false, frameSrc, variant, image, ogType = 'website' } = Astro.props;
 // CP-DESIGN-008: todo el sitio usa Midnight Edition. Editorial (portada, guías, categorías e información) con cabecera
 // y colofón propios en los slots «masthead» y «colophon»; Functional (herramientas) en cualquier otro caso.
 const editorial = variant === 'editorial';
@@ -58,17 +62,21 @@ const adsense = !disableAds && adsAllowed(relativePath);
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:locale" content="es_PA" />
   <meta property="og:url" content={canonical} />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content={new URL((image?.src ?? 'og-default.jpg').replace(/^\//, ''), siteRoot).toString()} />
+  <meta property="og:image:width" content={String(image?.width ?? 1200)} />
+  <meta property="og:image:height" content={String(image?.height ?? 630)} />
+  <meta property="og:image:alt" content={image?.alt ?? 'Calcula Panamá: herramientas gratuitas de salario, décimo, liquidación, vacaciones e ITBMS'} />
+  <meta name="twitter:card" content="summary_large_image" />
   {schemas.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   {adsense && (
-    // Guardia (CP-ADS-003): AdSense solo se carga si este navegador NO conserva un presupuesto antiguo
-    // de Mi Quincena en este origen y si el almacenamiento se puede comprobar. Si no, no hay anuncios en esta visita.
-    <script is:inline data-ads-guard define:vars={{ client: ADSENSE.client, legacyKey: BUDGET_KEY }}>
+    // Guardia (CP-ADS-003/004): AdSense solo se carga si este navegador NO conserva un presupuesto antiguo
+    // de Mi Quincena ni su copia de respaldo en este origen, y si el almacenamiento se puede comprobar. Si no, no hay anuncios en esta visita.
+    <script is:inline data-ads-guard define:vars={{ client: ADSENSE.client, legacyKey: BUDGET_KEY, backupKey: BACKUP_KEY }}>
       var clean = false;
-      try { clean = window.localStorage.getItem(legacyKey) === null; } catch (e) { clean = false; }
+      try { clean = window.localStorage.getItem(legacyKey) === null && window.localStorage.getItem(backupKey) === null; } catch (e) { clean = false; }
       document.documentElement.dataset.ads = clean ? 'loaded' : 'blocked';
       if (clean) {
         var s = document.createElement('script');
@@ -84,7 +92,7 @@ const adsense = !disableAds && adsAllowed(relativePath);
   {functional && <FxHeader />}
   {editorial && <slot name="masthead" />}
 
-  {adsense && <p class="container legacy-notice" data-legacy-notice hidden>Tienes un presupuesto de Mi Quincena guardado en este navegador en la dirección anterior. <a href={href('/finanzas/mi-quincena/')}>Trasládalo a la nueva dirección</a>; mientras tanto, esta página no muestra publicidad.</p>}
+  {adsense && <p class="container legacy-notice" data-legacy-notice hidden>Tienes un presupuesto de Mi Quincena, o su copia de respaldo, guardado en este navegador en la dirección anterior. <a href={href('/finanzas/mi-quincena/')}>Trasládalo o gestiona la copia</a>; mientras tanto, esta página no muestra publicidad.</p>}
   {adsense && <script is:inline>if (document.documentElement.dataset.ads === 'blocked') { var n = document.querySelector('[data-legacy-notice]'); if (n) n.hidden = false; }</script>}
   <main id="contenido"><slot /></main>
 
