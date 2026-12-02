@@ -33,7 +33,7 @@ function scenarioSim(el: HTMLElement, data: SimData) {
     const g30 = project(data.gdp, rg, 2024, 2030), g35 = project(data.gdp, rg, 2024, 2035), p35 = project(data.pop, rp, 2024, 2035);
     const lo = project(data.low, rg, 2024, 2035), hi = project(data.high, rg, 2024, 2035);
     out.textContent = `B/. ${money(g35)} M en 2035`;
-    note.textContent = `En 2030: B/. ${money(g30)} millones. En 2035, con el intervalo de 2024: entre ${money(lo)} y ${money(hi)} millones, para unos ${money(p35)} habitantes: B/. ${money(g35 * 1e6 / p35)} por habitante (hoy, ${money(data.gdp * 1e6 / data.pop)}).`;
+    note.textContent = `Balboas de 2024, sin inflación. En 2030: B/. ${money(g30)} millones. En 2035, con el rango de métodos de 2024: entre ${money(lo)} y ${money(hi)} millones, para unos ${money(p35)} habitantes: B/. ${money(g35 * 1e6 / p35)} por habitante (hoy, ${money(data.gdp * 1e6 / data.pop)}).`;
   };
   g.addEventListener('input', run); p.addEventListener('input', run); run();
 }

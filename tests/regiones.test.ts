@@ -7,8 +7,9 @@
  * 4) Publicación: solo las regiones publicadas tienen página, política de publicidad y fotos con licencia.
  */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readdirSync } from 'node:fs';
-import { COCLE_CENSUS_TOTAL, COCLE_DISTRICTS, COCLE_GDP, COCLE_SECTORS_2024, PANAMA_CENSUS, PENONOME_CORREGIMIENTOS, RESTO_URBANO_BASKET, WIND_2025, COCLE_LABOR_2025, PENONOME_CABECERA_INCOME } from '../src/data/regiones/cocle';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { COCLE_CENSUS_TOTAL, COCLE_DISTRICTS, COCLE_GDP, COCLE_SECTORS_2024, PANAMA_CENSUS, PENONOME_CORREGIMIENTOS, RESTO_URBANO_BASKET, WIND_2025, COCLE_LABOR_2025, PENONOME_CABECERA_INCOME, PANAMA_GDP_2024 } from '../src/data/regiones/cocle';
 import { PUBLISHED_REGIONS, REGIONS, regionPath } from '../src/data/regiones';
 import { REGION_SOURCES } from '../src/data/regiones/sources';
 import { PENONOME } from '../src/data/regiones/penonome';
@@ -106,7 +107,13 @@ describe('las cifras del texto de Penonomé coinciden con los datos', () => {
   it('producción, intervalo y por habitante', () => {
     has(`${Math.round(est.central).toLocaleString('en-US')} millones de balboas en 2024`);
     has(`${fix(est.centralShare * 100)} %`);
-    has(`${Math.round(est.low)} y ${Math.round(est.high).toLocaleString('en-US')} millones`);
+    has(`${Math.round(est.low)} a ${Math.round(est.high).toLocaleString('en-US')} millones`);
+    // Por habitante: el rango cruza el promedio de Coclé, así que el texto no puede afirmar que lo supere.
+    const pcLow = est.low * 1e6 / pen.pop2024, pcHigh = est.high * 1e6 / pen.pop2024;
+    expect(pcLow).toBeLessThan(COCLE_GDP.perCapitaCurrent2024); expect(pcHigh).toBeGreaterThan(COCLE_GDP.perCapitaCurrent2024);
+    has(`unos ${(Math.round(pcLow / 100) * 100).toLocaleString('en-US')} a ${(Math.round(pcHigh / 100) * 100).toLocaleString('en-US')} balboas`);
+    has(`(${Math.round(COCLE_GDP.perCapitaCurrent2024).toLocaleString('en-US')})`); has(`(${Math.round(PANAMA_GDP_2024.perCapitaCurrent).toLocaleString('en-US')})`);
+    expect(text).not.toMatch(/produce más por habitante|algo más que el promedio de Coclé|métodos independientes|Allí trabaja/);
     expect(Math.round(est.central * 1e6 / pen.pop2024 / 1000)).toBe(10); // «unos 10,000 balboas»
     expect(est.central * 1e6 / pen.pop2024).toBeGreaterThan(COCLE_GDP.perCapitaCurrent2024);
   });
@@ -114,6 +121,8 @@ describe('las cifras del texto de Penonomé coinciden con los datos', () => {
     has(`${WIND_2025.totalMw} megavatios`); has(`${WIND_2025.shareCapacityPct} %`); has(`${WIND_2025.shareGenerationPct} %`);
     has(`${fix(WIND_2025.totalGwh)} gigavatios hora`);
     has(`${Math.round(WIND_2025.totalGwh / (WIND_2025.totalMw * 8.76) * 100)} % de su capacidad`);
+    const sectorLow = est.methods.find(m => m.key === 'sector-low')!.value, sectorHigh = est.methods.find(m => m.key === 'sector-high')!.value;
+    expect(Math.round(est.central - sectorLow)).toBe(43); expect(Math.round(sectorHigh - est.central)).toBe(43); has('unos 43 millones');
   });
   it('bolsillo', () => {
     has(`${pen.medianIncomeHousehold} balboas al mes o menos`); has(`ganaba ${pen.medianIncomeWorker} o menos`);
@@ -121,6 +130,7 @@ describe('las cifras del texto de Penonomé coinciden con los datos', () => {
     has(`${pen.dwellings.toLocaleString('en-US')} hogares`);
     has(`${Math.round(householdIncomeMass(pen) * 12 / 1e6)} millones al año`);
     expect(Math.round(est.central / (householdIncomeMass(pen) * 12 / 1e6))).toBe(5); // «una quinta parte»
+    has(`hogar (${PENONOME_CABECERA_INCOME.medianIncomeHousehold.toLocaleString('en-US')} balboas) duplica`); expect(PENONOME_CABECERA_INCOME.medianIncomeHousehold).toBe(2 * pen.medianIncomeHousehold);
     has(`(${COCLE_LABOR_2025.unemploymentPct} %)`); has(`(${COCLE_LABOR_2025.panamaUnemploymentPct} %)`);
     has(`${COCLE_LABOR_2025.informalityPct} % frente a ${COCLE_LABOR_2025.panamaInformalityPct} %`);
     has(`${Math.round(COCLE_LABOR_2025.medianWageEmployees)} balboas`); has(`${Math.round(COCLE_LABOR_2025.medianWageEmployees / COCLE_LABOR_2025.panamaMedianWageEmployees * 100)} % de la nacional`);
@@ -145,6 +155,9 @@ describe('las cifras del texto de Penonomé coinciden con los datos', () => {
     expect(Math.round(base.gdp[2035]! / 10) * 10).toBe(1740); has('1,740 millones en 2035');
     expect(Math.round(base.pop[2035]! / 1000)).toBe(132); has('132,000 habitantes');
     const lo = project(est.low, PENONOME.scenarios[0]!.gdpRate, 2024, 2035), hi = project(est.high, PENONOME.scenarios[2]!.gdpRate, 2024, 2035);
+    const nominal = (COCLE_GDP.current.at(-1)! / COCLE_GDP.current.at(-2)! - 1) * 100, real = (COCLE_GDP.volume.at(-1)! / COCLE_GDP.volume.at(-2)! - 1) * 100;
+    has(`creció ${fix(nominal)} % a precios corrientes, pero ${real.toFixed(2)} % en términos reales`);
+    has(`crecería un ${fix(((1 + PENONOME.scenarios[1]!.gdpRate) / (1 + PENONOME.scenarios[1]!.popRate) - 1) * 100)} % real al año`);
     expect(Math.round(lo / 10) * 10).toBe(1190); expect(Math.round(hi / 100) * 100).toBe(2300); has('de unos 1,190 a 2,300 millones');
   });
 });
@@ -175,5 +188,12 @@ describe('publicación de las regiones', () => {
     }
     expect(text).toMatch(/Según la prensa/);
     expect(text).toMatch(/cifras periodísticas/);
+  });
+  it('el archivo de fuentes originales está completo e íntegro', () => {
+    const dir = 'docs/cp-reg-001/fuentes';
+    const sums = readFileSync(`${dir}/SHA256SUMS`, 'utf8').trim().split('\n').map(l => l.split(/\s+/));
+    expect(sums.length).toBeGreaterThanOrEqual(12);
+    for (const [hash, file] of sums) expect(createHash('sha256').update(readFileSync(`${dir}/${file}`)).digest('hex'), file).toBe(hash);
+    expect(readdirSync(dir).filter(f => f.endsWith('.pdf')).sort()).toEqual(sums.map(s => s[1]).sort());
   });
 });

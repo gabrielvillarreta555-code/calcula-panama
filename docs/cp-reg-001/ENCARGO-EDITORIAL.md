@@ -34,7 +34,12 @@ Cálculos: fórmula de cada cifra derivada.
 
 ## Reglas para los ocho
 
-- **Separar dato oficial, estimación y cifra periodística.** La producción del distrito (≈ B/. 1,117 M, intervalo 997–1,160) es una *estimación de Calcula Panamá*: escribirla siempre así y enlazar el método del observatorio.
+- **Separar dato oficial, estimación y cifra periodística.** La producción del distrito (≈ B/. 1,117 M a precios corrientes de 2024) es una *estimación de Calcula Panamá*. Escribirla siempre así y enlazar el método del observatorio.
+  - Su rango (997–1,160) es la sensibilidad a los métodos, **no un intervalo de confianza**.
+  - No afirmar que Penonomé produzca por habitante más o menos que Coclé: el rango cruza el promedio.
+- **Nominal y real.** Indicar siempre si una cifra está a precios corrientes o en términos reales. Las proyecciones están en balboas de 2024. Las variaciones de la canasta y de los ingresos son nominales.
+- **Empleo del censo.** Cuenta a los ocupados donde viven, no donde trabajan: escribir «vive», no «trabaja en Penonomé».
+- **Ingresos y riqueza.** El censo mide ingresos, no patrimonio. No hay datos oficiales de distribución de la riqueza por distrito.
 - **Sin cifras inventadas.** Si un dato no existe, escribirlo: no hay precios oficiales de terrenos, viviendas ni alquileres por distrito, ni PIB distrital oficial.
 - **Fecha real en cada cifra:** Censo 2023, proyección INEC 2024, EML de septiembre de 2025, ASEP 2025, MEF agosto de 2026.
 - **Cada reportaje explica el impacto en el bolsillo** de quien vive en Penonomé.
@@ -55,7 +60,11 @@ Cálculos: fórmula de cada cifra derivada.
 
 ### 2. ¿Cuánto dinero mueve Penonomé?
 - **Slug:** `cuanto-dinero-mueve-penonome` · **Categoría:** `claves`
-- **Ángulo:** la paradoja entre una producción de ≈ 1,117 M (estimación) y una masa de ingresos de los hogares de ≈ 206 M al año (mediana × 28,547 hogares × 12). Explicar media y mediana, ingreso declarado y renta que sale del distrito.
+- **Ángulo:** la paradoja entre una producción de ≈ 1,117 M (estimación) y una masa de ingresos de los hogares de ≈ 206 M al año (mediana × 28,547 hogares × 12).
+- **Advertencia:** esa diferencia **no mide** cuánto valor sale del distrito. Explicar sus tres causas, sin cuantificar el peso de cada una:
+  - la mediana es una cota baja de los ingresos;
+  - la producción y la masa de ingresos son magnitudes distintas, de años distintos;
+  - hay rentas de propietarios de fuera del distrito.
 - **Por investigar:** depósitos o crédito por provincia (Superintendencia de Bancos), recaudación municipal y transferencias del Estado, siempre con fuente.
 - **GRAPH sugerido:** producción estimada frente a la masa de ingresos, con el intervalo.
 

@@ -56,7 +56,7 @@ const t = r.texts;
     <EconPhoto name={r.photos.hero.key} alt={r.photos.hero.alt} eager />
     <div class="figs" aria-label="Cifras clave">
       <div><b>{f0(d.pop2023)}</b><span>habitantes, Censo 2023 <span class="tag">Oficial</span></span></div>
-      <div><b>≈ B/. {f0(est.central)} M</b><span>producción estimada en 2024 (intervalo {f0(est.low)}–{f0(est.high)}) <span class="tag">Estimación</span></span></div>
+      <div><b>≈ B/. {f0(est.central)} M</b><span>producción estimada en 2024, a precios corrientes (rango entre métodos: {f0(est.low)}–{f0(est.high)}) <span class="tag">Estimación</span></span></div>
       <div><b>{pct(est.centralShare)} %</b><span>de la producción de {r.province} <span class="tag">Estimación</span></span></div>
       <div><b>{f0(d.employed)}</b><span>personas ocupadas, {pct(sh(x => x.employed))} % de {r.province} <span class="tag">Oficial</span></span></div>
       <div><b>B/. {f0(d.medianIncomeHousehold)}</b><span>mediana del ingreso mensual del hogar, Censo 2023 <span class="tag">Oficial</span></span></div>
@@ -85,10 +85,10 @@ const t = r.texts;
     <div class="read" set:html={t.production.html} />
     <figure class="ch"><h3 class="ch-t">Seis maneras de medir la producción de {r.name} (2024)</h3>
       <div data-chart={chart({ type: 'bars', unit: ' M', dec: 0, rows: est.methods.map(m => [m.label, m.value, m.key === 'sector-central' ? 1 : 0]) })}></div>
-      <figcaption>Millones de balboas a precios corrientes de 2024. Cada método aplica la parte de {r.name} en un indicador al PIB de {r.province} (B/. {f1(gdp2024)} millones, INEC, cifra estimada). En naranja, el punto central. Estimación de Calcula Panamá; no es una cifra oficial.</figcaption></figure>
+      <figcaption>Millones de balboas a precios corrientes de 2024. Cada método aplica la parte de {r.name} en un indicador al PIB de {r.province} (B/. {f1(gdp2024)} millones, INEC, cifra estimada). En naranja, el punto central. El rango entre el método más bajo y el más alto muestra la sensibilidad a los supuestos; no es un intervalo de confianza estadístico. Estimación de Calcula Panamá; no es una cifra oficial.</figcaption></figure>
     <figure class="ch"><h3 class="ch-t">Producción por habitante, 2024</h3>
       <div data-chart={chart({ type: 'bars', dec: 0, rows: [['Panamá', PANAMA_GDP_2024.perCapitaCurrent], [r.province, COCLE_GDP.perCapitaCurrent2024], [`${r.name} (estimación)`, perCapita, 1]] })}></div>
-      <figcaption>Balboas por habitante a precios corrientes. Panamá y Coclé: INEC (cifras estimadas de 2024). {r.name}: producción central estimada ÷ proyección de población del INEC de 2024.</figcaption></figure>
+      <figcaption>Balboas por habitante a precios corrientes. Panamá y Coclé: INEC (cifras estimadas de 2024). {r.name}: producción central estimada ÷ proyección de población del INEC de 2024; con el rango de métodos, entre B/. {f0(est.low * 1e6 / d.pop2024)} y {f0(est.high * 1e6 / d.pop2024)}, así que la diferencia con {r.province} no es concluyente.</figcaption></figure>
     <figure class="ch"><h3 class="ch-t">La producción de {r.province} cayó en 2020 y ya supera la de 2018</h3>
       <div data-chart={chart({ type: 'line', dec: 1, unit: ' M', tdec: 0, ymin: 1500, aria: `PIB de ${r.province} en volumen, 2018-2024`, labels: 'all', series: [{ name: '', pts: COCLE_GDP.years.map((y, i) => [String(y), COCLE_GDP.volume[i]]) }] })}></div>
       <figcaption>PIB de {r.province} en medidas de volumen encadenadas (año de referencia 2018), millones de balboas; 2023 preliminar y 2024 estimado. Fuente: INEC, PIB provincial 2018-24, cuadro 1.</figcaption></figure>
@@ -144,9 +144,9 @@ const t = r.texts;
     <div class="read" set:html={t.outlook.html} />
     <figure class="ch"><h3 class="ch-t">Producción estimada de {r.name} según tres escenarios</h3>
       <div data-chart={chart({ type: 'line', dec: 0, unit: ' M', tdec: 0, ymin: 800, aria: `Producción de ${r.name} de 2024 a 2035 en tres escenarios`, labels: [0, 3, 5], series: [...scen].reverse().map((s, i) => ({ name: s.label, pts: years.map(y => [String(y), s.gdp[y]]), ...(i === 1 ? {} : { dash: true, color: i === 0 ? 'var(--econ-a)' : 'var(--silver)' }) })) })}></div>
-      <figcaption>Millones de balboas de 2024, sin inflación, a partir de la estimación central de 2024. Proyección de Calcula Panamá: no es un pronóstico oficial.</figcaption></figure>
+      <figcaption>Millones de balboas de 2024: crecimiento real (sin inflación) aplicado a la estimación central de 2024 a precios corrientes. Proyección de Calcula Panamá: no es un pronóstico oficial.</figcaption></figure>
     <div class="scroll"><table>
-      <thead><tr><th scope="col">Escenario</th><th scope="col">Crecimiento anual</th><th scope="col">Producción 2030</th><th scope="col">Producción 2035</th><th scope="col">Habitantes 2035</th><th scope="col">Por habitante 2035</th></tr></thead>
+      <thead><tr><th scope="col">Escenario</th><th scope="col">Crecimiento real anual</th><th scope="col">Producción 2030</th><th scope="col">Producción 2035</th><th scope="col">Habitantes 2035</th><th scope="col">Por habitante 2035</th></tr></thead>
       <tbody>{scen.map(s => <tr><th scope="row">{s.label}</th><td>{f1(s.gdpRate * 100)} % producción · {f1(s.popRate * 100)} % población</td><td>B/. {f0(s.gdp[2030]!)} M</td><td>B/. {f0(s.gdp[2035]!)} M</td><td>{f0(s.pop[2035]!)}</td><td>B/. {f0(s.perCapita[2035]!)}</td></tr>)}</tbody>
     </table></div>
     <ul class="region-why">{scen.map(s => <li><strong>{s.label}.</strong> {s.why}</li>)}</ul>
@@ -155,7 +155,7 @@ const t = r.texts;
       <label for="rs-g">Crecimiento real de la producción: <output id="rs-go">4.1 %</output></label><input id="rs-g" type="range" min="-2" max="8" step="0.1" value="4.1">
       <label for="rs-p">Crecimiento de la población: <output id="rs-po">1.5 %</output></label><input id="rs-p" type="range" min="0" max="3" step="0.1" value="1.5">
     </div><div><div class="big" data-out="gdp">—</div><p class="simnote" data-out="note" aria-live="polite"></p></div></div>
-    <p class="simnote">Parte de la producción central estimada de 2024 (B/. {f0(est.central)} millones) y de {f0(d.pop2024)} habitantes. Balboas de 2024. El cálculo ocurre en tu navegador.</p>
+    <p class="simnote">Parte de la producción central estimada de 2024 (B/. {f0(est.central)} millones) y de {f0(d.pop2024)} habitantes. El crecimiento es real, descontada la inflación: los resultados están en balboas de 2024. El cálculo ocurre en tu navegador.</p>
 
     <h2>{t.limits.title}</h2>
     <div class="read" set:html={t.limits.html} />
@@ -174,9 +174,10 @@ const t = r.texts;
       <h2>Metodología, fórmulas y fuentes</h2>
       <p><span class="tag">Oficial</span>cifra publicada por una institución pública y leída en el documento original. <span class="tag">Estimación</span>cálculo de Calcula Panamá con método explicado aquí. <span class="tag">Prensa</span>dato periodístico pendiente de confirmación oficial.</p>
       <p><strong>Producción del distrito (2024).</strong> <code>PIB distrito = Σ (VA actividad × parte del distrito en su indicador) ÷ Σ VA × PIB provincial</code>. Indicadores: ocupados agropecuarios ({pct(sh(x => x.employedAgro))} %) para el agro; ocupados no agropecuarios ({pct(shareOf(d, COCLE_DISTRICTS, x => x.employed - x.employedAgro))} %) para el resto; para electricidad, agua y saneamiento, entre esa parte y el 100 %, porque las centrales eólicas de la provincia están en el distrito. Estructura de actividades: INEC, 2024 en volumen; total: B/. {f1(gdp2024)} millones a precios corrientes.</p>
-      <p><strong>Intervalo.</strong> Mínimo y máximo de seis métodos: {est.methods.map(m => `${m.label.toLowerCase()} ${pct(m.share)} %`).join('; ')}. Resultado: B/. {f0(est.low)} a {f0(est.high)} millones; punto central B/. {f0(est.central)} millones ({pct(est.centralShare)} %).</p>
+      <p><strong>Rango entre métodos.</strong> Mínimo y máximo de seis métodos: {est.methods.map(m => `${m.label.toLowerCase()} ${pct(m.share)} %`).join('; ')}. Resultado: B/. {f0(est.low)} a {f0(est.high)} millones; punto central B/. {f0(est.central)} millones ({pct(est.centralShare)} %). No es un intervalo de confianza estadístico: mide la sensibilidad a los supuestos, y el valor real podría quedar fuera. Fuentes de incertidumbre no cuantificadas: el censo cuenta a los ocupados por lugar de residencia, no de trabajo; la composición por actividades de 2024 está en volumen y se lleva a precios corrientes; las partes del censo de 2023 se aplican a 2024; y el PIB provincial de 2024 es una cifra estimada del INEC.</p>
       <p><strong>Por habitante.</strong> <code>{f0(est.central)} millones ÷ {f0(d.pop2024)} = B/. {f0(perCapita)}</code>.</p>
-      <p><strong>Masa de ingresos de los hogares.</strong> <code>{f0(d.dwellings)} viviendas × B/. {d.medianIncomeHousehold} × 12 = B/. {f1(householdIncomeMass(d) * 12 / 1e6)} millones</code>, con la mediana como aproximación y las viviendas ocupadas como aproximación de los hogares.</p>
+      <p><strong>Masa de ingresos de los hogares.</strong> <code>{f0(d.dwellings)} viviendas × B/. {d.medianIncomeHousehold} × 12 = B/. {f1(householdIncomeMass(d) * 12 / 1e6)} millones</code>, con la mediana como aproximación y las viviendas ocupadas como aproximación de los hogares. Es una cota baja de los ingresos (la media supera a la mediana cuando el reparto es desigual) y no equivale a la producción: no se puede restar de ella para medir cuánto valor sale del distrito.</p>
+      <p><strong>Precios corrientes y reales.</strong> La producción de 2024 está a precios corrientes. Las tasas de los escenarios son reales (serie en volumen encadenada, referencia 2018), así que las proyecciones están en balboas de 2024. En {r.province}, la producción creció {f1((COCLE_GDP.current.at(-1)! / COCLE_GDP.current.at(-2)! - 1) * 100)} % a precios corrientes y {f1((COCLE_GDP.volume.at(-1)! / COCLE_GDP.volume.at(-2)! - 1) * 100)} % en volumen en 2024. La canasta y los ingresos del censo son nominales.</p>
       <p><strong>Escenarios.</strong> <code>valor 2024 × (1 + tasa)^(año − 2024)</code>. Tasas: crecimiento anual compuesto del PIB de Coclé en volumen 2018-2024 y 2022-2024, variación 2024; de la población, entre censos.</p>
       <p><strong>Rendimiento eólico.</strong> <code>{f1(WIND_2025.totalGwh)} GWh ÷ ({WIND_2025.totalMw} MW × 8,760 h) = {f1(WIND_2025.totalGwh / (WIND_2025.totalMw * 8.76) * 100)} %</code>.</p>
       <ol class="refs">{REGION_SOURCES.map(s => <li><span class="tag">{s.kind === 'oficial' ? 'Oficial' : 'Prensa'}</span>{s.org}. <a href={s.url} rel="noopener noreferrer">{s.title}</a>. {s.consulted}.</li>)}</ol>

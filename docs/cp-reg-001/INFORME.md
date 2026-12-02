@@ -46,12 +46,20 @@ No se tocó Mi Quincena ni la publicidad: sigue pausada y las páginas nuevas ti
 | Ocupados en el agro | 28.9 % | 22.7 % | — | Oficial |
 | Mediana del ingreso del hogar / del ocupado | 600 / 300 | 570 / 400 | — | Oficial (censo) |
 | **Producción 2024** | **≈ B/. 1,117 M (997–1,160)**, 43.2 % de Coclé | 2,584.8 M | 86,524 M | **Estimación** |
-| Producción por habitante | ≈ 10,021 | 9,407 | 19,187 | Estimación |
+| Producción por habitante | ≈ 10,021 (rango 8,945–10,406) | 9,407 | 19,187 | Estimación |
 | Capacidad eólica / generación 2025 | 336 MW (6.56 %) / 715.5 GWh (5.27 %) | — | 13,570 GWh | Oficial (ASEP) |
 | Canasta de alimentos, interior urbano, agosto de 2026 | 351.15 (+5.0 % anual) | — | 369.21 (+2.6 %) | Oficial (MEF) |
 | Producción en 2030 / 2035, escenario base | ≈ 1,420 / 1,740 M; rango para 2035: 1,190–2,300 | — | — | Proyección |
 
-**Interpretación central** (desarrollada en la página): Penonomé produce más por habitante que Coclé gracias al viento, al Estado y al comercio. Pero la masa de ingresos de sus hogares (≈ 206 M al año con la mediana) es una quinta parte de esa producción. El valor eólico y las ganancias de empresas con dueños fuera no llegan al bolsillo local. Las oportunidades con más respaldo en los datos son tres:
+**Interpretación central** (desarrollada en la página): Penonomé concentra población, empleo y toda la generación eólica de Coclé. En el punto central, su producción por habitante es cercana al promedio provincial. El rango de métodos (8,945–10,406) no permite afirmar que sea mayor ni menor.
+
+La masa de ingresos de sus hogares calculada con la mediana (≈ 206 M al año) equivale a una quinta parte de la producción estimada. **No es una medida de cuánto valor sale del distrito**, por tres razones:
+
+- es una cota baja de los ingresos;
+- compara magnitudes distintas (la producción incluye impuestos, depreciación y excedente de empresas) y años distintos (2024 frente a 2023);
+- solo una parte de la diferencia corresponde a rentas de propietarios de fuera, como las centrales eólicas.
+
+Con los datos públicos no se puede separar el peso de cada causa. El censo mide ingresos, no patrimonio: la distribución de la riqueza no se puede medir con fuentes oficiales por distrito. Las oportunidades con más respaldo en los datos son tres:
 
 - servicios básicos: el distrito tiene el 58 % de las viviendas de Coclé sin agua potable;
 - la economía alrededor del nuevo hospital;
@@ -64,8 +72,14 @@ No se tocó Mi Quincena ni la publicidad: sigue pausada y las páginas nuevas ti
    - empleo agropecuario para el agro;
    - empleo no agropecuario para las demás actividades.
 3. La electricidad se trata aparte, entre la parte no agropecuaria y el 100 %, porque las tres centrales eólicas están en el distrito. El punto medio es el central.
-4. **Intervalo:** mínimo y máximo de seis métodos: población 2023, población 2024, masa de ingresos de los hogares y modelo sectorial en sus versiones baja, central y alta.
-5. **Escenarios:** tasas reales derivadas de series oficiales, con fórmula y prueba.
+4. **Rango entre métodos:** mínimo y máximo de seis métodos: población 2023, población 2024, masa de ingresos de los hogares y modelo sectorial en sus versiones baja, central y alta. **No es un intervalo de confianza estadístico:** mide la sensibilidad a los supuestos, y el valor real podría quedar fuera. El supuesto de la electricidad mueve la cifra unos ±43 M.
+
+   Fuentes de incertidumbre no cuantificadas:
+   - el censo cuenta a los ocupados donde residen, no donde trabajan;
+   - la composición sectorial está en volumen y se escala a precios corrientes;
+   - las partes del censo de 2023 se aplican a 2024;
+   - el PIB provincial de 2024 es una estimación del INEC.
+5. **Escenarios:** tasas reales derivadas de series oficiales, con fórmula y prueba. Se aplican a la producción de 2024 a precios corrientes, así que las proyecciones están **en balboas de 2024**. Ejemplo de la diferencia entre nominal y real: en 2024 Coclé creció 7.3 % a precios corrientes y 6.45 % en volumen. En el escenario base, la producción por habitante crece un 2.5 % real al año. El rango para 2035 (1,190–2,300) combina la incertidumbre inicial y la de los escenarios; no es un intervalo de probabilidad.
 
    | Escenario | Producción | Población |
    |---|---|---|
@@ -74,6 +88,26 @@ No se tocó Mi Quincena ni la publicidad: sigue pausada y las páginas nuevas ti
    | Dinámico | 6.45 % (Coclé 2024) | 1.70 % |
 
 **Propiedad comprobada en las pruebas:** si se aplica la misma regla a los seis distritos, sin energía concentrada, su suma reconstruye exactamente el PIB de Coclé.
+
+## 3 bis. Revisión previa a la publicación (2 de diciembre de 2026, a petición del CEO)
+
+Se revisaron tres aspectos y se corrigió el texto publicado. Las pruebas comprueban las nuevas cifras y que no vuelvan las frases retiradas.
+
+**Distribución de la riqueza**
+- «Allí trabaja el 43.2 % de los ocupados» pasa a «allí vive»: el censo cuenta por lugar de residencia.
+- La comparación entre la masa de ingresos y la producción deja de presentarse como el valor que «sale» del distrito. Se explican sus tres sesgos.
+- Se añade que el censo no mide patrimonio y se señala la distancia entre la cabecera y el resto del distrito.
+- La frase sobre los accionistas de las eólicas («no viven en el distrito») no estaba verificada. Se sustituye por una descripción de qué remunera el valor generado.
+
+**Incertidumbre del modelo**
+- Se retira «métodos independientes… todos caen entre 997 y 1,160», que era circular: el rango se define con esos mismos métodos.
+- Se aclara que el rango no es un intervalo de confianza y se enumeran las fuentes de incertidumbre no cuantificadas.
+- Se retira «produce más por habitante que Coclé»: el rango cruza el promedio provincial.
+
+**Crecimiento nominal y real**
+- Se rotula a precios corrientes la producción de 2024, y en balboas de 2024 las proyecciones.
+- La tabla y el simulador hablan de «crecimiento real».
+- Se añade el ejemplo de 2024 (7.3 % nominal frente a 6.45 % real) y se indica que la variación de la canasta es nominal.
 
 ## 4. Limitaciones (también se muestran al lector)
 
@@ -112,6 +146,8 @@ Criterio: una herramienta solo se publica si tiene una fuente oficial o verifica
 - **Riesgo:** un observatorio financiado por actores locales puede perder credibilidad. Cualquier opción requiere una política de independencia publicada.
 
 ## 7. Expansión a otras regiones
+
+**En pausa por decisión del CEO (2 de diciembre de 2026):** no se inicia la expansión a otros distritos. Esta sección queda como propuesta.
 
 **Añadir un distrito de Coclé** (los datos censales de los seis ya están en `cocle.ts`):
 
@@ -157,3 +193,18 @@ Estimaciones preliminares, **no publicables** hasta ese ajuste:
 | `npm run verify:seo` | 77 URL en el sitemap, coherentes |
 | `check:app`, `build:app`, `verify:app` | Correctos; la app no cambia |
 | Chromium, móvil y escritorio | Sin desplazamiento horizontal, sin errores de consola; 14/14 gráficos renderizados; simuladores funcionando (450 → 78 %; 3 % → B/. 1,546 M en 2035) |
+
+## 9. Patrimonio de investigación
+
+La metodología, los datos originales y las fuentes son **patrimonio de investigación de Blue Lab Studios** y se conservan en el repositorio, versionados con git:
+
+| Material | Ubicación |
+|---|---|
+| Documentos oficiales originales (12 PDF, con SHA-256 y URL de origen) | [`fuentes/`](fuentes/) y [`fuentes/MANIFIESTO.md`](fuentes/MANIFIESTO.md); `fuentes/SHA256SUMS` se comprueba en las pruebas |
+| Datos transcritos | `src/data/regiones/cocle.ts` |
+| Registro de fuentes, con la forma de consulta | `src/data/regiones/sources.ts` |
+| Modelo reproducible | `src/lib/regiones.ts` |
+| Pruebas que lo verifican | `tests/regiones.test.ts` |
+| Método completo | este informe y la sección «Metodología» de la página |
+
+Las fuentes periodísticas y los portales dinámicos se conservan por URL; no se copian.
