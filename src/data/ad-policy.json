@@ -271,6 +271,14 @@
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
+    "/economia/deuda-con-tarjetas-de-credito/": {
+      "tier": "never",
+      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
+    "/economia/ley-64-descuentos-de-diciembre/": {
+      "tier": "never",
+      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+    },
     "/guias/deuda-con-tarjetas-de-credito-en-panama/": {
       "tier": "stage1",
       "reason": "Artículo original sin campos de usuario (CP-ED-001)."

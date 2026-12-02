@@ -31,8 +31,10 @@ export const ECON_INDICATORS: EconIndicator[] = [
   { name: 'Proyección 2026', value: '≈ 5 %', note: 'crecimiento real', source: 'FMI, octubre de 2026' }
 ];
 
-export interface EconPhoto { key: string; file: string; author: string; license: string; licenseUrl: string; page: string; width: number; height: number }
-export const ECON_PHOTOS: Record<string, EconPhoto> = Object.fromEntries(([
+/** `ai`: ilustración generada con IA (no es una fotografía); se identifica en el pie y en la página de fotografías. */
+export interface EconAiOrigin { generator: string; created: string; sha256: string; batch: string }
+export interface EconPhoto { key: string; file: string; author: string; license: string; licenseUrl: string; page: string; width: number; height: number; ai?: EconAiOrigin }
+const COMMONS_PHOTOS: Record<string, EconPhoto> = Object.fromEntries(([
   ['canal', 'Agua Clara Locks Panorama 09 2019 0743.jpg', 'Mariordo (Mario Roberto Durán Ortiz)', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Agua_Clara_Locks_Panorama_09_2019_0743.jpg', 1200, 522],
   ['ied', 'Panama City Skyline 1.jpg', 'Dr. Thomas Liptak', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Panama_City_Skyline_1.jpg', 1200, 675],
   ['portada', 'Panama City skyline 08 2013 panorama 7058.JPG', 'Mariordo (Mario Roberto Durán Ortiz)', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Panama_City_skyline_08_2013_panorama_7058.JPG', 1200, 272],
@@ -49,3 +51,19 @@ export const ECON_PHOTOS: Record<string, EconPhoto> = Object.fromEntries(([
   ['sectores', 'Balboa Panama Port.jpg', 'Editorpana', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Balboa_Panama_Port.jpg', 1200, 674],
   ['desempleo', 'Avenida Central San Felipe Panamá.jpg', 'Danelet', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Avenida_Central_San_Felipe_Panam%C3%A1.jpg', 1200, 800]
 ] as const).map(([key, file, author, license, licenseUrl, page, width, height]) => [key, { key, file, author, license, licenseUrl, page, width, height }]));
+
+/**
+ * CP-ED-DIC-001: portadas generadas con IA por Blue Lab Studios con OpenAI. El origen consta en sus credenciales de contenido
+ * C2PA (firmadas por OpenAI, «OpenAI Media Service API»); los términos de OpenAI asignan al usuario los derechos sobre el
+ * resultado. Archivos originales PNG de 1672 × 941, reducidos a AVIF y WebP sin modificar su contenido.
+ */
+const AI_TERMS = 'https://openai.com/policies/terms-of-use/';
+const AI_PAGE = '/economia/fotografias-y-metodo/';
+const AI_ILLUSTRATIONS: Record<string, EconPhoto> = {
+  tarjetas: { key: 'tarjetas', file: '20953.png', author: 'Blue Lab Studios (ilustración generada con IA)', license: 'Uso propio', licenseUrl: AI_TERMS, page: AI_PAGE, width: 1200, height: 675,
+    ai: { generator: 'OpenAI (C2PA: OpenAI Media Service API)', created: '2026-12-02', sha256: 'c41a12167257f0121fc60ce5f88d9e3256abe3b3c72dd255a819c947fd9b1134', batch: 'CP-ED-DIC-001' } },
+  ley64: { key: 'ley64', file: '20955.png', author: 'Blue Lab Studios (ilustración generada con IA)', license: 'Uso propio', licenseUrl: AI_TERMS, page: AI_PAGE, width: 1200, height: 675,
+    ai: { generator: 'OpenAI (C2PA: OpenAI Media Service API)', created: '2026-12-02', sha256: 'd0f10cf7907246fc45a2ef8cc4f3f294bc1a18c450e31677b111169704d83d82', batch: 'CP-ED-DIC-001' } }
+};
+
+export const ECON_PHOTOS: Record<string, EconPhoto> = { ...COMMONS_PHOTOS, ...AI_ILLUSTRATIONS };

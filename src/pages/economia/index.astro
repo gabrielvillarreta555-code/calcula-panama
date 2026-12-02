@@ -1,5 +1,5 @@
 ---
-/** Portada de la sección Economía (CP-ECON-002): indicadores nacionales, categorías y las 15 investigaciones. */
+/** Portada de la sección Economía (CP-ECON-002): indicadores nacionales, categorías y sus investigaciones. */
 import '../../styles/economia.css';
 import EditorialPage from '../../layouts/EditorialPage.astro';
 import EconPhoto from '../../components/economia/EconPhoto.astro';
@@ -15,10 +15,10 @@ const schema = {
   mainEntity: { '@type': 'ItemList', numberOfItems: ECON_ARTICLES.length, itemListElement: ECON_ARTICLES.map(a => ({ '@type': 'ListItem', position: a.n, url: new URL(a.path.replace(/^\//, ''), site).toString(), name: a.title })) }
 };
 ---
-<EditorialPage title="Economía de Panamá explicada: 15 investigaciones con datos" description="Cómo funciona la economía panameña y cómo llega a tu bolsillo: Canal, cobre, deuda, salarios, bancos y dólar, con datos oficiales, gráficos y simuladores."
+<EditorialPage title={`Economía de Panamá explicada: ${ECON_ARTICLES.length} investigaciones con datos`} description="Cómo funciona la economía panameña y cómo llega a tu bolsillo: Canal, cobre, deuda, salarios, bancos y dólar, con datos oficiales, gráficos y simuladores."
   canonicalPath="/economia/" schema={schema} kicker="Revista · Economía" heading="Economía"
   lede="Quince investigaciones para entender la economía panameña y cómo llega a tu bolsillo: del Canal y la mina de cobre a la deuda, los salarios, los bancos y el dólar. Con datos oficiales, gráficos y simuladores."
-  crumbs={[{ label: 'Economía', path: '/economia/' }]} meta={['15 investigaciones', 'Datos hasta noviembre de 2026', 'Fuentes oficiales citadas']} wide
+  crumbs={[{ label: 'Economía', path: '/economia/' }]} meta={[`${ECON_ARTICLES.length} investigaciones`, 'Datos hasta noviembre de 2026', 'Fuentes oficiales citadas']} wide
   image={{ src: '/economia/fotos/portada-1200.webp', alt: 'Panorama del litoral de la ciudad de Panamá', width: 1200, height: 272 }}>
   <div class="econ">
     <EconPhoto name="portada" alt="Panorama del litoral de la ciudad de Panamá" eager sizes="100vw" />
