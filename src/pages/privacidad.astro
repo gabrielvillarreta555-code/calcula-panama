@@ -9,14 +9,14 @@ const adPages = pagesByTier('stage1').length;
 const base = import.meta.env.BASE_URL;
 const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
 ---
-<EditorialPage title="Política de privacidad | Calcula Panamá" description="Cómo trata Calcula Panamá tus datos: cálculos en tu navegador, qué se guarda en tu dispositivo, alojamiento, publicidad y cookies de terceros." canonicalPath="/privacidad/" kicker="Legal" heading="Política de privacidad" lede="Última actualización: 26 de noviembre de 2026." crumbs={[{ label: 'Privacidad', path: '/privacidad/' }]}>
+<EditorialPage title="Política de privacidad | Calcula Panamá" description="Cómo trata Calcula Panamá tus datos: cálculos en tu navegador, qué se guarda en tu dispositivo, alojamiento, publicidad y cookies de terceros." canonicalPath="/privacidad/" kicker="Legal" heading="Política de privacidad" lede="Última actualización: 2 de diciembre de 2026." crumbs={[{ label: 'Privacidad', path: '/privacidad/' }]}>
     <p>Responsable del sitio: Blue Lab Studios, a través del proyecto Calcula Panamá (<a href={href('/sobre-nosotros/')}>quiénes somos</a>).</p>
 
     <h2>Datos que escribes en las herramientas</h2>
     <p>Todas las calculadoras hacen sus cálculos en tu navegador. Las cifras que escribes (salarios, importes, fechas, precios, notas o consumos) no se envían a ningún servidor nuestro ni de terceros. No pedimos cuentas, nombres, correos ni números de cédula.</p>
     <ul>
       {QUINCENA_MOVED ? (
-        <li><strong>Mi Quincena</strong> funciona en <strong>{appHost}</strong>, una dirección separada sin publicidad ni scripts de terceros. Guarda las fechas, importes y movimientos de tu presupuesto en el almacenamiento local de tu navegador para esa dirección, que el navegador aísla del resto del sitio. Si guardaste un presupuesto en la dirección anterior, la página de Mi Quincena te permite trasladarlo: se copia dentro de tu navegador, se comprueba que llegó completo y solo entonces se borra de la dirección anterior. No pasa por ningún servidor. Puedes eliminar los datos desde la propia herramienta.</li>
+        <li><strong>Mi Quincena</strong> funciona en <strong>{appHost}</strong>, una dirección separada sin publicidad ni scripts de terceros. Guarda las fechas, importes y movimientos de tu presupuesto en el almacenamiento local de tu navegador para esa dirección, que el navegador aísla del resto del sitio. Si guardaste un presupuesto en la dirección anterior, la página de Mi Quincena te permite trasladarlo: se copia dentro de tu navegador, se comprueba que llegó completo y el original queda como copia de respaldo en la dirección anterior hasta que tú decidas borrarla; mientras exista, esa dirección no muestra publicidad. Nunca pasa por ningún servidor. Puedes eliminar los datos desde la propia herramienta.</li>
       ) : (
         <li><strong>Mi Quincena</strong> guarda las fechas, importes y movimientos de tu presupuesto en el almacenamiento local del navegador, para que los recuperes en este dispositivo. Puedes eliminarlos desde la propia herramienta.</li>
       )}
@@ -31,7 +31,7 @@ const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
     <p>Las páginas sin publicidad aplican una política de seguridad de contenido (CSP) que solo permite scripts del propio sitio y bloquea cualquier conexión de red desde la página. Las herramientas donde escribes datos personales, como salarios, préstamos, presupuestos o notas, no cargan publicidad ni scripts de terceros.</p>
 
     <h2>Alojamiento</h2>
-    <p>El sitio se publica en GitHub Pages. Como cualquier servidor web, GitHub puede registrar datos técnicos de la conexión (por ejemplo, la dirección IP) para operar y proteger el servicio, según su propia política de privacidad.</p>
+    <p>El sitio se publica en GitHub Pages y {appHost} en Cloudflare Pages. Como cualquier servidor web, GitHub y Cloudflare pueden registrar datos técnicos de la conexión (por ejemplo, la dirección IP) para operar y proteger el servicio, según sus propias políticas de privacidad. Ninguno recibe los importes que escribes en las herramientas: los cálculos y los presupuestos se quedan en tu navegador.</p>
 
     <h2>Publicidad y cookies de terceros</h2>
     {ads ? (

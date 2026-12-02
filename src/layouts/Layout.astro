@@ -7,7 +7,7 @@ import FxHeader from '../components/fx/FxHeader.astro';
 import FxFooter from '../components/fx/FxFooter.astro';
 import { ADSENSE, SITE } from '../data/site';
 import { ADS_CSP, STRICT_CSP, adsAllowed } from '../data/ad-policy';
-import { BUDGET_KEY } from '../data/isolation';
+import { BACKUP_KEY, BUDGET_KEY } from '../data/isolation';
 
 interface Props {
   title: string;
@@ -72,11 +72,11 @@ const adsense = !disableAds && adsAllowed(relativePath);
   <meta name="twitter:card" content="summary_large_image" />
   {schemas.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   {adsense && (
-    // Guardia (CP-ADS-003): AdSense solo se carga si este navegador NO conserva un presupuesto antiguo
-    // de Mi Quincena en este origen y si el almacenamiento se puede comprobar. Si no, no hay anuncios en esta visita.
-    <script is:inline data-ads-guard define:vars={{ client: ADSENSE.client, legacyKey: BUDGET_KEY }}>
+    // Guardia (CP-ADS-003/004): AdSense solo se carga si este navegador NO conserva un presupuesto antiguo
+    // de Mi Quincena ni su copia de respaldo en este origen, y si el almacenamiento se puede comprobar. Si no, no hay anuncios en esta visita.
+    <script is:inline data-ads-guard define:vars={{ client: ADSENSE.client, legacyKey: BUDGET_KEY, backupKey: BACKUP_KEY }}>
       var clean = false;
-      try { clean = window.localStorage.getItem(legacyKey) === null; } catch (e) { clean = false; }
+      try { clean = window.localStorage.getItem(legacyKey) === null && window.localStorage.getItem(backupKey) === null; } catch (e) { clean = false; }
       document.documentElement.dataset.ads = clean ? 'loaded' : 'blocked';
       if (clean) {
         var s = document.createElement('script');
@@ -92,7 +92,7 @@ const adsense = !disableAds && adsAllowed(relativePath);
   {functional && <FxHeader />}
   {editorial && <slot name="masthead" />}
 
-  {adsense && <p class="container legacy-notice" data-legacy-notice hidden>Tienes un presupuesto de Mi Quincena guardado en este navegador en la dirección anterior. <a href={href('/finanzas/mi-quincena/')}>Trasládalo a la nueva dirección</a>; mientras tanto, esta página no muestra publicidad.</p>}
+  {adsense && <p class="container legacy-notice" data-legacy-notice hidden>Tienes un presupuesto de Mi Quincena, o su copia de respaldo, guardado en este navegador en la dirección anterior. <a href={href('/finanzas/mi-quincena/')}>Trasládalo o gestiona la copia</a>; mientras tanto, esta página no muestra publicidad.</p>}
   {adsense && <script is:inline>if (document.documentElement.dataset.ads === 'blocked') { var n = document.querySelector('[data-legacy-notice]'); if (n) n.hidden = false; }</script>}
   <main id="contenido"><slot /></main>
 

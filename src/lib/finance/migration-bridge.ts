@@ -1,9 +1,10 @@
 /**
  * Puente del origen antiguo (calculapanama.com/finanzas/mi-quincena/). Solo se monta cuando
  * Mi Quincena ya vive en el origen de la app. Lee el presupuesto antiguo, ofrece una copia
- * descargable y lo traslada al origen de la app; lo borra aquí solo tras una confirmación verificada.
+ * descargable y lo traslada al origen de la app. Tras una confirmación verificada no lo borra: lo conserva como respaldo
+ * (BACKUP_KEY) hasta que el usuario decida descargarlo o borrarlo (CP-ADS-004: nunca se borran datos automáticamente).
  */
-import { BUDGET_KEY, MIGRATED_FLAG_KEY, REHEARSAL_FLAG_KEY, REHEARSAL_KEY } from './storage-keys';
+import { BACKUP_KEY, BUDGET_KEY, MIGRATED_FLAG_KEY, REHEARSAL_BACKUP_KEY, REHEARSAL_FLAG_KEY, REHEARSAL_KEY } from './storage-keys';
 import { MIGRATION, confirmsTransfer, isImportResult, sha256Hex, type ImportResult } from './migration';
 
 type Outcome = ImportResult | { status: 'timeout' | 'unavailable' };
@@ -42,18 +43,37 @@ export function mountMigration(root: HTMLElement) {
   const rehearsal = root.dataset.channel === 'ensayo';
   const KEY = rehearsal ? REHEARSAL_KEY : BUDGET_KEY;
   const FLAG = rehearsal ? REHEARSAL_FLAG_KEY : MIGRATED_FLAG_KEY;
+  const BACKUP = rehearsal ? REHEARSAL_BACKUP_KEY : BACKUP_KEY;
   const panel = root.querySelector<HTMLElement>('[data-migration-panel]');
   const done = root.querySelector<HTMLElement>('[data-migration-done]');
   const status = root.querySelector<HTMLElement>('[data-migration-status]');
   const move = root.querySelector<HTMLButtonElement>('[data-migration-move]');
   const download = root.querySelector<HTMLAnchorElement>('[data-migration-download]');
   if (!panel || !done || !status || !move || !download || !appOrigin) return;
+  const backupBox = root.querySelector<HTMLElement>('[data-backup]');
+  const backupDownload = root.querySelector<HTMLAnchorElement>('[data-backup-download]');
+  const backupDelete = root.querySelector<HTMLButtonElement>('[data-backup-delete]');
+  const backupStatus = root.querySelector<HTMLElement>('[data-backup-status]');
+  /** Muestra el respaldo, si existe, con su descarga. Solo el usuario puede borrarlo. */
+  const showBackup = () => {
+    let backup: string | null = null;
+    try { backup = localStorage.getItem(BACKUP); } catch { backup = null; }
+    if (backupBox) backupBox.hidden = backup === null;
+    if (backup !== null && backupDownload) { backupDownload.download = 'mi-quincena-respaldo.json'; backupDownload.href = URL.createObjectURL(new Blob([backup], { type: 'application/json' })); }
+    return backup !== null;
+  };
+  backupDelete?.addEventListener('click', () => {
+    if (!window.confirm('¿Borrar la copia de respaldo de este navegador? Tu presupuesto sigue en la nueva dirección. Esta acción no se puede deshacer.')) return;
+    try { localStorage.removeItem(BACKUP); } catch { if (backupStatus) backupStatus.textContent = 'No se pudo borrar la copia de respaldo. Inténtalo de nuevo.'; return; }
+    showBackup();
+    if (backupStatus) backupStatus.textContent = 'Copia de respaldo borrada de este navegador.';
+  });
 
   let payload: string | null = null;
   let flag: string | null = null;
   try { payload = localStorage.getItem(KEY); flag = localStorage.getItem(FLAG); }
   catch { panel.hidden = false; move.disabled = true; status.textContent = 'No podemos leer el almacenamiento de este navegador, así que no sabemos si guardaste un presupuesto aquí.'; return; }
-  if (payload === null) { done.hidden = flag === null; if (!rehearsal) return; }
+  if (payload === null) { const hasBackup = showBackup(); done.hidden = flag === null && !hasBackup; if (!rehearsal) return; }
 
   panel.hidden = payload === null;
   // En ensayo, la página puede crear un presupuesto ficticio después de montar el puente.
@@ -71,17 +91,20 @@ export function mountMigration(root: HTMLElement) {
     if ('id' in outcome && confirmsTransfer(outcome, sha256)) {
       try {
         if (localStorage.getItem(KEY) !== sent) { status.textContent = 'Tu presupuesto cambió durante el traslado. Vuelve a intentarlo.'; move.disabled = false; return; }
+        // Primero se guarda y se comprueba el respaldo; solo entonces deja de ser el presupuesto activo de esta dirección.
+        localStorage.setItem(BACKUP, sent);
+        if (localStorage.getItem(BACKUP) !== sent) throw new Error('No se pudo guardar el respaldo');
         localStorage.removeItem(KEY);
         localStorage.setItem(FLAG, new Date().toISOString().slice(0, 10));
-        if (localStorage.getItem(KEY) !== null) throw new Error('No se pudo borrar');
       } catch {
-        status.textContent = 'Tu presupuesto ya está en la nueva dirección, pero no pudimos borrar la copia antigua de este navegador. Vuelve a intentarlo.';
+        status.textContent = 'Tu presupuesto ya está en la nueva dirección y el original sigue guardado en este navegador. Vuelve a intentarlo para terminar.';
         move.disabled = false;
         return;
       }
       payload = null;
       panel.hidden = true;
       done.hidden = false;
+      showBackup();
       return;
     }
     if (outcome.status === 'exists') {
