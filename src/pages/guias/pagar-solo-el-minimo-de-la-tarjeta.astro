@@ -1,0 +1,73 @@
+---
+/**
+ * CP-ED-001 · Qué pasa si solo pagas el mínimo. Fórmula de pago mínimo «1.67% del saldo + intereses, mínimo B/.10»
+ * publicada por emisores en la tabla comparativa de la SBP; pagos fijos con creditCard(), el motor de la calculadora.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import CreditSources from '../../components/CreditSources.astro';
+import { GUIDES } from '../../data/site';
+import { formatMoney } from '../../lib/format';
+import { creditCard } from '../../lib/tools/calculations';
+import { minimumOnlyPlan } from '../../lib/tools/credit-examples';
+
+const guide = GUIDES.find(g => g.path === '/guias/pagar-solo-el-minimo-de-la-tarjeta/')!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const balance = 2000, rate = 21.9;
+const min = minimumOnlyPlan(balance, rate, 1.67, 10);
+const fixed = (p: number) => creditCard({ balance, annualRate: rate, mode: 'fixed', payment: p, minPercent: 0 });
+const f100 = fixed(100), f150 = fixed(150), f200 = fixed(200);
+const first = min.first[0]!;
+const years = (n: number) => { const y = Math.floor(n / 12), mo = n % 12; return `${y} ${y === 1 ? 'año' : 'años'}${mo ? ` y ${mo} ${mo === 1 ? 'mes' : 'meses'}` : ''}`; };
+const faq = [
+  { q: '¿Cómo se calcula el pago mínimo de una tarjeta en Panamá?', a: 'Lo fija cada emisor en el contrato, que debe indicar el método de cálculo. La Ley 81 de 2009 lo define como el monto que cubre la amortización del saldo según el plazo máximo de financiamiento más los intereses. Una fórmula frecuente es 1.67% del saldo más los intereses del mes, con un mínimo de B/.10.' },
+  { q: '¿Cuánto tardo en pagar B/.2,000 pagando solo el mínimo?', a: `Con un pago mínimo de 1.67% del saldo más intereses (mínimo B/.10), a 21.9% anual y sin compras nuevas, unos ${years(min.months)}, y se pagan ${formatMoney(min.interest)} de intereses. Con un pago fijo de B/.100 al mes se termina en ${f100.months} meses.` },
+  { q: '¿Pagar el mínimo afecta mi historial de crédito?', a: 'Pagar al menos el mínimo a tiempo evita la mora y sus recargos. Pero el saldo baja muy despacio y sigue generando intereses: es la forma más cara de pagar una tarjeta.' }
+];
+---
+<EditorialPage title="¿Qué pasa si solo pagas el mínimo de tu tarjeta? Ejemplo" description="Pagar solo el mínimo de B/.2,000 al 21.9% tarda más de 13 años y duplica lo pagado. Comparación con pagos fijos de B/.100, B/.150 y B/.200."
+  canonicalPath={guide.path} kicker="Guía · Finanzas" heading={guide.title}
+  lede={`Con una deuda de B/.2,000 al 21.9% anual y un pago mínimo de 1.67% del saldo más intereses, tardarías ${years(min.months)} en saldarla y pagarías ${formatMoney(min.interest)} de intereses: casi lo mismo que la deuda original.`}
+  crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Pagar solo el mínimo', path: guide.path }]}
+  meta={['Actualizado el 2 de diciembre de 2026', 'Ejemplo calculado sin compras nuevas']}
+  related={[
+    { label: 'Tarjeta de crédito', path: '/finanzas/tarjeta-de-credito/', note: 'Compara el mínimo con un pago fijo con tus datos.' },
+    { label: 'Interés de la tarjeta', path: '/guias/interes-de-tarjeta-de-credito-en-panama/', note: 'Cómo se calculan los intereses.' },
+    { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Reserva el pago de la tarjeta en tu presupuesto.' },
+    { label: 'Meta de ahorro', path: '/finanzas/meta-de-ahorro/', note: 'Cuando la saldes, ahorra esa cuota.' }
+  ]}>
+  <h2>Qué es el pago mínimo</h2>
+  <p>La Ley 81 de 2009 define el pago mínimo como el monto que cubre la amortización del saldo principal, según el plazo máximo de financiamiento, y los intereses a la tasa pactada. Cada emisor fija su fórmula en el contrato, que debe explicar el método de cálculo. En la tabla comparativa que publica la Superintendencia de Bancos aparece con frecuencia esta: <strong>1.67% del saldo más los intereses del mes, con un mínimo de B/.10</strong>. El 1.67% equivale a repartir el saldo en 60 cuotas. Revisa la fórmula de tu tarjeta en tu contrato o en tu estado de cuenta.</p>
+
+  <h2>El ejemplo: B/.2,000 al 21.9%</h2>
+  <p>Supongamos una deuda de {formatMoney(balance)} a una tasa nominal anual de {rate}%, el costo financiero promedio de las tarjetas en 2025 según el MEF, y que no haces compras nuevas. El primer mes, los intereses son {formatMoney(first.interest)} y el pago mínimo es de {formatMoney(first.payment)}: solo {formatMoney(first.principal)} reducen tu deuda. Como el mínimo se calcula sobre un saldo que baja muy despacio, el mínimo también baja, y la deuda se alarga durante años.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Cómo pagas</th><th scope="col">Tiempo hasta saldarla</th><th scope="col">Intereses totales</th><th scope="col">Total pagado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Solo el mínimo</th><td>{years(min.months)}</td><td>{formatMoney(min.interest)}</td><td>{formatMoney(min.paid)}</td></tr>
+        <tr><th scope="row">{formatMoney(100)} fijos al mes</th><td>{years(f100.months)}</td><td>{formatMoney(f100.interest)}</td><td>{formatMoney(f100.paid)}</td></tr>
+        <tr><th scope="row">{formatMoney(150)} fijos al mes</th><td>{years(f150.months)}</td><td>{formatMoney(f150.interest)}</td><td>{formatMoney(f150.paid)}</td></tr>
+        <tr><th scope="row">{formatMoney(200)} fijos al mes</th><td>{years(f200.months)}</td><td>{formatMoney(f200.interest)}</td><td>{formatMoney(f200.paid)}</td></tr>
+      </tbody>
+      <caption>Ejemplo hipotético: interés mensual = saldo × {rate}% ÷ 12, sin compras nuevas, cargos ni seguros. Pago mínimo = 1.67% del saldo + intereses, mínimo B/.10.</caption>
+    </table>
+  </div>
+  <p>Pagar {formatMoney(100)} fijos al mes, apenas {formatMoney(100 - first.payment)} más que el primer mínimo, reduce el plazo de {years(min.months)} a {years(f100.months)} y ahorra {formatMoney(min.interest - f100.interest)} de intereses. El ahorro viene de mantener la cuota fija mientras el saldo baja, en lugar de dejar que el pago se reduzca con él.</p>
+
+  <h2>Los primeros meses, paso a paso</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Mes</th><th scope="col">Pago mínimo</th><th scope="col">Intereses</th><th scope="col">Abono a la deuda</th></tr></thead>
+      <tbody>{min.first.slice(0, 6).map((r, i) => <tr><th scope="row">{i + 1}</th><td>{formatMoney(r.payment)}</td><td>{formatMoney(r.interest)}</td><td>{formatMoney(r.principal)}</td></tr>)}</tbody>
+      <caption>Durante años, más de la mitad de cada pago mínimo se va en intereses.</caption>
+    </table>
+  </div>
+
+  <h2>Qué hacer si solo puedes pagar el mínimo</h2>
+  <p>Paga siempre al menos el mínimo y a tiempo: un atraso de más de 30 días convierte la deuda en morosa y suma recargos. Deja de usar la tarjeta mientras pagas, porque cada compra nueva alarga el plazo. Cuando tengas un ingreso extra, como el décimo tercer mes, un abono al saldo es la inversión más rentable que puedes hacer frente a una tasa de 21.9%. Fija una cuota que no baje y haz tus números en la <a href={href('/finanzas/tarjeta-de-credito/')}>calculadora de tarjeta de crédito</a>, que también muestra la cuota necesaria para saldar la deuda en 12, 24 o 36 meses.</p>
+
+  <Faq items={faq} />
+  <CreditSources sources={['ley81', 'sbpCards', 'mef', 'acuerdo4']} />
+</EditorialPage>

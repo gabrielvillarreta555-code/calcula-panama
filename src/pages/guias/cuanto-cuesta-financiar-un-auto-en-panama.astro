@@ -1,0 +1,78 @@
+---
+/**
+ * CP-ED-001 · Cuánto cuesta financiar un auto en Panamá. Ejemplos con carFinancing(), el motor de la calculadora de
+ * financiamiento de auto. Las tasas son ilustrativas: cada banco fija la suya. Datos del mercado: SBP, octubre de 2026.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import CreditSources from '../../components/CreditSources.astro';
+import { GUIDES } from '../../data/site';
+import { formatMoney } from '../../lib/format';
+import { carFinancing } from '../../lib/tools/calculations';
+
+const guide = GUIDES.find(g => g.path === '/guias/cuanto-cuesta-financiar-un-auto-en-panama/')!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const price = 25000;
+const car = (down: number, rate: number, months: number, insurance = 0) => carFinancing({ price, downPayment: down, annualRate: rate, rateType: 'nominal', months, insurance, bankFees: 0, otherCosts: 0 });
+const byTerm = [60, 72, 84].map(n => ({ n, r: car(2500, 7.5, n) }));
+const d10 = car(2500, 7.5, 72), d20 = car(5000, 7.5, 72);
+const withFeci = car(2500, 8.5, 72);
+const insured = car(2500, 7.5, 72, 120);
+const faq = [
+  { q: '¿Cuánto es la cuota de un auto de B/.25,000 en Panamá?', a: `Con un abono de B/.2,500 (10%), una tasa nominal de 7.5% y 72 meses, la cuota del préstamo es de ${formatMoney(d10.payment)}, sin seguros. Con seguros de B/.120 al mes, unos ${formatMoney(insured.paymentWithInsurance)}. La tasa es un ejemplo: cada banco fija la suya.` },
+  { q: '¿Qué es el FECI y cómo afecta un préstamo de auto?', a: 'El Fondo Especial de Compensación de Intereses (Ley 4 de 1994) es una retención del 1% anual en préstamos personales y comerciales locales de más de B/.5,000, que el banco suma a la tasa. Pregunta a tu banco si la tasa ofrecida ya lo incluye y si te aplica alguna exención.' },
+  { q: '¿Conviene un plazo más largo?', a: `Baja la cuota pero sube el costo: en el ejemplo, pasar de 60 a 84 meses reduce la cuota de ${formatMoney(byTerm[0]!.r.payment)} a ${formatMoney(byTerm[2]!.r.payment)}, pero los intereses suben de ${formatMoney(byTerm[0]!.r.interest)} a ${formatMoney(byTerm[2]!.r.interest)}.` }
+];
+---
+<EditorialPage title="¿Cuánto cuesta financiar un auto en Panamá? Ejemplos" description="Cuota, intereses y costo total de un auto de B/.25,000 según abono, tasa y plazo, con FECI y seguros. Ejemplos calculados en dólares."
+  canonicalPath={guide.path} kicker="Guía · Finanzas" heading={guide.title}
+  lede={`Un auto de B/.25,000 financiado a 72 meses al 7.5%, con un 10% de abono, termina costando ${formatMoney(d10.totalCar)} sin contar seguros. El plazo, la tasa y el abono cambian esa cifra en miles de dólares.`}
+  crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Financiar un auto', path: guide.path }]}
+  meta={['Actualizado el 2 de diciembre de 2026', 'Tasas de ejemplo; datos del mercado de la SBP']}
+  related={[
+    { label: 'Financiamiento de auto', path: '/vehiculos/financiamiento-de-auto/', note: 'Cuota, tasa efectiva y costo total con tus datos.' },
+    { label: 'Costo mensual de un auto', path: '/vehiculos/costo-mensual-de-un-auto/', note: 'Combustible, seguro, mantenimiento y cuota.' },
+    { label: 'Calculadora de préstamos', path: '/finanzas/calculadora-prestamos/', note: 'Tabla de amortización completa.' },
+    { label: 'Calcular intereses de una deuda', path: '/guias/como-calcular-los-intereses-de-una-deuda/', note: 'La fórmula de la cuota explicada.' }
+  ]}>
+  <h2>El préstamo de consumo que más crece</h2>
+  <p>Según la Superintendencia de Bancos, el saldo de los préstamos de autos en los bancos de licencia general llegó a USD 2,446 millones en octubre de 2026, un 9.37% más que un año antes. Es el producto de consumo que más creció, y el de menos atrasos: su cartera vencida fue de 1.1%. Antes de sumarte a esa cifra, conviene saber cuánto cuesta realmente el auto financiado.</p>
+
+  <h2>El plazo: cuota más baja, auto más caro</h2>
+  <p>Ejemplo: un auto de {formatMoney(price)} con un abono de {formatMoney(2500)} (10%), a una tasa nominal de 7.5% anual. La tasa es ilustrativa: cada banco fija la suya según tu perfil, el auto y la promoción vigente.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Plazo</th><th scope="col">Cuota mensual</th><th scope="col">Intereses</th><th scope="col">Costo total del auto</th></tr></thead>
+      <tbody>{byTerm.map(({ n, r }) => <tr><th scope="row">{n} meses</th><td>{formatMoney(r.payment)}</td><td>{formatMoney(r.interest)}</td><td>{formatMoney(r.totalCar)}</td></tr>)}</tbody>
+      <caption>Costo total = abono + todas las cuotas. Sin seguros, comisiones ni gastos de notaría. Calculado con el mismo motor que la calculadora de financiamiento de auto.</caption>
+    </table>
+  </div>
+
+  <h2>El abono: cada dólar que pones al inicio ahorra intereses</h2>
+  <p>A 72 meses y 7.5%, subir el abono de {formatMoney(2500)} a {formatMoney(5000)} baja la cuota de {formatMoney(d10.payment)} a {formatMoney(d20.payment)} y ahorra {formatMoney(d10.interest - d20.interest)} de intereses.</p>
+
+  <h2>La tasa y el FECI</h2>
+  <p>En préstamos locales de más de B/.5,000, los bancos suman a la tasa una sobretasa del 1% anual del FECI (Fondo Especial de Compensación de Intereses, Ley 4 de 1994). Algunos bancos indican exenciones en sus tarifarios; confírmalas con el tuyo. En el ejemplo, pasar de 7.5% a 8.5% sube la cuota de {formatMoney(d10.payment)} a {formatMoney(withFeci.payment)} y los intereses en {formatMoney(withFeci.interest - d10.interest)}. Pregunta si la tasa que te ofrecen ya incluye el FECI.</p>
+
+  <h2>Los seguros y los gastos iniciales</h2>
+  <p>El banco exige seguro del auto y, a menudo, de vida, que se pagan cada mes junto con la cuota. Si suman {formatMoney(120)} al mes, un monto de ejemplo, el pago mensual pasa a {formatMoney(insured.paymentWithInsurance)} y los seguros suman {formatMoney(insured.insuranceTotal)} en 72 meses. A eso se agregan la comisión de cierre, la notaría y el registro. La tasa efectiva que el banco debe informarte incluye la comisión de cierre, pero no los seguros, el FECI ni los pagos a terceros como notaría y registro (Acuerdo 3-2002 de la SBP, arts. 1 y 4).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Monto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Precio del auto</th><td>{formatMoney(price)}</td></tr>
+        <tr><th scope="row">Intereses (72 meses al 7.5%)</th><td>{formatMoney(insured.interest)}</td></tr>
+        <tr><th scope="row">Seguros de ejemplo (B/.120 × 72)</th><td>{formatMoney(insured.insuranceTotal)}</td></tr>
+        <tr><th scope="row">Costo total</th><td><strong>{formatMoney(insured.totalCar)}</strong></td></tr>
+      </tbody>
+      <caption>Ejemplo hipotético sin comisión de cierre, notaría ni registro.</caption>
+    </table>
+  </div>
+
+  <h2>Cómo decidir</h2>
+  <p>Una regla práctica es que la cuota más los seguros no se lleve una parte de tu ingreso que te impida ahorrar o cubrir imprevistos. Compara siempre la tasa efectiva y el costo total, no solo la cuota. Haz tus números en la <a href={href('/vehiculos/financiamiento-de-auto/')}>calculadora de financiamiento de auto</a> y suma combustible, seguro y mantenimiento en la de <a href={href('/vehiculos/costo-mensual-de-un-auto/')}>costo mensual de un auto</a>.</p>
+
+  <Faq items={faq} />
+  <CreditSources sources={['iab', 'acuerdo3', 'feci']} />
+</EditorialPage>

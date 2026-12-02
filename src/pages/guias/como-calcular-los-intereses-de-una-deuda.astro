@@ -1,0 +1,78 @@
+---
+/**
+ * CP-ED-001 · Cómo calcular los intereses de una deuda bancaria. Fórmulas con ejemplos calculados al compilar con
+ * calculateLoan() (motor de la calculadora de préstamos) y las funciones de credit-examples.ts.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import CreditSources from '../../components/CreditSources.astro';
+import { GUIDES } from '../../data/site';
+import { formatMoney } from '../../lib/format';
+import { calculateLoan } from '../../lib/finance/loans';
+import { interestForDays, nominalToEffective } from '../../lib/tools/credit-examples';
+
+const guide = GUIDES.find(g => g.path === '/guias/como-calcular-los-intereses-de-una-deuda/')!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const loan = calculateLoan({ principal: 500000, annualRate: 10, rateType: 'nominal', months: 36, insurance: 0, monthlyCharges: 0, upfrontFee: 0 });
+const c = (n: number) => n / 100;
+const rows = loan.installments.slice(0, 3);
+const last = loan.installments.at(-1)!;
+const simple = interestForDays(1000, 12, 90);
+const eff10 = nominalToEffective(10).toFixed(2);
+const faq = [
+  { q: '¿Cómo calculo el interés de un mes?', a: 'Multiplica el saldo por la tasa nominal anual y divide entre 12. Con B/.5,000 al 10% anual: 5,000 × 0.10 ÷ 12 = B/.41.67 el primer mes.' },
+  { q: '¿Qué diferencia hay entre tasa nominal y tasa efectiva?', a: `La nominal es la tasa anual que se divide entre 12 cada mes. La efectiva incluye el efecto de capitalizar los intereses y, según el Acuerdo 3-2002 de la SBP, las comisiones de cierre. Una nominal de 10% equivale a una efectiva de ${eff10}% sin comisiones.` },
+  { q: '¿Por qué al principio pago más intereses?', a: 'Porque en un préstamo de cuota fija el interés de cada mes se calcula sobre el saldo pendiente, que al principio es más alto. A medida que el saldo baja, una parte mayor de la cuota amortiza la deuda.' }
+];
+---
+<EditorialPage title="¿Cómo calcular los intereses de una deuda bancaria?" description="Fórmulas de interés simple, tasa nominal y efectiva, cuota fija y tabla de amortización, con un préstamo de B/.5,000 calculado paso a paso."
+  canonicalPath={guide.path} kicker="Guía · Finanzas" heading={guide.title}
+  lede={`Un préstamo de B/.5,000 al 10% anual a 36 meses tiene una cuota de ${formatMoney(c(loan.regularPayment))} y cuesta ${formatMoney(c(loan.interestTotal))} de intereses. Así se calcula, paso a paso, para que puedas comprobar cualquier oferta.`}
+  crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Calcular intereses', path: guide.path }]}
+  meta={['Actualizado el 2 de diciembre de 2026', 'Fórmulas con ejemplos en dólares']}
+  related={[
+    { label: 'Calculadora de préstamos', path: '/finanzas/calculadora-prestamos/', note: 'Cuota, tasa efectiva y tabla completa.' },
+    { label: 'Tarjeta de crédito', path: '/finanzas/tarjeta-de-credito/', note: 'Intereses de una deuda rotativa.' },
+    { label: 'Financiamiento de auto', path: '/vehiculos/financiamiento-de-auto/', note: 'Préstamo de auto con seguros.' },
+    { label: 'Calculadora de hipoteca', path: '/vivienda/calculadora-de-hipoteca/', note: 'Préstamo de vivienda.' }
+  ]}>
+  <h2>1. Interés simple: el punto de partida</h2>
+  <p>El interés simple se calcula sobre un capital fijo durante un tiempo:</p>
+  <p class="formula">Interés = capital × tasa anual × días ÷ 365</p>
+  <p>Ejemplo: {formatMoney(1000)} al 12% anual durante 90 días generan {formatMoney(simple)} de interés. Algunos contratos usan una base de 360 días; revisa cuál aplica el tuyo.</p>
+
+  <h2>2. El interés de cada mes en un préstamo</h2>
+  <p>En los préstamos bancarios, el interés se calcula cada mes sobre el saldo que todavía debes. Con una tasa nominal anual:</p>
+  <p class="formula">Interés del mes = saldo × tasa nominal ÷ 12</p>
+  <p>Con {formatMoney(5000)} al 10%, el primer mes son {formatMoney(c(rows[0]!.interest))}.</p>
+
+  <h2>3. La cuota fija</h2>
+  <p>Los préstamos personales, de auto e hipotecarios suelen pagarse con una cuota fija (sistema francés). La cuota se calcula así, donde <em>P</em> es el monto prestado, <em>i</em> la tasa mensual (tasa anual ÷ 12) y <em>n</em> el número de cuotas:</p>
+  <p class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</p>
+  <p>Para {formatMoney(5000)} al 10% anual en 36 meses: i = 0.10 ÷ 12 = 0.00833, y la cuota es de <strong>{formatMoney(c(loan.regularPayment))}</strong>. Cada cuota paga primero los intereses del mes y el resto reduce el saldo:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Mes</th><th scope="col">Cuota</th><th scope="col">Intereses</th><th scope="col">Abono al capital</th><th scope="col">Saldo</th></tr></thead>
+      <tbody>
+        {rows.map(r => <tr><th scope="row">{r.month}</th><td>{formatMoney(c(r.payment))}</td><td>{formatMoney(c(r.interest))}</td><td>{formatMoney(c(r.principal))}</td><td>{formatMoney(c(r.balance))}</td></tr>)}
+        <tr><th scope="row">36</th><td>{formatMoney(c(last.payment))}</td><td>{formatMoney(c(last.interest))}</td><td>{formatMoney(c(last.principal))}</td><td>{formatMoney(0)}</td></tr>
+      </tbody>
+      <caption>Tabla de amortización del ejemplo, calculada con el mismo motor que la calculadora de préstamos. La última cuota se ajusta por redondeo. Intereses totales: {formatMoney(c(loan.interestTotal))}.</caption>
+    </table>
+  </div>
+
+  <h2>4. Tasa nominal y tasa efectiva</h2>
+  <p>La tasa nominal no refleja todo el costo. La tasa efectiva anual convierte la tasa mensual en su equivalente de un año, con capitalización:</p>
+  <p class="formula">Tasa efectiva = (1 + tasa nominal ÷ 12)<sup>12</sup> − 1</p>
+  <p>Una nominal de 10% equivale a una efectiva de {eff10}%. En Panamá, el Acuerdo 3-2002 de la Superintendencia de Bancos establece que la tasa efectiva se calcula como la tasa interna de retorno de los flujos del préstamo (art. 4) e incluye como interés las comisiones y gastos de cierre, pero no lo que el banco cobra para terceros: el FECI, la notaría, el registro, los seguros, los avalúos ni los impuestos (art. 1). Por eso dos préstamos con la misma tasa nominal pueden tener tasas efectivas distintas: compara siempre la efectiva.</p>
+
+  <h2>5. Tarjetas de crédito: un caso especial</h2>
+  <p>En las tarjetas, el saldo cambia cada día con compras y pagos. La Ley 81 de 2009 fija cómo se computan los intereses: sobre los saldos financiados entre dos fechas de pago y, en los adelantos de efectivo, desde el día del retiro (art. 23). Muchos contratos usan el saldo promedio diario. Lo explicamos en la guía sobre el <a href={href('/guias/interes-de-tarjeta-de-credito-en-panama/')}>interés de la tarjeta de crédito</a>.</p>
+
+  <h2>Comprueba cualquier oferta</h2>
+  <p>Con el monto, la tasa y el plazo puedes verificar la cuota que te ofrecen. La <a href={href('/finanzas/calculadora-prestamos/')}>calculadora de préstamos</a> hace estas cuentas, incluye la comisión inicial y los cargos mensuales en la tasa efectiva y muestra la tabla de amortización completa.</p>
+
+  <Faq items={faq} />
+  <CreditSources sources={['acuerdo3', 'ley81']} />
+</EditorialPage>

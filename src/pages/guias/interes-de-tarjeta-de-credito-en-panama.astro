@@ -1,0 +1,68 @@
+---
+/**
+ * CP-ED-001 · Cuánto interés cobra una tarjeta de crédito en Panamá. Ley 81 de 2009 (arts. 19, 23 y 30) y costo
+ * financiero promedio de 21.9% (MEF con datos de la SBP, 2025). Los ejemplos se calculan al compilar.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import CreditSources from '../../components/CreditSources.astro';
+import { GUIDES } from '../../data/site';
+import { formatMoney } from '../../lib/format';
+import { interestForDays, monthlyInterestOn, nominalToEffective } from '../../lib/tools/credit-examples';
+
+const guide = GUIDES.find(g => g.path === '/guias/interes-de-tarjeta-de-credito-en-panama/')!;
+const base = import.meta.env.BASE_URL;
+const href = (p: string) => `${base}${p.replace(/^\//, '')}`;
+const rate = 21.9;
+const balances = [500, 1000, 2000, 5000];
+const effective = nominalToEffective(rate).toFixed(1);
+const advance = interestForDays(300, rate, 20);
+const faq = [
+  { q: '¿Cuál es la tasa de interés promedio de las tarjetas en Panamá?', a: 'El costo financiero promedio de las tarjetas de crédito fue de 21.9% en 2025, según el Informe Económico y Social del MEF con datos de la Superintendencia de Bancos. Cada emisor fija su tasa y varía según el tipo de tarjeta.' },
+  { q: '¿El banco puede subir la tasa de mi tarjeta cuando quiera?', a: 'No. La Ley 81 de 2009 exige avisar con al menos 30 días calendario en el estado de cuenta del ciclo anterior, y la primera subida no puede aplicarse antes del primer año del contrato.' },
+  { q: '¿Si pago el total del estado de cuenta, pago intereses?', a: 'Normalmente no por las compras: el estado de cuenta debe indicar el monto que excluye la aplicación de intereses (Ley 81 de 2009, art. 30). Los adelantos de efectivo, en cambio, generan intereses desde el día del retiro.' }
+];
+---
+<EditorialPage title="¿Cuánto interés cobra una tarjeta de crédito en Panamá?" description="Tasa promedio de 21.9%, tasa nominal y efectiva, cómo se calculan los intereses según la Ley 81 de 2009 y cuánto cuesta un saldo al mes."
+  canonicalPath={guide.path} kicker="Guía · Finanzas" heading={guide.title}
+  lede="En 2025, el costo financiero promedio de las tarjetas de crédito en Panamá fue de 21.9% anual. A esa tasa, un saldo de B/.1,000 que no pagas genera unos B/.18 de intereses cada mes."
+  crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Interés de la tarjeta', path: guide.path }]}
+  meta={['Actualizado el 2 de diciembre de 2026', 'Ley 81 de 2009 y datos de la SBP']}
+  related={[
+    { label: 'Tarjeta de crédito', path: '/finanzas/tarjeta-de-credito/', note: 'Simula tu saldo, tu tasa y tu pago.' },
+    { label: 'Pagar solo el mínimo', path: '/guias/pagar-solo-el-minimo-de-la-tarjeta/', note: 'Años e intereses de pagar el mínimo.' },
+    { label: 'Calcular intereses de una deuda', path: '/guias/como-calcular-los-intereses-de-una-deuda/', note: 'Fórmulas paso a paso.' },
+    { label: 'Deuda con tarjetas', path: '/guias/deuda-con-tarjetas-de-credito-en-panama/', note: 'Cifras de 2026.' }
+  ]}>
+  <h2>La tasa: cuánto cobran en promedio</h2>
+  <p>El Informe Económico y Social 2025 del MEF, con datos de la Superintendencia de Bancos, sitúa el costo financiero promedio de las tarjetas de crédito en <strong>21.9%</strong>. Es un promedio: cada emisor fija su tasa libremente (Ley 81 de 2009, art. 19) y varía según el banco y el tipo de tarjeta. Las tarjetas son, con diferencia, el crédito más caro de un hogar.</p>
+  <p>Para comparar, la ley obliga a la Autoridad de Protección al Consumidor (Acodeco) a publicar un estudio comparativo de tarjetas en febrero, mayo, agosto y noviembre de cada año, con tasas, comisiones y cargos (art. 38).</p>
+
+  <h2>Tasa nominal y tasa efectiva</h2>
+  <p>La tasa que suele anunciarse es <strong>nominal anual</strong>: el banco la divide entre 12 para calcular el interés de cada mes. Como los intereses no pagados se suman al saldo y generan nuevos intereses, el costo real en un año es la <strong>tasa efectiva</strong>. Una tasa nominal de {rate}% equivale a una efectiva de aproximadamente <strong>{effective}%</strong>. La ley exige que la tasa efectiva aparezca de forma clara en el estado de cuenta y en el contrato, y que acompañe a la nominal en la publicidad (art. 19).</p>
+
+  <h2>Cuánto pagas al mes según tu saldo</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Saldo que no pagas</th><th scope="col">Interés de un mes</th><th scope="col">En un año, si no bajas el saldo</th></tr></thead>
+      <tbody>{balances.map(b => <tr><th scope="row">{formatMoney(b)}</th><td>{formatMoney(monthlyInterestOn(b, rate))}</td><td>{formatMoney(monthlyInterestOn(b, rate) * 12)}</td></tr>)}</tbody>
+      <caption>Ejemplo con una tasa nominal anual de {rate}%: interés = saldo × {rate}% ÷ 12. Si además no pagas esos intereses, el costo anual se acerca a la tasa efectiva ({effective}%).</caption>
+    </table>
+  </div>
+
+  <h2>Cómo se calculan los intereses según la ley</h2>
+  <p>La Ley 81 de 2009 fija las reglas de cómputo (art. 23):</p>
+  <ul>
+    <li><strong>Compras:</strong> los intereses corrientes se calculan sobre los saldos financiados entre la fecha de pago del estado de cuenta actual y la del mes anterior.</li>
+    <li><strong>Adelantos de efectivo:</strong> los intereses corren desde el día del retiro hasta la fecha de vencimiento del pago. Retirar {formatMoney(300)} 20 días antes de esa fecha, a {rate}% anual, cuesta unos {formatMoney(advance)} solo en intereses, además de la comisión que cobre el emisor.</li>
+    <li><strong>Atrasos:</strong> si no pagas en la fecha establecida, los intereses se aplican desde que empieza la mora.</li>
+    <li><strong>Abonos a mitad de mes:</strong> cualquier pago entre dos fechas de pago debe reflejarse en el cálculo de los intereses, así que abonar antes reduce lo que pagas.</li>
+  </ul>
+  <p>En la práctica, muchos contratos calculan el interés sobre el saldo promedio diario del período. Por eso el monto exacto de tu estado de cuenta puede diferir algo de una cuenta mensual simple como la de la tabla.</p>
+
+  <h2>Cómo pagar menos intereses</h2>
+  <p>Paga el saldo total cuando puedas: el estado de cuenta debe indicarte el monto que excluye la aplicación de intereses (art. 30). Si no puedes, paga más del mínimo y hazlo pronto. Evita los adelantos de efectivo y compara la tasa efectiva antes de elegir tarjeta. Con la <a href={href('/finanzas/tarjeta-de-credito/')}>calculadora de tarjeta de crédito</a> puedes ver cuánto ahorras con cada aumento del pago mensual.</p>
+
+  <Faq items={faq} />
+  <CreditSources sources={['mef', 'ley81']} />
+</EditorialPage>

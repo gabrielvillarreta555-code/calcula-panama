@@ -1,0 +1,26 @@
+---
+/** Fuentes de las guías de crédito (CP-ED-001): misma presentación que LegalSources, con su fecha de actualización. */
+import { formatDate } from '../lib/format';
+export const CREDIT_SOURCES = {
+  iab: { title: 'Informe de Actividad Bancaria, octubre de 2026', institution: 'Superintendencia de Bancos de Panamá', detail: 'Cuadros 4, 5 y 6: crédito a los hogares, nuevos créditos y morosidad (bancos de licencia general).', url: 'https://www.superbancos.gob.pa/documentos/financiera_y_estadistica/estudios/IAB/IAB-1026.pdf' },
+  iabAug: { title: 'Informe de Actividad Bancaria, agosto y septiembre de 2026', institution: 'Superintendencia de Bancos de Panamá', detail: 'Saldos de tarjetas, autos y préstamos personales en meses anteriores.', url: 'https://www.superbancos.gob.pa/documentos/financiera_y_estadistica/estudios/IAB/IAB-0926.pdf' },
+  mef: { title: 'Informe Económico y Social Anual 2025', institution: 'Ministerio de Economía y Finanzas', detail: 'Cuadro 5 y texto: crédito a los hogares a diciembre de 2025 y costo financiero promedio de las tarjetas (21.9 %), con datos de la SBP.', url: 'https://www.mef.gob.pa/wp-content/uploads/2026/05/Informe-Economico-y-Social-Anual-2025.pdf' },
+  ley81: { title: 'Ley 81 de 31 de diciembre de 2009, sobre tarjetas de crédito y de financiamiento', institution: 'Gaceta Oficial 26438-B', detail: 'Definición de pago mínimo; arts. 19 (tasa efectiva y avisos), 23 (cómputo de intereses), 30 (estado de cuenta) y 38 (estudio comparativo de Acodeco).', url: 'https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/novedades_normativas/ley_81_2009.pdf' },
+  acuerdo4: { title: 'Acuerdo 4-2013 (compilado)', institution: 'Superintendencia de Bancos de Panamá', detail: 'Art. 2, numerales 13 y 14: definición de crédito moroso (más de 30 y hasta 90 días) y vencido (más de 90 días).', url: 'https://www.superbancos.gob.pa/documentos/leyes_y_regulaciones/acuerdos/2013/Compilado_Acuerdo_4-2013.pdf' },
+  acuerdo3: { title: 'Acuerdo 3-2002, sobre la tasa efectiva', institution: 'Superintendencia de Bancos de Panamá', detail: 'Arts. 1, 4 y 6: qué cargos son interés, cómo se calcula la tasa efectiva y su aplicación a tarjetas.', url: 'https://www.superbancos.gob.pa/documentos/leyes_y_regulaciones/acuerdos/2002/Acuerdo_3-2002.pdf' },
+  sbpCards: { title: 'Tabla comparativa de tarjetas de crédito', institution: 'Superintendencia de Bancos de Panamá', detail: 'Condiciones publicadas por los emisores, incluida la fórmula del pago mínimo (edición de febrero de 2022).', url: 'https://www.superbancos.gob.pa/sac/documentos/estadisticas/Tarjetas-Credito.pdf' },
+  feci: { title: 'FECI: Fondo Especial de Compensación de Intereses (Ley 4 de 1994)', institution: 'Global Bank, cultura financiera', detail: 'Sobretasa del 1 % anual en préstamos locales, personales y comerciales de más de B/.5,000; exenta en la hipoteca de la vivienda principal.', url: 'https://www.globalbank.com.pa/asesoria-financiera/global-tips/cultura-financiera' },
+  infobae: { title: 'Los panameños aumentan su endeudamiento mediante tarjetas de crédito y préstamos para comprar automóviles', institution: 'Infobae, 1 de diciembre de 2026', detail: 'Cobertura del Informe de Actividad Bancaria de octubre de 2026.', url: 'https://www.infobae.com/panama/2026/12/01/los-panamenos-aumentan-su-endeudamiento-mediante-tarjetas-de-credito-y-prestamos-para-comprar-automoviles/' }
+} as const;
+export type CreditSourceKey = keyof typeof CREDIT_SOURCES;
+interface Props { sources: CreditSourceKey[]; updated?: string }
+const { sources, updated = '2026-12-02' } = Astro.props;
+---
+<section class="sources" aria-labelledby="fuentes">
+  <h2 id="fuentes">Fuentes y actualización</h2>
+  <p class="muted">Actualizado el {formatDate(updated)}. Cifras del sistema bancario a octubre de 2026, el dato más reciente publicado.</p>
+  <ul class="source-list">
+    {sources.map(key => { const s = CREDIT_SOURCES[key]; return <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a><span>{s.institution}. {s.detail}</span></li>; })}
+  </ul>
+  <p class="callout warning"><strong>Importante:</strong> los ejemplos son ilustrativos. Tu tasa, tu pago mínimo y tus cargos están en tu contrato y en tu estado de cuenta; confírmalos con tu banco antes de decidir.</p>
+</section>
