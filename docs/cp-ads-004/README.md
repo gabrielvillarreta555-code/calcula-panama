@@ -92,6 +92,32 @@ Resultados: ver §Resultados.
 
 **No se garantiza la aprobación.**
 
-## Resultados
+## Resultados (2 de diciembre de 2026)
 
-_(Se completa tras ejecutar el workflow.)_
+### Evidencia en producción
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| app.calculapanama.com disponible por HTTPS | ✔ 200 por HTTP/2 (Cloudflare); `http://` redirige con 301 | curl y workflow «Validación de producción» (run 46940874131) |
+| Certificado | ✔ válido desde los runners de GitHub (Chromium, Firefox, WebKit, iPhone sin errores TLS) | run 46940874131. Desde el contenedor de Claude el certificado lo re-firma el proxy de salida y no es verificable |
+| Mi Quincena funciona completa en la app | ✔ presupuesto, añadir, recargar, marcar pagado, editar, eliminar y borrar datos, en móvil (360 px) y escritorio, sin desbordar ni errores JS | `e2e/production/produccion.e2e.ts` («Mi Quincena en la app») |
+| Sin anuncios ni rastreadores | ✔ sin AdSense, GTM ni analítica en el HTML; CSP `default-src 'self'` + `connect-src 'none'` | prueba «app: HTTPS, cabeceras…» |
+| Script de terceros inyectado | ⚠ Cloudflare Web Analytics inyecta `static.cloudflareinsights.com/beacon.min.js` en Chromium. La CSP lo **bloquea** (no se ejecuta ni envía nada), pero la prueba estricta falla a propósito hasta que se desactive en el proyecto de Pages | consola: «violates the following Content Security Policy»; `window.__cfBeacon` indefinido |
+| Aislamiento de almacenamiento entre dominios | ✔ el dominio principal no puede leer `localStorage` ni el documento de la app (4 navegadores) | prueba «Comprobar desde esta página» |
+| Cabeceras | ✔ CSP estricta por `<meta>`, `frame-ancestors` por ruta (solo `/importar/` admite al dominio principal), `nosniff`, `no-referrer`, `noindex`, HSTS, Permissions-Policy, COOP y CORP | `app/public/_headers`, `verify:app` |
+| 404 real en la app | Corregido: antes respondía 200 con la portada a cualquier ruta (incluido `/ads.txt`) | `app/pages/404.astro` |
+| Sin transferencia de datos financieros | ✔ ninguna petición a terceros ni a servidores con importes; la URL nunca contiene datos | pruebas de ensayo y de la app |
+
+### Migración (datos ficticios)
+
+- Sin pérdidas ni duplicados: la app recibe exactamente el texto enviado (SHA-256 idéntico) y lo guarda una sola vez.
+- La persona autoriza el traslado con un botón; nada se mueve solo.
+- Los datos viajan por `postMessage` entre las dos pestañas del mismo navegador: nunca en la URL, registros externos ni terceros.
+- **Ya no se borra nada automáticamente.** El original pasa a una copia de respaldo (`cp-mi-quincena-v1-respaldo`) que solo la persona borra, tras confirmar. Mientras exista, el dominio principal no carga publicidad.
+- Traslado interrumpido: si falla después de copiar, el original sigue intacto y un segundo intento termina sin duplicar (prueba «traslado interrumpido tras guardar el respaldo»). Si la app no responde, el original se conserva (4 navegadores).
+
+### Pendiente antes de activar la publicidad
+
+1. Desactivar Cloudflare Web Analytics en el proyecto `calcula-panama-app` (Cloudflare → Workers & Pages → calcula-panama-app → Metrics/Web Analytics → Disable).
+2. Probar en un iPhone real (Safari) el traslado y Mi Quincena.
+3. Autorización del CEO para `quincenaMoved: true` y, después, `active: true`.

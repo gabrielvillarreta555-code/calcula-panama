@@ -17,7 +17,12 @@ import { APP_ORIGIN } from '../../data/isolation';
       <p role="status" data-migration-status></p>
     </section>
     <section class="fx-panel" data-migration-done hidden>
-      <p>Ensayo trasladado: el presupuesto ficticio ya no está en esta dirección. <a href={`${APP_ORIGIN}/ensayo/`}>3. Comprobarlo en la app</a>.</p>
+      <p>Ensayo trasladado: el presupuesto ficticio ya no es el activo en esta dirección. <a href={`${APP_ORIGIN}/ensayo/`}>3. Comprobarlo en la app</a>.</p>
+      <div data-backup hidden>
+        <p>Se conserva una copia de respaldo ficticia en esta dirección.</p>
+        <p><a class="fx-btn is-ghost" data-backup-download href="#">Descargar la copia de respaldo</a> <button class="fx-btn is-ghost" type="button" data-backup-delete>Borrar la copia de respaldo</button></p>
+        <p role="status" data-backup-status></p>
+      </div>
     </section>
     <h2>4. Comprobación de aislamiento</h2>
     <p><button class="fx-btn is-ghost" type="button" data-isolation-check>Comprobar desde esta página</button></p>
