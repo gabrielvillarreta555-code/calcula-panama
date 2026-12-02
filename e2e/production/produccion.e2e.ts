@@ -36,6 +36,7 @@ test.describe('infraestructura', () => {
       expect(html, loc).toContain(`<link rel="canonical" href="${loc}"`);
       expect(html, loc).toContain(STRICT);
       expect(html, loc).not.toMatch(/adsbygoogle|googlesyndication/);
+      expect(html, loc).toContain('<meta name="google-adsense-account" content="ca-pub-2150093744862116"');
     }
     expect((await request.get(`${MAIN}/no-existe-cp-ads-004/`)).status()).toBe(404);
   });

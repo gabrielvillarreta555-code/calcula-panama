@@ -5,7 +5,7 @@ import '../styles/functional.css';
 import '../styles/editorial.css';
 import FxHeader from '../components/fx/FxHeader.astro';
 import FxFooter from '../components/fx/FxFooter.astro';
-import { ADSENSE, SITE } from '../data/site';
+import { ADSENSE, SITE, isAdsenseEnabled } from '../data/site';
 import { ADS_CSP, STRICT_CSP, adsAllowed } from '../data/ad-policy';
 import { BACKUP_KEY, BUDGET_KEY } from '../data/isolation';
 
@@ -54,6 +54,8 @@ const adsense = !disableAds && adsAllowed(relativePath);
   <meta http-equiv="Content-Security-Policy" content={adsense ? ADS_CSP : frameSrc ? `${STRICT_CSP}; frame-src ${new URL(frameSrc).origin}` : STRICT_CSP} />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {/* Verificación de propiedad del sitio para AdSense (CP-ADS-006). Es solo una etiqueta: no carga ningún script ni anuncio. */}
+  {isAdsenseEnabled() && <meta name="google-adsense-account" content={ADSENSE.client} />}
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
