@@ -1,0 +1,18 @@
+articulo,grafico,concepto,valor,tipo,periodo
+presupuesto-escolar,1,Primaria,480042,estadistica historica,2025
+presupuesto-escolar,1,Premedia,218733,estadistica historica,2025
+presupuesto-escolar,1,Media,158985,estadistica historica,2025
+presupuesto-escolar,2,Compras iniciales,180,ejemplo hipotetico,sin periodo observado
+presupuesto-escolar,2,Transporte: 10 meses,400,ejemplo hipotetico,sin periodo observado
+presupuesto-escolar,2,Alimentación: 10 meses,350,ejemplo hipotetico,sin periodo observado
+presupuesto-escolar,2,Materiales: 10 meses,100,ejemplo hipotetico,sin periodo observado
+costo-carrera-universitaria,1,Oficial,151231,estadistica historica,2025
+costo-carrera-universitaria,1,Particular que reportó,60898,estadistica historica,2025
+costo-carrera-universitaria,2,Cargos académicos,2000,ejemplo hipotetico,sin periodo observado
+costo-carrera-universitaria,2,Materiales,800,ejemplo hipotetico,sin periodo observado
+costo-carrera-universitaria,2,Transporte y alimentación,6000,ejemplo hipotetico,sin periodo observado
+ferias-cocle-productores,1,Actividades agropecuarias,12918,estadistica historica,2023
+ferias-cocle-productores,1,Resto de ocupados,31802,estadistica historica,2023
+ferias-cocle-productores,2,80 unidades,-60,ejemplo hipotetico,sin periodo observado
+ferias-cocle-productores,2,100 unidades,0,ejemplo hipotetico,sin periodo observado
+ferias-cocle-productores,2,120 unidades,60,ejemplo hipotetico,sin periodo observado

@@ -116,3 +116,11 @@ body.ed .econ [id] { scroll-margin-top: 80px; }
 /* Foto de tarjeta para páginas que listan tarjetas sin EconCard (índice de Economía y de Regiones). */
 .econ-card-photo { margin: 0; }
 .econ-card-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; height: auto; }
+
+/* CP-ECON-004: formulario editorial compacto, sin modificar las calculadoras. */
+.econ-budget-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:1rem; }
+.econ-budget-fields label { display:grid; gap:.5rem; font-size:1rem; }
+.econ-budget-fields input { width:100%; min-width:0; box-sizing:border-box; font-size:1rem; }
+[data-fair-form] button { margin-top:1rem; padding:.7rem 1.2rem; font:inherit; cursor:pointer; }
+.ch details { margin-top:1rem; overflow-x:auto; }
+.ch details summary { cursor:pointer; font-size:1rem; }
