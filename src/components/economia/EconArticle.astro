@@ -23,7 +23,7 @@ const image = photo ? { src: `/economia/fotos/${photo.key}-1200.webp`, alt: a.al
 const schema = {
   '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.lede.replace(/<[^>]+>/g, ''),
   url: abs(a.path), mainEntityOfPage: abs(a.path), inLanguage: 'es-PA', articleSection: `Economía · ${cat.name}`,
-  dateModified: ECON_DATA_DATE, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
+  dateModified: a.reviewed ?? ECON_DATA_DATE, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
   isAccessibleForFree: true, ...(image ? { image: abs(image.src) } : {}),
   about: a.q
 };
@@ -60,4 +60,5 @@ const related = [
 </EditorialPage>
 <script>
   import '../../scripts/econ-charts';
+  import '../../scripts/fair-budget';
 </script>

@@ -1,0 +1,39 @@
+{
+  "iniciativa": "CP-ECON-004",
+  "corte": "2026-12-04",
+  "rama": "feat/cp-econ-004-lote-1",
+  "base": "118f775",
+  "estado": "lote 1 en revisión, sin publicación",
+  "propuestas_total": 48,
+  "preparadas": 3,
+  "pendientes": 45,
+  "ids_lote_1": [
+    "ECON-025",
+    "ECON-027",
+    "ECON-003"
+  ],
+  "rutas": [
+    "/economia/presupuesto-escolar/",
+    "/economia/costo-carrera-universitaria/",
+    "/economia/ferias-cocle-productores/"
+  ],
+  "bloqueos": [
+    "Cifras escolares ACODECO excluidas: inconsistencia de fecha no resuelta",
+    "No se verificaron tarifas universitarias 2027: ejemplos expresamente hipotéticos",
+    "Fechas particulares de ferias no transcritas; artículo no funciona como calendario"
+  ],
+  "decisiones": [
+    "Reutilizar Economía para el lote educativo sin abrir un índice vacío",
+    "Reutilizar fotos reales con licencias reconsultadas en Commons",
+    "Reutilizar calculadoras de ahorro/presupuesto; añadir solo equilibrio ferial, no equivalente existente",
+    "Gráficos estadísticos históricos separados de ejemplos didácticos"
+  ],
+  "siguiente_lote": [
+    "ECON-002 presupuesto del expositor de La Chorrera con condiciones verificadas",
+    "ECON-006 gasto familiar de visita a ferias",
+    "ECON-047 ampliar contexto provincial con serie revisada",
+    "ECON-041 contrastar proyecciones 2027 por edición antes de actualizar"
+  ],
+  "publicacion": "requiere autorización expresa CEO",
+  "dark_importacion": "paquete preparado; no se sincronizó un sistema externo"
+}
