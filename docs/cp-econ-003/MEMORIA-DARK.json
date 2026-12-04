@@ -1,0 +1,45 @@
+{
+  "proyecto": "Calcula Panamá",
+  "iniciativa": "CP-ECON-003",
+  "corte": "2026-12-04",
+  "estado": "investigación inicial documentada; pendiente revisión CEO",
+  "rama": "docs/cp-econ-003-investigacion-2027",
+  "base_commit": "118f775",
+  "alcance": "solo docs/cp-econ-003/",
+  "inventario": {
+    "propuestas": 48,
+    "enfoques_nuevos": 40,
+    "ampliaciones": 8,
+    "fuentes": 28,
+    "dias_calendario": 30
+  },
+  "archivos": [
+    "INFORME.md",
+    "CATALOGO.md",
+    "catalogo.json",
+    "FUENTES.md",
+    "fuentes.json",
+    "SEO.md",
+    "HERRAMIENTAS.md",
+    "CALENDARIO.md",
+    "calendario.json",
+    "inventario-existente.json",
+    "urls-existentes.txt",
+    "sitemap-observado.xml",
+    "VERIFICACION.md"
+  ],
+  "decisiones": [
+    "Reutilizar Economía y observatorio Penonomé",
+    "Priorizar educación y economía práctica de ferias",
+    "No crear páginas ni alterar producción",
+    "No inferir demanda desde resultados de búsqueda"
+  ],
+  "bloqueos": [
+    "PDF ACODECO con fecha de actualización futura; aclarar edición",
+    "Recuperar documentos completos ATP y CEPAL cuando falló apertura",
+    "Validar tarifas universitarias y permisos comerciales",
+    "Search Console no consultado; métricas desconocidas"
+  ],
+  "sincronizacion_dark": "No ejecutada: paquete preparado para importación posterior",
+  "siguiente_paso": "Revisar prioridades y autorizar encargos concretos; antes de publicar resolver fuentes, licencias y aprobación"
+}

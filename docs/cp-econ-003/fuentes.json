@@ -1,0 +1,226 @@
+[
+  {
+    "id": "F01",
+    "titulo": "MIDA: calendario nacional de ferias 2027",
+    "url": "https://mida.gob.pa/2026/11/26/el-mida-presenta-el-calendario-nacional-de-ferias-2027/",
+    "estado": "Leído",
+    "nota": "26-11-2026; anuncio oficial. Fechas del calendario están en imagen: transcribir y cotejar antes de publicar.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F02",
+    "titulo": "Feria de David: presentación del organizador",
+    "url": "https://feriadedavid.com/quienes-somos/",
+    "estado": "Leído",
+    "nota": "Cifras promocionales del organizador; no equivalen a evaluación independiente ni impacto neto.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F03",
+    "titulo": "MIDA: ferias 2026",
+    "url": "https://mida.gob.pa/2026/01/02/mida-anuncia-el-inicio-de-la-temporada-nacional-de-ferias-2026/",
+    "estado": "Localizado",
+    "nota": "Antecedentes históricos; no trasladar fechas o estimaciones a 2027.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F04",
+    "titulo": "ATP: estadísticas del mercado",
+    "url": "https://www.atp.gob.pa/estadisticas-e-informacion-del-mercado-2/",
+    "estado": "Localizado",
+    "nota": "Informes enero-septiembre 2026; visitantes no equivale a turistas con pernoctación.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F05",
+    "titulo": "ATP: balance divulgado el 2 de diciembre",
+    "url": "https://www.atp.gob.pa/turismo-en-panama-crece-18-7-y-genera-un-impacto-economico-de-us5682-4-millones/",
+    "estado": "Extracto; apertura fallida",
+    "nota": "Noticia reciente; validar PDF y metodología antes de repetir cifras de impacto.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F06",
+    "titulo": "INEC: PIB provincial 2018–2025",
+    "url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_CATEGORIA=4&ID_PUBLICACION=1448&ID_SUBCATEGORIA=76",
+    "estado": "Leído",
+    "nota": "Serie revisada; distingue precios corrientes y volumen encadenado. No produce PIB distrital.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F07",
+    "titulo": "INEC: Censo 2023, indicadores territoriales",
+    "url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_CATEGORIA=19&ID_PUBLICACION=1231",
+    "estado": "Localizado",
+    "nota": "Población y condiciones por distrito; base histórica, no medición 2027.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F08",
+    "titulo": "FMI: misión Artículo IV 2026",
+    "url": "https://www.imf.org/es/news/articles/2026/10/06/cs-panama-staff-concluding-statement-of-the-2026-article-iv-mission",
+    "estado": "Leído",
+    "nota": "Perspectivas y riesgos; el texto consultado da rango de mediano plazo, no prueba por sí solo una tasa puntual de 2027.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F09",
+    "titulo": "CEPAL: actualización de proyecciones",
+    "url": "https://www.cepal.org/es/comunicados/la-cepal-proyecta-un-crecimiento-20-america-latina-caribe-2026-un-entorno-mayores",
+    "estado": "Extracto; apertura fallida",
+    "nota": "Octubre 2026 según resultados. Recuperar tabla original antes de usar tasas nacionales; no mezclar versiones de abril, agosto y octubre.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F10",
+    "titulo": "Banco Mundial: Panamá",
+    "url": "https://www.bancomundial.org/ext/es/country/panama",
+    "estado": "Localizado",
+    "nota": "Contexto y cartera; requiere edición concreta de Macro Poverty Outlook para proyecciones comparables.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F11",
+    "titulo": "MEF: tercer debate del presupuesto 2027",
+    "url": "https://www.mef.gob.pa/2026/10/aprueban-en-tercer-debate-el-presupuesto-general-del-estado-2027/",
+    "estado": "Leído",
+    "nota": "30-10-2026. Antecedente legislativo; usar ley promulgada para asignaciones finales.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F12",
+    "titulo": "Gaceta 30647: presupuesto 2027",
+    "url": "https://gacetaoficial.gob.pa/storage/gacetas/2026/11/30647/GacetaNo_30647_20261102.pdf",
+    "estado": "Localizado",
+    "nota": "Ley 563, 2-11-2026 según resultados. Leer artículos y cuadros completos antes de análisis legal; no confundir asignación con ejecución.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F13",
+    "titulo": "ACP: resultados año fiscal 2026",
+    "url": "https://pancanal.com/canal-de-panama-registra-aumento-de-transitos-y-tonelaje-durante-el-ano-fiscal-2026/",
+    "estado": "Localizado",
+    "nota": "Año fiscal octubre-septiembre; confirmar si cifras son preliminares o auditadas.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F14",
+    "titulo": "INEC: IPC",
+    "url": "https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1",
+    "estado": "Localizado",
+    "nota": "Boletín octubre 2026 localizado; no presentar IPC nacional urbano como inflación de cada hogar.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F15",
+    "titulo": "MITRADEL: reclutamiento regional",
+    "url": "https://www.mitradel.gob.pa/el-empleo-se-mueve-en-las-provincias-centrales-colon-panama-y-panama-oeste-con-mas-reclutamientos-focalizados/",
+    "estado": "Localizado",
+    "nota": "31-8-2026. Actividades de intermediación no prueban demanda nacional ni empleo neto.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F16",
+    "titulo": "MEDUCA: estadísticas",
+    "url": "https://www.meduca.gob.pa/transparencia/estadisticas/",
+    "estado": "Leído",
+    "nota": "Registros SIDE; disponibles por nivel y región. Ver cobertura y fecha de cada cuadro.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F17",
+    "titulo": "INEC: educación 2025",
+    "url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_CATEGORIA=6&ID_PUBLICACION=1446&ID_SUBCATEGORIA=41",
+    "estado": "Leído",
+    "nota": "Incluye educación superior y laboral; matrícula no equivale a graduación ni inserción laboral.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F18",
+    "titulo": "ACODECO: comparativo colegios 2027",
+    "url": "https://www.acodeco.gob.pa/wp-content/uploads/2026/09/AnalisisComparativoColegiosParticulares_2027.pdf",
+    "estado": "Leído con anomalía temporal",
+    "nota": "Encabezado extraído dice actualizado el 28-09-2027, posterior a este corte 4-12-2026. Poner cifras en cuarentena hasta aclarar edición; muestra no probabilística, no promedio nacional.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F19",
+    "titulo": "ACODECO: encuesta escolar enero 2026",
+    "url": "https://www.acodeco.gob.pa/inicio/wp-content/uploads/2026/01/EncuestaEscolar_Ene2026.pdf",
+    "estado": "Localizado por TVN",
+    "nota": "Referencia histórica de precios; necesita extracción y comprobación. No tarifa vigente 2027.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F20",
+    "titulo": "UNESCO: IA generativa en educación",
+    "url": "https://www.unesco.org/es/articles/guia-para-el-uso-de-ia-generativa-en-educacion-e-investigacion?hub=800",
+    "estado": "Localizado",
+    "nota": "Guía internacional; adaptar con privacidad, edad y normativa local, sin afirmar adopción panameña.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F21",
+    "titulo": "Banco Mundial: alianza Panamá 2024–2028",
+    "url": "https://www.bancomundial.org/es/country/panama/publication/marco-alianza-pais-panama-banco-mundial-2024-2028",
+    "estado": "Localizado",
+    "nota": "Marco estratégico, no resultados ya logrados.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F22",
+    "titulo": "MIDA: agricultura y series",
+    "url": "https://mida.gob.pa/",
+    "estado": "Portal localizado",
+    "nota": "Menú del sitio leído ofrece costos de producción, cierres agrícolas y estadísticas pecuarias; seleccionar tabla y campaña para cada investigación.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F23",
+    "titulo": "MEF: financiación pública",
+    "url": "https://fpublico.mef.gob.pa/",
+    "estado": "Portal referenciado por MEF",
+    "nota": "Recuperar informe mensual, vencimientos y definiciones; sin extracción numérica en esta entrega.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F24",
+    "titulo": "INEC: estadísticas nacionales",
+    "url": "https://www.inec.gob.pa/",
+    "estado": "Portal localizado",
+    "nota": "Seleccionar empleo, IED, comercio o conectividad y período; no asumir series disponibles al nivel municipal.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F25",
+    "titulo": "ACODECO: manual informativo 2025",
+    "url": "https://www.acodeco.gob.pa/inicio/wp-content/uploads/2025/09/ManualGuiaInformativa_2025.pdf",
+    "estado": "Localizado",
+    "nota": "Útiles y exenciones: revisar normativa consolidada antes de consejos tributarios.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F26",
+    "titulo": "La Chorrera: organizador",
+    "url": "https://feriadelachorrera.com/services/noticias/",
+    "estado": "Localizado",
+    "nota": "Programas y declaraciones del organizador; tarifas, contratos y cifras requieren confirmación.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F27",
+    "titulo": "UTP: acta administrativa 2026",
+    "url": "https://utp.ac.pa/sites/default/files/documentos/2026/pdf/utp-acta-resumida-cadm-02-2026.pdf",
+    "estado": "Localizado",
+    "nota": "Anteproyecto presupuestario, no aranceles al estudiante. Obtener tarifas oficiales por sede/carrera.",
+    "consulta": "2026-12-04"
+  },
+  {
+    "id": "F28",
+    "titulo": "Universidad de Panamá: presupuesto 2027",
+    "url": "https://launiversidad.up.ac.pa/node/5449",
+    "estado": "Localizado",
+    "nota": "Sustentación, no ejecución. Pedir tabla de matrícula y créditos para costos individuales.",
+    "consulta": "2026-12-04"
+  }
+]

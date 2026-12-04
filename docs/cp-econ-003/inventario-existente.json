@@ -1,0 +1,106 @@
+{
+  "base_commit": "118f775c9ca749570eaa8271262c224f5ba7fed4",
+  "date": "2026-12-04",
+  "articles": [
+    {
+      "file": "src/content/economia/01-cobre.html",
+      "url": "/economia/cobre-panama/",
+      "title": "Lo que el cierre de Cobre Panamá le costó a la economía, y lo que no"
+    },
+    {
+      "file": "src/content/economia/02-canal.html",
+      "url": "/economia/canal-de-panama/",
+      "title": "El Canal de Panamá: cuánto dinero genera y cómo llega a los panameños"
+    },
+    {
+      "file": "src/content/economia/03-inversion.html",
+      "url": "/economia/inversion-extranjera/",
+      "title": "Por qué las empresas extranjeras invierten en Panamá, y por qué en 2025 pareció que dejaban de hacerlo"
+    },
+    {
+      "file": "src/content/economia/04-deuda.html",
+      "url": "/economia/deuda-publica/",
+      "title": "Cuánto debe Panamá y por qué esa deuda termina en el bolsillo de cada ciudadano"
+    },
+    {
+      "file": "src/content/economia/05-costo-de-vida.html",
+      "url": "/economia/costo-de-vida/",
+      "title": "Por qué vivir en Panamá cuesta cada vez más para algunos hogares, aunque la inflación fue casi cero"
+    },
+    {
+      "file": "src/content/economia/06-sectores.html",
+      "url": "/economia/sectores-productivos/",
+      "title": "Qué sectores producen la riqueza de Panamá, y por qué no son los que más empleo dan"
+    },
+    {
+      "file": "src/content/economia/07-infraestructura.html",
+      "url": "/economia/megaproyectos/",
+      "title": "Cómo influyen los megaproyectos en la economía: lo que dejan mientras se construyen y lo que dejan después"
+    },
+    {
+      "file": "src/content/economia/08-salarios.html",
+      "url": "/economia/crecimiento-y-salarios/",
+      "title": "Por qué Panamá crece pero los salarios no: seis años de economía en expansión y sueldos estancados"
+    },
+    {
+      "file": "src/content/economia/09-perspectivas.html",
+      "url": "/economia/perspectivas-2027/",
+      "title": "Panamá en 2027: una economía que crece cerca del 4 % y cinco preguntas que decidirán el año"
+    },
+    {
+      "file": "src/content/economia/10-circulacion.html",
+      "url": "/economia/como-circula-el-dinero/",
+      "title": "Cómo circula el dinero en Panamá: el viaje de un dólar entre hogares, empresas, bancos, Estado y el exterior"
+    },
+    {
+      "file": "src/content/economia/11-banca.html",
+      "url": "/economia/sistema-bancario/",
+      "title": "Cómo funcionan los bancos en Panamá, un centro financiero sin banco central"
+    },
+    {
+      "file": "src/content/economia/12-comercio.html",
+      "url": "/economia/comercio-internacional/",
+      "title": "Qué exporta e importa Panamá: un país que vende servicios y compra bienes"
+    },
+    {
+      "file": "src/content/economia/13-desempleo.html",
+      "url": "/economia/desempleo/",
+      "title": "Por qué cuesta conseguir trabajo en Panamá, aunque el desempleo esté bajando"
+    },
+    {
+      "file": "src/content/economia/14-finanzas-publicas.html",
+      "url": "/economia/finanzas-publicas/",
+      "title": "De dónde saca el dinero el Estado panameño y en qué lo gasta"
+    },
+    {
+      "file": "src/content/economia/15-dolarizacion.html",
+      "url": "/economia/dolarizacion/",
+      "title": "Más de un siglo con el dólar: qué le da a Panamá y qué le quita"
+    },
+    {
+      "file": "src/content/economia/16-tarjetas-de-credito.html",
+      "url": "/economia/deuda-con-tarjetas-de-credito/",
+      "title": "La deuda con tarjetas de crédito en Panamá supera los 3,000 millones de dólares"
+    },
+    {
+      "file": "src/content/economia/17-ley-64.html",
+      "url": "/economia/ley-64-descuentos-de-diciembre/",
+      "title": "Ley 64: por qué algunos trabajadores reciben más dinero en diciembre en Panamá"
+    },
+    {
+      "file": "src/content/economia/18-factura-electrica.html",
+      "url": "/economia/nueva-factura-electrica-2027/",
+      "title": "Nueva factura eléctrica en Panamá: qué cambiará desde enero de 2027"
+    },
+    {
+      "file": "src/content/economia/19-subsidio-combustible.html",
+      "url": "/economia/subsidio-de-combustible-diciembre-2026/",
+      "title": "Subsidio de combustible en Panamá: quiénes pueden recibirlo hasta el 11 de diciembre"
+    },
+    {
+      "file": "src/content/economia/20-pagos-jubilados.html",
+      "url": "/economia/pagos-jubilados-css-diciembre-2026/",
+      "title": "Jubilados y pensionados de la CSS: fechas de pago de diciembre de 2026"
+    }
+  ]
+}
