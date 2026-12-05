@@ -55,6 +55,7 @@ const COMMONS_PHOTOS: Record<string, EconPhoto> = Object.fromEntries(([
   ['penonome-centro', 'Penonomé 15.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_15.jpg', 1200, 904],
   ['penonome-comercio', 'Penonomé 25.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_25.jpg', 1200, 904],
   ['penonome-crecimiento', 'Penonomé 30.jpg', 'Luna Delgado 333', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Penonom%C3%A9_30.jpg', 1200, 904],
+  ['sombrero-pintao', "Sombrero Pinta'o.jpg", 'Marig09', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', "https://commons.wikimedia.org/wiki/File:Sombrero_Pinta%27o.jpg", 1200, 1250],
   ['penonome-museo', 'Museo de Penonome.jpg', 'Ayaita', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/', 'https://commons.wikimedia.org/wiki/File:Museo_de_Penonome.jpg', 1200, 799]
 ] as const).map(([key, file, author, license, licenseUrl, page, width, height]) => [key, { key, file, author, license, licenseUrl, page, width, height }]));
 

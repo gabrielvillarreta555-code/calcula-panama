@@ -17,5 +17,5 @@ const set = (ext: string) => p.width > 800 ? `${src(800, ext)} 800w, ${src(1200,
   </picture>
   {credit && (p.ai
     ? <figcaption><span>Ilustración generada con IA. No es una fotografía.</span><a href={`${base}${p.page.replace(/^\//, '')}`}>Blue Lab Studios · procedencia</a></figcaption>
-    : <figcaption><span>{p.author}</span><a href={p.page} rel="noopener noreferrer">{p.license} · Wikimedia Commons</a></figcaption>)}
+    : <figcaption><span>{p.author}</span><a href={p.page} rel="noopener noreferrer">{p.license} · Wikimedia Commons</a>{name === 'sombrero-pintao' && <span> · Formato y tamaño adaptados por Blue Lab Studios</span>}</figcaption>)}
 </figure>
