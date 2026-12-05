@@ -330,6 +330,10 @@
     "/economia/ferias-cocle-productores/": {
       "tier": "never",
       "reason": "CP-ECON-004: lote editorial sin publicidad; pendiente de autorización de publicación."
+    },
+    "/economia/festival-sombrero-pintao-la-pintada/": {
+      "tier": "never",
+      "reason": "CP-ECON-005: investigación editorial en revisión, sin publicidad."
     }
   }
 }
