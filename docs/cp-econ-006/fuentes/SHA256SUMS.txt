@@ -1,0 +1,3 @@
+1cd68334c9612d4075e475df5a12bc418093e5db1ded199c087f3aca0e5818ad  docs/cp-econ-006/fuentes/fmi-weo-octubre-2026.pdf
+59a4e6e3986f9c42afd469e2aaa962d741e9450db4869f7004c18ec8cd92a71e  docs/cp-econ-006/fuentes/inec-pib-provincial-2018-2025.pdf
+a367dc3b0eaab57b684578913f280e788bfd2e19fed21eb5e66ee319661bc2a1  docs/cp-econ-006/fuentes/mida-costo-arroz-2026-2027.pdf
