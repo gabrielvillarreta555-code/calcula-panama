@@ -334,6 +334,18 @@
     "/economia/festival-sombrero-pintao-la-pintada/": {
       "tier": "never",
       "reason": "CP-ECON-005: investigación editorial en revisión, sin publicidad."
+    },
+    "/economia/pib-provincias-panama/": {
+      "tier": "never",
+      "reason": "CP-ECON-006: investigación sin publicidad."
+    },
+    "/economia/transporte-logistica-panama/": {
+      "tier": "never",
+      "reason": "CP-ECON-006: investigación sin publicidad."
+    },
+    "/economia/agricultura-productiva-cocle/": {
+      "tier": "never",
+      "reason": "CP-ECON-006: investigación sin publicidad."
     }
   }
 }

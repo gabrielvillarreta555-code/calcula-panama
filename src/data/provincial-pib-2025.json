@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Bocas del Toro",
+    "real": 1190.9,
+    "nominal": 1209.6,
+    "real2024": 1152.5,
+    "growth": 3.3,
+    "perCapita": 6369.6
+  },
+  {
+    "name": "Coclé",
+    "real": 2389.7,
+    "nominal": 2577.7,
+    "real2024": 2431.1,
+    "growth": -1.7,
+    "perCapita": 8994.5
+  },
+  {
+    "name": "Colón",
+    "real": 9074.2,
+    "nominal": 9753.1,
+    "real2024": 8487.8,
+    "growth": 6.9,
+    "perCapita": 27684.1
+  },
+  {
+    "name": "Chiriquí",
+    "real": 5487.4,
+    "nominal": 5254.4,
+    "real2024": 5783.5,
+    "growth": -5.1,
+    "perCapita": 6673.8
+  },
+  {
+    "name": "Darién",
+    "real": 306.4,
+    "nominal": 337.7,
+    "real2024": 315.3,
+    "growth": -2.8,
+    "perCapita": 4747.1
+  },
+  {
+    "name": "Herrera",
+    "real": 1012,
+    "nominal": 1080.9,
+    "real2024": 1032.6,
+    "growth": -2,
+    "perCapita": 8288.5
+  },
+  {
+    "name": "Los Santos",
+    "real": 977.2,
+    "nominal": 1060.2,
+    "real2024": 990.2,
+    "growth": -1.3,
+    "perCapita": 10052.3
+  },
+  {
+    "name": "Panamá",
+    "real": 54105.7,
+    "nominal": 57691.2,
+    "real2024": 49714.6,
+    "growth": 8.8,
+    "perCapita": 35037.6
+  },
+  {
+    "name": "Panamá Oeste",
+    "real": 8759.3,
+    "nominal": 9587.1,
+    "real2024": 9716.5,
+    "growth": -9.9,
+    "perCapita": 12894.2
+  },
+  {
+    "name": "Veraguas",
+    "real": 1986.6,
+    "nominal": 2146.9,
+    "real2024": 2123.3,
+    "growth": -6.4,
+    "perCapita": 7528.5
+  }
+]

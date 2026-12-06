@@ -124,3 +124,7 @@ body.ed .econ [id] { scroll-margin-top: 80px; }
 [data-fair-form] button { margin-top:1rem; padding:.7rem 1.2rem; font:inherit; cursor:pointer; }
 .ch details { margin-top:1rem; overflow-x:auto; }
 .ch details summary { cursor:pointer; font-size:1rem; }
+
+body.ed .econ-map { margin: 18px 0 26px; }
+body.ed .econ-map img { display: block; width: 100%; height: auto; background: #080d15; }
+body.ed .econ-map figcaption { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 8px; }
