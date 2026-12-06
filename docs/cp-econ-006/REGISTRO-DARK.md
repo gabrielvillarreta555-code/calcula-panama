@@ -49,3 +49,5 @@ Verificaciones tras esta incorporación: Vitest **415/415**, Astro check **0 err
 ## 2026-12-05, 21:13 hora de Panamá · verificación final local
 
 La batería completa Playwright terminó **177/177 aprobadas** (4.9 minutos). Se repitieron 415 pruebas unitarias, Astro check, compilación y verificación SEO con los resultados indicados arriba. La captura móvil y la de escritorio de la página provincial se regeneraron con el mapa y los tres gráficos definitivos. Se restauraron las capturas de CP-ECON-004 alteradas incidentalmente por Playwright; no forman parte de este cambio. `git diff --check` sin incidencias.
+
+Respaldo: rama `feat/cp-econ-006-expansion`, commit de implementación final `9d7ea35`, PR en borrador [#69](https://github.com/gabrielvillarreta555-code/calcula-panama/pull/69). El CEO autorizó la investigación y preparación del PR, pero **no** la fusión ni el despliegue. Los checks remotos se verificarán en el estado final de GitHub.
