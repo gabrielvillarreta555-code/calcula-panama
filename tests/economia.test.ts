@@ -37,7 +37,7 @@ describe('estructura de la sección Economía', () => {
       expect(existsSync(`src/pages/economia/tema/${c.slug}.astro`), c.slug).toBe(true);
     }
   });
-  it('incluye 50 gráficos con JSON válido y 16 simuladores', () => {
+  it('incluye 51 gráficos con JSON válido y 16 simuladores', () => {
     let charts = 0, sims = 0;
     for (const a of ECON_ARTICLES) {
       for (const m of a.body.matchAll(/data-chart='([^']+)'/g)) {
@@ -50,7 +50,7 @@ describe('estructura de la sección Economía', () => {
       }
       sims += (a.body.match(/class="sim"/g) ?? []).length;
     }
-    expect(charts).toBe(50);
+    expect(charts).toBe(51);
     expect(sims).toBe(16);
   });
   it('cada gráfico tiene fuente en su pie y cada ejemplo hipotético está marcado', () => {

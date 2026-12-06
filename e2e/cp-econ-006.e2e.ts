@@ -2,9 +2,13 @@ import {test,expect} from '@playwright/test';
 test('CP-ECON-006 selector provincial y simulador agrícola móvil',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/economia/pib-provincias-panama/');
+ const map=page.locator('img[src*="mapa-pib-provincial-2025.webp"]');
+ await expect(map).toBeVisible();
+ expect(await map.evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth>0)).toBe(true);
  await page.locator('[data-province-selector] select').selectOption('Coclé');
  await expect(page.locator('[data-province-output]')).toContainText('2,577.7');
- await expect(page.locator('[data-chart][data-rendered]')).toHaveCount(1);
+ await expect(page.locator('[data-province-output]')).toContainText('8,994.5');
+ await expect(page.locator('[data-chart][data-rendered]')).toHaveCount(3);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.goto('/economia/agricultura-productiva-cocle/');
  await page.locator('[data-agro-form] button').click();
