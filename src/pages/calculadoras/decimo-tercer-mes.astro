@@ -14,8 +14,12 @@ const base = import.meta.env.BASE_URL;
 // CP-SEO-003: tercera partida de 2026, con ejemplos del mismo motor de la calculadora (salario fijo los cuatro meses).
 const dec2026 = thirteenthPeriod('diciembre', 2026);
 const dec2026Weekday = new Intl.DateTimeFormat('es-PA', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${dec2026.payDate}T00:00:00Z`));
+// Próxima partida tras el pago de diciembre de 2026 (mismo motor de períodos).
+const apr2027 = thirteenthPeriod('abril', 2027);
+const apr2027Weekday = new Intl.DateTimeFormat('es-PA', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${apr2027.payDate}T00:00:00Z`));
 const dec2026Examples = [650, 1000, 1500, 2000].map(salary => ({ salary, r: calculateThirteenthMonth({ ordinaryEarnings: salary * 4, regularMonthlySalary: salary }) }));
 const faq = [
+  { q: '¿Cuándo es el próximo pago del décimo?', a: `En el sector privado, la próxima partida se paga el ${apr2027Weekday} 15 de abril de 2027 y cubre lo devengado del 16 de diciembre de 2026 al 15 de abril de 2027, con el corte habitual del día 15. Después vienen el 15 de agosto y el 15 de diciembre de 2027.` },
   { q: '¿Cuándo se paga el décimo de diciembre de 2026 en el sector privado?', a: `En el sector privado, el ${dec2026Weekday} 15 de diciembre de 2026. El sector público puede tener su propio calendario. Cubre lo devengado del 16 de agosto al 15 de diciembre de 2026 (Decreto de Gabinete 221 de 1971, art. 3, con el corte habitual del día 15).` },
   { q: '¿Cuánto es el décimo tercer mes en Panamá?', a: 'En la práctica de planillas, cada partida equivale a la doceava parte de lo devengado en los cuatro meses que cubre. Con un salario fijo todo el período, la partida bruta es un tercio del salario mensual: con B/.900 al mes, B/.300. El decreto que lo creó lo expresa como un día de salario por cada once días de trabajo efectivo.' },
   { q: '¿Cuándo se paga el décimo tercer mes?', a: 'El 15 de abril, el 15 de agosto y el 15 de diciembre (Decreto de Gabinete 221 de 1971, art. 3). La norma fija las fechas de pago, no los cortes de cada período; lo habitual es cortar el día 15 (16 dic–15 abr, 16 abr–15 ago, 16 ago–15 dic), aunque algunos empleadores usan cortes de fin de mes.' },
@@ -35,7 +39,7 @@ const schema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
 };
 ---
-<Layout title="Calculadora de décimo en Panamá: diciembre 2026 y 2027" description="Calcula tu décimo de diciembre de 2026 o las partidas de 2027 en el sector privado. Incluye ingresos variables y descuentos estimados." canonicalPath={path} schema={schema} variant="functional">
+<Layout title="Calculadora del décimo tercer mes en Panamá 2026 y 2027" description="Calcula tu décimo de abril, agosto o diciembre con salario fijo o variable, y cuánto te descuentan. Incluye la partida de diciembre de 2026. Gratis." canonicalPath={path} schema={schema} variant="functional">
 <div class="fx-wrap">
   <FxCrumb items={[{ label: 'Décimo tercer mes', path }]} category={{ label: 'Trabajo', path: '/herramientas/#trabajo' }} />
   <div class="fx-title"><FxIcon name="calendar" size={22} framed class="is-lg" /><h1>Calculadora del décimo tercer mes</h1></div>
@@ -135,6 +139,7 @@ const schema = {
     <p>Si entraste a trabajar después del 16 de agosto, indica tu fecha de ingreso en el modo «Salario fijo». Si tu salario cambió o cobraste horas extras o comisiones, usa el modo «Con lo devengado». Antes de gastarlo, compara qué te conviene más: <a href={`${base}finanzas/tarjeta-de-credito/`}>adelantar el pago de una tarjeta de crédito</a> o <a href={`${base}finanzas/meta-de-ahorro/`}>reservarlo para una meta de ahorro</a>. Encontrarás ejemplos con cifras en la guía <a href={`${base}guias/como-administrar-el-decimo/`}>Cómo administrar el décimo</a>.</p>
 
     <h2>Fechas del décimo de 2027</h2>
+    <p>La próxima partida del sector privado es la del <strong>{apr2027Weekday} 15 de abril de 2027</strong>, por lo devengado del {formatDate(apr2027.start)} al {formatDate(apr2027.end)}.</p>
     <p>En el sector privado, las tres fechas son el 15 de abril, el 15 de agosto y el 15 de diciembre de 2027. El 15 de agosto cae en domingo: consulta con tu empleador cómo se hará efectivo. El sector público puede tener un calendario propio.</p>
     <p>Consulta las <a href={`${base}guias/fechas-de-pago-del-decimo-tercer-mes/`}>fechas y períodos del décimo en 2027</a> y el <a href={`${base}guias/calendario-de-quincenas-2027/`}>calendario de quincenas y pagos</a>. La estimación de esta herramienta se refiere al sector privado; el sector público tiene reglas propias.</p>
     <h2>¿Cómo se calcula el décimo tercer mes?</h2>
