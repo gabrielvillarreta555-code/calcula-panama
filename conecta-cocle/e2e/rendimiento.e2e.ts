@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { fijarHoy } from './ayuda';
 
 // Presupuesto de rendimiento medido en el navegador (servidor local, sin compresión ni caché).
+// Sin reloj simulado: el reloj fijo de Playwright detiene los temporizadores que usa la medición.
 const PAGINAS = [
   { nombre: 'inicio', ruta: '' },
   { nombre: 'ficha', ruta: 'negocios/panaderia-la-espiga-ejemplo/' },
@@ -12,7 +12,6 @@ const medidas: Record<string, unknown> = {};
 
 for (const p of PAGINAS) {
   test(`presupuesto de rendimiento: ${p.nombre}`, async ({ page }, info) => {
-    await fijarHoy(page);
     const externas: string[] = [];
     page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1')) externas.push(r.url()); });
     await page.goto(p.ruta, { waitUntil: 'load' });
@@ -39,6 +38,7 @@ for (const p of PAGINAS) {
       }, 300);
     }));
     medidas[`${info.project.name}/${p.nombre}`] = m;
+    console.log(`RENDIMIENTO ${info.project.name}/${p.nombre} ${JSON.stringify(Object.fromEntries(Object.entries(m).map(([k, v]) => [k, Math.round(v * 100) / 100])))}`);
     expect(externas, 'sin peticiones a terceros (ni fuentes, ni analítica, ni anuncios)').toEqual([]);
     expect(m.totalKB).toBeLessThan(200);
     expect(m.jsKB).toBeLessThan(25);
