@@ -4,8 +4,8 @@ import { categorias, sectores } from '../lib/datos.ts';
 ---
 <form class="buscador" role="search" action={ruta('')} method="get" data-buscador>
   <div>
-    <label for="q">¿Qué buscas?</label>
-    <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej.: pan, cemento, barbería, pantalla de celular" />
+    <label for="q">¿Qué necesitas?</label>
+    <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej.: ¿dónde venden hamacas?, copia de llave, maíz por quintal" />
   </div>
   <div>
     <label for="categoria">Categoría</label>
@@ -23,5 +23,9 @@ import { categorias, sectores } from '../lib/datos.ts';
   </div>
   <div class="acciones">
     <button class="boton" type="submit">Buscar</button>
+  </div>
+  <div class="opcion-mayor">
+    <input id="mayor" name="mayor" type="checkbox" value="1" />
+    <label for="mayor">Solo venta al por mayor</label>
   </div>
 </form>

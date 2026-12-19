@@ -117,3 +117,38 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .pie .contenedor { padding-block: 1.75rem; display: grid; gap: 1rem; }
 .pie a { color: #fff; }
 .pie nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+/* 0.3: buscador por necesidades */
+.opcion-mayor { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.opcion-mayor input { width: 22px; height: 22px; min-height: 0; accent-color: var(--verde); }
+.opcion-mayor label { margin: 0; font-weight: 600; }
+@media (min-width: 760px) { .opcion-mayor { grid-column: 1 / -1; } }
+.necesidades { margin-top: 1.5rem; }
+.necesidades[hidden] { display: none; }
+.necesidad { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.1rem; margin-bottom: 1rem; box-shadow: var(--sombra); }
+.necesidad h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.necesidad h3 small { display: block; font-size: .85rem; font-weight: 600; color: var(--gris); }
+.cuantos { font-weight: 700; color: var(--verde-hondo); margin: .25rem 0 .5rem; }
+.ofertas { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.oferta { border: 1px solid var(--borde); border-radius: 12px; padding: .8rem .9rem; background: var(--arena); }
+.oferta h4 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.oferta p { margin: .25rem 0; }
+.relacion { font-size: .85rem; color: var(--gris); }
+.evidencia { font-size: .88rem; }
+.sello { display: inline-block; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: #e3f0e8; color: var(--verde-hondo); }
+.ev-pendiente .sello, .ev-desactualizado .sello { background: var(--aviso-fondo); color: var(--aviso-texto); }
+.ev-comunidad-revisado .sello { background: #ece6f5; color: #3d2b63; }
+.fuentes { font-size: .88rem; }
+.fuentes summary, .comparar summary { cursor: pointer; font-weight: 700; color: var(--verde); min-height: 44px; display: flex; align-items: center; }
+.enlace-mapa { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.tabla-desliza { overflow-x: auto; }
+.comparar table, .tabla { border-collapse: collapse; width: 100%; font-size: .92rem; background: #fff; }
+.comparar th, .comparar td, .tabla th, .tabla td { border-bottom: 1px solid var(--borde); padding: .5rem; text-align: left; vertical-align: top; }
+.sin-info { font-weight: 600; }
+.acciones-ayuda { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; }
+.acciones-ayuda p { flex-basis: 100%; margin: 0; }
+.sugerencia { font: inherit; font-weight: 700; color: var(--verde); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 .25rem; }
+.lista-simple li { margin-bottom: .35rem; }
+.guias { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.guias a { display: flex; align-items: center; min-height: 48px; padding: .6rem .9rem; background: #fff; border: 1px solid var(--borde); border-radius: 12px; font-weight: 700; text-decoration: none; }
+.marca-referencia { border-radius: 10px; padding: .75rem 1rem; background: #eef3f0; border: 1px solid #c9dcd1; }

@@ -36,14 +36,19 @@ for (const p of paginas) {
   if (!/<html lang="es-PA">/.test(html)) err('falta lang="es-PA"');
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) err(`tiene ${h1} h1`);
+  const robots = unico(html, /<meta name="robots" content="([^"]*)"/g)[0];
   const canon = unico(html, /<link rel="canonical" href="([^"]*)"/g);
   const esperado = rel === 'index.html' ? `${site}${base}` : `${site}${base}${rel.replace(/index\.html$/, '')}`;
-  if (rel === '404.html') { if (canon.length) err('la 404 no debe tener canonical'); }
-  else if (canon.length !== 1) err('canonical ausente o repetida');
-  else if (canon[0] !== esperado) err(`canonical ${canon[0]} ≠ ${esperado}`);
-  const robots = unico(html, /<meta name="robots" content="([^"]*)"/g)[0];
+  // Una página indexable necesita su canonical; una sin indexar puede no tenerla, pero si la tiene debe ser correcta.
+  if (robots === 'index, follow' && canon.length !== 1) err('canonical ausente o repetida');
+  if (canon.length > 1) err('canonical repetida');
+  else if (canon.length === 1 && canon[0] !== esperado) err(`canonical ${canon[0]} ≠ ${esperado}`);
   if (modo === 'prueba' && robots !== 'noindex, nofollow') err('en prueba toda página debe ser noindex');
-  if (modo === 'produccion' && rel !== '404.html' && robots !== 'index, follow') err(`robots inesperado: ${robots}`);
+  // En producción solo pueden ir sin indexar la 404, las herramientas internas y las páginas por necesidad
+  // que todavía no tienen información suficiente (BLS-CC-003, sección 11).
+  const puedeNoIndexar = rel === '404.html' || rel.startsWith('herramientas/') || rel.startsWith('penonome/') || rel.startsWith('negocios/');
+  if (modo === 'produccion' && robots !== 'index, follow' && !(puedeNoIndexar && robots === 'noindex, nofollow')) err(`robots inesperado: ${robots}`);
+  if (modo === 'produccion' && rel.startsWith('herramientas/') && robots !== 'noindex, nofollow') err('las herramientas internas no se indexan');
   if (modo === 'produccion' && rel === '404.html' && robots !== 'noindex, nofollow') err('404 debe ser noindex');
   if (robots === 'index, follow') indexables.push(canon[0]);
   for (const bloque of unico(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

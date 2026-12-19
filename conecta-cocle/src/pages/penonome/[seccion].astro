@@ -1,0 +1,33 @@
+---
+// /penonome/mayoristas/: venta al por mayor (BLS-CC-003, sección 11). Solo existe si hay ofertas al por mayor publicadas.
+import Base from '../../layouts/Base.astro';
+import OfertaCard from '../../components/OfertaCard.astro';
+import { ruta } from '../../config.ts';
+import { ofertas, plan, catalogo, type Oferta } from '../../lib/comercio-datos.ts';
+import { rutaProducto } from '../../lib/comercio.mjs';
+
+export function getStaticPaths() {
+  return plan.mayoristas.generar ? [{ params: { seccion: 'mayoristas' } }] : [];
+}
+const mayor = ofertas.filter(o => o.venta !== 'detal' && o.evidencia !== 'pendiente');
+const porProducto = new Map<string, Oferta[]>();
+for (const o of mayor) porProducto.set(o.producto, [...(porProducto.get(o.producto) ?? []), o]);
+const grupos = catalogo.filter(p => porProducto.has(p.id));
+---
+<Base titulo="Dónde comprar al por mayor en Penonomé" descripcion="Lugares de Penonomé que venden al por mayor: qué venden, en qué unidad, compra mínima, precio conocido y fecha de comprobación." canonica="penonome/mayoristas/" noIndexar={!plan.mayoristas.indexar}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href={ruta('')}>Inicio</a></li><li aria-current="page">Al por mayor</li></ol></nav>
+    <h1>Dónde comprar al por mayor en Penonomé</h1>
+    <p>Lugares donde comprobamos venta al por mayor, con la unidad de venta y la compra mínima cuando la conocemos.</p>
+    {grupos.map(p => (
+      <section aria-labelledby={`g-${p.slug}`}>
+        <h2 id={`g-${p.slug}`}>{plan.productos.get(p.id)?.generar ? <a href={ruta(rutaProducto(p))}>{p.nombre}</a> : p.nombre}</h2>
+        <ol class="ofertas">{porProducto.get(p.id)!.map(o => <OfertaCard oferta={o} />)}</ol>
+      </section>
+    ))}
+    <p class="nota" style="margin-top:1.5rem">Las cantidades mínimas y los precios cambian. Confirma con el lugar antes de ir.</p>
+  </div>
+  <script>
+    import '../../scripts/vigencia.ts';
+  </script>
+</Base>
