@@ -1,0 +1,12 @@
+[
+  { "slug": "hamacas-y-artesanias", "nombre": "Hamacas y artesanías" },
+  { "slug": "cerrajeria", "nombre": "Cerrajería y duplicación de llaves" },
+  { "slug": "agricola", "nombre": "Maíz, semillas y productos agrícolas" },
+  { "slug": "construccion", "nombre": "Materiales de construcción" },
+  { "slug": "mayoristas", "nombre": "Distribuidores mayoristas" },
+  { "slug": "repuestos-y-talleres", "nombre": "Repuestos y talleres" },
+  { "slug": "electrodomesticos", "nombre": "Electrodomésticos y reparaciones" },
+  { "slug": "transporte", "nombre": "Transporte y acarreos" },
+  { "slug": "tecnologia", "nombre": "Tecnología" },
+  { "slug": "mercados", "nombre": "Mercados municipales" }
+]

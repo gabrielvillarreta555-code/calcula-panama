@@ -10,7 +10,7 @@ interface Props {
   canonica?: string;
   noIndexar?: boolean;
   jsonld?: Record<string, unknown>[];
-  actual?: 'inicio' | 'categorias' | 'sectores' | 'registrar' | 'como-funciona';
+  actual?: 'inicio' | 'categorias' | 'sectores' | 'registrar' | 'como-funciona' | 'aportar';
 }
 const { titulo, descripcion = SITIO.descripcion, canonica, noIndexar = false, jsonld = [], actual } = Astro.props;
 const tituloCompleto = titulo === SITIO.nombre ? `${SITIO.nombre} · ${SITIO.lema}` : `${titulo} · ${SITIO.nombre}`;
@@ -20,6 +20,7 @@ const enlacesNav = [
   { id: 'inicio', texto: 'Buscar', href: ruta('') },
   { id: 'categorias', texto: 'Categorías', href: ruta('categorias/') },
   { id: 'sectores', texto: 'Sectores', href: ruta('sectores/') },
+  { id: 'aportar', texto: '¿Sabes dónde conseguirlo?', href: ruta('aportar/') },
   { id: 'registrar', texto: 'Registra tu negocio', href: ruta('registrar/') }
 ];
 ---
@@ -70,6 +71,7 @@ const enlacesNav = [
         <nav aria-label="Información">
           <a href={ruta('como-funciona/')}>Cómo funciona</a>
           <a href={ruta('reportar/')}>Reportar un dato incorrecto</a>
+          <a href={ruta('no-encuentro/')}>No encuentro lo que busco</a>
           <a href={ruta('privacidad/')}>Privacidad</a>
           <a href={ruta('terminos/')}>Términos de uso</a>
         </nav>

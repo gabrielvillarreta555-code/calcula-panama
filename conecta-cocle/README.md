@@ -27,3 +27,7 @@ npx playwright test         # navegador: navegación, buscador, móvil, accesibi
 - [Datos, permisos y cómo publicar un negocio](docs/DATOS-Y-PERMISOS.md)
 - [Formularios externos (registro y reporte)](docs/FORMULARIOS.md)
 - [Informe técnico 0.1.0](docs/INFORME-0.1.0.md)
+- [Informe técnico 0.3](docs/INFORME-0.3.0.md)
+- [Modelo de datos comerciales](docs/MODELO-DATOS.md)
+- [Plan de investigación (Mare)](docs/PLAN-INVESTIGACION.md)
+- [Inventario de fuentes](docs/FUENTES.md)

@@ -3,10 +3,26 @@ import Base from '../layouts/Base.astro';
 import { ruta } from '../config.ts';
 import { MESES_VIGENCIA } from '../lib/fechas.ts';
 ---
-<Base titulo="Cómo funciona Conecta Coclé" descripcion="Qué significa cada dato de Conecta Coclé: fecha de actualización, datos confirmados y fichas con más de 6 meses sin actualizar." canonica="como-funciona/" actual="como-funciona">
+<Base titulo="Cómo funciona Conecta Coclé" descripcion="Cómo comprobamos cada dato de Conecta Coclé: en persona, con el propietario o con la comunidad, y qué significa cada estado y fecha." canonica="como-funciona/" actual="como-funciona">
   <div class="contenedor prosa">
     <h1 style="margin-top:1.5rem">Cómo funciona</h1>
-    <p>Conecta Coclé nace para quitar dudas antes de comprar en Penonomé: si el negocio existe, qué vende, dónde está, cuándo abre y cómo escribirle.</p>
+    <p>Conecta Coclé nace para quitar dudas antes de comprar en Penonomé. No buscamos solo qué negocios existen, sino qué puede encontrar una persona dentro de ellos: dónde conseguir algo, cómo llegar, a qué precio y si lo venden al por mayor.</p>
+    <h2>Dos clases de fichas</h2>
+    <ul>
+      <li><strong>Negocios registrados:</strong> el negocio pidió aparecer y autorizó por escrito cada dato de contacto.</li>
+      <li><strong>Referencias de nuestra investigación:</strong> lugares que comprobamos (muchos sin página web, redes ni Google Maps, como puestos de mercado). No están afiliados a Conecta Coclé, no mostramos sus teléfonos y cada dato lleva su fuente y fecha.</li>
+    </ul>
+    <h2>Qué tan seguro es cada dato</h2>
+    <ul>
+      <li><strong>Comprobado en persona:</strong> lo vimos en una visita.</li>
+      <li><strong>Confirmado por el propietario:</strong> el dueño o encargado nos lo confirmó.</li>
+      <li><strong>Publicado por el establecimiento:</strong> está en su letrero, catálogo o publicación.</li>
+      <li><strong>Aporte de la comunidad, revisado:</strong> nos lo contó alguien y lo revisamos.</li>
+      <li><strong>Pendiente de comprobación:</strong> nos lo contaron, pero aún no lo comprobamos. Aparece al final.</li>
+      <li><strong>Posiblemente desactualizado:</strong> pasaron {MESES_VIGENCIA} meses o más desde que lo comprobamos.</li>
+    </ul>
+    <p>«Existencia confirmada» quiere decir que había el producto el día de la visita. «Lo venden habitualmente» quiere decir que suelen tenerlo, sin que lo hayamos visto en inventario ese día.</p>
+    <p>Comprobar un dato no es garantizar la calidad, el precio de hoy ni la confiabilidad del lugar.</p>
     <h2>Qué significa cada dato</h2>
     <ul>
       <li><strong>Actualizado el…</strong> es la última fecha en que revisamos la ficha.</li>
@@ -18,7 +34,9 @@ import { MESES_VIGENCIA } from '../lib/fechas.ts';
     <ul>
       <li>No vende ni cobra: no hay pagos en este sitio.</li>
       <li>No tiene cuentas de usuario ni reseñas públicas.</li>
-      <li>No ordena a los negocios por pago: el orden depende solo de tu búsqueda.</li>
+      <li>No ordena a los negocios por pago: el orden depende de tu búsqueda y de qué tan comprobado está cada dato.</li>
+      <li>No inventa resultados: si no tenemos información comprobada, te lo decimos y puedes <a href={ruta('no-encuentro/')}>pedirnos que lo investiguemos</a>.</li>
+      <li>No crea páginas vacías: una página como «dónde comprar hamacas» solo existe cuando tenemos lugares comprobados.</li>
     </ul>
     <p>¿Ves algo que no cuadra? <a href={ruta('reportar/')}>Repórtalo aquí</a>.</p>
   </div>

@@ -1,0 +1,9 @@
+[
+  { "id": "fp-visita-01", "tipo": "visita", "descripcion": "Visita ficticia de prueba al Mercado Ejemplo", "fecha": "2026-12-12", "prueba": true },
+  { "id": "fp-visita-02", "tipo": "visita", "descripcion": "Visita ficticia de prueba a comercios de la cabecera", "fecha": "2026-12-14", "prueba": true },
+  { "id": "fp-visita-03", "tipo": "visita", "descripcion": "Visita ficticia antigua (para probar datos desactualizados)", "fecha": "2026-03-20", "prueba": true },
+  { "id": "fp-propietario-01", "tipo": "propietario", "descripcion": "Confirmación ficticia por mensaje del propietario", "fecha": "2026-12-10", "prueba": true },
+  { "id": "fp-publicado-01", "tipo": "publicacion-establecimiento", "descripcion": "Letrero de precios ficticio en la entrada del local", "fecha": "2026-12-08", "prueba": true },
+  { "id": "fp-comunidad-01", "tipo": "comunidad", "descripcion": "Aporte comunitario ficticio n.º 1, revisado", "fecha": "2026-12-15", "prueba": true },
+  { "id": "fp-comunidad-02", "tipo": "comunidad", "descripcion": "Aporte comunitario ficticio n.º 2, sin comprobar todavía", "fecha": "2026-12-16", "prueba": true }
+]

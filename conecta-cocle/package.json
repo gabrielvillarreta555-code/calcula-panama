@@ -1,6 +1,6 @@
 {
   "name": "conecta-cocle",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Conecta Coclé: directorio comercial local de Penonomé (Blue Labs).",
@@ -16,7 +16,7 @@
     "verificar:enlaces": "node scripts/verificar-enlaces.mjs",
     "test:e2e": "playwright test",
     "build:todo": "OUT_DIR=./dist-produccion astro build && DATOS=prueba OUT_DIR=./dist-prueba astro build",
-    "verificar": "node scripts/verificar-seo.mjs dist-produccion produccion && node scripts/verificar-enlaces.mjs dist-produccion && node scripts/verificar-seo.mjs dist-prueba prueba && node scripts/verificar-enlaces.mjs dist-prueba"
+    "verificar": "node scripts/verificar-seo.mjs dist-produccion produccion && node scripts/verificar-enlaces.mjs dist-produccion && node scripts/verificar-seo.mjs dist-prueba prueba && node scripts/verificar-enlaces.mjs dist-prueba && node scripts/verificar-sin-ficticios.mjs dist-produccion"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
