@@ -25,13 +25,13 @@ test('busca por categoría y por sector escritos', async ({ page }) => {
 });
 
 test('filtro de categoría', async ({ page }) => {
-  await page.getByLabel('Categoría').selectOption('farmacias');
+  await page.getByLabel('Categoría', { exact: true }).selectOption('farmacias');
   await expect(visibles(page)).toHaveText(['Farmacia Salud (ejemplo)']);
   await expect(page).toHaveURL(/categoria=farmacias/);
 });
 
 test('filtro de sector y combinación sin resultados', async ({ page }) => {
-  await page.getByLabel('Sector').selectOption('pajonal');
+  await page.getByLabel('Sector', { exact: true }).selectOption('pajonal');
   await expect(visibles(page)).toHaveCount(2);
   await page.getByLabel('¿Qué necesitas?').fill('pan de molde');
   await expect(visibles(page)).toHaveCount(0);
@@ -50,7 +50,7 @@ test('limpiar la búsqueda devuelve todo', async ({ page }) => {
 test('una búsqueda compartida por enlace se restaura', async ({ page }) => {
   await page.goto('?q=pintura&sector=canaveral');
   await expect(page.getByLabel('¿Qué necesitas?')).toHaveValue('pintura');
-  await expect(page.getByLabel('Sector')).toHaveValue('canaveral');
+  await expect(page.getByLabel('Sector', { exact: true })).toHaveValue('canaveral');
   await expect(visibles(page)).toHaveText(['Ferretería El Tornillo (ejemplo)']);
 });
 
