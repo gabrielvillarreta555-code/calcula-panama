@@ -48,6 +48,25 @@ for (const loc of locs) {
     }
   }
 }
+// Todas las páginas del sitemap: un solo título y una sola descripción, únicos y de un largo que Google muestre completo.
+const decode = text => text.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const allTitles = new Map();
+const allDescriptions = new Map();
+for (const loc of locs) {
+  const file = `dist/${loc.slice(site.length)}index.html`;
+  if (!loc.startsWith(site) || !existsSync(file)) continue;
+  const head = readFileSync(file, 'utf8').split('</head>')[0];
+  const titles = [...head.matchAll(/<title>([^<]*)<\/title>/g)].map(m => decode(m[1]));
+  const descriptions = [...head.matchAll(/<meta name="description" content="([^"]*)"/g)].map(m => decode(m[1]));
+  if (titles.length !== 1) { errors.push(`Debe haber un solo <title>: ${loc}`); continue; }
+  if (descriptions.length !== 1) { errors.push(`Debe haber una sola meta descripción: ${loc}`); continue; }
+  const [title] = titles; const [description] = descriptions;
+  if (title.length < 20 || title.length > 65) errors.push(`Título de ${title.length} caracteres (20 a 65): ${loc}`);
+  if (description.length < 70 || description.length > 160) errors.push(`Descripción de ${description.length} caracteres (70 a 160): ${loc}`);
+  if (allTitles.has(title)) errors.push(`Título repetido en ${loc} y ${allTitles.get(title)}`);
+  if (allDescriptions.has(description)) errors.push(`Descripción repetida en ${loc} y ${allDescriptions.get(description)}`);
+  allTitles.set(title, loc); allDescriptions.set(description, loc);
+}
 for (const path of priorityPaths) if (!locs.includes(new URL(path, site).toString())) errors.push(`Página prioritaria ausente del sitemap: ${path}`);
 
 // Primera expansión: cada herramienta debe ser rastreable y accesible desde el directorio.

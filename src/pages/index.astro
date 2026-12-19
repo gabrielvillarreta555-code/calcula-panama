@@ -27,7 +27,9 @@ const allTools = [
   ...[...expansionTools, ...vehicleTools].map(t => ({ name: t.title, path: t.path }))
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, description: SITE.description, inLanguage: 'es-PA', url: new URL(base, Astro.site ?? Astro.url.origin).toString() },
+  // alternateName ayuda a Google a mostrar «Calcula Panamá» como nombre del sitio en los resultados.
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: [SITE.shortName, 'calculapanama.com'], description: SITE.description, inLanguage: 'es-PA', url: new URL(base, Astro.site ?? Astro.url.origin).toString() },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: new URL(base, Astro.site ?? Astro.url.origin).toString(), logo: new URL('favicon.svg', Astro.site ?? Astro.url.origin).toString() },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Herramientas de Calcula Panamá', itemListElement: allTools.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: new URL(c.path.replace(/^\//, ''), Astro.site ?? Astro.url.origin).toString() })) }
 ];
 
@@ -75,7 +77,7 @@ const toolCount = new Set(sections.flatMap(s => s.tools.map(t => t.path))).size;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const guides = GUIDES;
 ---
-<Layout title="Calcula Panamá: calculadoras de salario, finanzas y compras" description="Calculadoras gratuitas para Panamá: salario neto, décimo, liquidación, horas extras, ITBMS, préstamos, hipoteca y compras, con fórmulas y fuentes." canonicalPath="/" schema={schema} variant="editorial">
+<Layout title="Calcula Panamá: calculadoras gratis de salario, décimo y más" description="Calculadoras gratis para Panamá: salario neto, décimo, liquidación, vacaciones, horas extras, ITBMS y préstamos. Sin registro, con fórmulas y fuentes." canonicalPath="/" schema={schema} variant="editorial">
   <Fragment slot="masthead">
     <EdMasthead home />
     <figure class="photo ed-hero-photo">
