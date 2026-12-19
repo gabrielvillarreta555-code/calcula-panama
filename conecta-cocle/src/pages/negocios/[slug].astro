@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITIO, ruta } from '../../config.ts';
+import { negocios, categoriaDe, sectorDe, FECHA_COMPILACION, type Negocio } from '../../lib/datos.ts';
+import { estaDesactualizada, fechaLarga, MESES_VIGENCIA } from '../../lib/fechas.ts';
+import { enlaceWhatsApp, enlaceTelefono, telefonoLegible, enlaceMaps, enlaceFormulario } from '../../lib/enlaces.ts';
+
+export function getStaticPaths() {
+  return negocios.map(n => ({ params: { slug: n.slug }, props: { negocio: n } }));
+}
+interface Props { negocio: Negocio }
+const { negocio: n } = Astro.props;
+const cat = categoriaDe(n);
+const sec = sectorDe(n);
+const vieja = estaDesactualizada(n.actualizado, FECHA_COMPILACION);
+const canonica = `negocios/${n.slug}/`;
+const url = new URL(ruta(canonica), Astro.site).href;
+const wa = n.contacto?.whatsapp ? enlaceWhatsApp(n.contacto.whatsapp, n.nombre) : null;
+const tel = n.contacto?.telefono ?? null;
+const maps = n.ubicacion ? enlaceMaps(n.ubicacion) : null;
+const reporte = enlaceFormulario(SITIO.formReporte, { id: n.id, nombre: n.nombre, url });
+const reporteWa = SITIO.whatsappContacto
+  ? `https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent(`Quiero reportar un dato incorrecto en la ficha de ${n.nombre} (${n.id}): `)}`
+  : null;
+const descripcionBase = `${n.nombre} en ${sec.nombre}, Penonomé: ${n.productos.slice(0, 2).join(', ')}. Horario, contacto y fecha de actualización.`;
+const descripcion = descripcionBase.length <= 160 ? descripcionBase : `${n.nombre} en ${sec.nombre}, Penonomé. Horario, contacto y fecha de actualización.`.slice(0, 160);
+
+const negocioLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': cat.schema,
+  '@id': `${url}#negocio`,
+  name: n.nombre,
+  url,
+  ...(n.descripcion ? { description: n.descripcion } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    ...(n.referencia ? { streetAddress: n.referencia } : {}),
+    addressLocality: sec.nombre === 'Penonomé (cabecera)' ? 'Penonomé' : `${sec.nombre}, Penonomé`,
+    addressRegion: 'Coclé',
+    addressCountry: 'PA'
+  },
+  ...(tel ? { telephone: `+${tel}` } : n.contacto?.whatsapp ? { telephone: `+${n.contacto.whatsapp}` } : {}),
+  ...(typeof n.ubicacion?.lat === 'number' ? { geo: { '@type': 'GeoCoordinates', latitude: n.ubicacion.lat, longitude: n.ubicacion.lng } } : {}),
+  ...(maps ? { hasMap: maps } : {}),
+  ...(n.pagos?.length ? { paymentAccepted: n.pagos.join(', ') } : {}),
+  dateModified: n.actualizado
+};
+const migasLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL(ruta(''), Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: cat.nombre, item: new URL(ruta(`categorias/${cat.slug}/`), Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: n.nombre, item: url }
+  ]
+};
+---
+<Base titulo={`${n.nombre} en ${sec.nombre}`} descripcion={descripcion} canonica={canonica} jsonld={[negocioLd, migasLd]}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={ruta('')}>Inicio</a></li>
+        <li><a href={ruta(`categorias/${cat.slug}/`)}>{cat.nombre}</a></li>
+        <li aria-current="page">{n.nombre}</li>
+      </ol>
+    </nav>
+    <h1>{n.nombre}</h1>
+    <ul class="etiquetas" aria-label="Clasificación">
+      <li class="etiqueta">{cat.nombre}</li>
+      <li class="etiqueta">{sec.nombre}</li>
+    </ul>
+
+    <div class="ficha" data-actualizado={n.actualizado} style="margin-top:1.25rem">
+      <div style="display:grid;gap:1.25rem">
+        <p class="alerta" role="status" data-vieja hidden={!vieja}>
+          Esta ficha lleva más de {MESES_VIGENCIA} meses sin actualizar. Algunos datos pueden haber cambiado: confírmalos con el negocio antes de ir o pagar.
+        </p>
+        <section class="panel" aria-labelledby="t-ofrece">
+          <h2 id="t-ofrece">Qué ofrece</h2>
+          {n.descripcion && <p>{n.descripcion}</p>}
+          <ul>{n.productos.map(p => <li>{p}</li>)}</ul>
+        </section>
+        <section class="panel" aria-labelledby="t-datos">
+          <h2 id="t-datos">Datos del negocio</h2>
+          <dl class="datos">
+            <dt>Sector</dt><dd>{sec.nombre}, distrito de Penonomé</dd>
+            {n.referencia && (<><dt>Referencia</dt><dd>{n.referencia}</dd></>)}
+            {n.horario?.length ? (<><dt>Horario</dt><dd>{n.horario.map(h => <div>{h.dias}: {h.horas}</div>)}</dd></>) : null}
+            {n.pagos?.length ? (<><dt>Formas de pago</dt><dd>{n.pagos.join(', ')}</dd></>) : null}
+            <dt>Entregas</dt><dd>{n.entregas ?? 'No indicó servicio de entrega'}</dd>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="t-estado">
+          <h2 id="t-estado">Qué tan al día está esta ficha</h2>
+          <dl class="datos">
+            <dt>Última actualización</dt><dd><time datetime={n.actualizado}>{fechaLarga(n.actualizado)}</time></dd>
+            <dt>Datos confirmados</dt>
+            <dd>{n.confirmacion ? <>Sí, el <time datetime={n.confirmacion.fecha}>{fechaLarga(n.confirmacion.fecha)}</time> ({n.confirmacion.medio.toLowerCase()})</> : 'Todavía no confirmados con el negocio'}</dd>
+          </dl>
+          <p class="nota">Confirmar los datos significa que el negocio nos dijo que esta información es correcta. No es una garantía de la calidad de sus productos o servicios, ni una recomendación.</p>
+        </section>
+      </div>
+
+      <section class="panel contacto" aria-labelledby="t-contacto" data-contacto>
+        <h2 id="t-contacto">Contactar</h2>
+        {wa && <a class="boton whatsapp" href={wa} rel="nofollow noopener" target="_blank">Escribir por WhatsApp<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>}
+        {tel && <a class="boton secundario" href={enlaceTelefono(tel)}>Llamar al {telefonoLegible(tel)}</a>}
+        {maps && <a class="boton secundario" href={maps} rel="noopener" target="_blank">Ver en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>}
+        {!wa && !tel && <p class="nota">Este negocio no autorizó publicar un número de contacto.</p>}
+        <p class="nota">Conecta Coclé no participa en la venta ni cobra comisiones. Acuerda precio, pago y entrega directamente con el negocio.</p>
+        <hr style="width:100%;border:0;border-top:1px solid var(--borde)" />
+        <p style="margin:0"><strong>¿Algo está mal o cambió?</strong></p>
+        {reporte
+          ? <a class="boton secundario" href={reporte} rel="noopener" target="_blank">Reportar un dato incorrecto<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>
+          : reporteWa
+            ? <a class="boton secundario" href={reporteWa} rel="nofollow noopener" target="_blank">Reportar por WhatsApp</a>
+            : <a class="boton secundario" href={ruta('reportar/')}>Cómo reportar un dato incorrecto</a>}
+        {reporte && reporteWa && <a href={reporteWa} rel="nofollow noopener" target="_blank">o avísanos por WhatsApp</a>}
+        <p class="nota">Referencia de la ficha: <code>{n.id}</code></p>
+      </section>
+    </div>
+  </div>
+  <script>
+    import '../../scripts/vigencia.ts';
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+---
+<Base titulo="Términos de uso" descripcion="Condiciones para usar Conecta Coclé, el directorio de negocios de Penonomé." canonica="terminos/">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Términos de uso</h1>
+    <p class="nota">Vigentes desde el <time datetime="2026-12-19">19 de diciembre de 2026</time>.</p>
+    <ol>
+      <li><strong>Qué es Conecta Coclé.</strong> Un directorio informativo y gratuito de negocios del distrito de Penonomé, Coclé, hecho por {SITIO.responsable}.</li>
+      <li><strong>No somos parte de la compra.</strong> No vendemos, no cobramos, no procesamos pagos ni entregas. Cualquier acuerdo es solo entre tú y el negocio.</li>
+      <li><strong>La información puede cambiar.</strong> Cada ficha muestra cuándo se actualizó. Aunque los datos estén confirmados con el negocio, eso no garantiza la calidad, el precio ni la disponibilidad de sus productos o servicios, y no es una recomendación.</li>
+      <li><strong>Sin reseñas ni pagos por posición.</strong> No publicamos opiniones ni ordenamos los negocios por pago.</li>
+      <li><strong>Negocios.</strong> Al pedir tu registro declaras que representas al negocio y que los datos son ciertos. Puedes pedir cambios o la baja en cualquier momento. Podemos rechazar o retirar fichas con datos falsos, actividades ilegales o contenido ofensivo.</li>
+      <li><strong>Uso del sitio.</strong> No copies la base de datos de forma masiva ni uses los contactos para enviar publicidad no solicitada.</li>
+      <li><strong>Reportes.</strong> Si algo está mal, <a href={ruta('reportar/')}>avísanos</a>. Revisamos cada reporte.</li>
+      <li><strong>Privacidad.</strong> El tratamiento de datos se explica en la <a href={ruta('privacidad/')}>política de privacidad</a>.</li>
+      <li><strong>Ley aplicable.</strong> Estos términos se rigen por las leyes de la República de Panamá.</li>
+    </ol>
+  </div>
+</Base>

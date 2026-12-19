@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+const form = SITIO.formRegistro;
+---
+<Base titulo="Registra tu negocio gratis" descripcion="Pide que tu negocio de Penonomé aparezca en Conecta Coclé. Es gratis. Publicamos solo los datos que nos autorices por escrito." canonica="registrar/" actual="registrar">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Registra tu negocio gratis</h1>
+    <p>Conecta Coclé ayuda a que la gente de Penonomé sepa qué vendes, dónde estás y cómo escribirte. Aparecer es gratis y no tienes que crear ninguna cuenta.</p>
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li><strong>Llenas el formulario</strong> con los datos de tu negocio: nombre, qué vendes, sector, horario y cómo quieres que te contacten.</li>
+      <li><strong>Nos das tu autorización por escrito</strong> para publicar cada dato. Tú eliges cuáles: WhatsApp, teléfono, ubicación o fotos. Sin esa autorización no publicamos nada.</li>
+      <li><strong>Confirmamos contigo</strong> que los datos son correctos y publicamos la ficha con la fecha de actualización.</li>
+      <li><strong>Puedes pedir cambios o que te saquemos</strong> en cualquier momento, sin costo.</li>
+    </ol>
+    {form
+      ? <p><a class="boton" href={form} rel="noopener" target="_blank">Abrir el formulario de registro<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>
+      : <p><span class="boton" aria-disabled="true">Formulario de registro: muy pronto</span></p>}
+    {SITIO.whatsappContacto && <p>¿Prefieres escribirnos? <a href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Hola, quiero registrar mi negocio en Conecta Coclé.')}`} rel="nofollow noopener" target="_blank">Escríbenos por WhatsApp</a>.</p>}
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No cobramos por aparecer ni por estar más arriba.</li>
+      <li>No publicamos reseñas ni calificaciones.</li>
+      <li>No vendemos tus datos ni los usamos para publicidad.</li>
+      <li>No intervenimos en tus ventas: el cliente te escribe directamente.</li>
+    </ul>
+    <p class="nota">Por ahora solo registramos negocios del distrito de Penonomé. Lee nuestra <a href={ruta('privacidad/')}>política de privacidad</a> y los <a href={ruta('terminos/')}>términos de uso</a>.</p>
+  </div>
+</Base>
