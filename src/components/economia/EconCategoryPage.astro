@@ -14,7 +14,7 @@ const site = Astro.site ?? new URL(base, Astro.url.origin);
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name} · Economía`, inLanguage: 'es-PA', url: new URL(econCategoryPath(c.key).replace(/^\//, ''), site).toString(),
   mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.path.replace(/^\//, ''), site).toString(), name: a.title })) } };
 ---
-<EditorialPage title={`${c.name}: economía de Panamá explicada`} description={`${c.deck} Investigaciones de Calcula Panamá con datos oficiales, gráficos y simuladores sobre la economía panameña.`}
+<EditorialPage title={`${c.name}: economía de Panamá explicada`} description={`${c.deck} Investigaciones con datos oficiales, gráficos y simuladores sobre la economía panameña.`}
   canonicalPath={econCategoryPath(c.key)} schema={schema} kicker="Economía · Categoría" heading={c.name} lede={c.deck}
   crumbs={[{ label: 'Economía', path: '/economia/' }, { label: c.name, path: econCategoryPath(c.key) }]}
   meta={[`${list.length} ${list.length === 1 ? 'investigación' : 'investigaciones'}`]} wide>
