@@ -52,7 +52,7 @@ test('SEO y política se conservan: título, canónica, datos estructurados, CSP
   await expect(page).toHaveTitle('Calcula Panamá: calculadoras gratis de salario, décimo y más');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://calculapanama.com/');
   const types = await page.locator('script[type="application/ld+json"]').evaluateAll(s => s.map(n => JSON.parse(n.textContent!)['@type']));
-  expect(types).toEqual(['WebSite', 'ItemList']);
+  expect(types).toEqual(['WebSite', 'Organization', 'ItemList']);
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /connect-src 'none'/);
   await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
   await expect(page.locator('.datum .figure')).toContainText('1,236.92');
