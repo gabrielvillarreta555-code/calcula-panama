@@ -46,6 +46,8 @@ En el flujo de publicación (cuando exista), añade las variables al paso de com
 env:
   FORM_REGISTRO_URL: https://docs.google.com/forms/d/e/XXXX/viewform
   FORM_REPORTE_URL: https://docs.google.com/forms/d/e/YYYY/viewform?usp=pp_url&entry.111={id}&entry.222={nombre}
+  FORM_APORTE_URL: https://docs.google.com/forms/d/e/ZZZZ/viewform?usp=pp_url&entry.111={q}
+  FORM_NO_ENCUENTRO_URL: https://docs.google.com/forms/d/e/WWWW/viewform?usp=pp_url&entry.111={q}
   WHATSAPP_CONTACTO: '5076XXXXXXX'   # opcional, número de Conecta Coclé
   CORREO_CONTACTO: contacto@ejemplo   # opcional, para solicitudes de privacidad
 ```
@@ -53,3 +55,34 @@ env:
 Sin estas variables el sitio funciona igual: los botones dicen «muy pronto» y la ficha manda a la página «Reportar un dato incorrecto».
 
 La verificación de enlaces solo acepta formularios en `docs.google.com/forms` o `forms.gle`. Si eliges otro servicio, agrégalo en `scripts/verificar-enlaces.mjs`.
+
+## 4. «¿Sabes dónde conseguirlo?» (aportes de la comunidad, 0.3)
+
+Campos sugeridos:
+
+1. Producto o servicio que encontraste *(obligatorio)*
+2. Nombre del establecimiento, o cómo se reconoce *(obligatorio)*
+3. Ubicación: mercado o edificio, planta, pasillo, número de local, referencias *(obligatorio al menos uno)*
+4. Precio que viste y unidad (por libra, quintal, unidad…)
+5. ¿Venden al por mayor? (Sí / No / No sé)
+6. Fecha de la visita *(obligatorio)*
+7. Información adicional
+8. Fotos (opcional): «Solo fotos tomadas por ti, sin personas y con permiso del lugar»
+9. Casilla obligatoria: «Lo que cuento es lo que vi. Entiendo que lo revisarán antes de publicarlo.»
+
+Para prellenar el producto que la persona buscó, usa `{q}` en el enlace prellenado: `FORM_APORTE_URL=…viewform?usp=pp_url&entry.111={q}`.
+
+## 5. «No encuentro lo que busco» (pedidos de investigación, 0.3)
+
+1. ¿Qué necesitas conseguir? *(obligatorio)*
+2. ¿Para qué o en qué cantidad? (opcional: «una hamaca», «20 quintales»…)
+3. ¿Dónde lo buscaste ya? (opcional)
+4. Contacto si quieres que te avisemos (opcional; aclarar que solo se usa para eso)
+
+Variable: `FORM_NO_ENCUENTRO_URL=…viewform?usp=pp_url&entry.111={q}`.
+
+Sin estas variables, los botones llevan a `/aportar/` y `/no-encuentro/`, que explican qué enviar y usan el WhatsApp de Conecta Coclé si está configurado.
+
+## 6. Plantilla de visita (equipo)
+
+No necesita formulario externo: es la página `/herramientas/plantilla-visita/` del propio sitio (sin indexar). Guarda lo escrito solo en el teléfono y genera una ficha en el formato de los datos. Si prefieres un Formulario de Google para las visitas, usa los mismos campos de esa página.

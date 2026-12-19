@@ -120,7 +120,7 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 
 /* 0.3: buscador por necesidades */
 .opcion-mayor { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
-.opcion-mayor input { width: 22px; height: 22px; min-height: 0; accent-color: var(--verde); }
+.opcion-mayor input { width: 24px; height: 24px; min-height: 0; accent-color: var(--verde); }
 .opcion-mayor label { margin: 0; font-weight: 600; }
 @media (min-width: 760px) { .opcion-mayor { grid-column: 1 / -1; } }
 .necesidades { margin-top: 1.5rem; }

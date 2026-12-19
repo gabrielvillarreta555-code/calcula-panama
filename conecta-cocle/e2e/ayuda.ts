@@ -22,5 +22,16 @@ export const PAGINAS = [
   { nombre: 'reportar', ruta: 'reportar/' },
   { nombre: 'como-funciona', ruta: 'como-funciona/' },
   { nombre: 'privacidad', ruta: 'privacidad/' },
-  { nombre: 'terminos', ruta: 'terminos/' }
+  { nombre: 'terminos', ruta: 'terminos/' },
+  { nombre: 'necesidad-hamacas', ruta: '?q=%C2%BFD%C3%B3nde%20puedo%20comprar%20una%20hamaca%3F' },
+  { nombre: 'necesidad-sin-resultados', ruta: '?q=helic%C3%B3pteros' },
+  { nombre: 'pagina-hamacas', ruta: 'penonome/donde-comprar/hamacas/' },
+  { nombre: 'pagina-neveras', ruta: 'penonome/servicios/reparacion-de-neveras/' },
+  { nombre: 'mayoristas', ruta: 'penonome/mayoristas/' },
+  { nombre: 'mercados', ruta: 'penonome/mercados/' },
+  { nombre: 'mercado-ejemplo', ruta: 'penonome/mercados/mercado-ejemplo/' },
+  { nombre: 'ficha-referencia-puesto', ruta: 'negocios/puesto-de-hamacas-ejemplo/' },
+  { nombre: 'aportar', ruta: 'aportar/?q=hamacas' },
+  { nombre: 'no-encuentro', ruta: 'no-encuentro/?q=helic%C3%B3pteros' },
+  { nombre: 'plantilla-visita', ruta: 'herramientas/plantilla-visita/' }
 ] as const;

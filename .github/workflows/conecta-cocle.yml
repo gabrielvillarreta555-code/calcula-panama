@@ -52,7 +52,7 @@ jobs:
           node scripts/servidor.mjs dist-produccion 4401 &
           sleep 2
           mkdir -p test-results/lighthouse
-          for pagina in "4400/conecta-cocle/ inicio-prueba" "4400/conecta-cocle/negocios/panaderia-la-espiga-ejemplo/ ficha-prueba" "4401/conecta-cocle/ inicio-produccion" "4401/conecta-cocle/privacidad/ privacidad-produccion"; do
+          for pagina in "4400/conecta-cocle/ inicio-prueba" "4400/conecta-cocle/negocios/panaderia-la-espiga-ejemplo/ ficha-prueba" "4400/conecta-cocle/penonome/donde-comprar/hamacas/ necesidad-prueba" "4400/conecta-cocle/?q=hamacas%20al%20por%20mayor busqueda-prueba" "4401/conecta-cocle/ inicio-produccion" "4401/conecta-cocle/privacidad/ privacidad-produccion"; do
             set -- $pagina
             for perfil in mobile desktop; do
               extra=""; [ "$perfil" = desktop ] && extra="--preset=desktop"

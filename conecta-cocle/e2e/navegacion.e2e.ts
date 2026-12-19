@@ -13,7 +13,7 @@ test('la portada carga con el aviso de prueba y los 12 negocios ficticios', asyn
 
 test('el menú lleva a cada sección', async ({ page, isMobile }) => {
   await page.goto('');
-  for (const [texto, titulo] of [['Categorías', 'Categorías'], ['Sectores', 'Sectores'], ['Registra tu negocio', 'Registra tu negocio gratis'], ['Buscar', 'Encuentra negocios']] as const) {
+  for (const [texto, titulo] of [['Categorías', 'Categorías'], ['Sectores', 'Sectores'], ['Registra tu negocio', 'Registra tu negocio gratis'], ['Buscar', '¿Qué necesitas conseguir']] as const) {
     await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: texto }).click();
     await expect(page.locator('h1')).toContainText(titulo);
   }
