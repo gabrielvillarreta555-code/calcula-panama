@@ -31,6 +31,11 @@ for (const [width, label] of [[390, 'móvil'], [1440, 'escritorio']] as const) {
       await link.scrollIntoViewIfNeeded();
       await link.click();
       await expect(page, target).toHaveURL(new RegExp(`${target.replace(/[/]/g, '\\/')}$`));
+      // Firefox permite medir el diseño antes de que carguen las hojas de estilo («Layout was forced before the page
+      // was fully loaded»): sin CSS, el contenido aún no se ajusta al ancho y scrollWidth sale mayor. Se mide la
+      // página ya cargada, que es la que ve el visitante.
+      await page.waitForLoadState('load');
+      await page.evaluate(() => document.fonts.ready);
       const state = await page.evaluate(() => ({
         identity: document.body.classList.contains('ed') ? 'ed' : document.body.classList.contains('fx') ? 'fx' : 'antigua',
         old: document.querySelectorAll('.site-header, .tabbar, .site-footer, .theme-button, [class*="blue"], img[src*="blue"]').length,
