@@ -1,0 +1,27 @@
+---
+import { ruta } from '../config.ts';
+import { categorias, sectores } from '../lib/datos.ts';
+---
+<form class="buscador" role="search" action={ruta('')} method="get" data-buscador>
+  <div>
+    <label for="q">¿Qué buscas?</label>
+    <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej.: pan, cemento, barbería, pantalla de celular" />
+  </div>
+  <div>
+    <label for="categoria">Categoría</label>
+    <select id="categoria" name="categoria">
+      <option value="">Todas</option>
+      {categorias.map(c => <option value={c.slug}>{c.nombre}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for="sector">Sector</label>
+    <select id="sector" name="sector">
+      <option value="">Todo Penonomé</option>
+      {sectores.map(s => <option value={s.slug}>{s.nombre}</option>)}
+    </select>
+  </div>
+  <div class="acciones">
+    <button class="boton" type="submit">Buscar</button>
+  </div>
+</form>

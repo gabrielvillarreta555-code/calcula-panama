@@ -1,0 +1,14 @@
+[
+  { "slug": "panaderias-y-comida", "nombre": "Panaderías y comida", "schema": "Bakery", "icono": "🥖" },
+  { "slug": "restaurantes-y-fondas", "nombre": "Restaurantes y fondas", "schema": "Restaurant", "icono": "🍲" },
+  { "slug": "abarroterias-y-minisuper", "nombre": "Abarroterías y minisúper", "schema": "GroceryStore", "icono": "🛒" },
+  { "slug": "ferreterias-y-construccion", "nombre": "Ferreterías y construcción", "schema": "HardwareStore", "icono": "🔨" },
+  { "slug": "farmacias", "nombre": "Farmacias", "schema": "Pharmacy", "icono": "💊" },
+  { "slug": "belleza-y-barberias", "nombre": "Belleza y barberías", "schema": "BeautySalon", "icono": "💇" },
+  { "slug": "talleres-y-autos", "nombre": "Talleres y autos", "schema": "AutoRepair", "icono": "🔧" },
+  { "slug": "servicios-del-hogar", "nombre": "Servicios del hogar", "schema": "HomeAndConstructionBusiness", "icono": "🏠" },
+  { "slug": "celulares-y-tecnologia", "nombre": "Celulares y tecnología", "schema": "ElectronicsStore", "icono": "📱" },
+  { "slug": "agropecuarias", "nombre": "Agropecuarias", "schema": "Store", "icono": "🌱" },
+  { "slug": "ropa-y-calzado", "nombre": "Ropa y calzado", "schema": "ClothingStore", "icono": "👕" },
+  { "slug": "artesanias", "nombre": "Artesanías", "schema": "Store", "icono": "🎨" }
+]

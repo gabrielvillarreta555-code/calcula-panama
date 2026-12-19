@@ -1,0 +1,20 @@
+---
+import { ruta } from '../config.ts';
+import { categoriaDe, sectorDe, FECHA_COMPILACION, type Negocio } from '../lib/datos.ts';
+import { estaDesactualizada, fechaLarga } from '../lib/fechas.ts';
+interface Props { negocio: Negocio; nivel?: 'h2' | 'h3' }
+const { negocio: n } = Astro.props;
+const vieja = estaDesactualizada(n.actualizado, FECHA_COMPILACION);
+---
+<li data-negocio={n.slug}>
+  <article class="tarjeta" data-actualizado={n.actualizado}>
+    <h3><a href={ruta(`negocios/${n.slug}/`)}>{n.nombre}</a></h3>
+    <ul class="etiquetas" aria-label="Clasificación">
+      <li class="etiqueta">{categoriaDe(n).nombre}</li>
+      <li class="etiqueta">{sectorDe(n).nombre}</li>
+      <li class="etiqueta vieja" data-vieja hidden={!vieja}>Más de 6 meses sin actualizar</li>
+    </ul>
+    <p class="productos">{n.productos.slice(0, 4).join(' · ')}</p>
+    <p class="fecha">Actualizado el <time datetime={n.actualizado}>{fechaLarga(n.actualizado)}</time></p>
+  </article>
+</li>

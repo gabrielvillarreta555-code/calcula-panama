@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../config.ts';
+import { MESES_VIGENCIA } from '../lib/fechas.ts';
+---
+<Base titulo="Cómo funciona Conecta Coclé" descripcion="Qué significa cada dato de Conecta Coclé: fecha de actualización, datos confirmados y fichas con más de 6 meses sin actualizar." canonica="como-funciona/" actual="como-funciona">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Cómo funciona</h1>
+    <p>Conecta Coclé nace para quitar dudas antes de comprar en Penonomé: si el negocio existe, qué vende, dónde está, cuándo abre y cómo escribirle.</p>
+    <h2>Qué significa cada dato</h2>
+    <ul>
+      <li><strong>Actualizado el…</strong> es la última fecha en que revisamos la ficha.</li>
+      <li><strong>Datos confirmados</strong> quiere decir que el negocio nos dijo que la información es correcta. No es una garantía de calidad ni una recomendación.</li>
+      <li><strong>Más de {MESES_VIGENCIA} meses sin actualizar</strong> aparece cuando la ficha no se ha revisado en ese tiempo. Confirma con el negocio antes de ir o pagar.</li>
+      <li><strong>Sector</strong> es el corregimiento del distrito de Penonomé donde está el negocio.</li>
+    </ul>
+    <h2>Lo que Conecta Coclé no hace</h2>
+    <ul>
+      <li>No vende ni cobra: no hay pagos en este sitio.</li>
+      <li>No tiene cuentas de usuario ni reseñas públicas.</li>
+      <li>No ordena a los negocios por pago: el orden depende solo de tu búsqueda.</li>
+    </ul>
+    <p>¿Ves algo que no cuadra? <a href={ruta('reportar/')}>Repórtalo aquí</a>.</p>
+  </div>
+</Base>

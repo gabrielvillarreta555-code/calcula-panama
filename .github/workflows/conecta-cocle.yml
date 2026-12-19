@@ -1,0 +1,81 @@
+name: Conecta Coclé · calidad
+
+# BLS-CC-001. Solo prueba la carpeta conecta-cocle/: no publica nada ni toca GitHub Pages.
+on:
+  pull_request:
+    paths:
+      - 'conecta-cocle/**'
+      - '.github/workflows/conecta-cocle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: conecta-cocle
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: conecta-cocle/package-lock.json
+      - run: npm ci
+      - name: Pruebas unitarias (buscador, fechas, enlaces, validación de datos, contraste)
+        run: npm test
+      - name: Validar la base de datos (producción y prueba)
+        run: npm run validar:datos
+      - name: Revisión de tipos
+        run: npm run check
+      - name: Compilar producción y prueba
+        run: npm run build:todo
+      - name: SEO y enlaces
+        run: npm run verificar
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Navegación, buscador, filtros, fichas, móvil, accesibilidad, rendimiento y capturas
+        run: npx playwright test
+      - name: Lighthouse (rendimiento, accesibilidad, buenas prácticas y SEO)
+        if: always()
+        continue-on-error: true
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          node scripts/servidor.mjs dist-prueba 4400 &
+          node scripts/servidor.mjs dist-produccion 4401 &
+          sleep 2
+          mkdir -p test-results/lighthouse
+          for pagina in "4400/conecta-cocle/ inicio-prueba" "4400/conecta-cocle/negocios/panaderia-la-espiga-ejemplo/ ficha-prueba" "4401/conecta-cocle/ inicio-produccion" "4401/conecta-cocle/privacidad/ privacidad-produccion"; do
+            set -- $pagina
+            for perfil in mobile desktop; do
+              extra=""; [ "$perfil" = desktop ] && extra="--preset=desktop"
+              npx --yes lighthouse@12 "http://127.0.0.1:$1" $extra --quiet --chrome-flags="--headless=new --no-sandbox" \
+                --skip-audits=is-crawlable --output=json --output=html --output-path="test-results/lighthouse/$2-$perfil"
+            done
+          done
+          node -e '
+            const fs=require("fs");const d="test-results/lighthouse";const filas=[];
+            for(const f of fs.readdirSync(d).filter(f=>f.endsWith(".report.json"))){
+              const r=JSON.parse(fs.readFileSync(d+"/"+f));const c=r.categories;
+              filas.push([f.replace(".report.json",""),...["performance","accessibility","best-practices","seo"].map(k=>Math.round(c[k].score*100))].join(" | "));
+            }
+            const t="| página | rendimiento | accesibilidad | buenas prácticas | SEO |\n|---|---|---|---|---|\n"+filas.map(f=>"| "+f+" |").join("\n");
+            fs.writeFileSync(d+"/resumen.md",t);console.log(t);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Lighthouse\n\n"+t+"\n");'
+      - name: Guardar capturas, resultados e informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conecta-cocle-calidad
+          path: |
+            conecta-cocle/test-results/
+            conecta-cocle/playwright-report/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Buscador from '../components/Buscador.astro';
+import TarjetaNegocio from '../components/TarjetaNegocio.astro';
+import { SITIO, ruta } from '../config.ts';
+import { negocios, indiceBusqueda, categoriasConNegocios, negocios as todos } from '../lib/datos.ts';
+
+const url = new URL(ruta(''), Astro.site).href;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITIO.nombre,
+    url,
+    inLanguage: 'es-PA',
+    description: SITIO.descripcion,
+    publisher: { '@type': 'Organization', name: SITIO.responsable },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${url}?q={search_term_string}` },
+      'query-input': 'required name=search_term_string'
+    }
+  }
+];
+---
+<Base titulo={SITIO.nombre} canonica="" jsonld={jsonld} actual="inicio">
+  <section class="portada">
+    <div class="contenedor">
+      <h1>Encuentra negocios de Penonomé y sal de dudas antes de comprar</h1>
+      <p>Qué venden, en qué sector están, su horario y cómo escribirles por WhatsApp. Cada ficha dice cuándo se actualizó por última vez.</p>
+      <Buscador />
+    </div>
+  </section>
+
+  <section class="contenedor" aria-labelledby="titulo-resultados">
+    <h2 id="titulo-resultados" class="visualmente-oculto">Resultados</h2>
+    {negocios.length === 0 ? (
+      <div class="vacio" style="margin-top:1.5rem">
+        <p><strong>Estamos sumando los primeros negocios de Penonomé.</strong></p>
+        <p>Solo publicamos negocios reales que nos dan su permiso por escrito, así que esto toma un poco de tiempo.</p>
+        <a class="boton" href={ruta('registrar/')}>Registra tu negocio gratis</a>
+      </div>
+    ) : (
+      <>
+        <p class="resumen" data-resumen aria-live="polite">{negocios.length} {negocios.length === 1 ? 'negocio' : 'negocios'} en Conecta Coclé</p>
+        <ul class="rejilla" data-resultados tabindex="-1" aria-labelledby="titulo-resultados">
+          {negocios.map(n => <TarjetaNegocio negocio={n} />)}
+        </ul>
+        <div class="vacio" data-vacio hidden>
+          <p><strong>No encontramos negocios con esa búsqueda.</strong></p>
+          <p>Prueba con otra palabra, quita un filtro o revisa la ortografía. ¿Conoces un negocio que debería estar aquí? <a href={ruta('registrar/')}>Cuéntale de Conecta Coclé</a>.</p>
+        </div>
+      </>
+    )}
+
+    {categoriasConNegocios.length > 0 && (
+      <>
+        <h2>Explorar por categoría</h2>
+        <ul class="mosaico">
+          {categoriasConNegocios.map(c => (
+            <li><a href={ruta(`categorias/${c.slug}/`)}>{c.nombre}<span class="cuenta">{todos.filter(n => n.categoria === c.slug).length}</span></a></li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+  <script type="application/json" id="indice-negocios" set:html={JSON.stringify(indiceBusqueda())} />
+  <script>
+    import '../scripts/buscar.ts';
+    import '../scripts/vigencia.ts';
+  </script>
+</Base>
