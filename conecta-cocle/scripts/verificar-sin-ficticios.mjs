@@ -8,7 +8,8 @@ const dist = process.argv[2] ?? 'dist-produccion';
 const leer = r => JSON.parse(readFileSync(new URL(`../src/data/${r}`, import.meta.url), 'utf8'));
 const prueba = [
   ...leer('negocios-prueba.json'),
-  ...['lugares', 'establecimientos', 'ofertas', 'fuentes'].flatMap(f => leer(`comercio/prueba/${f}.json`))
+  ...['lugares', 'establecimientos', 'ofertas', 'fuentes'].flatMap(f => leer(`comercio/prueba/${f}.json`)),
+  ...Object.values(leer('comercio/prueba/publico.json')).flat()
 ];
 const huellas = new Set();
 for (const x of prueba) {

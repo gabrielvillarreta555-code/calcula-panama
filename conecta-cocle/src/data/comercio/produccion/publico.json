@@ -1,0 +1,23 @@
+{
+  "fuentes": [],
+  "fichas": [],
+  "precios": [
+    {
+      "id": "inec-2025-maiz-seco-plaza",
+      "producto": "maiz",
+      "descripcion": "Maíz en grano seco, precio en plaza",
+      "monto": 26.92,
+      "unidad": "quintal",
+      "naturaleza": "productor",
+      "ambito": "Promedio nacional",
+      "periodo": "2025",
+      "fuente": {
+        "organismo": "Instituto Nacional de Estadística y Censo (INEC)",
+        "titulo": "Precios recibidos por el productor agropecuario, compendio año 2025",
+        "url": "https://www.inec.gob.pa/archivos/P0289562520260427143411Precios%20recibidos%20por%20el%20productor%20agropecuario,%20compendio%20a%C3%B1o%202025.pdf",
+        "ubicacion": "Cuadro 1, promedio anual",
+        "consultado": "2026-12-21"
+      }
+    }
+  ]
+}

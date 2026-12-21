@@ -12,6 +12,8 @@ const ofertas = leer('comercio/prueba/ofertas.json');
 const refs = leer('comercio/prueba/establecimientos.json');
 const lugares = leer('comercio/prueba/lugares.json');
 const negocios = leer('negocios-prueba.json');
+const publico = leer('comercio/prueba/publico.json');
+const mapeo = leer('comercio/mapeo-osm.json');
 
 const est = new Map<string, { slug: string; nombre: string; sector: string; lugar?: string }>([
   ...negocios.map((n: any) => [n.id, { slug: n.slug, nombre: n.nombre, sector: n.sector }]),
@@ -36,7 +38,12 @@ const indice: Indice = {
     })
   })),
   establecimientos: [...est.values()].map(e => ({ slug: e.slug, nombre: e.nombre, sector: e.sector, categoria: '', relacion: 'referencia' as const })),
-  sectores
+  sectores,
+  publicos: publico.fichas.filter((f: any) => !f.reemplazadaPor).map((f: any) => {
+    const regla = mapeo.find((m: any) => m.etiqueta === f.etiqueta);
+    return { slug: f.slug, nombre: f.nombre, clase: regla.clase, productos: regla.productos, ...(f.sector ? { sector: f.sector, sectorNombre: f.sector } : {}), mapa: '', actualizado: f.actualizado };
+  }),
+  precios: publico.precios.map((p: any) => ({ producto: p.producto, texto: `$${p.monto}`, descripcion: p.descripcion, naturaleza: p.naturaleza, ambito: p.ambito, periodo: p.periodo, organismo: p.fuente.organismo, url: p.fuente.url }))
 };
 
 const primero = (q: string, f = {}) => responder(indice, q, f).productos[0];
@@ -170,4 +177,39 @@ test('piezas del motor', () => {
   assert.equal(fonetica('llave'), fonetica('yave'));
   assert.equal(distancia('repuesto', 'repueto'), 1);
   assert.equal(distancia('abcde', 'xyzuv', 2), 3);
+});
+
+// 0.4: lugares de datos públicos (OpenStreetMap) y precios oficiales
+test('«¿Dónde compro buen maíz?» suma lugares públicos que podrían tenerlo, sin mezclarlos con lo comprobado', () => {
+  const res = responder(indice, '¿Dónde compro buen maíz?');
+  assert.equal(res.productos[0]!.producto.id, 'maiz');
+  assert.ok(res.productos[0]!.ofertas.every(o => o.relacion !== ('publico' as never)), 'las ofertas comprobadas no traen fichas públicas');
+  const slugs = res.posibles.map(f => f.slug);
+  assert.ok(slugs.includes('agro-el-surco-ejemplo') && slugs.includes('mercadito-ejemplo'));
+  assert.ok(!slugs.includes('agro-reclamada-ejemplo'), 'una ficha reclamada no aparece');
+  assert.ok(!slugs.includes('ferreteria-antigua-ejemplo'), 'una ferretería no vende maíz');
+  assert.equal(res.precios[0]?.producto, 'maiz');
+});
+
+test('los lugares públicos respetan el sector pedido', () => {
+  const res = responder(indice, 'maiz en el coco');
+  assert.deepEqual(res.posibles.map(f => f.slug), ['agrocosecha-ejemplo']);
+});
+
+test('una pregunta sin relación no trae lugares públicos ni precios', () => {
+  const res = responder(indice, 'reparar celular');
+  assert.equal(res.posibles.length, 0);
+  assert.equal(res.precios.length, 0);
+});
+
+test('«¿dónde arreglan bicicletas?» encuentra el taller público aunque no haya oferta comprobada', () => {
+  const res = responder(indice, '¿dónde arreglan bicicletas?');
+  assert.equal(res.productos[0]!.producto.id, 'taller-bicicleta');
+  assert.equal(res.productos[0]!.ofertas.length, 0, 'no inventa una oferta');
+  assert.deepEqual(res.posibles.map(f => f.slug), ['bicis-ejemplo']);
+});
+
+test('los calificativos no estorban: «buen maíz», «el mejor cerrajero cercano»', () => {
+  assert.equal(primero('¿Dónde compro buen maíz?')!.producto.id, 'maiz');
+  assert.equal(primero('el mejor cerrajero cercano')!.producto.id, 'cerrajero');
 });

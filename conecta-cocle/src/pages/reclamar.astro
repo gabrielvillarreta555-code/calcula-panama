@@ -1,0 +1,24 @@
+---
+// Cómo reclama un negocio su ficha pública (0.4). Sin cuentas ni pagos: se verifica a mano.
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+const form = SITIO.formReclamar;
+---
+<Base titulo="Reclamar la ficha de tu negocio" descripcion="Si tu negocio aparece en Conecta Coclé como dato público, puedes reclamar su ficha gratis para corregirla y decir qué vendes.">
+  <div class="contenedor angosto">
+    <h1>Reclama la ficha de tu negocio</h1>
+    <p>Algunas fichas de Conecta Coclé vienen de OpenStreetMap, un mapa libre. Si una es de tu negocio, puedes reclamarla gratis. No hace falta crear una cuenta.</p>
+    <h2>Qué pasa cuando la reclamas</h2>
+    <ol>
+      <li>Nos dices cuál es tu negocio y cómo comprobamos que lo atiendes tú (por ejemplo, una visita o una foto del local con el letrero).</li>
+      <li>Revisamos a mano. Nada cambia en el sitio sin esa revisión.</li>
+      <li>Tu ficha pasa a ser un negocio registrado, con lo que tú confirmes: qué vendes, horario y ubicación.</li>
+      <li>Tu teléfono o WhatsApp solo se publica si nos das tu autorización por escrito, como pide la Ley 81 de 2019.</li>
+    </ol>
+    <p>También puedes pedir que corrijamos o retiremos la ficha. Y como los datos vienen de OpenStreetMap, puedes corregirlos allí, y la corrección llega también a otros mapas.</p>
+    {form && <p><a class="boton" href={form.replaceAll('{id}', '').replaceAll('{nombre}', '').replaceAll('{url}', '')} rel="noopener" target="_blank">Ir al formulario para reclamar</a></p>}
+    {!form && SITIO.whatsappContacto && <p><a class="boton" href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Hola, quiero reclamar la ficha de mi negocio en Conecta Coclé.')}`} rel="noopener" target="_blank">Reclamar por WhatsApp</a></p>}
+    {!form && !SITIO.whatsappContacto && <p><span class="boton" aria-disabled="true">Formulario para reclamar: muy pronto</span></p>}
+    <p><a href={ruta('privacidad/')}>Cómo cuidamos tus datos</a></p>
+  </div>
+</Base>

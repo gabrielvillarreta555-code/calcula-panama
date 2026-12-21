@@ -31,3 +31,5 @@ npx playwright test         # navegador: navegación, buscador, móvil, accesibi
 - [Modelo de datos comerciales](docs/MODELO-DATOS.md)
 - [Plan de investigación (Mare)](docs/PLAN-INVESTIGACION.md)
 - [Inventario de fuentes](docs/FUENTES.md)
+- [Datos públicos: OpenStreetMap, precios oficiales y fichas reclamables (0.4)](docs/DATOS-PUBLICOS.md)
+- [Asistente con IA: diseño y costo (no activado)](docs/ASISTENTE-IA.md)

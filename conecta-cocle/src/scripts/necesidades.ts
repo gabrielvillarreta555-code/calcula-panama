@@ -1,7 +1,7 @@
 // Buscador por necesidades (BLS-CC-003, secciones 2 y 8): muestra primero dónde conseguir lo que se busca,
 // cómo llegar, precio conocido, venta al mayor o al detal, horario, disponibilidad y fecha de comprobación.
 // Si no hay información comprobada, lo dice y ofrece aportar o pedir una investigación. Nunca inventa.
-import { responder, type Indice, type OfertaIndice, type ResultadoProducto, type Resultado } from '../lib/motor.ts';
+import { responder, type Indice, type OfertaIndice, type ResultadoProducto, type Resultado, type FichaPublicaIndice, type PrecioOficialIndice } from '../lib/motor.ts';
 import { estaDesactualizada, fechaLarga, hoyPanama } from '../lib/fechas.ts';
 
 const ETIQUETA: Record<string, string> = {
@@ -80,6 +80,27 @@ export function montar(raiz: HTMLElement, indice: Indice, opciones: { base: stri
     return h('details', { class: 'comparar' }, h('summary', {}, `Comparar los ${r.ofertas.length} lugares`), h('div', { class: 'tabla-desliza' }, tabla));
   }
 
+  function precioOficial(p: PrecioOficialIndice) {
+    return h('p', { class: 'precio-oficial', 'data-precio-oficial': p.producto },
+      h('strong', {}, 'Precio oficial de referencia: '), `${p.texto}. ${p.naturaleza}, ${p.ambito.toLowerCase()}, ${p.periodo}. `,
+      'No es el precio de una tienda. Fuente: ', h('a', { href: p.url, rel: 'noopener', target: '_blank' }, p.organismo), '.');
+  }
+
+  function posibles(lista: FichaPublicaIndice[]) {
+    return h('section', { class: 'posibles', 'data-posibles': '', 'aria-labelledby': 'titulo-posibles' },
+      h('h3', { id: 'titulo-posibles' }, 'Lugares que podrían tenerlo'),
+      h('p', { class: 'nota' }, 'Salen de OpenStreetMap por el tipo de tienda. ', h('strong', {}, 'No sabemos si lo tienen hoy:'), ' pregunta antes de ir.'),
+      h('ul', {}, ...lista.map(f => {
+        const viejo = estaDesactualizada(f.actualizado, hoy);
+        return h('li', { 'data-publico': f.slug },
+          h('a', { href: `${opciones.base}lugares/${f.slug}/` }, f.nombre),
+          h('span', { class: 'clase' }, [f.clase, f.donde ?? f.sectorNombre].filter(Boolean).join(' · ')),
+          h('span', { class: 'clase' }, `Dato público sin verificar · copiado el ${fechaLarga(f.actualizado)}${viejo ? ' · puede estar desactualizado' : ''}`),
+          f.horario ? h('span', { class: 'clase' }, `Horario según el mapa: ${f.horario}`) : null);
+      })),
+      h('p', { class: 'nota credito-mapa' }, 'Datos de mapa © ', h('a', { href: 'https://www.openstreetmap.org/copyright', rel: 'noopener', target: '_blank' }, 'colaboradores de OpenStreetMap'), ' (ODbL).'));
+  }
+
   function bloqueProducto(r: ResultadoProducto, res: Resultado) {
     const p = r.producto;
     const art = h('article', { class: 'necesidad', 'data-producto': p.id },
@@ -93,6 +114,7 @@ export function montar(raiz: HTMLElement, indice: Indice, opciones: { base: stri
         ? `Hay ${r.filtradas === 1 ? 'un lugar' : `${r.filtradas} lugares`} con ${p.nombre.toLowerCase()}, pero no ${r.filtradas === 1 ? 'cumple' : 'cumplen'} lo que pediste${res.consulta.mayor ? ' (venta al por mayor)' : ''}${res.consulta.sector ? ' en ese sector' : ''}.`
         : `Todavía no tenemos un lugar comprobado donde conseguir ${p.nombre.toLowerCase()}.`));
     }
+    for (const po of res.precios.filter(x => x.producto === p.id)) art.append(precioOficial(po));
     if (r.filtradas && r.ofertas.length) art.append(h('p', { class: 'nota' }, `${r.filtradas === 1 ? 'Otro lugar no cumple' : `Otros ${r.filtradas} lugares no cumplen`} el filtro que pusiste.`));
     if (p.ruta) art.append(h('p', {}, h('a', { href: `${opciones.base}${p.ruta}` }, `Ver todo sobre ${p.nombre.toLowerCase()} en Penonomé`)));
     return art;
@@ -114,11 +136,14 @@ export function montar(raiz: HTMLElement, indice: Indice, opciones: { base: stri
       return res;
     }
     for (const r of res.productos) raiz.append(bloqueProducto(r, res));
+    if (res.posibles.length) raiz.append(posibles(res.posibles));
     if (res.establecimientos.length) {
       raiz.append(h('h3', {}, 'Establecimientos con ese nombre'),
-        h('ul', { class: 'lista-simple' }, ...res.establecimientos.map(e => h('li', {}, h('a', { href: `${opciones.base}negocios/${e.slug}/` }, e.nombre), ` · ${e.categoria}`))));
+        h('ul', { class: 'lista-simple' }, ...res.establecimientos.map(e => h('li', {}, h('a', { href: `${opciones.base}${e.ruta ?? `negocios/${e.slug}/`}` }, e.nombre), ` · ${e.categoria}${e.relacion === 'publico' ? ' · dato público sin verificar' : ''}`))));
     }
-    raiz.append(acciones(q, conOfertas.length ? '¿Conoces otro lugar o un precio más reciente?' : 'Si sabes dónde conseguirlo, cuéntanos. Si no, podemos investigarlo.'));
+    raiz.append(acciones(q, conOfertas.length ? '¿Conoces otro lugar o un precio más reciente?'
+      : res.posibles.length ? '¿Confirmaste que alguno lo tiene? Cuéntanos y lo revisamos. Si no, podemos investigarlo.'
+      : 'Si sabes dónde conseguirlo, cuéntanos. Si no, podemos investigarlo.'));
     return res;
   };
 }

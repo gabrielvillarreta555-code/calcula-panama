@@ -1,0 +1,55 @@
+# Datos públicos en Conecta Coclé 0.4
+
+Idea de Gabriel (21 dic 2026): que el buscador sea útil desde el primer día, aunque todavía no haya negocios registrados. La solución mezcla datos públicos con fichas que cada negocio puede reclamar. Nada se inventa: cada dato dice de dónde salió y cuándo.
+
+## Qué fuentes se usan
+
+| Fuente | Qué aporta | Estado en la 0.4 |
+|---|---|---|
+| OpenStreetMap | Comercios con nombre, tipo, ubicación, dirección, horario y web | Importador listo. No descargado: este entorno no tiene salida a overpass-api.de |
+| Sitios web de los propios negocios | Productos con precio y horario que el negocio publica en JSON-LD | Lector listo; deja una lista para revisión humana |
+| INEC, precios recibidos por el productor | Precio de referencia del maíz y otros granos | 1 precio cargado (maíz seco, promedio nacional 2025), oculto hasta que una persona lo compare con el PDF |
+| MEF/INEC, canasta básica (CBFA) | Costo de la canasta en el «Resto urbano», que incluye Penonomé | No se usa: publica el costo calórico, no un precio por libra o por kilo |
+| ACODECO | Sondeos y comparaciones de precios | No encontramos datos por tienda de Penonomé; queda para cuando haya un informe con ese detalle |
+| Google Maps | — | No se copia ni se raspa: sus condiciones no lo permiten. Solo se enlaza para «cómo llegar» |
+
+## OpenStreetMap: reglas
+
+- **Licencia:** los datos son © colaboradores de OpenStreetMap, bajo la Open Database License (ODbL) 1.0. El sitio da crédito en el pie de cada página, en cada ficha y en los resultados, con enlace a openstreetmap.org/copyright.
+- **Compartir igual:** la base derivada se publica con la misma licencia en `datos/lugares-osm.json`. Los negocios registrados, las ofertas y las referencias de nuestra investigación no son parte de esa base.
+- **Qué se copia:** nombre, tipo de comercio (`shop`, `craft`, `amenity`), coordenadas, dirección, horario y web https. **Nunca** teléfono, correo, WhatsApp, operador ni dueño, aunque estén en el mapa (Ley 81 de 2019: los contactos se publican solo con autorización escrita).
+- **Corregimiento:** se calcula con los límites de corregimiento de OpenStreetMap. Si el punto no cae en ninguno, la ficha dice «corregimiento sin confirmar»; no se adivina.
+- **Qué «podría tener»:** sale de `src/data/comercio/mapeo-osm.json` (por ejemplo, `shop=agrarian` → maíz, semillas, abono, alimento para animales). El sitio dice siempre «No sabemos si lo tienen hoy: pregunta antes de ir». Estas fichas nunca se mezclan con las ofertas comprobadas ni suben de evidencia.
+- **Indexación:** las fichas públicas (`/lugares/…`) llevan `noindex` y no entran al sitemap: no son contenido comprobado.
+- **Antigüedad:** a los 6 meses de la descarga, la ficha avisa que puede estar desactualizada.
+
+### Cómo importar
+
+```bash
+npm run importar:osm              # descarga de Overpass (necesita salida a overpass-api.de)
+npm run importar:osm -- --archivo respuesta.json   # convierte una respuesta guardada
+node scripts/importar-osm.mjs --consulta           # solo muestra la consulta
+```
+
+El importador valida todo con las mismas reglas de la compilación, conserva las fichas reclamadas y los precios oficiales, y escribe `src/data/comercio/produccion/publico.json`. Después: `npm run validar:datos`, `npm run build:todo`, `npm run verificar`, y revisar el resultado antes de publicar.
+
+## Reclamar una ficha
+
+1. En cada ficha pública hay un botón «Reclamar esta ficha». Usa `FORM_RECLAMAR_URL` (admite `{id}`, `{nombre}` y `{url}`); si no existe, WhatsApp del proyecto; si tampoco, la página `/reclamar/` explica el proceso.
+2. Se comprueba a mano que quien reclama atiende el negocio (visita o foto del local con el letrero).
+3. El negocio pasa a `negocios.json` como registrado, con sus autorizaciones, y en `publico.json` la ficha recibe `"reemplazadaPor": "<id del negocio>"`. Desde ese momento la ficha pública deja de mostrarse y el importador la mantiene así.
+4. También se puede corregir el dato en OpenStreetMap (cada ficha enlaza a su elemento); la corrección llega en la siguiente importación.
+
+## Precios oficiales
+
+Modelo en `publico.json → precios`: producto del catálogo, descripción tal como la nombra la fuente, monto, unidad, naturaleza (`consumidor`, `productor` o `tope`), ámbito, periodo, y la fuente (organismo, título, URL, cuadro y fecha de consulta). **En producción un precio solo se muestra cuando tiene `"revisado": "AAAA-MM-DD"`**, la fecha en que una persona lo comparó con el documento. Siempre se aclara «No es el precio de una tienda».
+
+## Sitios web de los negocios
+
+`node scripts/revisar-sitios.mjs` lee la página principal de cada ficha con web https, solo si su `robots.txt` lo permite, una por una con pausa, y extrae lo que el negocio publica en JSON-LD (schema.org). Ignora teléfonos y correos. El resultado (`revision/sitios.json`, fuera de git) es una lista de candidatos: una persona decide si se convierten en ofertas con evidencia «publicado-establecimiento». No hay IA de pago en este paso.
+
+## Fuentes consultadas el 21 dic 2026
+
+- Atribución de OpenStreetMap: https://osmfoundation.org/wiki/Attribution
+- INEC, Precios recibidos por el productor agropecuario, compendio 2025 (cuadro 1).
+- MEF, Canasta básica familiar de alimentos, junio 2026 (cobertura «Resto urbano»).

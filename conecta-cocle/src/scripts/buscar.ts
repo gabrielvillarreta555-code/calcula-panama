@@ -20,7 +20,7 @@ if (form && zona && datosComercio) {
   const sec = form.elements.namedItem('sector') as HTMLSelectElement;
   const mayor = form.elements.namedItem('mayor') as HTMLInputElement;
 
-  const indiceComercial: Indice = JSON.parse(datosComercio.textContent || '{"productos":[],"establecimientos":[],"sectores":[]}');
+  const indiceComercial: Indice = JSON.parse(datosComercio.textContent || '{"productos":[],"establecimientos":[],"sectores":[],"publicos":[],"precios":[]}');
   const mostrarNecesidad = montar(zona, indiceComercial, {
     base: zona.dataset.base ?? '/',
     formAporte: zona.dataset.formAporte ?? '',

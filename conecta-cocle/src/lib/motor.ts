@@ -43,12 +43,40 @@ export interface ProductoIndice {
   ofertas: OfertaIndice[];
 }
 
-export interface EstablecimientoIndice { slug: string; nombre: string; sector: string; categoria: string; relacion: 'registrado' | 'referencia' }
+export interface EstablecimientoIndice { slug: string; nombre: string; sector?: string; categoria: string; relacion: 'registrado' | 'referencia' | 'publico'; ruta?: string }
+
+/** Lugar tomado de datos públicos (OpenStreetMap): sin verificar. Lo que «podría tener» sale del tipo de tienda. */
+export interface FichaPublicaIndice {
+  slug: string;
+  nombre: string;
+  clase: string;            // «Agropecuaria o tienda agrícola»
+  sector?: string;
+  sectorNombre?: string;
+  productos: string[];      // ids del catálogo que ese tipo de tienda suele vender (sin confirmar)
+  donde?: string;
+  mapa: string;
+  horario?: string;
+  actualizado: string;
+}
+
+/** Precio oficial de referencia (no es el precio de una tienda). */
+export interface PrecioOficialIndice {
+  producto: string;
+  texto: string;            // «$26.92 por quintal»
+  descripcion: string;
+  naturaleza: string;       // «Precio pagado al productor»
+  ambito: string;
+  periodo: string;
+  organismo: string;
+  url: string;
+}
 
 export interface Indice {
   productos: ProductoIndice[];
   establecimientos: EstablecimientoIndice[];
   sectores: { slug: string; nombre: string }[];
+  publicos: FichaPublicaIndice[];
+  precios: PrecioOficialIndice[];
 }
 
 // ---------- Normalización ----------
@@ -106,7 +134,9 @@ export function distancia(a: string, b: string, tope = 2): number {
 const VACIAS = new Set(('donde adonde puedo puede pueden podria se comprar compro compra venden vende venta vendan consigo conseguir consiguen ' +
   'hay encuentro encontrar busco buscar necesito quiero ocupo en de del la el los las lo un una unos unas por para a al y o u que ' +
   'me mi mis cerca penonome cocle panama hacer hacen sacar tienda tiendas negocio negocios lugar lugares algun alguna alguien ' +
-  'producto productos cosa cosas aqui alli venda vendo como cual cuanto cuesta precio precios favor sitio').split(' '));
+  'producto productos cosa cosas aqui alli venda vendo como cual cuanto cuesta precio precios favor sitio ' +
+  // Calificativos que no cambian qué se busca («buen maíz», «el mejor cerrajero»): el orden ya pone primero lo mejor comprobado.
+  'buen bueno buena buenos buenas mejor mejore mejores calidad cercano cercana rapido rapida confiable').split(' '));
 
 // Grupos de sinónimos generales (los propios de cada producto viven en el catálogo).
 const GRUPOS: string[][] = [
@@ -223,6 +253,8 @@ export interface Resultado {
   productos: ResultadoProducto[];
   establecimientos: EstablecimientoIndice[];
   sugerencias: string[];     // «¿Quisiste decir…?» cuando no hay nada
+  posibles: FichaPublicaIndice[];  // lugares de datos públicos cuyo tipo suele vender lo buscado (sin confirmar)
+  precios: PrecioOficialIndice[];  // precios oficiales de referencia de lo buscado
 }
 
 /** Responde una consulta con productos (y dónde conseguirlos) y establecimientos por nombre. */
@@ -266,10 +298,20 @@ export function responder(indice: Indice, texto: string, filtros: { sector?: str
       }).filter(e => !c.sector || e.sector === c.sector).slice(0, 6)
     : [];
 
+  // Lugares de datos públicos: solo por el tipo de tienda, nunca como si se supiera que lo tienen.
+  const orden = new Map(productos.map((r, i) => [r.producto.id, i]));
+  const rango = (f: FichaPublicaIndice) => Math.min(...f.productos.map(id => orden.get(id) ?? Infinity));
+  const posibles = palabras.length || c.sector
+    ? (indice.publicos ?? []).filter(f => rango(f) !== Infinity && (!c.sector || f.sector === c.sector))
+        .sort((a, b) => rango(a) - rango(b) || b.actualizado.localeCompare(a.actualizado) || a.nombre.localeCompare(b.nombre, 'es'))
+        .slice(0, 8)
+    : [];
+  const precios = (indice.precios ?? []).filter(p => orden.has(p.producto)).sort((a, b) => orden.get(a.producto)! - orden.get(b.producto)!);
+
   let sugerencias: string[] = [];
   if (!productos.length && !establecimientos.length && palabras.length) {
     const vocab = new Set(indice.productos.flatMap(p => normalizar(p.nombre).split(' ').concat(p.terminos.flatMap(t => t.split(' ')))).filter(w => w.length > 3));
     sugerencias = palabras.flatMap(q => [...vocab].filter(w => distancia(q, w, 3) <= 3).sort((a, b) => distancia(q, a, 3) - distancia(q, b, 3)).slice(0, 2)).slice(0, 3);
   }
-  return { consulta: c, productos, establecimientos, sugerencias };
+  return { consulta: c, productos, establecimientos, sugerencias, posibles, precios };
 }

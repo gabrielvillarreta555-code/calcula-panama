@@ -7,3 +7,4 @@ declare const __CORREO_CONTACTO__: string;
 declare const __FECHA_COMPILACION__: string;
 declare const __FORM_APORTE__: string;
 declare const __FORM_NO_ENCUENTRO__: string;
+declare const __FORM_RECLAMAR__: string;

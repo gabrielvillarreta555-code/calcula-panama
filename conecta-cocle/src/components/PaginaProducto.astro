@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import OfertaCard from './OfertaCard.astro';
 import { SITIO, ruta } from '../config.ts';
 import { fechaLarga } from '../lib/fechas.ts';
-import { ofertasDe, plan, rubroPorSlug, establecimientoPorId, evidenciaHoy, precioTexto, etiquetaVenta, etiquetaEvidencia, type Producto } from '../lib/comercio-datos.ts';
+import { ofertasDe, plan, rubroPorSlug, establecimientoPorId, evidenciaHoy, precioTexto, etiquetaVenta, etiquetaEvidencia, preciosOficialesDe, precioOficialTexto, etiquetaNaturaleza, type Producto } from '../lib/comercio-datos.ts';
 import { rutaProducto, EVIDENCIAS } from '../lib/comercio.mjs';
 import { enlaceFormulario } from '../lib/enlaces.ts';
 
@@ -42,6 +42,11 @@ const listaLd = {
 
     <h2>Dónde conseguirlo</h2>
     <ol class="ofertas">{lista.map(o => <OfertaCard oferta={o} />)}</ol>
+    {preciosOficialesDe(p.id).map(po => (
+      <p class="precio-oficial" data-precio-oficial={po.producto}>
+        <strong>Precio oficial de referencia:</strong> {precioOficialTexto(po)}. {etiquetaNaturaleza(po.naturaleza)}, {po.ambito.toLowerCase()}, {po.periodo}. No es el precio de una tienda. Fuente: <a href={po.fuente.url} rel="noopener" target="_blank">{po.fuente.organismo}</a>{po.fuente.ubicacion ? `, ${po.fuente.ubicacion}` : ''}.
+      </p>
+    ))}
 
     {lista.length >= 2 && (
       <>

@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 import { validarNegocios } from './src/lib/validacion.mjs';
 import { validarComercio, planPublicacion, rutaProducto } from './src/lib/comercio.mjs';
+import { validarPublico } from './src/lib/publico.mjs';
 
 // Conecta Coclé (BLS-CC-001). Sitio 100 % estático, compatible con GitHub Pages.
 //
@@ -14,6 +15,7 @@ import { validarComercio, planPublicacion, rutaProducto } from './src/lib/comerc
 //   FORM_REPORTE_URL        formulario externo para reportar información incorrecta; admite {id}, {nombre} y {url}.
 //   WHATSAPP_CONTACTO       número de WhatsApp de Conecta Coclé (507…) como alternativa al formulario de reporte.
 //   CORREO_CONTACTO         correo para solicitudes de privacidad (derechos ARCO).
+//   FORM_RECLAMAR_URL       formulario externo para que un negocio reclame o corrija su ficha pública; admite {id}, {nombre} y {url}.
 const modo = process.env.DATOS === 'prueba' ? 'prueba' : 'produccion';
 const leer = ruta => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf8'));
 const categorias = leer('./src/data/categorias.json');
@@ -42,6 +44,16 @@ if (erroresComercio.length) {
   throw new Error(`Conecta Coclé: los datos comerciales (${modo}) tienen ${erroresComercio.length} error(es):\n- ${erroresComercio.join('\n- ')}`);
 }
 
+// Datos públicos 0.4 (OpenStreetMap y precios oficiales): sin verificar, con fuente, fecha y licencia.
+const publico = leer(`./src/data/comercio/${carpeta}/publico.json`);
+const erroresPublico = validarPublico(publico, {
+  modo, hoy: hoyPanama, mapeo: leer('./src/data/comercio/mapeo-osm.json'), catalogo: comercio.catalogo, categorias, sectores,
+  idsEstablecimientos: new Set([...negocios.map(n => n.id), ...comercio.establecimientos.map(e => e.id)])
+});
+if (erroresPublico.length) {
+  throw new Error(`Conecta Coclé: los datos públicos (${modo}) tienen ${erroresPublico.length} error(es):\n- ${erroresPublico.join('\n- ')}`);
+}
+
 // Páginas por necesidad que existen pero aún no tienen información suficiente: noindex y fuera del sitemap.
 const plan = planPublicacion(comercio, hoyPanama);
 const noIndexables = new Set();
@@ -66,7 +78,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: modo === 'prueba' ? [] : [sitemap({ filter: pagina => {
     const ruta = new URL(pagina).pathname.replace(base.replace(/\/$/, ''), '');
-    return !/\/404\/?$/.test(ruta) && !ruta.startsWith('/herramientas/') && !noIndexables.has(ruta);
+    return !/\/404\/?$/.test(ruta) && !ruta.startsWith('/herramientas/') && !ruta.startsWith('/lugares/') && !noIndexables.has(ruta);
   } })],
   vite: {
     define: {
@@ -77,7 +89,8 @@ export default defineConfig({
       __CORREO_CONTACTO__: JSON.stringify(process.env.CORREO_CONTACTO || ''),
       __FECHA_COMPILACION__: JSON.stringify(hoyPanama),
       __FORM_APORTE__: JSON.stringify(process.env.FORM_APORTE_URL || ''),
-      __FORM_NO_ENCUENTRO__: JSON.stringify(process.env.FORM_NO_ENCUENTRO_URL || '')
+      __FORM_NO_ENCUENTRO__: JSON.stringify(process.env.FORM_NO_ENCUENTRO_URL || ''),
+      __FORM_RECLAMAR__: JSON.stringify(process.env.FORM_RECLAMAR_URL || '')
     },
     build: { cssMinify: true }
   }

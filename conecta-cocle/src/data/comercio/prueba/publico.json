@@ -1,0 +1,17 @@
+{
+  "fuentes": [
+    { "id": "pp-fuente-osm", "tipo": "fuente-publica", "descripcion": "Extracto ficticio con la forma de OpenStreetMap, solo para pruebas", "fecha": "2026-12-10", "url": "https://www.openstreetmap.org/copyright", "licencia": "ODbL-1.0", "credito": "© colaboradores de OpenStreetMap", "prueba": true },
+    { "id": "pp-fuente-vieja", "tipo": "fuente-publica", "descripcion": "Extracto ficticio antiguo, solo para pruebas", "fecha": "2026-03-01", "url": "https://www.openstreetmap.org/copyright", "licencia": "ODbL-1.0", "credito": "© colaboradores de OpenStreetMap", "prueba": true }
+  ],
+  "fichas": [
+    { "id": "pp-agro-surco", "slug": "agro-el-surco-ejemplo", "nombre": "Agro El Surco (ficticio)", "etiqueta": "shop=agrarian", "categoria": "agropecuarias", "sector": "penonome-cabecera", "ubicacion": { "lat": 8.5172, "lng": -80.3571 }, "direccion": "Calle Ejemplo, Penonomé", "horario": "Mo-Sa 07:00-17:00; Su off", "web": "https://example.com/agro-el-surco", "osm": { "tipo": "node", "id": 900000001 }, "fuente": "pp-fuente-osm", "actualizado": "2026-12-10", "prueba": true },
+    { "id": "pp-agro-cosecha", "slug": "agrocosecha-ejemplo", "nombre": "AgroCosecha (ficticio)", "etiqueta": "shop=agrarian", "categoria": "agropecuarias", "sector": "el-coco", "ubicacion": { "lat": 8.4801, "lng": -80.3402 }, "osm": { "tipo": "node", "id": 900000002 }, "fuente": "pp-fuente-osm", "actualizado": "2026-12-10", "prueba": true },
+    { "id": "pp-mercado", "slug": "mercadito-ejemplo", "nombre": "Mercadito Ejemplo (ficticio)", "etiqueta": "amenity=marketplace", "categoria": "abarroterias-y-minisuper", "ubicacion": { "lat": 8.5195, "lng": -80.3588 }, "osm": { "tipo": "way", "id": 900000003 }, "fuente": "pp-fuente-osm", "actualizado": "2026-12-10", "prueba": true },
+    { "id": "pp-ferre-vieja", "slug": "ferreteria-antigua-ejemplo", "nombre": "Ferretería Antigua (ficticio)", "etiqueta": "shop=hardware", "categoria": "ferreterias-y-construccion", "sector": "canaveral", "ubicacion": { "lat": 8.5402, "lng": -80.3922 }, "horario": "24/7", "osm": { "tipo": "node", "id": 900000004 }, "fuente": "pp-fuente-vieja", "actualizado": "2026-03-01", "prueba": true },
+    { "id": "pp-agro-reclamada", "slug": "agro-reclamada-ejemplo", "nombre": "Agropecuaria Reclamada (ficticio)", "etiqueta": "shop=agrarian", "categoria": "agropecuarias", "sector": "rio-grande", "ubicacion": { "lat": 8.4302, "lng": -80.4401 }, "osm": { "tipo": "node", "id": 900000005 }, "fuente": "pp-fuente-osm", "actualizado": "2026-12-10", "reemplazadaPor": "cc-prueba-010", "prueba": true },
+    { "id": "pp-bici", "slug": "bicis-ejemplo", "nombre": "Bicis Ejemplo (ficticio)", "etiqueta": "shop=bicycle", "categoria": "talleres-y-autos", "sector": "penonome-cabecera", "ubicacion": { "lat": 8.5160, "lng": -80.3560 }, "osm": { "tipo": "node", "id": 900000006 }, "fuente": "pp-fuente-osm", "actualizado": "2026-12-10", "prueba": true }
+  ],
+  "precios": [
+    { "id": "pp-precio-maiz", "producto": "maiz", "descripcion": "Maíz en grano seco (dato ficticio)", "monto": 25.5, "unidad": "quintal", "naturaleza": "productor", "ambito": "Promedio nacional ficticio", "periodo": "2025", "fuente": { "organismo": "Organismo de prueba", "titulo": "Informe ficticio de precios", "url": "https://example.com/informe-ficticio.pdf", "ubicacion": "Cuadro 1", "consultado": "2026-12-10" }, "prueba": true }
+  ]
+}

@@ -8,10 +8,14 @@ import lugaresPrueba from '../data/comercio/prueba/lugares.json';
 import estPrueba from '../data/comercio/prueba/establecimientos.json';
 import ofertasPrueba from '../data/comercio/prueba/ofertas.json';
 import fuentesPrueba from '../data/comercio/prueba/fuentes.json';
+import publicoProd from '../data/comercio/produccion/publico.json';
+import publicoPrueba from '../data/comercio/prueba/publico.json';
+import mapeoOsmJson from '../data/comercio/mapeo-osm.json';
 import { ES_PRUEBA, FECHA_COMPILACION, negocios, sectores, sectorPorSlug, categoriaPorSlug, type Negocio } from './datos.ts';
 import { evidenciaVigente, planPublicacion, rutaProducto, EVIDENCIAS, VENTAS, DISPONIBILIDADES } from './comercio.mjs';
 import { enlaceMaps } from './enlaces.ts';
-import { normalizar, raiz, type Indice, type OfertaIndice, type ProductoIndice, type Evidencia } from './motor.ts';
+import { normalizar, raiz, type Indice, type OfertaIndice, type ProductoIndice, type Evidencia, type FichaPublicaIndice, type PrecioOficialIndice } from './motor.ts';
+import { NATURALEZAS_PRECIO, horarioEnPalabras, precioVisible, fichaVieja, LICENCIA_OSM } from './publico.mjs';
 
 export interface Producto { id: string; slug: string; nombre: string; tipo: 'producto' | 'servicio'; rubro: string; sinonimos: string[]; etiquetas: string[]; descripcion?: string }
 export interface Rubro { slug: string; nombre: string }
@@ -32,6 +36,33 @@ export const lugares = (ES_PRUEBA ? lugaresPrueba : lugaresProd) as Lugar[];
 export const referencias = (ES_PRUEBA ? estPrueba : estProd) as Referencia[];
 export const ofertas = (ES_PRUEBA ? ofertasPrueba : ofertasProd) as Oferta[];
 export const fuentes = (ES_PRUEBA ? fuentesPrueba : fuentesProd) as Fuente[];
+
+// Datos públicos 0.4: fichas de OpenStreetMap (sin verificar) y precios oficiales de referencia.
+export interface FuentePublica { id: string; tipo: string; descripcion: string; fecha: string; url: string; licencia: string; credito: string }
+export interface FichaPublica { id: string; slug: string; nombre: string; etiqueta: string; categoria: string; sector?: string; ubicacion: { lat: number; lng: number }; direccion?: string; horario?: string; web?: string; osm: { tipo: string; id: number }; fuente: string; actualizado: string; reemplazadaPor?: string }
+export interface PrecioOficial { id: string; producto: string; descripcion: string; monto: number; unidad: string; naturaleza: string; ambito: string; periodo: string; fuente: { organismo: string; titulo: string; url: string; ubicacion?: string; consultado: string }; revisado?: string }
+export interface ReglaOsm { etiqueta: string; clase: string; categoria: string; productos: string[] }
+const publico = (ES_PRUEBA ? publicoPrueba : publicoProd) as { fuentes: FuentePublica[]; fichas: FichaPublica[]; precios: PrecioOficial[] };
+export const mapeoOsm = mapeoOsmJson as ReglaOsm[];
+export const reglaPorEtiqueta = new Map(mapeoOsm.map(r => [r.etiqueta, r]));
+export const fuentesPublicas = publico.fuentes;
+export const fuentePublicaPorId = new Map(fuentesPublicas.map(f => [f.id, f]));
+/** Las fichas que un negocio ya reclamó no se muestran: su ficha registrada las reemplaza. */
+export const fichasPublicas = publico.fichas.filter(f => !f.reemplazadaPor);
+export const preciosOficiales = publico.precios.filter(p => precioVisible(p, ES_PRUEBA ? 'prueba' : 'produccion'));
+export const licenciaOsm = LICENCIA_OSM;
+export const etiquetaNaturaleza = (n: string): string => (NATURALEZAS_PRECIO as Record<string, string>)[n] ?? n;
+export const fichaEsVieja = (f: FichaPublica): boolean => fichaVieja(f, FECHA_COMPILACION);
+export const horarioPublico = (f: FichaPublica): string | undefined => (f.horario ? horarioEnPalabras(f.horario) : undefined);
+export const mapaPublico = (f: FichaPublica): string => enlaceMaps({ lat: f.ubicacion.lat, lng: f.ubicacion.lng })!;
+export const enlaceOsm = (f: FichaPublica): string => `https://www.openstreetmap.org/${f.osm.tipo}/${f.osm.id}`;
+export const dondePublico = (f: FichaPublica): string | undefined => [f.direccion, f.sector ? sectorPorSlug.get(f.sector)?.nombre : undefined].filter(Boolean).join(' · ') || undefined;
+export function precioOficialTexto(p: PrecioOficial): string {
+  return `$${p.monto.toFixed(2)} por ${p.unidad}`;
+}
+export function preciosOficialesDe(productoId: string): PrecioOficial[] {
+  return preciosOficiales.filter(p => p.producto === productoId);
+}
 
 export const fuentePorId = new Map(fuentes.map(f => [f.id, f]));
 export const lugarPorId = new Map(lugares.map(l => [l.id, l]));
@@ -151,9 +182,31 @@ export function indiceComercial(): Indice {
       ofertas: ofertasDe(p.id).map(ofertaIndice)
     };
   });
+  const publicos: FichaPublicaIndice[] = fichasPublicas.map(f => {
+    const regla = reglaPorEtiqueta.get(f.etiqueta)!;
+    const donde = dondePublico(f);
+    const horario = horarioPublico(f);
+    return {
+      slug: f.slug, nombre: f.nombre, clase: regla.clase, productos: regla.productos,
+      ...(f.sector ? { sector: f.sector, sectorNombre: sectorPorSlug.get(f.sector)?.nombre ?? f.sector } : {}),
+      ...(donde ? { donde } : {}),
+      mapa: mapaPublico(f),
+      ...(horario ? { horario } : {}),
+      actualizado: f.actualizado
+    };
+  });
+  const precios: PrecioOficialIndice[] = preciosOficiales.map(p => ({
+    producto: p.producto, texto: precioOficialTexto(p), descripcion: p.descripcion, naturaleza: etiquetaNaturaleza(p.naturaleza),
+    ambito: p.ambito, periodo: p.periodo, organismo: p.fuente.organismo, url: p.fuente.url
+  }));
   return {
     productos,
-    establecimientos: establecimientos.map(e => ({ slug: e.slug, nombre: e.nombre, sector: e.sector, categoria: categoriaPorSlug.get(e.categoria)?.nombre ?? e.categoria, relacion: e.relacion })),
-    sectores: sectores.map(s => ({ slug: s.slug, nombre: s.nombre }))
+    establecimientos: [
+      ...establecimientos.map(e => ({ slug: e.slug, nombre: e.nombre, sector: e.sector, categoria: categoriaPorSlug.get(e.categoria)?.nombre ?? e.categoria, relacion: e.relacion })),
+      ...fichasPublicas.map(f => ({ slug: f.slug, nombre: f.nombre, ...(f.sector ? { sector: f.sector } : {}), categoria: reglaPorEtiqueta.get(f.etiqueta)!.clase, relacion: 'publico' as const, ruta: `lugares/${f.slug}/` }))
+    ],
+    sectores: sectores.map(s => ({ slug: s.slug, nombre: s.nombre })),
+    publicos,
+    precios
   };
 }
