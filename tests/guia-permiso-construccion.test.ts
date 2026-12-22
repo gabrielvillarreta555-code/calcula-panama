@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { GUIDES } from '../src/data/site';
+
+// BLS-CP-EXP-001: cada guía de trámites muestra la fecha de verificación, sus fuentes y lo pendiente.
+describe('guía permiso-construccion', () => {
+  const page = readFileSync('src/pages/guias/permiso-de-construccion-panama.astro', 'utf8');
+  it('está registrada en GUIDES con un título corto', () => {
+    const g = GUIDES.find(x => x.path === '/guias/permiso-de-construccion-panama/');
+    expect(g).toBeTruthy();
+    expect(g!.title.length).toBeLessThanOrEqual(90);
+  });
+  it('muestra la fecha de verificación y usa la lista de fuentes con su tipo', () => {
+    expect(page).toContain("Verificado el ${checkedOn}");
+    expect(page).toContain('<OfficialSources');
+    expect(page).toMatch(/kind: 'oficial'|kind: 'secundaria'/);
+  });
+  it('nunca carga publicidad y AdSense sigue pausado', () => {
+    const policy = JSON.parse(readFileSync('src/data/ad-policy.json', 'utf8'));
+    expect(policy.active).toBe(false);
+    expect(policy.pages['/guias/permiso-de-construccion-panama/'].tier).toBe('never');
+  });
+});
