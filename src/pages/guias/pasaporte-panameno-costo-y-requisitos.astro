@@ -1,0 +1,91 @@
+---
+/**
+ * Pasaporte panameño (BLS-CP-EXP-001, página 2). Trámite nacional de la Autoridad de Pasaportes de Panamá (APAP).
+ * Costos y requisitos leídos en apap.gob.pa el 22 de diciembre de 2026 (aviso de costos del 18-11-2024, comunicado del
+ * servicio exprés del 25-11-2025, página de trámite modificada el 31-07-2026 y Reglas de Procedimientos).
+ * La validez en años no aparece en las fuentes oficiales leídas: queda como pendiente.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/pasaporte-panameno-costo-y-requisitos/')!;
+const checkedOn = '22 de diciembre de 2026';
+const PAGE = 'https://apap.gob.pa/index.php?option=com_sppagebuilder&view=page&id=20&Itemid=154';
+
+const costs = [
+  { who: 'Adultos y menores, primera vez o renovación', cost: 'B/.100.00' },
+  { who: 'Jubilados, tercera edad y personas con carné de Senadis', cost: 'B/.50.00' },
+  { who: 'Urgencia (se suma al costo normal)', cost: 'B/.75.00 adicionales, salvo casos médicos sustentados' }
+];
+
+const sources = [
+  { title: 'Costo del pasaporte', institution: 'Autoridad de Pasaportes de Panamá, aviso del 18 de noviembre de 2024', url: 'https://www.apap.gob.pa/index.php?option=com_content&view=article&id=223%3Acosto-del-pasaporte&catid=2&Itemid=152', detail: 'B/.100, B/.50 para jubilados, tercera edad y Senadis, y B/.75 adicionales por urgencia.', kind: 'oficial' as const },
+  { title: 'Comunicado del servicio exprés', institution: 'Autoridad de Pasaportes de Panamá, 25 de noviembre de 2025', url: 'https://www.apap.gob.pa/index.php?option=com_content&view=article&id=273:comunicado-de-servicio-espres&catid=2&Itemid=152', detail: 'Pasaporte en una hora en la oficina de la Terminal 1 de Tocumen desde el 24 de noviembre de 2025; repite los B/.75 de urgencia.', kind: 'oficial' as const },
+  { title: 'Trámite de pasaportes', institution: 'Autoridad de Pasaportes de Panamá, página modificada el 31 de julio de 2026', url: PAGE, detail: 'Requisitos, permisos para menores, formas de pago y entrega en 24 horas.', kind: 'oficial' as const },
+  { title: 'Reglas de procedimientos', institution: 'Autoridad de Pasaportes de Panamá (Decreto Ejecutivo 320 de 2008 y Resolución 03-APAP-JD de 2014)', url: 'https://www.apap.gob.pa/docs/9.8-Reglas-de-Procedimientos/Reglas%20de%20Procedimientos.pdf', detail: 'Requisitos por caso, pérdida o robo y salvoconducto en el exterior.', kind: 'oficial' as const }
+];
+const pending = [
+  'Cuántos años dura el pasaporte de adultos y de menores: las páginas oficiales leídas no lo dicen.',
+  'Cómo se pide la cita y qué oficinas regionales atienden (la página de oficinas de la APAP dio error).',
+  'El horario del servicio exprés de Tocumen.',
+  'El costo del salvoconducto en el exterior: el reglamento de la APAP dice B/.30 y una nota de 2022 decía B/.20.',
+  'El tiempo de entrega: la APAP dice 24 horas, pero una nota de La Estrella de enero de 2026 habló de 7 a 10 días hábiles.'
+];
+
+const faq = [
+  { q: '¿Cuánto cuesta el pasaporte panameño?', a: 'B/.100.00 para adultos y menores, sea primera vez o renovación. Jubilados, personas de la tercera edad y personas con carné de Senadis pagan B/.50.00. Si es urgente se suman B/.75.00, salvo casos médicos sustentados.' },
+  { q: '¿Qué necesito para sacar el pasaporte por primera vez?', a: 'La cédula original vigente y el certificado de nacimiento con B/.3.00 en timbres. Sin la cédula vigente no se puede hacer el trámite.' },
+  { q: '¿Qué necesita un menor para sacar pasaporte?', a: 'Cédula juvenil o certificado de nacimiento con B/.3.00 en timbres, y deben ir ambos padres con su identificación vigente. Si falta uno, se lleva su autorización notariada y su cédula; la APAP tiene formularios para descargar.' },
+  { q: '¿Se puede sacar el pasaporte el mismo día?', a: 'Sí, pagando B/.75.00 de urgencia. Desde el 24 de noviembre de 2025 la APAP tiene un servicio exprés en la Terminal 1 del aeropuerto de Tocumen que entrega el pasaporte en una hora a viajeros con urgencia.' }
+];
+---
+<EditorialPage title="Pasaporte panameño: costo, requisitos y urgencias" description="Cuánto cuesta el pasaporte en Panamá (B/.100, jubilados B/.50), qué llevar, cómo lo sacan los menores y qué hacer si es urgente, según la APAP." canonicalPath={guide.path} kicker="Guía · Trámites" heading={guide.title} lede="Cuesta B/.100 y se pide con la cédula vigente. Abajo tienes los requisitos de cada caso, los permisos de los menores y cómo sacarlo con urgencia." meta={[`Verificado el ${checkedOn}`, 'Trámite nacional: Autoridad de Pasaportes']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Pasaporte', path: guide.path }]} related={[
+  { label: 'Calendario 2027', path: '/guias/calendario-2027-panama/', note: 'Feriados y fines de semana largos para planear el viaje.' },
+  { label: 'Combustible por viaje', path: '/vehiculos/combustible-por-viaje/', note: 'Cuánto gastas en ir hasta la oficina.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Costo:</strong> B/.100.00; jubilados, tercera edad y Senadis B/.50.00.</li>
+      <li><strong>Urgencia:</strong> B/.75.00 adicionales, salvo casos médicos sustentados.</li>
+      <li><strong>Qué llevar:</strong> cédula original vigente; la primera vez, también el certificado de nacimiento con B/.3.00 en timbres.</li>
+      <li><strong>Entrega:</strong> 24 horas después del trámite, según la APAP; servicio exprés de una hora en Tocumen.</li>
+      <li><strong>Pago:</strong> tarjeta Clave, MasterCard o Visa en la APAP, o depósito en el Banco Nacional.</li>
+    </ul>
+
+    <h2 id="costos">Costo del pasaporte</h2>
+    <div class="table-wrap">
+      <table id="tabla-pasaporte">
+        <thead><tr><th scope="col">Caso</th><th scope="col">Costo</th></tr></thead>
+        <tbody>{costs.map(c => <tr><th scope="row">{c.who}</th><td>{c.cost}</td></tr>)}</tbody>
+        <caption>Autoridad de Pasaportes de Panamá, aviso de costos del 18 de noviembre de 2024. No encontramos cambios de tarifa en 2025 ni 2026. Es un trámite nacional: cuesta lo mismo en todo el país.</caption>
+      </table>
+    </div>
+
+    <h2 id="requisitos">Requisitos</h2>
+    <h3>Adultos</h3>
+    <ul>
+      <li><strong>Primera vez:</strong> cédula original vigente y certificado de nacimiento con B/.3.00 en timbres.</li>
+      <li><strong>Renovación:</strong> cédula vigente y el pasaporte vencido o por vencer.</li>
+      <li><strong>Pérdida o robo:</strong> la denuncia y la cédula. Si estás en el exterior, el consulado te da un salvoconducto para volver.</li>
+    </ul>
+    <h3>Menores de edad</h3>
+    <ul>
+      <li><strong>Documento del menor:</strong> cédula juvenil, o certificado de nacimiento con B/.3.00 en timbres.</li>
+      <li><strong>Padres:</strong> deben ir los dos con su identificación vigente.</li>
+      <li><strong>Si falta uno:</strong> su autorización notariada y copia de su cédula. Si no va ninguno, autorización notariada a la persona que acompaña.</li>
+      <li><strong>Padre o madre en el exterior:</strong> autorización hecha en un consulado o apostillada.</li>
+      <li><strong>Padre fallecido o con paradero desconocido:</strong> acta de defunción, o resolución judicial de guarda y crianza ejecutoriada.</li>
+    </ul>
+    <p>Los formularios de autorización se descargan en la <a href={PAGE} target="_blank" rel="noopener noreferrer">página de trámite de la APAP</a>.</p>
+
+    <h2 id="urgencia">Si es urgente</h2>
+    <p>Se pagan B/.75.00 adicionales, salvo casos médicos sustentados. Desde el 24 de noviembre de 2025 la APAP atiende en la <strong>Terminal 1 del aeropuerto de Tocumen</strong> un servicio exprés que entrega el pasaporte en una hora a viajeros con urgencia.</p>
+
+    <h2 id="donde">Dónde se hace</h2>
+    <p>En la Autoridad de Pasaportes de Panamá. Revisa oficinas, citas y formularios en su sitio oficial, <a href="https://www.apap.gob.pa/" target="_blank" rel="noopener noreferrer">apap.gob.pa</a>.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>

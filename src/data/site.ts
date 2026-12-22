@@ -112,6 +112,12 @@ export const GUIDES = [
     description: 'Ejemplos calculados para repartir el décimo entre deudas, ahorro, gastos de diciembre y planes familiares.'
   },
   {
+    path: '/guias/pasaporte-panameno-costo-y-requisitos/',
+    topic: 'Trámites',
+    title: 'Pasaporte panameño: costo, requisitos y urgencias',
+    description: 'Cuánto cuesta el pasaporte, qué llevar, cómo lo sacan los menores y qué hacer si es urgente, según la APAP.'
+  },
+  {
     path: '/guias/gastos-de-comprar-vivienda/',
     topic: 'Vivienda',
     title: 'Gastos de comprar vivienda en Panamá',
