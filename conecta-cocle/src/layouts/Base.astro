@@ -10,7 +10,7 @@ interface Props {
   canonica?: string;
   noIndexar?: boolean;
   jsonld?: Record<string, unknown>[];
-  actual?: 'inicio' | 'categorias' | 'sectores' | 'registrar' | 'como-funciona' | 'aportar';
+  actual?: 'inicio' | 'mapa' | 'categorias' | 'sectores' | 'registrar' | 'como-funciona' | 'aportar';
 }
 const { titulo, descripcion = SITIO.descripcion, canonica, noIndexar = false, jsonld = [], actual } = Astro.props;
 const tituloCompleto = titulo === SITIO.nombre ? `${SITIO.nombre} · ${SITIO.lema}` : `${titulo} · ${SITIO.nombre}`;
@@ -18,6 +18,7 @@ const urlCanonica = new URL(ruta(canonica ?? Astro.url.pathname.replace(import.m
 const robots = ES_PRUEBA || noIndexar ? 'noindex, nofollow' : 'index, follow';
 const enlacesNav = [
   { id: 'inicio', texto: 'Buscar', href: ruta('') },
+  { id: 'mapa', texto: 'Mapa', href: ruta('mapa/') },
   { id: 'categorias', texto: 'Categorías', href: ruta('categorias/') },
   { id: 'sectores', texto: 'Sectores', href: ruta('sectores/') },
   { id: 'aportar', texto: '¿Sabes dónde conseguirlo?', href: ruta('aportar/') },

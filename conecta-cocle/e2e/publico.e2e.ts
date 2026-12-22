@@ -37,7 +37,7 @@ test('la ficha pública avisa, da su fuente y permite reclamarla o corregirla, s
   await expect(page.getByText('No sabemos si este lugar las tiene hoy')).toBeVisible();
   await expect(page.getByText('lun a sáb 07:00-17:00; dom cerrado')).toBeVisible();
   await expect(page.locator('[data-enlace-osm]')).toHaveAttribute('href', 'https://www.openstreetmap.org/node/900000001');
-  await expect(page.locator('[data-boton-reclamar]')).toHaveAttribute('href', /reclamar\/\?id=pp-agro-surco$/);
+  await expect(page.locator('[data-boton-reclamar]')).toHaveAttribute('href', /registrar\/\?ficha=pp-agro-surco&nombre=/);
   await expect(page.locator('a[href^="tel:"], a[href*="wa.me"][data-contacto]')).toHaveCount(0);
 });
 
@@ -119,4 +119,22 @@ test('«Reclamar esta ficha» abre el formulario con el negocio ya puesto', asyn
   await expect(page).toHaveURL(/registrar\/\?ficha=pp-agro-surco/);
   await expect(page.locator('[data-reclamo]')).toBeVisible();
   await expect(page.getByLabel('Nombre del negocio')).not.toHaveValue('');
+});
+
+test('mapa: al tocar un icono solo quedan esos lugares', async ({ page }) => {
+  await page.goto(`${PRODUCCION}mapa/`);
+  const lista = page.locator('[data-lista] li');
+  await expect(lista.first()).toBeVisible();
+  const todos = await lista.count();
+  await page.getByRole('button', { name: /Ferreterías/ }).click();
+  await expect(page.getByRole('button', { name: /Ferreterías/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-lista-titulo]')).toContainText('Ferreterías (');
+  const ferre = await lista.count();
+  expect(ferre).toBeGreaterThan(10);
+  expect(ferre).toBeLessThan(todos);
+  await expect(page).toHaveURL(/\?ver=ferreteria$/);
+  await page.getByRole('button', { name: /Maíz y agro/ }).click();
+  await expect(lista.filter({ hasText: /Agro/ }).first()).toBeVisible();
+  await expect(page.locator('.leaflet-interactive').first()).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('+507');
 });

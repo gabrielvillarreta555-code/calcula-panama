@@ -37,5 +37,6 @@ export const PAGINAS = [
   { nombre: 'necesidad-maiz-publicos', ruta: '?q=%C2%BFD%C3%B3nde%20compro%20buen%20ma%C3%ADz%3F' },
   { nombre: 'lugar-publico-agro', ruta: 'lugares/agro-el-surco-ejemplo/' },
   { nombre: 'lugar-publico-viejo', ruta: 'lugares/ferreteria-antigua-ejemplo/' },
-  { nombre: 'reclamar', ruta: 'reclamar/' }
+  { nombre: 'reclamar', ruta: 'reclamar/' },
+  { nombre: 'mapa', ruta: 'mapa/' }
 ] as const;

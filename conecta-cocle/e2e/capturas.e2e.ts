@@ -22,3 +22,13 @@ test('captura búsqueda sin resultados', async ({ page }, info) => {
   await page.goto('?q=pan%20de%20molde&sector=pajonal');
   await page.screenshot({ path: `test-results/capturas/${info.project.name}/17-sin-resultados.png`, fullPage: true });
 });
+
+// Mapa por botones con los lugares reales (producción), para mostrárselo a Gabriel antes de seguir.
+for (const ver of ['todo', 'maiz', 'ferreteria', 'veterinaria']) {
+  test(`captura mapa de producción: ${ver}`, async ({ page }, info) => {
+    await page.goto(`${PRODUCCION}mapa/${ver === 'todo' ? '' : `?ver=${ver}`}`);
+    await page.locator('[data-lista] li').first().waitFor();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.screenshot({ path: `test-results/capturas/${info.project.name}/mapa-${ver}.png` });
+  });
+}
