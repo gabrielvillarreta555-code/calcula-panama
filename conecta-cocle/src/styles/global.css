@@ -165,3 +165,18 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .atajos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: .9rem; font-size: .95rem; }
 .atajos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: rgba(255,255,255,.14); color: inherit; font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,.35); }
 .atajos a:hover, .atajos a:focus-visible { background: rgba(255,255,255,.25); }
+
+/* «Sube tu negocio» (0.4) */
+.alta [hidden], .envio-alta [hidden], .envio-alta[hidden] { display: none !important; }
+.alta fieldset { border: 1px solid #e2d8c8; border-radius: 12px; padding: 1rem; margin: 1.25rem 0; display: grid; gap: .45rem; }
+.alta legend { font-weight: 800; padding: 0 .35rem; }
+.alta input:not([type=checkbox]), .alta select, .alta textarea { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: .5rem .7rem; border: 1px solid #b9ad9c; border-radius: 8px; background: #fff; color: inherit; }
+.alta .casilla { display: flex; gap: .55rem; align-items: flex-start; min-height: 44px; padding-top: .55rem; }
+.alta .casilla input { width: 22px; height: 22px; flex: none; margin-top: .05rem; }
+.alta .casillas { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.alta .grupo-titulo { font-weight: 700; margin: .75rem 0 0; }
+.alta .detalle-precio { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; padding: 0 0 .75rem 2rem; font-size: .9rem; }
+.alta .errores-alta { border: 2px solid var(--barro); border-radius: 10px; padding: .5rem 1rem; background: #fff6f1; }
+.envio-alta pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f7f2ea; border-radius: 10px; padding: 1rem; font-size: .88rem; max-height: 22rem; overflow: auto; }
+.acciones-envio { display: flex; flex-wrap: wrap; gap: .6rem; }
+.enlace-boton { background: none; border: 0; padding: .6rem 0; min-height: 44px; font: inherit; color: var(--verde); text-decoration: underline; cursor: pointer; }

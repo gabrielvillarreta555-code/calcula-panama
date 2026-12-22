@@ -83,3 +83,40 @@ test('producción: los atajos de materiales llevan a ferreterías que podrían t
   await expect(posibles).toBeVisible();
   await expect(posibles.locator('li').first()).toContainText(/Ferreter|materiales|Do It/i);
 });
+
+test('«Sube tu negocio»: pide autorización y arma una solicitud que solo lleva lo autorizado', async ({ page }) => {
+  await page.goto('registrar/');
+  await page.getByRole('button', { name: 'Preparar mi solicitud' }).click();
+  await expect(page.locator('[data-errores]')).toContainText('nombre del negocio');
+  await page.getByLabel('Nombre del negocio').fill('Ferretería Ejemplo');
+  await page.getByLabel('¿Qué tipo de negocio es?').selectOption('ferreterias-y-construccion');
+  await page.getByLabel('Corregimiento').selectOption('penonome-cabecera');
+  await page.locator('[data-filtro]').fill('cemen');
+  await page.getByLabel('Cemento', { exact: true }).check();
+  await page.locator('#pp-cemento').fill('9.50');
+  await page.getByLabel('WhatsApp del negocio').fill('6000-0000');
+  await page.getByLabel('Teléfono fijo (opcional)').fill('900-0000');
+  await page.getByLabel('Autorizo publicar este WhatsApp').check();
+  await page.getByLabel('Tu nombre (no se publica)').fill('Persona Ejemplo');
+  await page.getByRole('button', { name: 'Preparar mi solicitud' }).click();
+  await expect(page.locator('[data-errores]')).toContainText('dueño o encargado');
+  await page.locator('#a-acepto').check();
+  await page.getByRole('button', { name: 'Preparar mi solicitud' }).click();
+  const msg = page.locator('[data-mensaje]');
+  await expect(msg).toContainText('Negocio: Ferretería Ejemplo');
+  await expect(msg).toContainText('Cemento ($9.50)');
+  await expect(msg).toContainText('Autorizo publicar: WhatsApp.');
+  await expect(msg).toContainText('CONECTA-ALTA-1');
+  await expect(msg).not.toContainText('9000000');
+  await expect(page.locator('[data-sin-destino]')).toBeVisible();
+  await page.getByRole('button', { name: 'Volver a editar' }).click();
+  await expect(page.getByLabel('Nombre del negocio')).toBeFocused();
+});
+
+test('«Reclamar esta ficha» abre el formulario con el negocio ya puesto', async ({ page }) => {
+  await page.goto('lugares/agro-el-surco-ejemplo/');
+  await page.getByRole('link', { name: /Reclamar esta ficha/ }).click();
+  await expect(page).toHaveURL(/registrar\/\?ficha=pp-agro-surco/);
+  await expect(page.locator('[data-reclamo]')).toBeVisible();
+  await expect(page.getByLabel('Nombre del negocio')).not.toHaveValue('');
+});

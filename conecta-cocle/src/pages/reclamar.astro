@@ -16,9 +16,10 @@ const form = SITIO.formReclamar;
       <li>Tu teléfono o WhatsApp solo se publica si nos das tu autorización por escrito, como pide la Ley 81 de 2019.</li>
     </ol>
     <p>También puedes pedir que corrijamos o retiremos la ficha. Y como los datos vienen de OpenStreetMap, puedes corregirlos allí, y la corrección llega también a otros mapas.</p>
-    {form && <p><a class="boton" href={form.replaceAll('{id}', '').replaceAll('{nombre}', '').replaceAll('{url}', '')} rel="noopener" target="_blank">Ir al formulario para reclamar</a></p>}
-    {!form && SITIO.whatsappContacto && <p><a class="boton" href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Hola, quiero reclamar la ficha de mi negocio en Conecta Coclé.')}`} rel="noopener" target="_blank">Reclamar por WhatsApp</a></p>}
-    {!form && !SITIO.whatsappContacto && <p><span class="boton" aria-disabled="true">Formulario para reclamar: muy pronto</span></p>}
+    {form
+      ? <p><a class="boton" href={form.replaceAll('{id}', '').replaceAll('{nombre}', '').replaceAll('{url}', '')} rel="noopener" target="_blank">Ir al formulario para reclamar</a></p>
+      : <p><a class="boton" href={ruta('registrar/')}>Llenar el formulario de mi negocio</a></p>}
+    <p class="nota">Si llegas desde la ficha de tu negocio, usa su botón «Reclamar esta ficha»: así el formulario ya sabe cuál es.</p>
     <p><a href={ruta('privacidad/')}>Cómo cuidamos tus datos</a></p>
   </div>
 </Base>

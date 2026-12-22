@@ -28,8 +28,7 @@ const horario = horarioPublico(f);
 const posibles = regla.productos.map(id => productoPorId.get(id)!).filter(Boolean);
 const url = new URL(ruta(`lugares/${f.slug}/`), Astro.site).href;
 const reclamar = enlaceFormulario(SITIO.formReclamar, { id: f.id, nombre: f.nombre, url })
-  ?? (SITIO.whatsappContacto ? `https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent(`Hola, soy el encargado de ${f.nombre} y quiero reclamar su ficha en Conecta Coclé (${f.id}).`)}` : null)
-  ?? ruta(`reclamar/?id=${encodeURIComponent(f.id)}`);
+  ?? ruta(`registrar/?ficha=${encodeURIComponent(f.id)}&nombre=${encodeURIComponent(f.nombre)}`);
 const reporte = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url }) ?? ruta('reportar/');
 const descripcion = `${f.nombre}, ${regla.clase.toLowerCase()} en ${sec ? `${sec.nombre}, ` : ''}Penonomé, según OpenStreetMap. Dato público sin verificar.`.slice(0, 165);
 ---

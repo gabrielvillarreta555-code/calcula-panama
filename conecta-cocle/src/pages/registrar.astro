@@ -1,23 +1,130 @@
 ---
+// «Sube tu negocio» (0.4): el negocio llena el formulario y él mismo envía la solicitud por WhatsApp o
+// correo. El sitio no guarda nada ni usa servicios de pago. Nada se publica hasta que Gabriel confirma
+// con el dueño (Ley 81 de 2019: autorización por cada dato de contacto).
 import Base from '../layouts/Base.astro';
 import { SITIO, ruta } from '../config.ts';
-const form = SITIO.formRegistro;
+import { PAGOS } from '../lib/solicitud.mjs';
+import categorias from '../data/categorias.json';
+import { sectores } from '../data/sectores.json';
+import catalogo from '../data/comercio/catalogo.json';
+import rubros from '../data/comercio/rubros.json';
+const grupos = rubros.map(r => ({ ...r, productos: catalogo.filter(p => p.rubro === r.slug) })).filter(g => g.productos.length);
+const datos = JSON.stringify({
+  categorias: categorias.map(c => ({ slug: c.slug, nombre: c.nombre })),
+  sectores: sectores.map(s => ({ slug: s.slug, nombre: s.nombre })),
+  catalogo: catalogo.map(p => ({ id: p.id, nombre: p.nombre })),
+  whatsapp: SITIO.whatsappContacto, correo: SITIO.correoContacto
+}).replaceAll('<', '\\u003c');
 ---
-<Base titulo="Registra tu negocio gratis" descripcion="Pide que tu negocio de Penonomé aparezca en Conecta Coclé. Es gratis. Publicamos solo los datos que nos autorices por escrito." canonica="registrar/" actual="registrar">
-  <div class="contenedor prosa">
-    <h1 style="margin-top:1.5rem">Registra tu negocio gratis</h1>
-    <p>Conecta Coclé ayuda a que la gente de Penonomé sepa qué vendes, dónde estás y cómo escribirte. Aparecer es gratis y no tienes que crear ninguna cuenta.</p>
-    <h2>Cómo funciona</h2>
-    <ol>
-      <li><strong>Llenas el formulario</strong> con los datos de tu negocio: nombre, qué vendes, sector, horario y cómo quieres que te contacten.</li>
-      <li><strong>Nos das tu autorización por escrito</strong> para publicar cada dato. Tú eliges cuáles: WhatsApp, teléfono, ubicación o fotos. Sin esa autorización no publicamos nada.</li>
-      <li><strong>Confirmamos contigo</strong> que los datos son correctos y publicamos la ficha con la fecha de actualización.</li>
-      <li><strong>Puedes pedir cambios o que te saquemos</strong> en cualquier momento, sin costo.</li>
+<Base titulo="Sube tu negocio gratis" descripcion="Pon tu negocio de Penonomé en Conecta Coclé: qué vendes, dónde estás y cómo te contactan. Es gratis y publicamos solo los datos que autorices." canonica="registrar/" actual="registrar">
+  <div class="contenedor angosto alta">
+    <h1>Sube tu negocio gratis</h1>
+    <p>Así la gente de Penonomé sabe qué vendes, dónde estás y cómo escribirte. No cobramos nada y no tienes que crear una cuenta.</p>
+    <ol class="pasos-alta">
+      <li>Llenas este formulario. La página no guarda nada.</li>
+      <li>Envías la solicitud tú mismo por WhatsApp o correo, y ves exactamente lo que mandas.</li>
+      <li>Te escribimos para confirmar los datos. Hasta entonces no se publica nada.</li>
     </ol>
-    {form
-      ? <p><a class="boton" href={form} rel="noopener" target="_blank">Abrir el formulario de registro<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>
-      : <p><span class="boton" aria-disabled="true">Formulario de registro: muy pronto</span></p>}
-    {SITIO.whatsappContacto && <p>¿Prefieres escribirnos? <a href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Hola, quiero registrar mi negocio en Conecta Coclé.')}`} rel="nofollow noopener" target="_blank">Escríbenos por WhatsApp</a>.</p>}
+    <p class="nota" data-reclamo hidden>Estás reclamando una ficha que vino del mapa público. Corrige lo que haga falta.</p>
+
+    <form id="form-alta" novalidate data-form-alta>
+      <fieldset>
+        <legend>Tu negocio</legend>
+        <label for="a-negocio">Nombre del negocio, como lo conoce la gente</label>
+        <input id="a-negocio" name="negocio" maxlength="80" required autocomplete="organization">
+        <label for="a-categoria">¿Qué tipo de negocio es?</label>
+        <select id="a-categoria" name="categoria" required>
+          <option value="">Elige uno</option>
+          {categorias.map(c => <option value={c.slug}>{c.nombre}</option>)}
+        </select>
+        <label for="a-sector">Corregimiento</label>
+        <select id="a-sector" name="sector" required>
+          <option value="">Elige uno</option>
+          {sectores.map(s => <option value={s.slug}>{s.nombre}</option>)}
+        </select>
+        <label for="a-referencia">Punto de referencia (opcional)</label>
+        <input id="a-referencia" name="referencia" maxlength="120" placeholder="Por ejemplo: frente a la entrada del mercado">
+        <label for="a-descripcion">Cuéntalo en una o dos frases (opcional)</label>
+        <textarea id="a-descripcion" name="descripcion" maxlength="300" rows="3"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Qué vendes o haces</legend>
+        <p class="nota">Marca lo que tengas. Si quieres, pon el precio: «saco de 42.5 kg» y 9.50, por ejemplo.</p>
+        <label for="a-filtro" class="visualmente-oculto">Buscar en la lista</label>
+        <input id="a-filtro" type="search" placeholder="Buscar: cemento, llaves, pan…" data-filtro>
+        {grupos.map(g => (
+          <div class="grupo-productos" data-grupo>
+            <p class="grupo-titulo">{g.nombre}</p>
+            {g.productos.map(p => (
+              <div class="producto-alta" data-producto={p.id} data-nombre={p.nombre.toLowerCase()}>
+                <label class="casilla"><input type="checkbox" id={`p-${p.id}`} value={p.id} data-vende> {p.nombre}</label>
+                <div class="detalle-precio" hidden>
+                  <label>Precio (opcional) <input id={`pp-${p.id}`} inputmode="decimal" placeholder="9.50" data-precio></label>
+                  <label>Detalle (opcional) <input id={`pd-${p.id}`} maxlength="80" placeholder="saco de 42.5 kg" data-detalle></label>
+                  <label>Vendes <select id={`pv-${p.id}`} data-venta><option value="detal">al detal</option><option value="mayor">al por mayor</option><option value="ambos">las dos</option></select></label>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+        <p class="nota">¿No está lo que vendes? Escríbelo en la descripción y lo agregamos al confirmar.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Horario y pagos (opcional)</legend>
+        <label for="a-dias">Días</label>
+        <input id="a-dias" name="dias" maxlength="60" placeholder="Lunes a sábado">
+        <label for="a-horas">Horas</label>
+        <input id="a-horas" name="horas" maxlength="60" placeholder="8:00 a. m. a 5:00 p. m.">
+        <p class="grupo-titulo">Formas de pago</p>
+        <div class="casillas">{PAGOS.map(p => <label class="casilla"><input type="checkbox" id={`pago-${p.toLowerCase()}`} value={p} data-pago> {p}</label>)}</div>
+        <label class="casilla"><input type="checkbox" id="a-entregas"> Hago entregas</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contacto y lo que autorizas publicar</legend>
+        <p class="nota">Solo publicamos los datos que marques aquí. Lo que no marques no se envía.</p>
+        <label for="a-whatsapp">WhatsApp del negocio</label>
+        <input id="a-whatsapp" inputmode="tel" autocomplete="tel" placeholder="6XXX-XXXX">
+        <label class="casilla"><input type="checkbox" id="aut-whatsapp" data-autoriza="whatsapp"> Autorizo publicar este WhatsApp</label>
+        <label for="a-telefono">Teléfono fijo (opcional)</label>
+        <input id="a-telefono" inputmode="tel" placeholder="9XX-XXXX">
+        <label class="casilla"><input type="checkbox" id="aut-telefono" data-autoriza="telefono"> Autorizo publicar este teléfono</label>
+        <p class="grupo-titulo">Ubicación</p>
+        <p><button type="button" class="boton secundario" data-ubicar>Usar mi ubicación (estando en el negocio)</button></p>
+        <p class="nota" data-ubicacion-estado aria-live="polite"></p>
+        <label class="casilla"><input type="checkbox" id="aut-ubicacion" data-autoriza="ubicacion"> Autorizo publicar la ubicación en el mapa</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Autorización</legend>
+        <label for="a-quien">Tu nombre (no se publica)</label>
+        <input id="a-quien" maxlength="80" autocomplete="name" required>
+        <label class="casilla"><input type="checkbox" id="a-acepto" required> Soy el dueño o encargado del negocio y autorizo a Conecta Coclé a publicar los datos que marqué. Sé que puedo pedir cambios o que quiten la ficha cuando quiera, sin costo.</label>
+        <p class="nota">Lee cómo cuidamos tus datos en la <a href={ruta('privacidad/')}>política de privacidad</a> (Ley 81 de 2019).</p>
+      </fieldset>
+
+      <div class="errores-alta" data-errores role="alert" tabindex="-1" hidden></div>
+      <p><button type="submit" class="boton">Preparar mi solicitud</button></p>
+    </form>
+
+    <section class="envio-alta" data-envio hidden aria-labelledby="t-envio">
+      <h2 id="t-envio" tabindex="-1">Revisa y envía tu solicitud</h2>
+      <p>Esto es lo que vas a mandar. Todavía no se ha enviado nada.</p>
+      <pre data-mensaje></pre>
+      <div class="acciones-envio">
+        <a class="boton whatsapp" data-enviar-wa hidden target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="boton secundario" data-enviar-correo hidden>Enviar por correo</a>
+        <button type="button" class="boton secundario" data-copiar>Copiar la solicitud</button>
+      </div>
+      <p class="nota" data-copiado aria-live="polite"></p>
+      <p class="nota" data-sin-destino hidden>Por ahora copia la solicitud y mándala a quien te dio este enlace.</p>
+      <p class="nota" data-correo-texto hidden></p>
+      <p><button type="button" class="enlace-boton" data-editar>Volver a editar</button></p>
+    </section>
+
     <h2>Qué no hacemos</h2>
     <ul>
       <li>No cobramos por aparecer ni por estar más arriba.</li>
@@ -25,6 +132,9 @@ const form = SITIO.formRegistro;
       <li>No vendemos tus datos ni los usamos para publicidad.</li>
       <li>No intervenimos en tus ventas: el cliente te escribe directamente.</li>
     </ul>
-    <p class="nota">Por ahora solo registramos negocios del distrito de Penonomé. Lee nuestra <a href={ruta('privacidad/')}>política de privacidad</a> y los <a href={ruta('terminos/')}>términos de uso</a>.</p>
+    {SITIO.formRegistro && <p class="nota">¿Prefieres otro formulario? <a href={SITIO.formRegistro} rel="noopener" target="_blank">Ábrelo aquí</a>.</p>}
+    <p class="nota">Por ahora solo registramos negocios del distrito de Penonomé. Lee los <a href={ruta('terminos/')}>términos de uso</a>.</p>
   </div>
+  <script type="application/json" id="datos-solicitud" set:html={datos}></script>
+  <script>import '../scripts/solicitud.ts';</script>
 </Base>
