@@ -52,6 +52,7 @@ No se enlaza `tribunalcontigo.com` directamente porque no se pudo comprobar el d
 
 ```
 ## npm test
+      Tests  419 passed (419)
    Start at  12:55:50
    Duration  1.78s (tests 35%, transform 30%, import 29%, worker 6%)
 
