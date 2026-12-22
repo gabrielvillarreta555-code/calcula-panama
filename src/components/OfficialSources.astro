@@ -1,0 +1,29 @@
+---
+/**
+ * Fuentes de las guías de trámites (BLS-CP-EXP-001). Cada fuente dice si es oficial o secundaria
+ * (prensa que cita a la institución) y la fecha en que se verificó. Las guías de trámites no usan
+ * LegalSources porque su aviso habla de salarios y de MITRADEL.
+ */
+export interface OfficialSource { title: string; institution: string; url: string; detail: string; kind: 'oficial' | 'secundaria' }
+interface Props { sources: OfficialSource[]; checkedOn: string; pending?: string[] }
+const { sources, checkedOn, pending = [] } = Astro.props;
+---
+<section class="sources" aria-labelledby="fuentes">
+  <h2 id="fuentes">Fuentes y fecha de verificación</h2>
+  <p class="muted">Información verificada el {checkedOn}. Cada dato de esta página sale de una de estas fuentes.</p>
+  <ul class="source-list">
+    {sources.map(s => (
+      <li data-kind={s.kind}>
+        <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
+        <span>{s.institution} · {s.kind === 'oficial' ? 'fuente oficial' : 'fuente secundaria (prensa que cita a la institución)'}. {s.detail}</span>
+      </li>
+    ))}
+  </ul>
+  {pending.length > 0 && (
+    <>
+      <h3 id="pendiente">Pendiente de confirmar</h3>
+      <ul class="pending-list">{pending.map(p => <li>{p}</li>)}</ul>
+    </>
+  )}
+  <p class="callout warning"><strong>Importante:</strong> los costos, requisitos y horarios los fija cada institución y pueden cambiar sin aviso. Confírmalos en el sitio oficial antes de ir. Calcula Panamá no hace trámites, no cobra y no pide tus datos.</p>
+</section>
