@@ -7,13 +7,13 @@ test.use(pixel);
 test('Android: índice académico cabe en la pantalla y responde al toque', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/educacion/indice-academico-universitario/');
-  await page.screenshot({ path: 'test-results/estudiantes/indice-academico-1-inicio.png' });
+  await page.screenshot({ path: 'capturas/estudiantes/indice-academico-1-inicio.png' });
   for (const i of [0, 1, 2]) { await page.locator('[name="letter"]').nth(i).selectOption('A'); await page.locator('[name="credits"]').nth(i).fill('3'); }
   await page.getByRole('button', { name: 'Calcular', exact: true }).tap();
   await expect(page.locator('[data-result]')).toContainText('3.00 (equivale a A)');
   await page.locator('[data-result]').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'test-results/estudiantes/indice-academico-2-resultado.png' });
-  await page.screenshot({ path: 'test-results/estudiantes/indice-academico-3-pagina-completa.png', fullPage: true });
+  await page.screenshot({ path: 'capturas/estudiantes/indice-academico-2-resultado.png' });
+  await page.screenshot({ path: 'capturas/estudiantes/indice-academico-3-pagina-completa.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(errors).toEqual([]);
 });
