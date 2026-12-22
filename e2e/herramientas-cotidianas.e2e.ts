@@ -225,3 +225,16 @@ test('décimo conserva diciembre 2026 y distingue las fechas privadas de 2027', 
   await expect(page.getByText('15 de abril, el 15 de agosto y el 15 de diciembre de 2027', { exact: false })).toBeVisible();
   await expect(page.getByText('El sector público puede tener un calendario propio.', { exact: false })).toBeVisible();
 });
+
+test('calendario 2027: feriados, Carnaval y año escolar con fuente', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/guias/calendario-2027-panama/');
+  await expect(page.locator('h1')).toHaveText('Calendario 2027 de Panamá: feriados, Carnaval y fechas clave');
+  await expect(page.locator('#tabla-feriados-2027 tbody tr')).toHaveCount(13);
+  await expect(page.locator('#tabla-feriados-2027')).toContainText('martes 9 de febrero');
+  await expect(page.locator('#tabla-escolar-2027')).toContainText('1 de marzo al 28 de mayo');
+  await expect(page.locator('main a[href="/guias/calendario-de-quincenas-2027/"]').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/guias/calendario-de-quincenas-2027/');
+  await expect(page.locator('a[href="/guias/calendario-2027-panama/"]').first()).toBeVisible();
+});

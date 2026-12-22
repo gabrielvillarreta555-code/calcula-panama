@@ -158,5 +158,11 @@ export const GUIDES = [
     topic: 'Finanzas',
     title: '¿Cómo calcular los intereses de una deuda bancaria?',
     description: 'Interés simple, tasa nominal y efectiva, cuota fija y tabla de amortización, con fórmulas y ejemplos paso a paso.'
+  },
+  {
+    path: '/guias/calendario-2027-panama/',
+    topic: 'Fechas',
+    title: 'Calendario 2027 de Panamá: feriados, Carnaval y fechas clave',
+    description: 'Feriados, fines de semana largos, Carnaval, Semana Santa, año escolar, décimo y declaración de renta de 2027, con la fuente oficial de cada fecha.'
   }
 ] as const;
