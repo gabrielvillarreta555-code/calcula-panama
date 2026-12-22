@@ -119,6 +119,10 @@
       "tier": "never",
       "reason": "Página interna de ensayo con datos ficticios; noindex y fuera del sitemap."
     },
+    "/guias/cedula-renovacion-y-duplicado/": {
+      "tier": "never",
+      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
     "/impuestos/itbms/": {
       "tier": "stage1",
       "reason": "Solo importes de compras y tarifas del impuesto: no son datos personales."

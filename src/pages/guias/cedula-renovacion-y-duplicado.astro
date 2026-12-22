@@ -1,0 +1,81 @@
+---
+/**
+ * Cédula en Panamá (BLS-CP-EXP-001, página 1). Trámite nacional del Tribunal Electoral (TE).
+ * El 22 de diciembre de 2026 la página de tarifas del TE no se pudo leer (error del sitio), así que los costos
+ * vienen de prensa que cita al TE y se marcan como tal. Lo que las fuentes no aclaran queda en «Pendiente de confirmar».
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/cedula-renovacion-y-duplicado/')!;
+const checkedOn = '22 de diciembre de 2026';
+
+const cases = [
+  { what: 'Renovación por vencimiento', cost: 'Gratis', where: 'Oficinas del TE o en línea en Tribunal Contigo', bring: 'La cédula vencida o por vencer.' },
+  { what: 'Duplicado por pérdida, robo o daño', cost: 'B/.35.00 (jubilados B/.17.50)', where: 'Oficinas del TE con cita, quioscos del TE o en línea', bring: 'Los requisitos exactos están pendientes de confirmar con el TE.' },
+  { what: 'Duplicado por cambio de nombre o apellido', cost: 'B/.25.00', where: 'Oficinas del TE', bring: 'La cédula actual.' },
+  { what: 'Duplicado de cédula juvenil', cost: 'B/.4.00', where: 'Sede o regionales del TE (no en quioscos)', bring: 'Pendiente de confirmar con el TE.' },
+  { what: 'Primera cédula al cumplir 18 años', cost: 'Pendiente de confirmar', where: 'En persona en el TE (no se hace en línea)', bring: 'Pendiente de confirmar con el TE.' }
+];
+
+const sources = [
+  { title: 'Renovación y duplicado de cédula: el Tribunal Electoral detalla requisitos y costos', institution: 'La Estrella de Panamá, 25 de octubre de 2025', url: 'https://www.laestrella.com.pa/panama/informacion-util/renovacion-y-duplicado-de-cedula-en-panama-tribunal-electoral-detalla-requisitos-y-costos-GH17010600', detail: 'Renovación gratis, duplicado B/.35, duplicado por modificación B/.25 y duplicado juvenil B/.4.', kind: 'secundaria' as const },
+  { title: '¿Cuánto cuesta sacar la cédula en Panamá?', institution: 'Telemetro, 7 de agosto de 2024', url: 'https://www.telemetro.com/nacionales/tribunal-electoral-cuanto-cuesta-sacar-la-cedula-panama-n6000481', detail: 'Precio de jubilados (B/.17.50) y cita en Tribunal Contigo para el duplicado.', kind: 'secundaria' as const },
+  { title: 'Modalidad en línea para sacar la cédula', institution: 'TVN, 10 de septiembre de 2024', url: 'https://www.tvn-2.com/nacionales/modalidad-en-linea-para-sacar-la-cedula-en-panama-tribunal-electoral-cedula-de-identidad-personal_1_2155911.html', detail: 'Renovación y duplicado en línea con verificación facial; retiro en 3 días hábiles.', kind: 'secundaria' as const },
+  { title: 'Cédulas y carnés de residencia tendrán validez por 15 años', institution: 'La Prensa, 29 de mayo de 2020', url: 'https://www.prensa.com/impresa/panorama/cedulas-y-carnes-de-residencia-tendran-validez-por-15-anos/', detail: 'Validez de 15 años para cédulas emitidas desde el 1 de junio de 2020 y de 5 años para la juvenil.', kind: 'secundaria' as const },
+  { title: 'Duplicado de cédula, entre los trámites más frecuentes de los quioscos', institution: 'Panamá América, 15 de septiembre de 2024', url: 'https://www.panamaamerica.com.pa/sociedad/duplicado-de-cedula-entre-los-tramites-mas-frecuentes-de-los-quioscos-multiservicios-del', detail: 'El duplicado se puede pedir en los quioscos multiservicios del TE.', kind: 'secundaria' as const }
+];
+const pending = [
+  'El costo de la primera cédula al cumplir 18 años: una fuente de 2024 dice que es gratis y una de 2020 decía B/.15.',
+  'Si el segundo duplicado y los siguientes cuestan B/.35 o B/.25: las fuentes no coinciden.',
+  'Los documentos exactos que pide el TE para cada duplicado y para la primera cédula.',
+  'El trámite y el costo de renovar desde un consulado en el exterior (el único dato encontrado es de 2015).',
+  'Si sigue vigente la cédula sin vencimiento para mayores de 70 años (Decreto 48 de 2020 del TE).',
+  'La página de tarifas del Tribunal Electoral, que no se pudo leer el 22 de diciembre de 2026.'
+];
+
+const faq = [
+  { q: '¿Cuánto cuesta renovar la cédula en Panamá?', a: 'Nada. Según el Tribunal Electoral, citado por La Estrella de Panamá en octubre de 2025, la renovación por vencimiento es gratis para los panameños.' },
+  { q: '¿Cuánto cuesta el duplicado de cédula?', a: 'B/.35.00 por pérdida, robo o daño, y B/.17.50 para jubilados. Si el duplicado es por un cambio de nombre o apellido cuesta B/.25.00, y el de la cédula juvenil, B/.4.00.' },
+  { q: '¿Puedo renovar la cédula por internet?', a: 'Sí, si ya tienes cédula y estás en Panamá. El TE ofrece renovación y duplicado en línea en su plataforma Tribunal Contigo, con verificación facial, y luego retiras la cédula en unos 3 días hábiles. La primera cédula se saca en persona.' },
+  { q: '¿Cuántos años dura la cédula?', a: 'Las cédulas emitidas desde el 1 de junio de 2020 duran 15 años. La cédula juvenil dura 5 años.' }
+];
+---
+<EditorialPage title="Cédula en Panamá: renovación, duplicado y costos" description="Cuánto cuesta renovar la cédula o sacar un duplicado en Panamá, dónde se hace y qué llevar, con la fuente de cada dato y lo que falta confirmar." canonicalPath={guide.path} kicker="Guía · Trámites" heading={guide.title} lede="La renovación es gratis y el duplicado cuesta B/.35. Aquí tienes cada caso con su costo y dónde se hace." meta={[`Verificado el ${checkedOn}`, 'Trámite nacional: Tribunal Electoral']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Cédula', path: guide.path }]} related={[
+  { label: 'Días hábiles y feriados', path: '/vida-cotidiana/dias-habiles-y-feriados/', note: 'Cuenta los días hábiles hasta retirar tu cédula.' },
+  { label: 'Calendario 2027', path: '/guias/calendario-2027-panama/', note: 'Feriados en que las oficinas cierran.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Renovar por vencimiento:</strong> gratis.</li>
+      <li><strong>Duplicado por pérdida, robo o daño:</strong> B/.35.00; jubilados B/.17.50.</li>
+      <li><strong>Duplicado por cambio de nombre o apellido:</strong> B/.25.00.</li>
+      <li><strong>En línea:</strong> renovación y duplicado en Tribunal Contigo, si ya tienes cédula y estás en Panamá.</li>
+      <li><strong>Validez:</strong> 15 años (la juvenil, 5 años) para cédulas emitidas desde junio de 2020.</li>
+    </ul>
+    <p class="callout"><strong>Sobre los costos:</strong> son los que el Tribunal Electoral informó a la prensa en 2025. La página de tarifas del TE no se pudo leer el {checkedOn}; confírmalos allí antes de pagar.</p>
+
+    <h2 id="costos">Costo y lugar de cada trámite</h2>
+    <div class="table-wrap">
+      <table id="tabla-cedula">
+        <thead><tr><th scope="col">Trámite</th><th scope="col">Costo</th><th scope="col">Dónde</th><th scope="col">Qué llevar</th></tr></thead>
+        <tbody>{cases.map(c => <tr><th scope="row">{c.what}</th><td>{c.cost}</td><td>{c.where}</td><td>{c.bring}</td></tr>)}</tbody>
+        <caption>Tribunal Electoral de Panamá, según La Estrella de Panamá (octubre de 2025), Telemetro y TVN (2024). La cédula es un trámite nacional: cuesta lo mismo en todo el país.</caption>
+      </table>
+    </div>
+
+    <h2 id="en-linea">Renovar o sacar duplicado en línea</h2>
+    <p>El TE abrió en septiembre de 2024 la renovación y el duplicado en línea en su plataforma <strong>Tribunal Contigo</strong>. Sirve solo si ya tienes cédula y estás en Panamá: se valida tu identidad con una foto de tu cara y luego retiras la cédula en una oficina, en unos 3 días hábiles. La primera cédula y la de menores siguen siendo en persona. En la misma plataforma se sacan citas y se consulta dónde está tu cédula.</p>
+
+    <h2 id="donde">Dónde se hace</h2>
+    <ul>
+      <li><strong>Sitio oficial del Tribunal Electoral:</strong> <a href="https://www.tribunal-electoral.gob.pa/" target="_blank" rel="noopener noreferrer">tribunal-electoral.gob.pa</a>, con oficinas regionales y requisitos.</li>
+      <li><strong>Plataforma en línea y citas:</strong> Tribunal Contigo, que se abre desde el sitio del TE. Entra siempre desde tribunal-electoral.gob.pa para no caer en páginas falsas.</li>
+      <li><strong>Quioscos del TE:</strong> hacen el duplicado de cédula de adultos, pero no el de la cédula juvenil.</li>
+    </ul>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
