@@ -84,6 +84,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Guardar capturas móviles de las páginas para estudiantes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: estudiantes-capturas
+          path: test-results/estudiantes/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Guardar capturas de Mi Quincena (datos de ejemplo)
         if: always()
         uses: actions/upload-artifact@v4

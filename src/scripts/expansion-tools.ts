@@ -1,5 +1,6 @@
 import { affordability, mortgage, rentOrBuy } from '../lib/tools/housing';
 import { wallMaterials } from '../lib/tools/materials';
+import { academicIndex, type Letter } from '../lib/tools/academic-index';
 import { businessDays, creditCard, minimumWage, type CardMode, type WageRegion, type WorkWeek } from '../lib/tools/calculations';
 import { carFinancing, carMonthlyCost, compareUnits, decimal, electricity, fuelTrip, grades, itbms, promotion, savings, splitBill, type EfficiencyUnit, type Frequency, type ItbmsMode, type Promotion, type SplitRounding, type Unit } from '../lib/tools/calculations';
 /** Actividad fijada como monto mensual (trabajo doméstico): no usa horas. */
@@ -175,6 +176,17 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
           line(`Cemento: ${r.cementBags.toLocaleString('es-PA')} sacos (${number(r.cement)} exactos: ${number(r.wallCement)} para la pared${r.plasterCement > 0 ? ` y ${number(r.plasterCement)} para el repello` : ''}).`);
           line(`Arena: ${number(r.sandFt3)} pie³, unos ${number(r.sandM3)} m³.`);
           line(`Área neta de pared: ${number(r.area)} m². Cantidades de la Contraloría sin desperdicio${num('waste') > 0 ? `, más el ${number(num('waste'), 1)}% que sumaste` : ''}.`); break;
+        }
+        case 'academic-index': {
+          const courses = [...rows!.querySelectorAll('.tool-row')].map(row => ({ letter: (row.querySelector<HTMLSelectElement>('[name="letter"]')!.value) as Letter, credits: num('credits', row) }));
+          const prevIndex = optional('prevIndex'), prevCredits = optional('prevCredits');
+          if ((prevIndex === undefined) !== (prevCredits === undefined)) throw new Error('Para el acumulado escribe tu índice actual y los créditos ya cursados, o deja los dos vacíos.');
+          const r = academicIndex(courses, prevIndex !== undefined && prevCredits !== undefined ? { index: prevIndex, credits: prevCredits } : undefined);
+          line(`${r.totalCredits > r.credits ? 'Índice acumulado' : 'Índice del semestre'}: ${r.total.toFixed(2)}${r.letter ? ` (equivale a ${r.letter})` : ''}`);
+          if (r.totalCredits > r.credits) line(`Índice del semestre: ${r.term.toFixed(2)}, con ${number(r.points)} puntos en ${number(r.credits, 1)} créditos.`);
+          else line(`${number(r.points)} puntos de calificación en ${number(r.credits, 1)} créditos.`);
+          if (r.conditional) line('Con un índice menor de 1.00, en la UTP solo podrías matricularte como estudiante condicional los dos períodos siguientes (art. 212 del Estatuto).');
+          break;
         }
         case 'rentbuy': {
           const r = rentOrBuy({ rent: num('rent'), rentIncrease: num('rentIncrease'), price: num('price'), downPayment: num('down'), closingCosts: num('closing'), annualRate: num('rate'), years: num('years'), ownerCosts: num('ownerCosts'), appreciation: num('appreciation'), savingsReturn: num('savingsReturn'), horizon: num('horizon') });
