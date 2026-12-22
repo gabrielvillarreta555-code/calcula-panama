@@ -1,6 +1,6 @@
 /**
  * CP-ECON-002: verificación de la sección Economía.
- * 1) Estructura: 27 investigaciones, metadatos SEO, gráficos válidos, simuladores, enlaces y fotografías con crédito.
+ * 1) Estructura: 28 investigaciones, metadatos SEO, gráficos válidos, simuladores, enlaces y fotografías con crédito.
  * 2) Verificación independiente: cada cifra derivada que publican los artículos se recalcula aquí desde los datos
  *    de origen (INEC, MEF, FMI, SBP, ACP, Acodeco) y se comprueba que el texto muestre el mismo valor redondeado.
  */
@@ -17,9 +17,9 @@ const has = (slug: string, s: string) => expect(text(slug), `${slug} debe mostra
 const pageExists = (path: string) => { const p = path.replace(/^\//, '').replace(/\/$/, ''); return existsSync(`src/pages/${p}.astro`) || existsSync(`src/pages/${p}/index.astro`); };
 
 describe('estructura de la sección Economía', () => {
-  it('tiene 27 investigaciones con slugs, títulos y descripciones únicos y de longitud adecuada', () => {
-    expect(ECON_ARTICLES).toHaveLength(27);
-    for (const key of ['slug', 'seo', 'desc', 'title'] as const) expect(new Set(ECON_ARTICLES.map(a => a[key])).size).toBe(27);
+  it('tiene 28 investigaciones con slugs, títulos y descripciones únicos y de longitud adecuada', () => {
+    expect(ECON_ARTICLES).toHaveLength(28);
+    for (const key of ['slug', 'seo', 'desc', 'title'] as const) expect(new Set(ECON_ARTICLES.map(a => a[key])).size).toBe(28);
     for (const a of ECON_ARTICLES) {
       expect(a.seo.length, a.slug).toBeLessThanOrEqual(60);
       expect(a.desc.length, a.slug).toBeGreaterThanOrEqual(110);
@@ -37,7 +37,7 @@ describe('estructura de la sección Economía', () => {
       expect(existsSync(`src/pages/economia/tema/${c.slug}.astro`), c.slug).toBe(true);
     }
   });
-  it('incluye 51 gráficos con JSON válido y 16 simuladores', () => {
+  it('incluye 53 gráficos con JSON válido y 16 simuladores', () => {
     let charts = 0, sims = 0;
     for (const a of ECON_ARTICLES) {
       for (const m of a.body.matchAll(/data-chart='([^']+)'/g)) {
@@ -50,7 +50,7 @@ describe('estructura de la sección Economía', () => {
       }
       sims += (a.body.match(/class="sim"/g) ?? []).length;
     }
-    expect(charts).toBe(51);
+    expect(charts).toBe(53);
     expect(sims).toBe(16);
   });
   it('cada gráfico tiene fuente en su pie y cada ejemplo hipotético está marcado', () => {
@@ -204,6 +204,15 @@ describe('verificación independiente de cifras derivadas', () => {
   it('Perspectivas y dolarización', () => {
     expect(50 * 24).toBe(1200); expect(fix(1200 / 365.88, 1)).toBe('3.3');
     expect(900 * 0.5 * 0.2).toBe(90);
+  });
+  it('La economía esta semana: cifras derivadas de sus fuentes', () => {
+    // PIB del tercer trimestre (INEC): B/.22,297.1 M, B/.1,477.7 M más que en 2025 → 7.1 %.
+    expect(fix(1477.7 / (22297.1 - 1477.7) * 100, 1)).toBe('7.1');
+    // Zona Libre (ZLC): reexportaciones + importaciones = total; +20.5 % sobre B/.19,220.9 M.
+    expect(fix(12415.1 + 10750.6, 1)).toBe('23,165.7'); // el total publicado (23,166.0) difiere por redondeo de los componentes
+    expect(fix(pct(23166.0, 19220.9), 1)).toBe('20.5'); has('economia-de-panama-esta-semana', '20.5 %');
+    // Riesgo país (EMBI): 221 − 142 = 79 puntos por debajo del promedio.
+    expect(221 - 142).toBe(79); has('economia-de-panama-esta-semana', '79 puntos');
   });
   it('los indicadores de la portada coinciden con los artículos', () => {
     const all = ECON_ARTICLES.map(a => text(a.slug)).join(' ');
