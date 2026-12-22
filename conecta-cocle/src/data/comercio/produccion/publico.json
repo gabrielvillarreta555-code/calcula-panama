@@ -434,7 +434,7 @@
       "slug": "american-pets-n14449651087",
       "nombre": "American Pets",
       "etiqueta": "shop=pet",
-      "categoria": "agropecuarias",
+      "categoria": "veterinarias-y-mascotas",
       "sector": "penonome-cabecera",
       "ubicacion": {
         "lat": 8.515143,
@@ -3529,7 +3529,7 @@
       "slug": "melo-pet-garden-n7195269852",
       "nombre": "Melo Pet & Garden",
       "etiqueta": "shop=pet",
-      "categoria": "agropecuarias",
+      "categoria": "veterinarias-y-mascotas",
       "sector": "penonome-cabecera",
       "ubicacion": {
         "lat": 8.508512,

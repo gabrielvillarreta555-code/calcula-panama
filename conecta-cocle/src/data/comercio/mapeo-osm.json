@@ -26,7 +26,6 @@
   {"etiqueta": "craft=hvac", "clase": "Técnico de aire acondicionado", "categoria": "servicios-del-hogar", "productos": ["aire-acondicionado"]},
   {"etiqueta": "shop=craft", "clase": "Tienda de artesanías", "categoria": "artesanias", "productos": ["artesanias", "hamaca", "sombrero-pintao"]},
   {"etiqueta": "shop=gift", "clase": "Tienda de regalos y recuerdos", "categoria": "artesanias", "productos": ["artesanias"]},
-  {"etiqueta": "shop=pet", "clase": "Tienda de mascotas", "categoria": "agropecuarias", "productos": ["alimento-animales"]},
   {"etiqueta": "shop=bakery", "clase": "Panadería", "categoria": "panaderias-y-comida", "productos": []},
   {"etiqueta": "shop=variety_store", "clase": "Tienda de variedades", "categoria": "abarroterias-y-minisuper", "productos": ["desechables-mayor"]},
   {"etiqueta": "amenity=pharmacy", "clase": "Farmacia", "categoria": "farmacias", "productos": []},
@@ -48,5 +47,8 @@
   {"etiqueta": "craft=electronic_repairs", "clase": "Reparación de electrónicos", "categoria": "servicios-del-hogar", "productos": ["reparacion-celular", "computadoras"]},
   {"etiqueta": "craft=shoemaker", "clase": "Zapatero", "categoria": "ropa-y-calzado", "productos": []},
   {"etiqueta": "craft=tailor", "clase": "Sastrería o costura", "categoria": "ropa-y-calzado", "productos": []},
-  {"etiqueta": "shop=tailor", "clase": "Sastrería o costura", "categoria": "ropa-y-calzado", "productos": []}
+  {"etiqueta": "shop=tailor", "clase": "Sastrería o costura", "categoria": "ropa-y-calzado", "productos": []},
+  {"etiqueta": "amenity=veterinary", "clase": "Veterinaria", "categoria": "veterinarias-y-mascotas", "productos": ["consulta-veterinaria", "vacunas-mascotas", "desparasitacion-mascotas"]},
+  {"etiqueta": "shop=pet", "clase": "Tienda de mascotas", "categoria": "veterinarias-y-mascotas", "productos": ["alimento-animales", "accesorios-mascotas"]},
+  {"etiqueta": "shop=pet_grooming", "clase": "Baño y estética de mascotas", "categoria": "veterinarias-y-mascotas", "productos": ["bano-mascotas"]}
 ]

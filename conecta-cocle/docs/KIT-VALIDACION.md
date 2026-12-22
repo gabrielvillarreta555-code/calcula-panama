@@ -10,6 +10,8 @@ Gabriel eligió **ferreterías** (22 dic 2026). La necesidad que se prueba es la
 
 Materiales para empezar (ya están en el buscador): cemento, varilla, bloques, zinc, tubería PVC y plomería, cable y material eléctrico, pintura, clavos y alambre, herramientas, arena y piedra. La portada tiene atajos para los más buscados.
 
+La segunda categoría serán **veterinarias y tiendas de mascotas**: alguien que llega a Penonomé con su perro no sabe dónde está cada veterinaria ni qué servicios da, porque sus páginas son difíciles. Ya están en el buscador («veterinaria», «vacunas», «baño de perro»); faltan los lugares del mapa (ver `DATOS-PUBLICOS.md`).
+
 ## 2. Los 5 negocios
 
 - La lista está en `plantillas/candidatos-ferreterias-y-construccion.csv`: 39 ferreterías, centros de materiales, pinturas y aserraderos del distrito de Penonomé, tomadas de OpenStreetMap, con cómo llegar y su ficha en Conecta. Son datos públicos sin verificar: confírmalos en la visita. No trae teléfonos ni nombres de personas.
@@ -59,6 +61,10 @@ En los días 7 a 9, con los que respondieron bien: ofrecer algo concreto (por ej
 
 ## 7. Dar de alta un negocio (parte técnica)
 
+**Si el negocio usó el formulario «Sube tu negocio»:** guarda el mensaje que te llegó en `altas/nombre.txt`, confirma los datos con el dueño (llamada o visita) y corre `node scripts/alta-negocio.mjs altas/nombre.txt --autorizacion AUT-2026-001 --medio "Llamada al dueño"`. Sin esos dos datos el script no lo da de alta. Luego sigue en el paso 3 con `--escribir`.
+
+**Si lo anotas tú en la visita:**
+
 1. Copia la plantilla a `altas/nombre-del-negocio.json`. La carpeta `altas/` está fuera de git porque lleva datos personales.
 2. `node scripts/alta-negocio.mjs altas/nombre-del-negocio.json`: revisa todo con las reglas de producción y muestra cómo quedaría.
 3. Si está bien: `node scripts/alta-negocio.mjs altas/nombre-del-negocio.json --escribir`.
@@ -70,8 +76,8 @@ En los días 7 a 9, con los que respondieron bien: ofrecer algo concreto (por ej
 Contar consultas reales exige que el sitio esté publicado. Hoy no lo está, y eso es decisión de Gabriel:
 
 - **Volver a bajar el mapa:** cuando se quiera actualizar, se repite la descarga de overpass-turbo y `npm run importar:osm -- --archivo export.json`.
-- **Repositorio propio:** crear el repositorio `conecta-cocle` (público, para que GitHub Pages sea gratis) y mover allí la carpeta.
-- **Formularios y contacto:** el WhatsApp o correo de Conecta para los botones de reportar y reclamar.
+- **Dónde publicarlo:** Gabriel prefiere seguir en el repositorio de Calcula Panamá. Los pasos para publicarlo en calculapanama.com/conecta-cocle/ están en `PUBLICAR-EN-CALCULA.md`.
+- **A dónde llegan las solicitudes:** el formulario «Sube tu negocio» ya está hecho, pero necesita el WhatsApp o el correo de Conecta para el botón de enviar.
 - **Tu sí para publicar.**
 
 Mientras tanto, se pueden juntar las 5 autorizaciones y las respuestas de la sección 5, que ya dicen mucho.

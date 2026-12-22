@@ -230,3 +230,10 @@ test('materiales de ferretería: «varilla de 3/8», «tubos pvc», «alambre de
   assert.equal(primero('alambre de amarre')!.producto.id, 'clavos-tornillos');
   assert.equal(primero('saco de cemento')!.producto.id, 'cemento');
 });
+
+test('mascotas: «veterinaria», «atender a mi perro», «vacuna antirrábica», «baño de perro»', () => {
+  assert.equal(primero('¿dónde hay una veterinaria?')!.producto.id, 'consulta-veterinaria');
+  assert.equal(primero('necesito atender a mi perro')!.producto.id, 'consulta-veterinaria');
+  assert.equal(primero('vacuna antirrábica para mi gato')!.producto.id, 'vacunas-mascotas');
+  assert.equal(primero('baño de perro')!.producto.id, 'bano-mascotas');
+});

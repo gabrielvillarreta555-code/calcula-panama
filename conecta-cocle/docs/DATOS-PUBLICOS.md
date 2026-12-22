@@ -37,10 +37,16 @@ El importador valida todo con las mismas reglas de la compilación, conserva las
 
 ## Reclamar una ficha
 
-1. En cada ficha pública hay un botón «Reclamar esta ficha». Usa `FORM_RECLAMAR_URL` (admite `{id}`, `{nombre}` y `{url}`); si no existe, WhatsApp del proyecto; si tampoco, la página `/reclamar/` explica el proceso.
+1. En cada ficha pública hay un botón «Reclamar esta ficha». Usa `FORM_RECLAMAR_URL` si existe (admite `{id}`, `{nombre}` y `{url}`); si no, abre el formulario «Sube tu negocio» (`/registrar/?ficha=…`) con el nombre ya puesto, y la solicitud lleva la ficha que se reclama.
 2. Se comprueba a mano que quien reclama atiende el negocio (visita o foto del local con el letrero).
 3. El negocio pasa a `negocios.json` como registrado, con sus autorizaciones, y en `publico.json` la ficha recibe `"reemplazadaPor": "<id del negocio>"`. Desde ese momento la ficha pública deja de mostrarse y el importador la mantiene así.
 4. También se puede corregir el dato en OpenStreetMap (cada ficha enlaza a su elemento); la corrección llega en la siguiente importación.
+
+## Veterinarias y tiendas de mascotas
+
+Segunda categoría, después de ferreterías (22 dic 2026). El primer archivo de overpass-turbo no traía veterinarias (`amenity=veterinary`) porque la consulta no las pedía; solo entraron 2 tiendas de mascotas. La consulta ya las incluye: está en `consulta-overpass.txt` (o `npm run importar:osm -- --consulta`). Desde aquí la conexión con overpass-api.de se sigue cortando, así que se baja igual que antes en overpass-turbo y se importa con `--archivo`.
+
+Una veterinaria del mapa muestra que «podría tener» consulta, vacunas y desparasitación, nunca emergencias ni horario de turno: eso solo sale si la veterinaria lo confirma o lo publica en su propio sitio (`revisar-sitios.mjs`).
 
 ## Precios oficiales
 

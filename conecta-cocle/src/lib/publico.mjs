@@ -185,7 +185,7 @@ area["boundary"="administrative"]["admin_level"="6"]["name"="${distrito}"]->.d;
 (
   nwr(area.d)["shop"]["name"];
   nwr(area.d)["craft"]["name"];
-  nwr(area.d)["amenity"~"^(marketplace|pharmacy)$"]["name"];
+  nwr(area.d)["amenity"~"^(marketplace|pharmacy|veterinary)$"]["name"];
 );
 out center tags;
 rel(area.d)["boundary"="administrative"]["admin_level"="8"];
