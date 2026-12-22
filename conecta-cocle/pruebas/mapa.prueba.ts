@@ -6,7 +6,7 @@ import { BOTONES, ICONOS, coincide, botonDe, puntosPublicos, contarBotones } fro
 
 const leer = (f: string) => JSON.parse(readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8'));
 const mapeo = leer('comercio/mapeo-osm.json');
-const reglas = new Map(mapeo.map((r: any) => [r.etiqueta, r]));
+const reglas = new Map<string, any>(mapeo.map((r: any) => [r.etiqueta, r]));
 const publico = leer('comercio/produccion/publico.json');
 const categorias = leer('categorias.json').map((c: any) => c.slug);
 
