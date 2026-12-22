@@ -150,7 +150,7 @@ export const expansionTools: Tool[] = [
     ],
     sources: [],
     sourceNote: 'El promedio ponderado es una fórmula matemática estándar y no depende de una norma. La escala, los pesos y el redondeo los fija el reglamento de evaluación de cada centro o universidad: confírmalos con tu docente o con la secretaría académica.',
-    related: [{ title: 'Planear el ahorro para estudiar', path: '/finanzas/meta-de-ahorro/' }, { title: 'Ver todas las herramientas', path: '/herramientas/' }],
+    related: [{ title: 'Becas del IFARHU 2027: promedio y montos', path: '/guias/becas-ifarhu-2027/' }, { title: 'Planear el ahorro para estudiar', path: '/finanzas/meta-de-ahorro/' }, { title: 'Ver todas las herramientas', path: '/herramientas/' }],
     faq: [
       { q: '¿Cómo se calcula un promedio ponderado?', a: 'Multiplica cada nota por su peso, suma los resultados y divide entre la suma de los pesos. Con 80 (40%) y 90 (60%): 80 × 0.4 + 90 × 0.6 = 86.' },
       { q: '¿Qué significa que el objetivo no es alcanzable?', a: 'Que incluso con la nota máxima en todo lo que falta no llegarías a la nota final que buscas con los pesos introducidos. Revisa los pesos o habla con tu docente; el resultado no es una decisión oficial de aprobación.' },
@@ -425,7 +425,7 @@ export const expansionTools: Tool[] = [
     ],
     checkedOn: '2026-12-22',
     sources: [{ title: 'Contraloría General — Base de Costos Directos, Obra Gris V10.4 (25 de enero de 2023)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/2223p2-obra-gris.pdf' }, { title: 'Contraloría General — Base de Costos Directos, Obra Gris V5 (4 de febrero de 2021)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/1920p-obra-gris-v5.pdf' }],
-    related: [{ title: 'Calcular la hipoteca', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }],
+    related: [{ title: 'Permiso de construcción: qué piden', path: '/guias/permiso-de-construccion-panama/' }, { title: 'Calcular la hipoteca', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }],
     tables: [{ title: 'Cantidades por metro cuadrado', caption: 'Contraloría General de la República, Base de Costos Directos – Obra Gris V10.4. Cantidades netas, sin desperdicio.', headers: ['Trabajo', 'Bloques', 'Cemento', 'Arena'], rows: [['Pared de bloque de 4" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Pared de bloque de 6" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Repello, por cada cara', '—', '0.22 saco', '0.66 pie³']] }],
     faq: [
       { q: '¿Cuántos bloques lleva un metro cuadrado de pared?', a: 'Doce, según la base de costos de obra gris de la Contraloría, tanto para bloque de 4 como de 6 pulgadas sin refuerzo. Es una cantidad neta: si quieres comprar de más por roturas, suma un porcentaje de desperdicio.' },
