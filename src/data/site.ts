@@ -188,5 +188,11 @@ export const GUIDES = [
     topic: 'Fechas',
     title: 'Calendario 2027 de Panamá: feriados, Carnaval y fechas clave',
     description: 'Feriados, fines de semana largos, Carnaval, Semana Santa, año escolar, décimo y declaración de renta de 2027, con la fuente oficial de cada fecha.'
+  },
+  {
+    path: '/guias/permiso-de-construccion-panama/',
+    topic: 'Vivienda',
+    title: 'Permiso de construcción en Panamá: qué piden',
+    description: 'Quién da el permiso de construcción, qué pide el Municipio de Panamá y qué se sabe de Penonomé y Coclé.'
   }
 ] as const;
