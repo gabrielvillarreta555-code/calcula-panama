@@ -1,0 +1,6664 @@
+{
+  "fuentes": [
+    {
+      "id": "osm-2026-12-22",
+      "tipo": "fuente-publica",
+      "descripcion": "OpenStreetMap: comercios con nombre del distrito de Penonomé, descargados el 2026-12-22",
+      "fecha": "2026-12-22",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licencia": "ODbL-1.0",
+      "credito": "© colaboradores de OpenStreetMap"
+    }
+  ],
+  "fichas": [
+    {
+      "id": "osm-node-12574196968",
+      "slug": "11-11-salon-n12574196968",
+      "nombre": "11:11 Salón",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520896,
+        "lng": -80.359958
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12574196968
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-669549696",
+      "slug": "abarroteria-cristina-milagro-w669549696",
+      "nombre": "Abarrotería Cristina Milagro",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "chiguiri-arriba",
+      "ubicacion": {
+        "lat": 8.675528,
+        "lng": -80.188706
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 669549696
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8672624406",
+      "slug": "abarroteria-yanelis-n8672624406",
+      "nombre": "Abarrotería Yanelis",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.566559,
+        "lng": -80.28378
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8672624406
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9416466317",
+      "slug": "activa-n9416466317",
+      "nombre": "Activa",
+      "etiqueta": "shop=chemist",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51467,
+        "lng": -80.350247
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9416466317
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443153734",
+      "slug": "agro-cocle-s-a-n14443153734",
+      "nombre": "Agro Coclé, S.A.",
+      "etiqueta": "shop=agrarian",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520072,
+        "lng": -80.359174
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443153734
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566314800",
+      "slug": "agro-cruz-n12566314800",
+      "nombre": "Agro Cruz",
+      "etiqueta": "shop=farm",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519997,
+        "lng": -80.35837
+      },
+      "horario": "Mo-Fr 07:30-16:00; Sa 07:30-14:00; Su off",
+      "osm": {
+        "tipo": "node",
+        "id": 12566314800
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579082698",
+      "slug": "agro-ferreteria-y-almacen-la-entrada-n12579082698",
+      "nombre": "Agro Ferretería y Almacén La Entrada",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516859,
+        "lng": -80.352809
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579082698
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563202521",
+      "slug": "agrotienda-penonome-n12563202521",
+      "nombre": "Agrotienda Penonomé",
+      "etiqueta": "shop=farm",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520192,
+        "lng": -80.358331
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563202521
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12056183774",
+      "slug": "almacen-33-n12056183774",
+      "nombre": "Almacén 33",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519925,
+        "lng": -80.358942
+      },
+      "direccion": "Avenida Aquilino Tejeira, Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12056183774
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14454240950",
+      "slug": "almacen-a-dolar-y-mas-n14454240950",
+      "nombre": "Almacén A Dolar y Más",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517564,
+        "lng": -80.354504
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14454240950
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580275572",
+      "slug": "almacen-a-dollar-n12580275572",
+      "nombre": "Almacén a Dollar",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520545,
+        "lng": -80.35843
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580275572
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563978344",
+      "slug": "almacen-central-moda-n12563978344",
+      "nombre": "Almacén Central Moda",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52013,
+        "lng": -80.356592
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563978344
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415827917",
+      "slug": "almacen-el-combate-n9415827917",
+      "nombre": "Almacén El Combate",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51986,
+        "lng": -80.356636
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415827917
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12052066082",
+      "slug": "almacen-el-punto-maravilloso-n12052066082",
+      "nombre": "Almacén El Punto Maravilloso",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.521033,
+        "lng": -80.357959
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12052066082
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-857683587",
+      "slug": "almacen-la-amistad-w857683587",
+      "nombre": "Almacén La Amistad",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517431,
+        "lng": -80.354333
+      },
+      "direccion": "Avenida Juan Demóstenes Arosemena, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 857683587
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051958288",
+      "slug": "almacen-la-exitosa-n12051958288",
+      "nombre": "Almacén La Exitosa",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519702,
+        "lng": -80.357135
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051958288
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12056183771",
+      "slug": "almacen-los-campesinos-ferreteria-herbisida-n12056183771",
+      "nombre": "Almacén Los Campesinos / Ferretería Herbisida",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519922,
+        "lng": -80.359135
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12056183771
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12564003004",
+      "slug": "almacen-luty-lui-n12564003004",
+      "nombre": "Almacén Luty Lui",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52138,
+        "lng": -80.357901
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12564003004
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415820417",
+      "slug": "almacen-nuevo-famoso-n9415820417",
+      "nombre": "Almacén Nuevo Famoso",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519725,
+        "lng": -80.356497
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415820417
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563214939",
+      "slug": "almacen-pan-yau-n-2-n12563214939",
+      "nombre": "Almacén Pan Yau N°2",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51998,
+        "lng": -80.358088
+      },
+      "direccion": "Local #60",
+      "osm": {
+        "tipo": "node",
+        "id": 12563214939
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9025299819",
+      "slug": "almacen-stylo-n9025299819",
+      "nombre": "Almacén Stylo",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520675,
+        "lng": -80.358273
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9025299819
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051958292",
+      "slug": "almacen-y-distribuidora-la-fortuna-n12051958292",
+      "nombre": "Almacén y Distribuidora La Fortuna",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519342,
+        "lng": -80.356708
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051958292
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565808551",
+      "slug": "almacen-y-distribuidora-nueva-era-n12565808551",
+      "nombre": "Almacén y Distribuidora Nueva Era",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518892,
+        "lng": -80.355522
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565808551
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449651087",
+      "slug": "american-pets-n14449651087",
+      "nombre": "American Pets",
+      "etiqueta": "shop=pet",
+      "categoria": "veterinarias-y-mascotas",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515143,
+        "lng": -80.357521
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449651087
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1297783567",
+      "slug": "amore-mio-w1297783567",
+      "nombre": "Amore Mío",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508636,
+        "lng": -80.353401
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1297783567
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576962173",
+      "slug": "araya-barbershop-n12576962173",
+      "nombre": "Araya Barbershop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517212,
+        "lng": -80.354152
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576962173
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499605184",
+      "slug": "arlett-beauty-n14499605184",
+      "nombre": "Arlett Beauty",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508957,
+        "lng": -80.361302
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499605184
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138498018",
+      "slug": "arrocha-n9138498018",
+      "nombre": "Arrocha",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502732,
+        "lng": -80.364579
+      },
+      "horario": "07:00-22:00",
+      "web": "https://arrocha.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 9138498018
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1302772251",
+      "slug": "artestampados-serigrafia-w1302772251",
+      "nombre": "Artestampados Serigrafía",
+      "etiqueta": "craft=tailor",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.5143,
+        "lng": -80.354744
+      },
+      "direccion": "Calle Héctor Conte Bermúdez, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 1302772251
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443138104",
+      "slug": "auto-pares-el-coche-n14443138104",
+      "nombre": "Auto Pares El Coche",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519037,
+        "lng": -80.356631
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443138104
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11969482258",
+      "slug": "auto-repuestos-y-refrigeracion-ng-n11969482258",
+      "nombre": "Auto Repuestos y Refrigeración NG",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508046,
+        "lng": -80.363738
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11969482258
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1030799047",
+      "slug": "auto-servicio-el-dinamico-w1030799047",
+      "nombre": "Auto Servicio El Dinamico",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516975,
+        "lng": -80.353119
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1030799047
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443576239",
+      "slug": "barber-revolucion-n14443576239",
+      "nombre": "Barber Revolución",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52022,
+        "lng": -80.357407
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443576239
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443525946",
+      "slug": "barberia-aaron-n14443525946",
+      "nombre": "Barbería Aaron",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520251,
+        "lng": -80.357482
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443525946
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472110191",
+      "slug": "barberia-solutions-n14472110191",
+      "nombre": "Barbería Solutions",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516742,
+        "lng": -80.35342
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472110191
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576961811",
+      "slug": "barberia-tanque-888-n12576961811",
+      "nombre": "Barbería Tanque 888",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517057,
+        "lng": -80.354359
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576961811
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1030799043",
+      "slug": "barberland507-w1030799043",
+      "nombre": "Barberland507",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517381,
+        "lng": -80.354273
+      },
+      "direccion": "Avenida Juan Demóstenes Arosemena, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 1030799043
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565830916",
+      "slug": "bazar-palestina-n12565830916",
+      "nombre": "Bazar Palestina",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519017,
+        "lng": -80.355975
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565830916
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500320236",
+      "slug": "bbb-n14500320236",
+      "nombre": "bbb",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.503812,
+        "lng": -80.364879
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14500320236
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499450439",
+      "slug": "bc-essence-n14499450439",
+      "nombre": "BC essence",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507777,
+        "lng": -80.362338
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499450439
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146801722",
+      "slug": "bella-k-super-store-n12146801722",
+      "nombre": "Bella K Super Store",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520657,
+        "lng": -80.35924
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12146801722
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568336855",
+      "slug": "berberia-la-capra-n12568336855",
+      "nombre": "Berbería La Capra",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518149,
+        "lng": -80.355748
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568336855
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576887548",
+      "slug": "best-mobile-n12576887548",
+      "nombre": "Best Mobile",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516216,
+        "lng": -80.353072
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576887548
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576948115",
+      "slug": "best-repair-n12576948115",
+      "nombre": "Best Repair",
+      "etiqueta": "craft=electronics_repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516194,
+        "lng": -80.353034
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576948115
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481815556",
+      "slug": "bestvalue-n14481815556",
+      "nombre": "BestValue",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.5094,
+        "lng": -80.363181
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481815556
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14502742373",
+      "slug": "bici-moto-zw-n14502742373",
+      "nombre": "Bici Moto ZW",
+      "etiqueta": "shop=bicycle",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514629,
+        "lng": -80.354903
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14502742373
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14477087329",
+      "slug": "blinq-n14477087329",
+      "nombre": "blinq.",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516817,
+        "lng": -80.355724
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14477087329
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11991180893",
+      "slug": "blush-krmin-american-clothing-n11991180893",
+      "nombre": "Blush & Krmin American Clothing",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515768,
+        "lng": -80.354796
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11991180893
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576956383",
+      "slug": "boom-outlet-n12576956383",
+      "nombre": "Boom! Outlet",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51702,
+        "lng": -80.354613
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576956383
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499640168",
+      "slug": "cadiva-studio-n14499640168",
+      "nombre": "Cadiva Studio",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509045,
+        "lng": -80.361573
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499640168
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565819500",
+      "slug": "calza-shoes-n12565819500",
+      "nombre": "Calza Shoes",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518727,
+        "lng": -80.355476
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565819500
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12052066079",
+      "slug": "calzados-angel-n12052066079",
+      "nombre": "Calzados Ángel",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520801,
+        "lng": -80.357692
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12052066079
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9120402239",
+      "slug": "calzados-bomba-de-colombia-n9120402239",
+      "nombre": "Calzados Bomba de Colombia",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.504295,
+        "lng": -80.366204
+      },
+      "direccion": "Carretera Panamericana",
+      "osm": {
+        "tipo": "node",
+        "id": 9120402239
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952718",
+      "slug": "casa-alicia-n12051952718",
+      "nombre": "Casa Alicia",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520421,
+        "lng": -80.357995
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952718
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481820402",
+      "slug": "casa-de-materiales-loo-n14481820402",
+      "nombre": "Casa de Materiales Loo",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509622,
+        "lng": -80.363045
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481820402
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568348481",
+      "slug": "casa-erika-n12568348481",
+      "nombre": "Casa Erika",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520308,
+        "lng": -80.358215
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568348481
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472268715",
+      "slug": "casa-golosina-penonome-n14472268715",
+      "nombre": "Casa Golosina Penonomé",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519545,
+        "lng": -80.356878
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472268715
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8300365322",
+      "slug": "casa-issac-n8300365322",
+      "nombre": "Casa Issac",
+      "etiqueta": "shop=wholesale",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516159,
+        "lng": -80.352974
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8300365322
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051957909",
+      "slug": "casa-joyce-n12051957909",
+      "nombre": "Casa Joyce",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52052,
+        "lng": -80.357384
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051957909
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500299012",
+      "slug": "casa-joyce-n14500299012",
+      "nombre": "Casa Joyce",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501598,
+        "lng": -80.365307
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14500299012
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051944942",
+      "slug": "casa-la-preferida-n12051944942",
+      "nombre": "Casa La Preferida",
+      "etiqueta": "shop=gift",
+      "categoria": "artesanias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51944,
+        "lng": -80.35648
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051944942
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565826739",
+      "slug": "celular-copy-center-n12565826739",
+      "nombre": "Celular Copy Center",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517876,
+        "lng": -80.355342
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565826739
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579158668",
+      "slug": "celulares-celine-dof-n12579158668",
+      "nombre": "Celulares Celine Dof",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51705,
+        "lng": -80.352961
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579158668
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9077162317",
+      "slug": "celulares-dof-n9077162317",
+      "nombre": "Celulares Dof",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514395,
+        "lng": -80.349469
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9077162317
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415820418",
+      "slug": "celulares-oscar-n9415820418",
+      "nombre": "Celulares Oscar",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519763,
+        "lng": -80.356214
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415820418
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970563624",
+      "slug": "centro-auto-respuestos-n11970563624",
+      "nombre": "Centro Auto Respuestos",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511852,
+        "lng": -80.362163
+      },
+      "horario": "Mo-Sa 08:00-18:00; Su,PH 08:30-12:30",
+      "osm": {
+        "tipo": "node",
+        "id": 11970563624
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566417209",
+      "slug": "centro-comercial-jaime-n12566417209",
+      "nombre": "Centro Comercial Jaime",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520819,
+        "lng": -80.358847
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566417209
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146729294",
+      "slug": "centro-de-celulares-penonome-n12146729294",
+      "nombre": "Centro de Celulares Penonomé",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520388,
+        "lng": -80.356867
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146729294
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12564007474",
+      "slug": "centro-jk-n12564007474",
+      "nombre": "Centro Jk",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520485,
+        "lng": -80.356981
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12564007474
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576948116",
+      "slug": "centro-naturista-mi-salud-n12576948116",
+      "nombre": "Centro Naturista Mi Salud",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517166,
+        "lng": -80.354106
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576948116
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579134982",
+      "slug": "chris-barber-shop-n12579134982",
+      "nombre": "Chris Barber Shop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517061,
+        "lng": -80.353036
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579134982
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14497624715",
+      "slug": "colon-town-n14497624715",
+      "nombre": "Colón Town",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516512,
+        "lng": -80.355912
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14497624715
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12077078494",
+      "slug": "comisariato-la-piquera-n12077078494",
+      "nombre": "Comisariato La Piquera",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520001,
+        "lng": -80.358446
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12077078494
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443138313",
+      "slug": "creaciones-y-artesanias-soy-cocle-n14443138313",
+      "nombre": "Creaciones y Artesanías Soy Coclé",
+      "etiqueta": "shop=craft",
+      "categoria": "artesanias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519717,
+        "lng": -80.359843
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443138313
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12029649718",
+      "slug": "crocs-n12029649718",
+      "nombre": "Crocs",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501432,
+        "lng": -80.365429
+      },
+      "direccion": "Local #31",
+      "osm": {
+        "tipo": "node",
+        "id": 12029649718
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13151692197",
+      "slug": "dara-n13151692197",
+      "nombre": "Dara",
+      "etiqueta": "shop=tailor",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518744,
+        "lng": -80.355648
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13151692197
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138502218",
+      "slug": "ddp-n9138502218",
+      "nombre": "DDP",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501772,
+        "lng": -80.365163
+      },
+      "direccion": "Local #28",
+      "horario": "10:00-19:00",
+      "osm": {
+        "tipo": "node",
+        "id": 9138502218
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481797348",
+      "slug": "decocentro-n14481797348",
+      "nombre": "Decocentro",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509494,
+        "lng": -80.363112
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481797348
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-908560773",
+      "slug": "deposito-de-ferreteria-cocle-w908560773",
+      "nombre": "Depósito de Ferretería Coclé",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516635,
+        "lng": -80.359726
+      },
+      "horario": "Mo-Sa 07:30-17:00; Su off",
+      "osm": {
+        "tipo": "way",
+        "id": 908560773
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14473530870",
+      "slug": "depot-33-n14473530870",
+      "nombre": "Depot 33",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520343,
+        "lng": -80.362032
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14473530870
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-6276912597",
+      "slug": "distribucion-hermanos-wang-n6276912597",
+      "nombre": "Distribución Hermanos Wang",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507972,
+        "lng": -80.361986
+      },
+      "horario": "Mo-Su 08:30-18:30",
+      "osm": {
+        "tipo": "node",
+        "id": 6276912597
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051958291",
+      "slug": "distribudora-penonome-n12051958291",
+      "nombre": "Distribudora Penonomé",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519403,
+        "lng": -80.35678
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051958291
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051958289",
+      "slug": "distribuidora-de-lo-mas-pritty-n12051958289",
+      "nombre": "Distribuidora de Lo Más Pritty",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519651,
+        "lng": -80.357073
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051958289
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566314799",
+      "slug": "distribuidora-hermanos-bomberito-n12566314799",
+      "nombre": "Distribuidora Hermanos Bomberito",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520604,
+        "lng": -80.358903
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566314799
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566417211",
+      "slug": "distribuidora-las-victorias-n12566417211",
+      "nombre": "Distribuidora Las Victorias",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519167,
+        "lng": -80.35686
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566417211
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566408443",
+      "slug": "distribuidora-lili-n12566408443",
+      "nombre": "Distribuidora Lili",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520431,
+        "lng": -80.358928
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566408443
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9077163918",
+      "slug": "dlash-n9077163918",
+      "nombre": "Dlash",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514341,
+        "lng": -80.349361
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9077163918
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-7945018270",
+      "slug": "do-it-center-n7945018270",
+      "nombre": "Do It Center",
+      "etiqueta": "shop=doityourself",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.503581,
+        "lng": -80.364292
+      },
+      "horario": "Mo-Sa 08:00-20:00; Su 09:00-18:00",
+      "web": "https://www.doitcenter.com.pa/",
+      "osm": {
+        "tipo": "node",
+        "id": 7945018270
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13151670391",
+      "slug": "dolce-vita-salon-n13151670391",
+      "nombre": "Dolce Vita Salon",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519242,
+        "lng": -80.355263
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13151670391
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11914287969",
+      "slug": "dravton-barber-club-n11914287969",
+      "nombre": "Dravton Barber Club",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513459,
+        "lng": -80.361039
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11914287969
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9501639040",
+      "slug": "dulce-billy-n9501639040",
+      "nombre": "Dulce Billy",
+      "etiqueta": "shop=pastry",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513442,
+        "lng": -80.352632
+      },
+      "direccion": "Calle José P. Rodríguez, Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 9501639040
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580276886",
+      "slug": "dulceria-chelita-n12580276886",
+      "nombre": "Dulcería Chelita",
+      "etiqueta": "shop=pastry",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518582,
+        "lng": -80.35857
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580276886
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580276631",
+      "slug": "eben-ezer-taller-de-zapateria-n12580276631",
+      "nombre": "Eben Ezer - Taller de Zapatería",
+      "etiqueta": "craft=shoemaker",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519306,
+        "lng": -80.358214
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580276631
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-10314757430",
+      "slug": "eco-market-n10314757430",
+      "nombre": "Eco Market",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508669,
+        "lng": -80.363664
+      },
+      "horario": "Mo-Sa 07:00-22:00; Su 08:00-21:00",
+      "osm": {
+        "tipo": "node",
+        "id": 10314757430
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563940984",
+      "slug": "econo-america-n12563940984",
+      "nombre": "Econo América",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520644,
+        "lng": -80.357142
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563940984
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12046570453",
+      "slug": "econo-llantas-n12046570453",
+      "nombre": "Econo Llantas",
+      "etiqueta": "shop=tyres",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508688,
+        "lng": -80.353053
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12046570453
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472244905",
+      "slug": "eheh-store-n14472244905",
+      "nombre": "Eheh Store",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516818,
+        "lng": -80.35327
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472244905
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565830422",
+      "slug": "el-ahorro-n12565830422",
+      "nombre": "El Ahorro",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518869,
+        "lng": -80.355816
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565830422
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568331621",
+      "slug": "el-ahorro-n12568331621",
+      "nombre": "El Ahorro",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518889,
+        "lng": -80.356148
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568331621
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563211429",
+      "slug": "el-artesano-penonome-n12563211429",
+      "nombre": "El Artesano Penonomé",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520003,
+        "lng": -80.358179
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563211429
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415828117",
+      "slug": "el-clon-n9415828117",
+      "nombre": "El Clon",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520091,
+        "lng": -80.356889
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415828117
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-988957126",
+      "slug": "el-machetazo-w988957126",
+      "nombre": "El Machetazo",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "el-coco",
+      "ubicacion": {
+        "lat": 8.497046,
+        "lng": -80.334421
+      },
+      "horario": "24/7",
+      "web": "https://www.elmachetazo.com/",
+      "osm": {
+        "tipo": "way",
+        "id": 988957126
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415828017",
+      "slug": "el-nuevo-solo-a-dolar-n9415828017",
+      "nombre": "El Nuevo Sólo A Dólar",
+      "etiqueta": "shop=houseware",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519927,
+        "lng": -80.356708
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415828017
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-6289672337",
+      "slug": "el-paisa-n6289672337",
+      "nombre": "El Paisa",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.521485,
+        "lng": -80.358533
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 6289672337
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051957908",
+      "slug": "el-punto-del-hogar-n12051957908",
+      "nombre": "El Punto del Hogar",
+      "etiqueta": "shop=houseware",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520457,
+        "lng": -80.357315
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051957908
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565808552",
+      "slug": "el-rey-del-dolar-n12565808552",
+      "nombre": "El Rey del Dolar",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518521,
+        "lng": -80.355617
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565808552
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565806788",
+      "slug": "el-rey-del-remate-n12565806788",
+      "nombre": "El Rey del Remate",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519512,
+        "lng": -80.355964
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565806788
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449661003",
+      "slug": "el-taller-de-julito-n14449661003",
+      "nombre": "El Taller de Julito",
+      "etiqueta": "craft=shoemaker",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518814,
+        "lng": -80.358778
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449661003
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12148513090",
+      "slug": "el-toro-montanero-n12148513090",
+      "nombre": "El Toro Montañero",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519886,
+        "lng": -80.359541
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12148513090
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576955577",
+      "slug": "electro-shoppe-n12576955577",
+      "nombre": "Electro Shoppe",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517109,
+        "lng": -80.354061
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576955577
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443149022",
+      "slug": "electronic-rj-n14443149022",
+      "nombre": "Electronic RJ",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519697,
+        "lng": -80.359724
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443149022
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9102193592",
+      "slug": "electronica-aja-n9102193592",
+      "nombre": "Electrónica Ajá",
+      "etiqueta": "craft=electronic_repairs",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51657,
+        "lng": -80.355181
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9102193592
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563997516",
+      "slug": "electronica-america-n12563997516",
+      "nombre": "Electrónica América",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520828,
+        "lng": -80.35737
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563997516
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499424669",
+      "slug": "electronica-forway-n14499424669",
+      "nombre": "Electrónica Forway",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507862,
+        "lng": -80.362495
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499424669
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12052066076",
+      "slug": "electronica-nur-n12052066076",
+      "nombre": "Electrónica Nur",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520627,
+        "lng": -80.357496
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12052066076
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565823996",
+      "slug": "electronica-nur-n-2-n12565823996",
+      "nombre": "Electrónica Nur N.°2",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51876,
+        "lng": -80.355738
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565823996
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12056394162",
+      "slug": "electronica-penonome-n12056394162",
+      "nombre": "Electrónica Penonomé",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520002,
+        "lng": -80.35646
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12056394162
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472184088",
+      "slug": "elegant-store-n14472184088",
+      "nombre": "Elegant Store",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516479,
+        "lng": -80.352972
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472184088
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568356835",
+      "slug": "espacio-f-n12568356835",
+      "nombre": "Espacio F",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518456,
+        "lng": -80.355625
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568356835
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138498021",
+      "slug": "estampa-n9138498021",
+      "nombre": "Estampa",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502302,
+        "lng": -80.364738
+      },
+      "direccion": "Local #20",
+      "horario": "Mo-Sa 10:00-18:00; Su off",
+      "web": "https://estampapanama.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 9138498021
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14493631109",
+      "slug": "estudio-de-belleza-unisex-indigo-n14493631109",
+      "nombre": "Estudio de Belleza Unisex Indigo",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517102,
+        "lng": -80.358392
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14493631109
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565831352",
+      "slug": "express-movil-n12565831352",
+      "nombre": "Express Móvil",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518264,
+        "lng": -80.355364
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565831352
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146728782",
+      "slug": "farma-ahorro-n12146728782",
+      "nombre": "Farma Ahorro",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516516,
+        "lng": -80.354949
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146728782
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14497177077",
+      "slug": "farma-value-n14497177077",
+      "nombre": "Farma Value",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.504427,
+        "lng": -80.365958
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14497177077
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-907351965",
+      "slug": "farma-value-w907351965",
+      "nombre": "Farma Value",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519162,
+        "lng": -80.356424
+      },
+      "horario": "Mo-Su 07:00-21:00",
+      "osm": {
+        "tipo": "way",
+        "id": 907351965
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13227156021",
+      "slug": "farmacia-angelito-2-n13227156021",
+      "nombre": "Farmacia Angelito #2",
+      "etiqueta": "shop=chemist",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514124,
+        "lng": -80.351937
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13227156021
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14502744944",
+      "slug": "farmacia-casa-peter-n14502744944",
+      "nombre": "Farmacia Casa Peter",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520702,
+        "lng": -80.357663
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14502744944
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11971067889",
+      "slug": "farmacia-el-javillo-n11971067889",
+      "nombre": "Farmacia El Javillo",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.504082,
+        "lng": -80.364872
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11971067889
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443059937",
+      "slug": "farmacia-el-javillo-n14443059937",
+      "nombre": "Farmacia El Javillo",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51886,
+        "lng": -80.356469
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443059937
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11144912105",
+      "slug": "farmacia-esmeralda-n11144912105",
+      "nombre": "Farmacia Esmeralda",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510196,
+        "lng": -80.362956
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11144912105
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565793053",
+      "slug": "farmacia-juancito-n12565793053",
+      "nombre": "Farmacia Juancito",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519207,
+        "lng": -80.356108
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565793053
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13227159707",
+      "slug": "farmacia-juancito-2-n13227159707",
+      "nombre": "Farmacia Juancito #2",
+      "etiqueta": "shop=chemist",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514314,
+        "lng": -80.351966
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13227159707
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-7179534981",
+      "slug": "farmacia-juancito-mercado-n7179534981",
+      "nombre": "Farmacia Juancito Mercado",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520744,
+        "lng": -80.358364
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 7179534981
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579156530",
+      "slug": "farmacia-la-botanica-n12579156530",
+      "nombre": "Farmacia La Botánica",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516503,
+        "lng": -80.352959
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579156530
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11972159099",
+      "slug": "farmacia-metro-n11972159099",
+      "nombre": "Farmacia Metro",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501557,
+        "lng": -80.365332
+      },
+      "horario": "07:00-22:00",
+      "web": "https://www.smrey.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 11972159099
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11144934607",
+      "slug": "farmacia-santa-lucia-n11144934607",
+      "nombre": "Farmacia Santa Lucía",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513471,
+        "lng": -80.354284
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11144934607
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-3685795277",
+      "slug": "farmacia-vega-n3-n3685795277",
+      "nombre": "Farmacia Vega N3",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "rio-grande",
+      "ubicacion": {
+        "lat": 8.434342,
+        "lng": -80.487854
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 3685795277
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568339558",
+      "slug": "farmavida-salud-s-a-n12568339558",
+      "nombre": "Farmavida Salud, S.A.",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520255,
+        "lng": -80.358181
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568339558
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500289218",
+      "slug": "fashion-ten-00-n14500289218",
+      "nombre": "Fashion Ten 00",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502188,
+        "lng": -80.364788
+      },
+      "direccion": "Local #22",
+      "osm": {
+        "tipo": "node",
+        "id": 14500289218
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1295829682",
+      "slug": "ferreteria-electronica-el-mercado-w1295829682",
+      "nombre": "Ferretería & Electrónica El Mercado",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520186,
+        "lng": -80.358642
+      },
+      "horario": "Mo-Sa 07:15-18:00; Su 07:15-13:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1295829682
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146612446",
+      "slug": "ferreteria-churuquita-n12146612446",
+      "nombre": "Ferretería Churuquita",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.599959,
+        "lng": -80.269794
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146612446
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051882239",
+      "slug": "ferreteria-cocle-n12051882239",
+      "nombre": "Ferretería Coclé",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52111,
+        "lng": -80.358064
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051882239
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11969482259",
+      "slug": "ferreteria-grupo-zou-s-a-n11969482259",
+      "nombre": "Ferretería Grupo Zou, S.A.",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.50789,
+        "lng": -80.363822
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11969482259
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146590473",
+      "slug": "ferreteria-jiang-n12146590473",
+      "nombre": "Ferretería Jiang",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.601687,
+        "lng": -80.267906
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146590473
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580275573",
+      "slug": "ferreteria-mega-obra-n12580275573",
+      "nombre": "Ferretería Mega Obra",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51984,
+        "lng": -80.358435
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580275573
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566342578",
+      "slug": "ferreteria-progreso-n12566342578",
+      "nombre": "Ferretería Progreso",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.521099,
+        "lng": -80.358632
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566342578
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12056183773",
+      "slug": "ferriagro-el-bomberito-n12056183773",
+      "nombre": "Ferriagro El Bomberito",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519925,
+        "lng": -80.358988
+      },
+      "direccion": "Avenida Aquilino Tejeira, Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12056183773
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1299391182",
+      "slug": "ferricentro-las-lomas-deposito-de-materiales-lucy-w1299391182",
+      "nombre": "Ferricentro Las Lomas (Depósito de Materiales Lucy)",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511388,
+        "lng": -80.370047
+      },
+      "direccion": "Penonomé",
+      "horario": "Mo-Sa 07:00-17:30; Su 07:30-13:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1299391182
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970563625",
+      "slug": "ferrimax-n11970563625",
+      "nombre": "Ferrimax",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511959,
+        "lng": -80.362112
+      },
+      "horario": "Mo-Sa 08:00-17:00; Su 08:00-13:00",
+      "osm": {
+        "tipo": "node",
+        "id": 11970563625
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415828118",
+      "slug": "flash-store-n9415828118",
+      "nombre": "Flash Store",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520245,
+        "lng": -80.357074
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415828118
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12564007475",
+      "slug": "fraiche-perfumes-y-esencias-n12564007475",
+      "nombre": "Fraiche perfumes y esencias",
+      "etiqueta": "shop=perfumery",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520717,
+        "lng": -80.35724
+      },
+      "horario": "Mo-Sa 09:00-18:00; Su 09:00-17:00",
+      "osm": {
+        "tipo": "node",
+        "id": 12564007475
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970059970",
+      "slug": "friolin-s-a-n11970059970",
+      "nombre": "Friolin S.A.",
+      "etiqueta": "shop=appliance",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509211,
+        "lng": -80.361896
+      },
+      "horario": "Mo-Sa 08:00-17:00; Su off",
+      "web": "https://grupofriolin.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 11970059970
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138498022",
+      "slug": "full-drop-n9138498022",
+      "nombre": "Full Drop",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502255,
+        "lng": -80.364759
+      },
+      "direccion": "Local #21",
+      "horario": "Mo-Sa 09:00-19:00; Su 09:00-15:00",
+      "web": "https://fulldrop.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 9138498022
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565828148",
+      "slug": "glamour-beauty-supply-n12565828148",
+      "nombre": "Glamour Beauty & Supply",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518824,
+        "lng": -80.355783
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565828148
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952728",
+      "slug": "glidden-n12051952728",
+      "nombre": "Glidden",
+      "etiqueta": "shop=paint",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519782,
+        "lng": -80.357228
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051952728
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565821980",
+      "slug": "green-beauty-n12565821980",
+      "nombre": "Green Beauty",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519208,
+        "lng": -80.35619
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565821980
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12007839021",
+      "slug": "hansvers-barber-n12007839021",
+      "nombre": "Hansvers Barber",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507386,
+        "lng": -80.353205
+      },
+      "horario": "Mo-Th 07:00-20:00; Fr,Sa 07:00-21:00",
+      "osm": {
+        "tipo": "node",
+        "id": 12007839021
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14482272202",
+      "slug": "hernandez-refricool-car-service-n14482272202",
+      "nombre": "Hernández Refricool Car Service",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.522234,
+        "lng": -80.353961
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14482272202
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-511111819",
+      "slug": "hopsa-w511111819",
+      "nombre": "HOPSA",
+      "etiqueta": "shop=doityourself",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511866,
+        "lng": -80.345266
+      },
+      "web": "https://www.hopsa.com/",
+      "osm": {
+        "tipo": "way",
+        "id": 511111819
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579126538",
+      "slug": "ivana-bella-boutique-n12579126538",
+      "nombre": "Ivana Bella Boutique",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518456,
+        "lng": -80.355562
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579126538
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14473548012",
+      "slug": "joe-s-barbershop-n14473548012",
+      "nombre": "Joe's Barbershop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520593,
+        "lng": -80.357636
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14473548012
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565815190",
+      "slug": "karma-salon-de-belleza-n12565815190",
+      "nombre": "Karma Salon de Belleza",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517976,
+        "lng": -80.355432
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565815190
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8663234617",
+      "slug": "kevin-n8663234617",
+      "nombre": "Kevin",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.526239,
+        "lng": -80.346954
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8663234617
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14497621719",
+      "slug": "kl-3-electronic-n14497621719",
+      "nombre": "KL #3 Electronic",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511264,
+        "lng": -80.362521
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14497621719
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12117352462",
+      "slug": "la-bodega-n12117352462",
+      "nombre": "La Bodega",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519381,
+        "lng": -80.357069
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12117352462
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-934052205",
+      "slug": "la-casa-de-las-baterias-w934052205",
+      "nombre": "La Casa de Las Baterías",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513272,
+        "lng": -80.359217
+      },
+      "horario": "Mo-Fr 08:00-18:00; Sa 08:00-17:00; PH closed; Su closed",
+      "osm": {
+        "tipo": "way",
+        "id": 934052205
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579134021",
+      "slug": "la-tahoma-n12579134021",
+      "nombre": "La Tahoma",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516389,
+        "lng": -80.353024
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579134021
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449604507",
+      "slug": "la-tienda-de-moy-n14449604507",
+      "nombre": "La Tienda de Moy",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515153,
+        "lng": -80.357361
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449604507
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11144905705",
+      "slug": "lavamatico-el-favorito-n11144905705",
+      "nombre": "Lavamático El Favorito",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.512043,
+        "lng": -80.353963
+      },
+      "web": "https://lav-elfavorito.negocio.site/",
+      "osm": {
+        "tipo": "node",
+        "id": 11144905705
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14493614805",
+      "slug": "lavamatico-j-m-n14493614805",
+      "nombre": "Lavamático J&M",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517164,
+        "lng": -80.358378
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14493614805
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-909729956",
+      "slug": "lavanderia-cham-w909729956",
+      "nombre": "Lavandería Cham",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.521165,
+        "lng": -80.348879
+      },
+      "direccion": "Via hacia Sonadora, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 909729956
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579158669",
+      "slug": "lavanderia-el-sol-n12579158669",
+      "nombre": "Lavandería El Sol",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516603,
+        "lng": -80.351482
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579158669
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500283185",
+      "slug": "lavanderia-eva-n14500283185",
+      "nombre": "Lavandería Eva",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510566,
+        "lng": -80.362567
+      },
+      "horario": "Mo-Su 07:30-20:30",
+      "osm": {
+        "tipo": "node",
+        "id": 14500283185
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481765979",
+      "slug": "lavanderia-h2o-clean-n14481765979",
+      "nombre": "Lavandería H2O Clean",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510075,
+        "lng": -80.363036
+      },
+      "horario": "24/7",
+      "osm": {
+        "tipo": "node",
+        "id": 14481765979
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970563630",
+      "slug": "liza-salon-n11970563630",
+      "nombre": "Liza Salón",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51286,
+        "lng": -80.36155
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11970563630
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9394923417",
+      "slug": "llanteria-betania-n9394923417",
+      "nombre": "Llantería Betania",
+      "etiqueta": "shop=tyres",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515648,
+        "lng": -80.355063
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9394923417
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-670831669",
+      "slug": "llanteria-jackson-w670831669",
+      "nombre": "Llantería Jackson",
+      "etiqueta": "shop=tyres",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511419,
+        "lng": -80.362708
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 670831669
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449624924",
+      "slug": "lords-barbershop-n14449624924",
+      "nombre": "Lords Barbershop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516974,
+        "lng": -80.356739
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449624924
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579135552",
+      "slug": "lynn-market-n12579135552",
+      "nombre": "Lynn Market",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516734,
+        "lng": -80.352824
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579135552
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051958287",
+      "slug": "manualidades-center-n12051958287",
+      "nombre": "Manualidades Center",
+      "etiqueta": "shop=gift",
+      "categoria": "artesanias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519741,
+        "lng": -80.357182
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051958287
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566427271",
+      "slug": "materiales-de-construccion-liu-n12566427271",
+      "nombre": "Materiales de Construcción Liu",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519223,
+        "lng": -80.356926
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566427271
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952726",
+      "slug": "materiales-de-construccion-loo-n12051952726",
+      "nombre": "Materiales de Construcción Loo",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519947,
+        "lng": -80.357427
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051952726
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9025299818",
+      "slug": "materiales-lucy-n9025299818",
+      "nombre": "Materiales Lucy",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520621,
+        "lng": -80.358434
+      },
+      "direccion": "Penonomé",
+      "horario": "Mo-Sa 07:30-17:30; Su 07:30-13:00",
+      "osm": {
+        "tipo": "node",
+        "id": 9025299818
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449643669",
+      "slug": "materiales-trilli-n14449643669",
+      "nombre": "Materiales Trilli",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515168,
+        "lng": -80.357253
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449643669
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1030799051",
+      "slug": "materiales-y-ferreteria-cham-w1030799051",
+      "nombre": "Materiales y Ferretería Cham",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.5215,
+        "lng": -80.348673
+      },
+      "direccion": "Via hacia Sonadora, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 1030799051
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566406454",
+      "slug": "materiales-y-ferreteria-cham-2-n12566406454",
+      "nombre": "Materiales y Ferretería Cham #2",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520717,
+        "lng": -80.358811
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566406454
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13151706498",
+      "slug": "materiales-y-ferreteria-nuevos-horizontes-n13151706498",
+      "nombre": "Materiales y Ferretería Nuevos Horizontes",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516812,
+        "lng": -80.35376
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13151706498
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579142188",
+      "slug": "max-clean-n12579142188",
+      "nombre": "Max Clean",
+      "etiqueta": "shop=laundry",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516703,
+        "lng": -80.353271
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579142188
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12052066081",
+      "slug": "maximo-0-99-y-mas-n12052066081",
+      "nombre": "Máximo 0.99 y Más",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520899,
+        "lng": -80.35781
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12052066081
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500324401",
+      "slug": "maximo-0-99-y-mas-n14500324401",
+      "nombre": "Máximo 0.99 y Más",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.504005,
+        "lng": -80.364758
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14500324401
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138498019",
+      "slug": "maximo-0-99-y-mas-n9138498019",
+      "nombre": "Máximo 0.99 y Más",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502585,
+        "lng": -80.364597
+      },
+      "direccion": "Local #16",
+      "horario": "Mo-Sa 08:00-19:30; Su 08:00-17:30",
+      "osm": {
+        "tipo": "node",
+        "id": 9138498019
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12063868416",
+      "slug": "mega-autopartes-n12063868416",
+      "nombre": "Mega Autopartes",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514613,
+        "lng": -80.355357
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12063868416
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-7195269852",
+      "slug": "melo-pet-garden-n7195269852",
+      "nombre": "Melo Pet & Garden",
+      "etiqueta": "shop=pet",
+      "categoria": "veterinarias-y-mascotas",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508512,
+        "lng": -80.362738
+      },
+      "horario": "Mo-Sa 08:00-21:00; Su 09:00-18:00",
+      "web": "https://www.melopetandgarden.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 7195269852
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-341259614",
+      "slug": "melo-y-cia-n341259614",
+      "nombre": "Melo y Cia",
+      "etiqueta": "shop=agrarian",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519852,
+        "lng": -80.358763
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 341259614
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-5317265101",
+      "slug": "melo-y-cia-n5317265101",
+      "nombre": "Melo y Cía",
+      "etiqueta": "shop=farm",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509564,
+        "lng": -80.363078
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 5317265101
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568339497",
+      "slug": "mercado-de-artesania-craft-market-n12568339497",
+      "nombre": "Mercado de Artesania Craft Market",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520361,
+        "lng": -80.358482
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568339497
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-5317246713",
+      "slug": "mercado-de-artesanias-n5317246713",
+      "nombre": "Mercado de Artesanías",
+      "etiqueta": "craft=handicraft",
+      "categoria": "artesanias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513165,
+        "lng": -80.349397
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 5317246713
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-670270261",
+      "slug": "mercado-publico-de-penonome-w670270261",
+      "nombre": "Mercado Público de Penonomé",
+      "etiqueta": "amenity=marketplace",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520325,
+        "lng": -80.358359
+      },
+      "horario": "Mo-Sa 05:00-16:00; Su,PH 05:00-13:00",
+      "osm": {
+        "tipo": "way",
+        "id": 670270261
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472236855",
+      "slug": "mini-agrotienda-penonome-n14472236855",
+      "nombre": "Mini Agrotienda Penonomé",
+      "etiqueta": "shop=farm",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517346,
+        "lng": -80.352477
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472236855
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449655615",
+      "slug": "mini-market-n14449655615",
+      "nombre": "Mini Market",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517911,
+        "lng": -80.356705
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449655615
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565830915",
+      "slug": "mini-market-cham-n12565830915",
+      "nombre": "Mini Market Cham",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517923,
+        "lng": -80.355384
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565830915
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12564009889",
+      "slug": "mini-super-66-n12564009889",
+      "nombre": "Mini Super 66",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520774,
+        "lng": -80.357303
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12564009889
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952727",
+      "slug": "mini-super-bienvenido-n12051952727",
+      "nombre": "Mini Super Bienvenido",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519827,
+        "lng": -80.357281
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952727
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12044728451",
+      "slug": "mini-super-buena-ventura-n12044728451",
+      "nombre": "Mini Super Buena Ventura",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510344,
+        "lng": -80.361705
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12044728451
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1287747301",
+      "slug": "mini-super-candy-w1287747301",
+      "nombre": "Mini Super Candy",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "canaveral",
+      "ubicacion": {
+        "lat": 8.526292,
+        "lng": -80.374041
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1287747301
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952716",
+      "slug": "mini-super-casa-loo-n12051952716",
+      "nombre": "Mini Super Casa Loo",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520495,
+        "lng": -80.358081
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952716
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1295829680",
+      "slug": "mini-super-ceeline-w1295829680",
+      "nombre": "Mini Super Ceeline",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520155,
+        "lng": -80.359329
+      },
+      "direccion": "Penonomé",
+      "horario": "Mo-Fr 06:35-19:00; Sa 06:50-19:00; Su 06:50+",
+      "osm": {
+        "tipo": "way",
+        "id": 1295829680
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1319632030",
+      "slug": "mini-super-chigore-w1319632030",
+      "nombre": "Mini Super Chigoré",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.529068,
+        "lng": -80.345681
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1319632030
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146084519",
+      "slug": "mini-super-churuquira-n12146084519",
+      "nombre": "Mini Super Churuquira",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.599177,
+        "lng": -80.270722
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146084519
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051882236",
+      "slug": "mini-super-cocle-n12051882236",
+      "nombre": "Mini Super Coclé",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520857,
+        "lng": -80.358434
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051882236
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12564008499",
+      "slug": "mini-super-el-bajito-n12564008499",
+      "nombre": "Mini Super El Bajito",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52126,
+        "lng": -80.358195
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12564008499
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12089408580",
+      "slug": "mini-super-el-bomberito-n12089408580",
+      "nombre": "Mini Super El Bomberito",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520121,
+        "lng": -80.358946
+      },
+      "direccion": "Calle Alejandro Posadas, Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12089408580
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14482251836",
+      "slug": "mini-super-el-chorrillo-n14482251836",
+      "nombre": "Mini Super El Chorrillo",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.522061,
+        "lng": -80.354055
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14482251836
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9501639038",
+      "slug": "mini-super-el-superior-n9501639038",
+      "nombre": "Mini Super El Superior",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513806,
+        "lng": -80.352741
+      },
+      "direccion": "Avenida de la Esperanza, Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 9501639038
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1297783568",
+      "slug": "mini-super-jonathan-w1297783568",
+      "nombre": "Mini Super Jonathan",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508731,
+        "lng": -80.353477
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1297783568
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-4719004823",
+      "slug": "mini-super-la-estrella-n4719004823",
+      "nombre": "Mini Super La Estrella",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.567976,
+        "lng": -80.281358
+      },
+      "horario": "PH,Mo-Su 07:30-18:00",
+      "osm": {
+        "tipo": "node",
+        "id": 4719004823
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579149130",
+      "slug": "mini-super-la-parada-n12579149130",
+      "nombre": "Mini Super La Parada",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516465,
+        "lng": -80.352976
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579149130
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1319632037",
+      "slug": "mini-super-mariposa-w1319632037",
+      "nombre": "Mini súper Mariposa",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.530965,
+        "lng": -80.349862
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1319632037
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1295829683",
+      "slug": "mini-super-mega-w1295829683",
+      "nombre": "Mini Super Mega",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520189,
+        "lng": -80.358742
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1295829683
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1292953335",
+      "slug": "mini-super-miraflores-w1292953335",
+      "nombre": "Mini Super Miraflores",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.503907,
+        "lng": -80.353271
+      },
+      "horario": "Mo-Su 07:00-21:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1292953335
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1292953336",
+      "slug": "mini-super-palo-alto-w1292953336",
+      "nombre": "Mini Super Palo Alto",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.505207,
+        "lng": -80.353073
+      },
+      "horario": "Mo-Su 07:00-20:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1292953336
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-913297409",
+      "slug": "mini-super-susan-w913297409",
+      "nombre": "Mini Super Susan",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508986,
+        "lng": -80.350112
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 913297409
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12574205022",
+      "slug": "mini-super-villa-lucy-n12574205022",
+      "nombre": "Mini Super Villa Lucy",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519866,
+        "lng": -80.364176
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12574205022
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1295426153",
+      "slug": "mini-super-wily-w1295426153",
+      "nombre": "Mini Super Wily",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.50979,
+        "lng": -80.352714
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1295426153
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11144934606",
+      "slug": "mini-supermercado-ana-n11144934606",
+      "nombre": "Mini Supermercado Ana",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51328,
+        "lng": -80.354248
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11144934606
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9274973260",
+      "slug": "momi-n9274973260",
+      "nombre": "Momi",
+      "etiqueta": "shop=pastry",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514475,
+        "lng": -80.350648
+      },
+      "horario": "Mo-Sa 08:00-20:00; Su 09:00-17:00",
+      "web": "https://momi.com.pa/",
+      "osm": {
+        "tipo": "node",
+        "id": 9274973260
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-3475730418",
+      "slug": "moto-perfecto-s-a-n3475730418",
+      "nombre": "Moto Perfecto S.A.",
+      "etiqueta": "shop=motorcycle",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.525893,
+        "lng": -80.346813
+      },
+      "direccion": "Via hacia Sonadora, Penonome-Chigore",
+      "web": "https://motoperfecto.jimdo.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 3475730418
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576956384",
+      "slug": "movil-cell-n12576956384",
+      "nombre": "Móvil Cell",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516797,
+        "lng": -80.354201
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576956384
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565828431",
+      "slug": "movil-center-n12565828431",
+      "nombre": "Móvil Center",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518658,
+        "lng": -80.355746
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565828431
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8033178092",
+      "slug": "movil-shop-n8033178092",
+      "nombre": "Móvil Shop",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520584,
+        "lng": -80.357083
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8033178092
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576962765",
+      "slug": "movilcom-n12576962765",
+      "nombre": "Movilcom",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517024,
+        "lng": -80.353923
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576962765
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563963366",
+      "slug": "movilcom-n-2-n12563963366",
+      "nombre": "Movilcom N°2",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520083,
+        "lng": -80.356527
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563963366
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970563632",
+      "slug": "mpt2-moto-part-s-n11970563632",
+      "nombre": "MPT2 Moto Part's",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.512922,
+        "lng": -80.361671
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11970563632
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-673238677",
+      "slug": "ms-compa-rica-w673238677",
+      "nombre": "MS Compa Rica",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "toabre",
+      "ubicacion": {
+        "lat": 8.676418,
+        "lng": -80.29705
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 673238677
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443138046",
+      "slug": "mud-house-barbershop-n14443138046",
+      "nombre": "Mud House Barbershop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518789,
+        "lng": -80.359796
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443138046
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952715",
+      "slug": "multihogar-n12051952715",
+      "nombre": "Multihogar",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520539,
+        "lng": -80.358128
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952715
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449651085",
+      "slug": "multiservicios-automotriz-jhowan-n14449651085",
+      "nombre": "Multiservicios Automotriz Jhowan",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518883,
+        "lng": -80.356819
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449651085
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138498020",
+      "slug": "mumuso-n9138498020",
+      "nombre": "Mumuso",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502372,
+        "lng": -80.3647
+      },
+      "direccion": "Local #19",
+      "osm": {
+        "tipo": "node",
+        "id": 9138498020
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9077164617",
+      "slug": "mundifiestas-n9077164617",
+      "nombre": "Mundifiestas",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514225,
+        "lng": -80.349846
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9077164617
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576958646",
+      "slug": "nail-art-lash-n12576958646",
+      "nombre": "Nail Art & Lash",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516711,
+        "lng": -80.353537
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576958646
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1204330213",
+      "slug": "nails-honeybee-w1204330213",
+      "nombre": "Nails HoneyBee",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508638,
+        "lng": -80.356378
+      },
+      "horario": "Mo-Sa 08:00-19:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1204330213
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472197816",
+      "slug": "new-barber-n14472197816",
+      "nombre": "New Barber",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51717,
+        "lng": -80.352873
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472197816
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472236856",
+      "slug": "nicole-salon-raquel-nails-n14472236856",
+      "nombre": "Nicole Salon & Raquel Nails",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517278,
+        "lng": -80.352387
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472236856
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565808757",
+      "slug": "nissi-n12565808757",
+      "nombre": "Nissi",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517952,
+        "lng": -80.355408
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565808757
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565822308",
+      "slug": "novedades-vicky-n12565822308",
+      "nombre": "Novedades Vicky",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518918,
+        "lng": -80.35555
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565822308
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-388464634",
+      "slug": "novey-w388464634",
+      "nombre": "Novey",
+      "etiqueta": "shop=houseware",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509566,
+        "lng": -80.361469
+      },
+      "direccion": "Carretera Interamericana, Penonomé",
+      "horario": "Mo-Sa 08:00-18:00; Su 09:00-18:00",
+      "web": "https://www.novey.com.pa/",
+      "osm": {
+        "tipo": "way",
+        "id": 388464634
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576945038",
+      "slug": "nuevo-almacen-loo-n12576945038",
+      "nombre": "Nuevo Almacén Loo",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516591,
+        "lng": -80.354127
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576945038
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11972159097",
+      "slug": "outdoor-adventure-n11972159097",
+      "nombre": "Outdoor Adventure",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502128,
+        "lng": -80.364829
+      },
+      "direccion": "Local #23",
+      "horario": "Mo-Fr 10:00-19:00; Sa 10:00-20:00; Su 11:00-19:00",
+      "osm": {
+        "tipo": "node",
+        "id": 11972159097
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576960390",
+      "slug": "palace-barber-n12576960390",
+      "nombre": "Palace Barber",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517648,
+        "lng": -80.354581
+      },
+      "horario": "Mo-Sa 08:00-19:00; Su 08:00-16:00",
+      "osm": {
+        "tipo": "node",
+        "id": 12576960390
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12621445505",
+      "slug": "panaderia-dulceria-sabores-n12621445505",
+      "nombre": "Panadería & Dulcería Sabores",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510511,
+        "lng": -80.362592
+      },
+      "horario": "Mo-Su 06:00-21:30",
+      "osm": {
+        "tipo": "node",
+        "id": 12621445505
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-907351976",
+      "slug": "panaderia-fulo-guardia-w907351976",
+      "nombre": "Panadería Fulo Guardia",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518186,
+        "lng": -80.355047
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 907351976
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14500299013",
+      "slug": "panaderia-rey-n14500299013",
+      "nombre": "Panadería Rey",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501484,
+        "lng": -80.365216
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14500299013
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566417212",
+      "slug": "panaderia-sabores-liang-n12566417212",
+      "nombre": "Panadería Sabores Liang",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519916,
+        "lng": -80.358142
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566417212
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9773293617",
+      "slug": "panaderia-y-cafeteria-wynn-n9773293617",
+      "nombre": "Panadería y Cafetería Wynn",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51535,
+        "lng": -80.352111
+      },
+      "horario": "Mo-Sa 07:30-20:30; Su 07:30-14:00",
+      "osm": {
+        "tipo": "node",
+        "id": 9773293617
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-5317265099",
+      "slug": "panaderia-y-dulceria-romellini-n5317265099",
+      "nombre": "Panadería y Dulcería Romellini",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516718,
+        "lng": -80.351765
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 5317265099
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566382733",
+      "slug": "panaderia-y-refresqueria-el-mercado-n12566382733",
+      "nombre": "Panadería y Refresquería El Mercado",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520157,
+        "lng": -80.357665
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566382733
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12568371567",
+      "slug": "panaderia-dulceria-y-refresqueria-aurora-n12568371567",
+      "nombre": "Panadería, Dulcería y Refresquería Aurora",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520213,
+        "lng": -80.358141
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12568371567
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-907351969",
+      "slug": "panda-store-w907351969",
+      "nombre": "Panda Store",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519294,
+        "lng": -80.356259
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 907351969
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12148492185",
+      "slug": "paris-la-barberia-n12148492185",
+      "nombre": "Paris La Barbería",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52101,
+        "lng": -80.359093
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12148492185
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11170748037",
+      "slug": "paris-la-barberia-n11170748037",
+      "nombre": "París La Barbería",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513522,
+        "lng": -80.354086
+      },
+      "horario": "Mo-Sa 08:00-18:00; Su,PH 09:00-15:00",
+      "web": "https://parislabarberia.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 11170748037
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576950369",
+      "slug": "paris-la-barberia-n12576950369",
+      "nombre": "París La Barbería",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518073,
+        "lng": -80.355538
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576950369
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138502417",
+      "slug": "payless-shoesource-n9138502417",
+      "nombre": "Payless ShoeSource",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501848,
+        "lng": -80.365012
+      },
+      "direccion": "Local #27",
+      "horario": "10:00-19:00",
+      "web": "https://paylesschat.com/panama/es/",
+      "osm": {
+        "tipo": "node",
+        "id": 9138502417
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1292943600",
+      "slug": "pedal-bike-store-w1292943600",
+      "nombre": "Pedal Bike-Store",
+      "etiqueta": "shop=bicycle",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.50638,
+        "lng": -80.357475
+      },
+      "horario": "Mo-Fr 10:30-17:00; Sa 10:30-16:00",
+      "osm": {
+        "tipo": "way",
+        "id": 1292943600
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449641063",
+      "slug": "peluqueria-celeste-n14449641063",
+      "nombre": "Peluquería Celeste",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518445,
+        "lng": -80.35664
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449641063
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13932506209",
+      "slug": "penonome-shop-n13932506209",
+      "nombre": "Penonome Shop",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.503811,
+        "lng": -80.364663
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13932506209
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472268714",
+      "slug": "perfumarte-n14472268714",
+      "nombre": "Perfumarte",
+      "etiqueta": "shop=perfumery",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51649,
+        "lng": -80.352965
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472268714
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472244680",
+      "slug": "perfumeria-pure-aroma-n14472244680",
+      "nombre": "Perfumería Pure Aroma",
+      "etiqueta": "shop=perfumery",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519499,
+        "lng": -80.358128
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472244680
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11991180892",
+      "slug": "pinturas-y-servicios-carlos-n11991180892",
+      "nombre": "Pinturas y Servicios Carlos",
+      "etiqueta": "shop=paint",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515857,
+        "lng": -80.354817
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11991180892
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-909079262",
+      "slug": "proiasa-w909079262",
+      "nombre": "PROIASA",
+      "etiqueta": "shop=agrarian",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515471,
+        "lng": -80.360403
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 909079262
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576948117",
+      "slug": "puntonet-n12576948117",
+      "nombre": "PuntoNet",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517751,
+        "lng": -80.354746
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576948117
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14473533089",
+      "slug": "rap-port-fragancias-n14473533089",
+      "nombre": "Rap Port Fragancias",
+      "etiqueta": "shop=perfumery",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.52057,
+        "lng": -80.357763
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14473533089
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579134983",
+      "slug": "rapi-pan-n12579134983",
+      "nombre": "Rapi Pan",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51715,
+        "lng": -80.352909
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579134983
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11972159098",
+      "slug": "rebajamoda-n11972159098",
+      "nombre": "Rebajamoda",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501936,
+        "lng": -80.364987
+      },
+      "direccion": "Local #26",
+      "osm": {
+        "tipo": "node",
+        "id": 11972159098
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14473552888",
+      "slug": "reparacion-de-comutadoras-servicomp-pme-n14473552888",
+      "nombre": "Reparación de Comutadoras Servicomp_Pme",
+      "etiqueta": "shop=repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520714,
+        "lng": -80.360448
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14473552888
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14454232785",
+      "slug": "reparaciones-celulares-celine-dof-n14454232785",
+      "nombre": "Reparaciones Celulares Celine Dof",
+      "etiqueta": "shop=repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518015,
+        "lng": -80.355314
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14454232785
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443140429",
+      "slug": "reparaciones-accesorios-y-celulares-n14443140429",
+      "nombre": "Reparaciones, accesorios y celulares",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518702,
+        "lng": -80.355625
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443140429
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481797347",
+      "slug": "repuestos-auto-center-n14481797347",
+      "nombre": "Repuestos Auto-Center",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509706,
+        "lng": -80.363017
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481797347
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8300365321",
+      "slug": "repuestos-casa-chang-n8300365321",
+      "nombre": "Repuestos Casa Chang",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516088,
+        "lng": -80.352915
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8300365321
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563980202",
+      "slug": "repuestos-los-caobos-n12563980202",
+      "nombre": "Repuestos Los Caobos",
+      "etiqueta": "shop=bicycle",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520681,
+        "lng": -80.357194
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563980202
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576919283",
+      "slug": "repuestos-new-car-penonome-n12576919283",
+      "nombre": "Repuestos New Car Penonomé",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516908,
+        "lng": -80.353845
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576919283
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13227159746",
+      "slug": "revolution-graphic-n13227159746",
+      "nombre": "Revolution Graphic",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51348,
+        "lng": -80.351454
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13227159746
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-7945018268",
+      "slug": "rey-n7945018268",
+      "nombre": "Rey",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.501572,
+        "lng": -80.365323
+      },
+      "horario": "07:00-22:00",
+      "web": "https://www.smrey.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 7945018268
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449651086",
+      "slug": "rey-del-tapicero-n14449651086",
+      "nombre": "Rey del Tapicero",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518467,
+        "lng": -80.356857
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449651086
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565831351",
+      "slug": "rincon-artesanal-tableno-n12565831351",
+      "nombre": "Rincón Artesanal Tableño",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519549,
+        "lng": -80.355912
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565831351
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9077162017",
+      "slug": "rodelag-n9077162017",
+      "nombre": "Rodelag",
+      "etiqueta": "shop=electronics",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514566,
+        "lng": -80.349667
+      },
+      "web": "https://www.rodelag.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 9077162017
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481785446",
+      "slug": "rosa-premium-bakery-n14481785446",
+      "nombre": "Rosa Premium Bakery",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508853,
+        "lng": -80.363527
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481785446
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-907351966",
+      "slug": "ruth-american-outlet-w907351966",
+      "nombre": "Ruth American Outlet",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519091,
+        "lng": -80.356358
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 907351966
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579137771",
+      "slug": "sabores-n12579137771",
+      "nombre": "Sabores",
+      "etiqueta": "shop=bakery",
+      "categoria": "panaderias-y-comida",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516726,
+        "lng": -80.35321
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579137771
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051944941",
+      "slug": "sala-de-belleza-juana-n12051944941",
+      "nombre": "Sala de Belleza Juana",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519416,
+        "lng": -80.356507
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051944941
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14497612977",
+      "slug": "salon-belen-n14497612977",
+      "nombre": "Salón Belén",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516637,
+        "lng": -80.355515
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14497612977
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12209957663",
+      "slug": "salon-de-belleza-ana-n12209957663",
+      "nombre": "Salón de Belleza Ana",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507733,
+        "lng": -80.362259
+      },
+      "horario": "Mo-Su 09:00-19:30",
+      "osm": {
+        "tipo": "node",
+        "id": 12209957663
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580293692",
+      "slug": "salon-de-belleza-carlos-n12580293692",
+      "nombre": "Salón de Belleza Carlos",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519671,
+        "lng": -80.358035
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580293692
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566417116",
+      "slug": "salon-de-belleza-ines-n12566417116",
+      "nombre": "Salón de Belleza Inés",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519009,
+        "lng": -80.356766
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566417116
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449652353",
+      "slug": "salon-runway-n14449652353",
+      "nombre": "Salón Runway",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.51739,
+        "lng": -80.356367
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449652353
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8300349191",
+      "slug": "san-martin-no2-n8300349191",
+      "nombre": "San Martín No2",
+      "etiqueta": "shop=chemist",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516613,
+        "lng": -80.353426
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8300349191
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14456094501",
+      "slug": "santorini-n14456094501",
+      "nombre": "Santorini",
+      "etiqueta": "shop=cosmetics",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517336,
+        "lng": -80.355234
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14456094501
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1299416802",
+      "slug": "servi-centro-el-cauchero-w1299416802",
+      "nombre": "Servi Centro El Cauchero",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.512576,
+        "lng": -80.359985
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1299416802
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1299416801",
+      "slug": "servi-coaster-w1299416801",
+      "nombre": "Servi Coaster",
+      "etiqueta": "shop=car_parts",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511744,
+        "lng": -80.360184
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1299416801
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11970563626",
+      "slug": "servicentro-advance-n11970563626",
+      "nombre": "Servicentro Advance",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.512049,
+        "lng": -80.362065
+      },
+      "horario": "Mo-Sa 08:00-18:00; Su,PH 08:30-12:30",
+      "osm": {
+        "tipo": "node",
+        "id": 11970563626
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12015581755",
+      "slug": "servicentro-el-mejor-n12015581755",
+      "nombre": "Servicentro El Mejor",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.50813,
+        "lng": -80.363711
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12015581755
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576953253",
+      "slug": "services-solutions-m-r-penonome-n12576953253",
+      "nombre": "Services Solutions M.R. Penonomé",
+      "etiqueta": "craft=electronics_repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516709,
+        "lng": -80.353387
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576953253
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14443134907",
+      "slug": "shaddai-ropa-accesorios-n14443134907",
+      "nombre": "Shaddai Ropa & Accesorios",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519022,
+        "lng": -80.355615
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14443134907
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449655616",
+      "slug": "sherwin-williams-n14449655616",
+      "nombre": "Sherwin Williams",
+      "etiqueta": "shop=paint",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515178,
+        "lng": -80.357144
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449655616
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9025142917",
+      "slug": "sherwin-williams-n9025142917",
+      "nombre": "Sherwin-Williams",
+      "etiqueta": "shop=paint",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515914,
+        "lng": -80.352577
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9025142917
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9415820419",
+      "slug": "sk-movil-n9415820419",
+      "nombre": "SK Móvil",
+      "etiqueta": "shop=repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519917,
+        "lng": -80.35637
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9415820419
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12146064345",
+      "slug": "sonadora-market-n12146064345",
+      "nombre": "Sonadora Market",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "pajonal",
+      "ubicacion": {
+        "lat": 8.557505,
+        "lng": -80.321252
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12146064345
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14477085735",
+      "slug": "spa-barber-penonome-n14477085735",
+      "nombre": "Spa Barber Penonomé",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516364,
+        "lng": -80.355629
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14477085735
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12576957972",
+      "slug": "stilos-ropa-americana-n12576957972",
+      "nombre": "Stilos Ropa Americana",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517491,
+        "lng": -80.354433
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12576957972
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-605959678",
+      "slug": "super-99-w605959678",
+      "nombre": "Super 99",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508216,
+        "lng": -80.361714
+      },
+      "horario": "Mo-Th,Su 06:00-22:00; Fr-Sa 06:00-24:00",
+      "web": "https://www.super99.com/",
+      "osm": {
+        "tipo": "way",
+        "id": 605959678
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-686510637",
+      "slug": "super-carnes-w686510637",
+      "nombre": "Super Carnes",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516741,
+        "lng": -80.352422
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 686510637
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952724",
+      "slug": "super-cell-n12051952724",
+      "nombre": "Super Cell",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520071,
+        "lng": -80.357583
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051952724
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952719",
+      "slug": "super-centro-casa-peter-n12051952719",
+      "nombre": "Super Centro Casa Peter",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520371,
+        "lng": -80.357933
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "node",
+        "id": 12051952719
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-769114393",
+      "slug": "super-centro-el-mercado-w769114393",
+      "nombre": "Super Centro El Mercado",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519965,
+        "lng": -80.357826
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 769114393
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12621445506",
+      "slug": "super-centro-eva-n12621445506",
+      "nombre": "Super Centro Eva",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510695,
+        "lng": -80.362437
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12621445506
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-8300349190",
+      "slug": "super-centro-horizonte-n8300349190",
+      "nombre": "Super Centro Horizonte",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516585,
+        "lng": -80.353359
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 8300349190
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14456062199",
+      "slug": "super-dollar-n14456062199",
+      "nombre": "Super Dollar",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517338,
+        "lng": -80.355295
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14456062199
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9773293717",
+      "slug": "super-farmacia-cocle-n9773293717",
+      "nombre": "Super Farmacia Coclé",
+      "etiqueta": "shop=chemist",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515384,
+        "lng": -80.352165
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9773293717
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-907517521",
+      "slug": "super-fuerte-w907517521",
+      "nombre": "Super Fuerte",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.5199,
+        "lng": -80.356208
+      },
+      "direccion": "Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 907517521
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499438204",
+      "slug": "super-market-asia-n14499438204",
+      "nombre": "Super Market Asia | 蒙恩国货",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.507828,
+        "lng": -80.362425
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499438204
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952721",
+      "slug": "super-mercado-el-nuevo-progreso-n12051952721",
+      "nombre": "Super Mercado El Nuevo Progreso",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520236,
+        "lng": -80.357776
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952721
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-857683590",
+      "slug": "supercentro-cocle-w857683590",
+      "nombre": "Supercentro Coclé",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515484,
+        "lng": -80.352089
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 857683590
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-857683591",
+      "slug": "supercentro-mi-pueblo-w857683591",
+      "nombre": "Supercentro Mi Pueblo",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515733,
+        "lng": -80.352204
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 857683591
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-770904936",
+      "slug": "superiores-w770904936",
+      "nombre": "Superiores",
+      "etiqueta": "shop=agrarian",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516912,
+        "lng": -80.355281
+      },
+      "horario": "Mo-Fr 07:30-16:30; Sa 07:30-15:30; Su 07:00-13:00",
+      "osm": {
+        "tipo": "way",
+        "id": 770904936
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12051952714",
+      "slug": "supermercado-comisariato-penonome-n12051952714",
+      "nombre": "Supermercado Comisariato Penonomé",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520581,
+        "lng": -80.358178
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12051952714
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566382933",
+      "slug": "supermercado-tato-n12566382933",
+      "nombre": "Supermercado Tato",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.521141,
+        "lng": -80.358761
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566382933
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580275574",
+      "slug": "sweaters-store-n12580275574",
+      "nombre": "Sweaters Store",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517996,
+        "lng": -80.358598
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580275574
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9138502317",
+      "slug": "tad-n9138502317",
+      "nombre": "Tad",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502059,
+        "lng": -80.364869
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9138502317
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-511112596",
+      "slug": "taller-w511112596",
+      "nombre": "Taller",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511704,
+        "lng": -80.34483
+      },
+      "direccion": "Residencial el Rocio, Penonomé",
+      "osm": {
+        "tipo": "way",
+        "id": 511112596
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-11986375755",
+      "slug": "taller-de-refrigeracion-automotriz-reyes-n11986375755",
+      "nombre": "Taller de Refrigeración Automotriz Reyes",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.502028,
+        "lng": -80.353665
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 11986375755
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449638957",
+      "slug": "taller-de-zapateria-raulin-n14449638957",
+      "nombre": "Taller de Zapatería Raulin",
+      "etiqueta": "craft=shoemaker",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518482,
+        "lng": -80.35699
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449638957
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1295106247",
+      "slug": "taller-mecanico-tauro-w1295106247",
+      "nombre": "Taller Mecánico Tauro",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508152,
+        "lng": -80.354993
+      },
+      "horario": "Mo-Fr 08:00-17:00; Sa-Su off",
+      "osm": {
+        "tipo": "way",
+        "id": 1295106247
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14484922072",
+      "slug": "taller-moran-n14484922072",
+      "nombre": "Taller Morán",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519254,
+        "lng": -80.362399
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14484922072
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12580308525",
+      "slug": "taller-ortega-soladura-n12580308525",
+      "nombre": "Taller Ortega Soladura",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518987,
+        "lng": -80.358339
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12580308525
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-1287821092",
+      "slug": "taller-san-judas-tadeo-w1287821092",
+      "nombre": "Taller San Judas Tadeo",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508994,
+        "lng": -80.353436
+      },
+      "osm": {
+        "tipo": "way",
+        "id": 1287821092
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12563997515",
+      "slug": "tendi-outlet-n12563997515",
+      "nombre": "Tendi Outlet",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520439,
+        "lng": -80.356925
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12563997515
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499671501",
+      "slug": "tetik-n14499671501",
+      "nombre": "Tétik",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.509105,
+        "lng": -80.36169
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499671501
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14504647138",
+      "slug": "the-fat-barber-n14504647138",
+      "nombre": "The Fat Barber",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513895,
+        "lng": -80.354654
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14504647138
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13151629182",
+      "slug": "the-village-barbershop-n13151629182",
+      "nombre": "The Village Barbershop",
+      "etiqueta": "shop=hairdresser",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519975,
+        "lng": -80.356431
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 13151629182
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14506507203",
+      "slug": "tienda-sur-n14506507203",
+      "nombre": "Tienda SUR",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.503996,
+        "lng": -80.366207
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14506507203
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472246374",
+      "slug": "toda-cultura-industrial-n14472246374",
+      "nombre": "Toda Cultura Industrial",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517235,
+        "lng": -80.35283
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472246374
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12565803925",
+      "slug": "todo-a-dollar-n12565803925",
+      "nombre": "Todo a Dollar",
+      "etiqueta": "shop=variety_store",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.519242,
+        "lng": -80.355756
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12565803925
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-5317246711",
+      "slug": "total-one-stop-tools-solution-n5317246711",
+      "nombre": "Total One-Stop Tools Solution",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514675,
+        "lng": -80.358594
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 5317246711
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481817327",
+      "slug": "total-store-n14481817327",
+      "nombre": "Total Store",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508919,
+        "lng": -80.363497
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14481817327
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-911651052",
+      "slug": "toxictec-w911651052",
+      "nombre": "ToxicTec",
+      "etiqueta": "craft=electronics_repair",
+      "categoria": "servicios-del-hogar",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.512445,
+        "lng": -80.352321
+      },
+      "horario": "Mo-Sa 09:00-19:00",
+      "osm": {
+        "tipo": "way",
+        "id": 911651052
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14473547453",
+      "slug": "tropa-22-n14473547453",
+      "nombre": "Tropa 22",
+      "etiqueta": "shop=general",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520531,
+        "lng": -80.357692
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14473547453
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14497667864",
+      "slug": "unlimited-sound-car-center-n14497667864",
+      "nombre": "Unlimited Sound Car Center",
+      "etiqueta": "shop=car_repair",
+      "categoria": "talleres-y-autos",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.510226,
+        "lng": -80.362663
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14497667864
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-909085199",
+      "slug": "usa-outlet-store-w909085199",
+      "nombre": "USA Outlet Store",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.513019,
+        "lng": -80.362063
+      },
+      "horario": "Mo-Sa 09:00-16:30; Su 09:00-13:00",
+      "web": "https://www.instagram.com/usaoutletstore/",
+      "osm": {
+        "tipo": "way",
+        "id": 909085199
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-388469054",
+      "slug": "va-ven-w388469054",
+      "nombre": "Va & Ven",
+      "etiqueta": "shop=convenience",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.511755,
+        "lng": -80.361687
+      },
+      "direccion": "Carretera Interamericana, Penonomé",
+      "horario": "24/7",
+      "osm": {
+        "tipo": "way",
+        "id": 388469054
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449661401",
+      "slug": "vertice-barber-studio-nicol-s-nails-n14449661401",
+      "nombre": "Vértice Barber Studio / Nicol's Nails",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.515921,
+        "lng": -80.35696
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449661401
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14472195460",
+      "slug": "villareal-salon-spa-nails-n14472195460",
+      "nombre": "Villareal Salón Spa & Nails",
+      "etiqueta": "shop=beauty",
+      "categoria": "belleza-y-barberias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.516772,
+        "lng": -80.351198
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14472195460
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14449638958",
+      "slug": "vivero-castillo-n14449638958",
+      "nombre": "Vivero Castillo",
+      "etiqueta": "shop=garden_centre",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518148,
+        "lng": -80.356617
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14449638958
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-6303697950",
+      "slug": "vivero-el-guyacan-n6303697950",
+      "nombre": "Vivero El Guyacan",
+      "etiqueta": "shop=garden_centre",
+      "categoria": "agropecuarias",
+      "sector": "toabre",
+      "ubicacion": {
+        "lat": 8.699814,
+        "lng": -80.239968
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 6303697950
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14493691488",
+      "slug": "vivero-penonome-n14493691488",
+      "nombre": "Vivero Penonomé",
+      "etiqueta": "shop=garden_centre",
+      "categoria": "agropecuarias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514014,
+        "lng": -80.359565
+      },
+      "horario": "Mo-Fr 08:30-17:00; Sa 08:30-16:00; Su off",
+      "web": "https://geoforestal.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 14493691488
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14454248543",
+      "slug": "vivo-n14454248543",
+      "nombre": "Vivo",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.518012,
+        "lng": -80.355678
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14454248543
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14481824362",
+      "slug": "wadfow-n14481824362",
+      "nombre": "Wadfow",
+      "etiqueta": "shop=hardware",
+      "categoria": "ferreterias-y-construccion",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508986,
+        "lng": -80.363467
+      },
+      "web": "https://www.wadfow.com/",
+      "osm": {
+        "tipo": "node",
+        "id": 14481824362
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-14499619101",
+      "slug": "world-cell-n14499619101",
+      "nombre": "World Cell",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.508127,
+        "lng": -80.362096
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 14499619101
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12052066080",
+      "slug": "world-cellular-n12052066080",
+      "nombre": "World Cellular",
+      "etiqueta": "shop=mobile_phone",
+      "categoria": "celulares-y-tecnologia",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520829,
+        "lng": -80.357728
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12052066080
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-way-933942778",
+      "slug": "xtra-w933942778",
+      "nombre": "Xtra",
+      "etiqueta": "shop=supermarket",
+      "categoria": "abarroterias-y-minisuper",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514649,
+        "lng": -80.349039
+      },
+      "horario": "24/7",
+      "web": "https://www.superxtra.com/",
+      "osm": {
+        "tipo": "way",
+        "id": 933942778
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-13664842077",
+      "slug": "xtra-farma-n13664842077",
+      "nombre": "Xtra Farma",
+      "etiqueta": "amenity=pharmacy",
+      "categoria": "farmacias",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.514525,
+        "lng": -80.349417
+      },
+      "horario": "24/7",
+      "web": "https://www.superxtra.com/xtra-farma-sucursales",
+      "osm": {
+        "tipo": "node",
+        "id": 13664842077
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-9102214164",
+      "slug": "yajois-n9102214164",
+      "nombre": "Yajois",
+      "etiqueta": "shop=clothes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517616,
+        "lng": -80.355178
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 9102214164
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12579126537",
+      "slug": "zapateria-daniel-n12579126537",
+      "nombre": "Zapatería Daniel",
+      "etiqueta": "shop=shoes",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.517224,
+        "lng": -80.352836
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12579126537
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    },
+    {
+      "id": "osm-node-12566360595",
+      "slug": "zapateria-rodriguez-n12566360595",
+      "nombre": "Zapatería Rodríguez",
+      "etiqueta": "craft=shoemaker",
+      "categoria": "ropa-y-calzado",
+      "sector": "penonome-cabecera",
+      "ubicacion": {
+        "lat": 8.520485,
+        "lng": -80.35868
+      },
+      "osm": {
+        "tipo": "node",
+        "id": 12566360595
+      },
+      "fuente": "osm-2026-12-22",
+      "actualizado": "2026-12-22"
+    }
+  ],
+  "precios": [
+    {
+      "id": "inec-2025-maiz-seco-plaza",
+      "producto": "maiz",
+      "descripcion": "Maíz en grano seco, precio en plaza",
+      "monto": 26.92,
+      "unidad": "quintal",
+      "naturaleza": "productor",
+      "ambito": "Promedio nacional",
+      "periodo": "2025",
+      "fuente": {
+        "organismo": "Instituto Nacional de Estadística y Censo (INEC)",
+        "titulo": "Precios recibidos por el productor agropecuario, compendio año 2025",
+        "url": "https://www.inec.gob.pa/archivos/P0289562520260427143411Precios%20recibidos%20por%20el%20productor%20agropecuario,%20compendio%20a%C3%B1o%202025.pdf",
+        "ubicacion": "Cuadro 1, promedio anual",
+        "consultado": "2026-12-21"
+      }
+    }
+  ],
+  "retiradas": []
+}

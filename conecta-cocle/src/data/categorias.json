@@ -9,6 +9,7 @@
   { "slug": "servicios-del-hogar", "nombre": "Servicios del hogar", "schema": "HomeAndConstructionBusiness", "icono": "🏠" },
   { "slug": "celulares-y-tecnologia", "nombre": "Celulares y tecnología", "schema": "ElectronicsStore", "icono": "📱" },
   { "slug": "agropecuarias", "nombre": "Agropecuarias", "schema": "Store", "icono": "🌱" },
+  { "slug": "veterinarias-y-mascotas", "nombre": "Veterinarias y mascotas", "schema": "VeterinaryCare", "icono": "🐾" },
   { "slug": "ropa-y-calzado", "nombre": "Ropa y calzado", "schema": "ClothingStore", "icono": "👕" },
   { "slug": "artesanias", "nombre": "Artesanías", "schema": "Store", "icono": "🎨" }
 ]

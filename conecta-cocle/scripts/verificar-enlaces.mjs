@@ -6,7 +6,12 @@ import { join, relative } from 'node:path';
 const dist = process.argv[2] ?? 'dist';
 const base = process.env.BASE_PATH || '/conecta-cocle/';
 const propio = (process.env.SITE_URL || 'https://gabrielvillarreta555-code.github.io/').replace(/\/$/, '');
-const permitidos = [/^https:\/\/wa\.me\/507\d+\?text=/, /^https:\/\/www\.google\.com\/maps\//, /^https:\/\/maps\.app\.goo\.gl\//, /^tel:\+507\d+$/, /^mailto:/, /^https:\/\/docs\.google\.com\/forms\//, /^https:\/\/forms\.gle\//];
+// 0.4: OpenStreetMap (crédito de la licencia y enlace para corregir), las fuentes oficiales de los precios
+// y las páginas web que cada ficha pública trae de OpenStreetMap (solo https, leídas de los datos).
+const publicos = ['produccion', 'prueba'].map(m => JSON.parse(readFileSync(new URL(`../src/data/comercio/${m}/publico.json`, import.meta.url), 'utf8')));
+const webs = new Set(publicos.flatMap(p => [...p.fichas.map(f => f.web), ...p.precios.map(x => x.fuente.url)]).filter(Boolean));
+const permitidos = [/^https:\/\/wa\.me\/507\d+\?text=/, /^https:\/\/www\.google\.com\/maps\//, /^https:\/\/maps\.app\.goo\.gl\//, /^tel:\+507\d+$/, /^mailto:/, /^https:\/\/docs\.google\.com\/forms\//, /^https:\/\/forms\.gle\//,
+  /^https:\/\/www\.openstreetmap\.org\/(copyright|node\/\d+|way\/\d+|relation\/\d+)$/, { test: u => webs.has(u) }];
 const errores = [];
 const externos = new Map();
 let internos = 0;
@@ -43,4 +48,4 @@ for (const p of recorrer(dist)) {
 
 console.log(`${internos} enlaces internos y ${[...externos.values()].reduce((a, b) => a + b, 0)} externos revisados.`);
 if (errores.length) { console.error(`✗ ${errores.length} problema(s):\n- ${errores.join('\n- ')}`); process.exit(1); }
-console.log('✓ Enlaces: todos los internos existen y los externos van a WhatsApp, Google Maps, teléfono o formularios.');
+console.log('✓ Enlaces: todos los internos existen y los externos van a WhatsApp, Google Maps, teléfono, formularios, OpenStreetMap o fuentes de los datos públicos.');

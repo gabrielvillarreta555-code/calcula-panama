@@ -86,3 +86,18 @@ Sin estas variables, los botones llevan a `/aportar/` y `/no-encuentro/`, que ex
 ## 6. Plantilla de visita (equipo)
 
 No necesita formulario externo: es la página `/herramientas/plantilla-visita/` del propio sitio (sin indexar). Guarda lo escrito solo en el teléfono y genera una ficha en el formato de los datos. Si prefieres un Formulario de Google para las visitas, usa los mismos campos de esa página.
+
+## 7. Reclamar una ficha pública (0.4)
+
+Variable: `FORM_RECLAMAR_URL`. Admite `{id}`, `{nombre}` y `{url}` para prellenar el formulario (por ejemplo `…viewform?entry.111={id}&entry.222={nombre}`). Si no está, el botón usa el WhatsApp del proyecto; si tampoco, lleva a `/reclamar/`.
+
+Campos sugeridos:
+
+1. Referencia de la ficha (prellenado, `{id}`).
+2. Nombre del negocio (prellenado, `{nombre}`).
+3. Tu nombre y tu relación con el negocio (dueño, encargado).
+4. Cómo comprobamos que lo atiendes (visita, foto del local con el letrero).
+5. Qué vendes o qué servicios das, y en qué unidades (libra, quintal, por mayor).
+6. Horario y ubicación exacta.
+7. Datos de contacto que quieres publicar, cada uno con su casilla de autorización (Ley 81 de 2019).
+8. Contacto para responderte (no se publica).

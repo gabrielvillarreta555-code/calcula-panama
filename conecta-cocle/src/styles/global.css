@@ -152,3 +152,56 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .guias { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .guias a { display: flex; align-items: center; min-height: 48px; padding: .6rem .9rem; background: #fff; border: 1px solid var(--borde); border-radius: 12px; font-weight: 700; text-decoration: none; }
 .marca-referencia { border-radius: 10px; padding: .75rem 1rem; background: #eef3f0; border: 1px solid #c9dcd1; }
+/* 0.4: datos públicos (OpenStreetMap) y precios oficiales */
+.marca-publica { border-radius: 10px; padding: .75rem 1rem; background: var(--aviso-fondo); color: var(--aviso-texto); border: 1px solid #e2cfa4; }
+.posibles { margin-top: 1rem; padding: 1rem; background: #fff; border: 1px dashed var(--borde); border-radius: var(--radio); }
+.posibles h3 { margin-top: 0; }
+.posibles ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+.posibles li { padding: .6rem .75rem; border: 1px solid var(--borde); border-radius: 10px; }
+.posibles .clase { display: block; font-size: .88rem; color: var(--texto-suave, #4a4a4a); }
+.precio-oficial { margin: .5rem 0; padding: .6rem .75rem; background: #eef3f0; border-radius: 10px; font-size: .95rem; }
+.credito-mapa { font-size: .85rem; }
+/* Atajos de materiales de construcción (validación con ferreterías) */
+.atajos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: .9rem; font-size: .95rem; }
+.atajos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: rgba(255,255,255,.14); color: inherit; font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,.35); }
+.atajos a:hover, .atajos a:focus-visible { background: rgba(255,255,255,.25); }
+
+/* «Sube tu negocio» (0.4) */
+.alta [hidden], .envio-alta [hidden], .envio-alta[hidden] { display: none !important; }
+.alta fieldset { border: 1px solid #e2d8c8; border-radius: 12px; padding: 1rem; margin: 1.25rem 0; display: grid; gap: .45rem; }
+.alta legend { font-weight: 800; padding: 0 .35rem; }
+.alta input:not([type=checkbox]), .alta select, .alta textarea { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: .5rem .7rem; border: 1px solid #b9ad9c; border-radius: 8px; background: #fff; color: inherit; }
+.alta .casilla { display: flex; gap: .55rem; align-items: flex-start; min-height: 44px; padding-top: .55rem; }
+.alta .casilla input { width: 24px; height: 24px; flex: none; margin-top: .05rem; }
+.alta .casillas { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.alta .grupo-titulo { font-weight: 700; margin: .75rem 0 0; }
+.alta .detalle-precio { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; padding: 0 0 .75rem 2rem; font-size: .9rem; }
+.alta .errores-alta { border: 2px solid var(--barro); border-radius: 10px; padding: .5rem 1rem; background: #fff6f1; }
+.envio-alta pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f7f2ea; border-radius: 10px; padding: 1rem; font-size: .88rem; max-height: 22rem; overflow: auto; }
+.acciones-envio { display: flex; flex-wrap: wrap; gap: .6rem; }
+.enlace-boton { background: none; border: 0; padding: .6rem 0; min-height: 44px; font: inherit; color: var(--verde); text-decoration: underline; cursor: pointer; }
+
+/* Mapa por botones (0.4) */
+.mapa-titulo { margin: 1rem 0 .5rem; font-size: 1.5rem; }
+.botones-mapa { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem 1rem .75rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.boton-mapa { flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: .15rem; min-width: 78px; min-height: 76px; padding: .5rem .45rem; border-radius: 14px; border: 1.5px solid #ddd3c4; background: #fff; color: #2b2622; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; line-height: 1.15; }
+.boton-mapa .icono-mapa { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
+.boton-mapa .cuantos { font-size: .72rem; font-weight: 600; color: #5d554e; }
+.boton-mapa[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; }
+.boton-mapa[aria-pressed='true'] .icono-mapa { background: rgba(255,255,255,.18); color: #fff; }
+.boton-mapa[aria-pressed='true'] .cuantos { color: #fff; }
+.boton-mapa:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.mapa-caja { position: relative; }
+.mapa { height: min(62vh, 560px); min-height: 320px; background: #e8e2d6; }
+.mapa-cargando { position: absolute; inset: auto 0 1rem; text-align: center; margin: 0; }
+.mapa-cargando[hidden] { display: none; }
+.leaflet-container { font: inherit; }
+.leaflet-control-attribution { background: #fff !important; color: #2b2622 !important; font-size: 12px !important; }
+.leaflet-control-attribution a { color: #14532d !important; }
+.popup-mapa { display: grid; gap: .2rem; min-width: 180px; }
+.popup-mapa em { font-style: normal; font-size: .8rem; color: #8a4a12; }
+.acciones-popup { display: flex; gap: 1rem; margin-top: .35rem; }
+.acciones-popup a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.lista-mapa { columns: 2 260px; padding-left: 1.1rem; }
+.lista-mapa li { break-inside: avoid; padding: .3rem 0; }
+.lista-mapa a { display: inline-block; min-height: 24px; }

@@ -1,0 +1,19 @@
+{
+  "_instrucciones": "Copia este archivo a altas/nombre-del-negocio.json (altas/ está fuera de git), cambia cada valor y borra las líneas que no apliquen. No publiques un dato de contacto sin su casilla firmada en la autorización.",
+  "negocio": "Nombre del negocio como lo conoce la gente",
+  "categoria": "ferreterias-y-construccion",
+  "sector": "penonome-cabecera",
+  "referencia": "Punto conocido cercano, por ejemplo: frente a la entrada del mercado",
+  "descripcion": "Una o dos frases en palabras del negocio (máximo 300 caracteres).",
+  "horario": [{ "dias": "Lunes a sábado", "horas": "8:00 a. m. a 5:00 p. m." }],
+  "pagos": ["Efectivo", "Yappy"],
+  "whatsapp": "5076XXXXXXX",
+  "ubicacion": { "lat": 8.5187, "lng": -80.3573 },
+  "autorizacion": { "referencia": "AUT-2026-001", "fecha": "2026-12-23", "campos": ["whatsapp", "ubicacion"] },
+  "confirmacion": { "fecha": "2026-12-23", "medio": "Visita al negocio" },
+  "fichaPublica": "osm-node-000000 (solo si reclamó una ficha de OpenStreetMap; si no, borra esta línea)",
+  "vende": [
+    { "producto": "Cemento", "venta": "ambos", "unidad": "saco", "precio": 9.5, "precioNota": "saco de 42.5 kg", "disponibilidad": "confirmada" },
+    { "producto": "Varilla de acero", "venta": "detal", "unidad": "unidad", "precio": 4.25, "precioNota": "varilla de 3/8 de 30 pies", "disponibilidad": "habitual" }
+  ]
+}

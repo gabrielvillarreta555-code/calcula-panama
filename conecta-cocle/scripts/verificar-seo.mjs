@@ -46,9 +46,11 @@ for (const p of paginas) {
   if (modo === 'prueba' && robots !== 'noindex, nofollow') err('en prueba toda página debe ser noindex');
   // En producción solo pueden ir sin indexar la 404, las herramientas internas y las páginas por necesidad
   // que todavía no tienen información suficiente (BLS-CC-003, sección 11).
-  const puedeNoIndexar = rel === '404.html' || rel.startsWith('herramientas/') || rel.startsWith('penonome/') || rel.startsWith('negocios/');
+  const puedeNoIndexar = rel === '404.html' || rel.startsWith('herramientas/') || rel.startsWith('penonome/') || rel.startsWith('negocios/') || rel.startsWith('lugares/');
   if (modo === 'produccion' && robots !== 'index, follow' && !(puedeNoIndexar && robots === 'noindex, nofollow')) err(`robots inesperado: ${robots}`);
   if (modo === 'produccion' && rel.startsWith('herramientas/') && robots !== 'noindex, nofollow') err('las herramientas internas no se indexan');
+  if (rel.startsWith('lugares/') && robots !== 'noindex, nofollow') err('una ficha pública sin verificar no se indexa');
+  if (rel.startsWith('lugares/') && !/data-sello-publico/.test(html)) err('ficha pública sin el aviso «dato público sin verificar»');
   if (modo === 'produccion' && rel === '404.html' && robots !== 'noindex, nofollow') err('404 debe ser noindex');
   if (robots === 'index, follow') indexables.push(canon[0]);
   for (const bloque of unico(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

@@ -8,5 +8,6 @@
   { "slug": "electrodomesticos", "nombre": "Electrodomésticos y reparaciones" },
   { "slug": "transporte", "nombre": "Transporte y acarreos" },
   { "slug": "tecnologia", "nombre": "Tecnología" },
-  { "slug": "mercados", "nombre": "Mercados municipales" }
+  { "slug": "mercados", "nombre": "Mercados municipales" },
+  { "slug": "mascotas", "nombre": "Veterinarias y mascotas" }
 ]
