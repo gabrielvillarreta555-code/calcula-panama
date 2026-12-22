@@ -89,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: estudiantes-capturas
-          path: test-results/estudiantes/*.png
+          path: capturas/estudiantes/*.png
           if-no-files-found: warn
           retention-days: 14
 
