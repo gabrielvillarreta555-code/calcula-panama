@@ -1,0 +1,83 @@
+---
+/**
+ * Permiso de construcción (BLS-CP-EXP-001, página 8a). Guía separada de la calculadora de materiales, como pidió el CEO.
+ * Los permisos son municipales: cada municipio fija requisitos y tasas. La página separa (1) el marco nacional,
+ * (2) el Municipio de Panamá, que es el que publica guías completas, y (3) Coclé, donde Penonomé no publica requisitos.
+ * Nada del Municipio de Panamá se presenta como válido para otros distritos. Fuentes leídas el 22-12-2026.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/permiso-de-construccion-panama/')!;
+const checkedOn = '22 de diciembre de 2026';
+const MUPA = 'https://doyc.mupa.gob.pa/requisitos/';
+
+const mupa = [
+  { what: 'Permiso de Visto Bueno (obras menores, como cercas)', cost: '1 % del valor de los trabajos (materiales y mano de obra)', time: 'Respuesta en no más de 5 días hábiles' },
+  { what: 'Permiso de construcción con plano registrado', cost: 'Según la tabla 79 del Acuerdo 73 de 2017; la guía no da el monto', time: 'Cálculo validado en 3 días hábiles y permiso en 5 días hábiles después del pago; vale 5 años' },
+  { what: 'Permiso de ocupación', cost: 'La guía no da el monto', time: 'Inspección en 3 días hábiles y emisión en 3 días hábiles después del pago' },
+  { what: 'Demolición', cost: 'La guía no da el monto', time: 'La guía no da el plazo' }
+];
+
+const sources = [
+  { title: 'Ley 6 de 2006 sobre ordenamiento territorial (copia publicada por el Municipio de Panamá)', institution: 'Gaceta Oficial 25478, 3 de febrero de 2006', url: 'https://dpu.mupa.gob.pa/wp-content/uploads/2017/06/Ley-6-de-1-de-Febrero-2006-Ord.Terrirotial.pdf', detail: 'El MIVIOT y los municipios son las autoridades urbanísticas; los municipios aprueban y controlan los planes locales; multas de B/.50 a B/.100,000 y posible suspensión de obra (art. 38).', kind: 'oficial' as const },
+  { title: 'Resolución JTIA 017-2023 sobre el Reglamento Estructural REP-2021', institution: 'Junta Técnica de Ingeniería y Arquitectura, Gaceta Oficial 29770-A, 19 de abril de 2023', url: 'https://doyc.mupa.gob.pa/wp-content/uploads/2023/04/98178.pdf', detail: 'El REP-2021 rige desde el 30 de abril de 2023.', kind: 'oficial' as const },
+  { title: 'Requisitos de trámites de obras y construcciones', institution: 'Municipio de Panamá, Dirección de Obras y Construcciones', url: MUPA, detail: 'Lista de permisos del distrito de Panamá y sus guías.', kind: 'oficial' as const },
+  { title: 'Requisitos del Permiso de Visto Bueno', institution: 'Municipio de Panamá, julio de 2025', url: 'https://doyc.mupa.gob.pa/wp-content/uploads/2025/07/250714_PCVB.pdf', detail: 'Requisitos, impuesto del 1 % del valor de los trabajos y alturas máximas de cercas.', kind: 'oficial' as const },
+  { title: 'Guía del Permiso de construcción con plano registrado', institution: 'Municipio de Panamá, mayo de 2026', url: 'https://doyc.mupa.gob.pa/wp-content/uploads/2026/05/Guia_FPCP_.pdf', detail: 'Plazos de validación y emisión, tasa según el Acuerdo 73 de 2017 y vigencia de 5 años.', kind: 'oficial' as const },
+  { title: 'Guía del Permiso de ocupación', institution: 'Municipio de Panamá, mayo de 2026', url: 'https://doyc.mupa.gob.pa/wp-content/uploads/2026/05/Guia_SPOC_.pdf', detail: 'Plazos de inspección y emisión.', kind: 'oficial' as const },
+  { title: 'Sitio oficial del Municipio de Penonomé', institution: 'Municipio de Penonomé', url: 'https://penonome.municipios.gob.pa/', detail: 'Al 22 de diciembre de 2026 no publica requisitos, tasas ni plazos de permisos de construcción.', kind: 'oficial' as const }
+];
+const pending = [
+  'Requisitos, tasas y plazos del Municipio de Penonomé y de los demás municipios de Coclé (Aguadulce, Antón, Natá, La Pintada): no están publicados en sus sitios.',
+  'Qué obras entran exactamente en el Visto Bueno del Municipio de Panamá (art. 119 del Acuerdo 110 de 2025, que está escaneado).',
+  'El monto de la tasa del permiso con plano registrado en el Municipio de Panamá (tabla 79 del Acuerdo 73 de 2017).'
+];
+
+const faq = [
+  { q: '¿Quién da el permiso de construcción en Panamá?', a: 'El municipio donde está el terreno. La Ley 6 de 2006 reparte la autoridad urbanística entre el MIVIOT y los municipios, y cada municipio fija sus propios requisitos y tasas. Por eso no hay un solo trámite para todo el país.' },
+  { q: '¿Necesito permiso para construir una cerca o una ampliación pequeña?', a: 'En el distrito de Panamá, las obras menores como cercas usan el Permiso de Visto Bueno, que paga el 1 % del valor de los trabajos. En otros municipios pregunta en la oficina de ingeniería municipal, porque las reglas cambian.' },
+  { q: '¿Cuánto cuesta el permiso de construcción?', a: 'Depende del municipio. En el distrito de Panamá, el Visto Bueno paga el 1 % del valor de los trabajos y el permiso con plano registrado usa una tabla de tasas cuyo monto no aparece en la guía. Penonomé no publica sus tasas.' },
+  { q: '¿Qué pasa si construyo sin permiso?', a: 'La Ley 6 de 2006 prevé multas de B/.50 a B/.100,000 y la posible suspensión de la obra.' }
+];
+---
+<EditorialPage title="Permiso de construcción en Panamá: qué piden" description="Quién da el permiso de construcción en Panamá, qué pide el Municipio de Panamá, cuánto cuesta una obra menor y qué se sabe de Penonomé y Coclé." canonicalPath={guide.path} kicker="Guía · Vivienda" heading={guide.title} lede="El permiso lo da tu municipio, no una oficina nacional, y cada uno tiene sus requisitos. Aquí está lo que vale en todo el país y lo que publica cada municipio." meta={[`Verificado el ${checkedOn}`, 'Trámite municipal: cambia según el distrito']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Permiso de construcción', path: guide.path }]} related={[
+  { label: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/', note: 'Lo que pagas además del precio.' },
+  { label: 'Calculadora de hipoteca', path: '/vivienda/calculadora-de-hipoteca/', note: 'Cuota mensual de un préstamo de vivienda.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Quién lo da:</strong> el municipio donde está el terreno. Requisitos y tasas cambian de un distrito a otro.</li>
+      <li><strong>En todo el país:</strong> planos o croquis firmados por un profesional idóneo de la JTIA y cumplir el Reglamento Estructural REP-2021.</li>
+      <li><strong>Sin permiso:</strong> multas de B/.50 a B/.100,000 y posible suspensión de la obra (Ley 6 de 2006).</li>
+      <li><strong>Distrito de Panamá:</strong> obras menores con Visto Bueno, por el 1 % del valor de los trabajos, en línea.</li>
+      <li><strong>Penonomé y Coclé:</strong> no publican requisitos; hay que preguntar en el municipio.</li>
+    </ul>
+
+    <h2 id="nacional">Lo que vale en todo el país</h2>
+    <ul>
+      <li><strong>Autoridad:</strong> la Ley 6 de 2006 reparte el ordenamiento entre el MIVIOT, que hace las normas y planes nacionales, y los municipios, que aprueban y controlan los planes locales.</li>
+      <li><strong>Profesional idóneo:</strong> los planos y croquis los sella un ingeniero o arquitecto inscrito en la Junta Técnica de Ingeniería y Arquitectura (JTIA).</li>
+      <li><strong>Normas estructurales:</strong> el Reglamento Estructural de Panamá REP-2021 rige desde el 30 de abril de 2023.</li>
+      <li><strong>Otras aprobaciones:</strong> las guías del Municipio de Panamá piden además el visto bueno de los Bomberos (DINASEPI) y del MINSA. Pregunta en tu municipio si también las exige.</li>
+    </ul>
+
+    <h2 id="municipio-de-panama">Municipio de Panamá (solo el distrito de Panamá)</h2>
+    <p class="callout"><strong>Esto aplica solo al distrito de Panamá.</strong> San Miguelito, Arraiján, La Chorrera, Penonomé y los demás municipios tienen sus propias reglas y tasas.</p>
+    <div class="table-wrap">
+      <table id="tabla-permisos-mupa">
+        <thead><tr><th scope="col">Permiso</th><th scope="col">Costo</th><th scope="col">Plazo</th></tr></thead>
+        <tbody>{mupa.map(m => <tr><th scope="row">{m.what}</th><td>{m.cost}</td><td>{m.time}</td></tr>)}</tbody>
+        <caption>Municipio de Panamá, Dirección de Obras y Construcciones, guías de 2025 y 2026 (Acuerdo Municipal 110 de 2025).</caption>
+      </table>
+    </div>
+    <p>Para el Visto Bueno se piden la solicitud y el croquis sellados por un profesional idóneo, el certificado del Registro Público de la propiedad, la cédula, el paz y salvo municipal, la resolución de la JTIA de la empresa y los permisos de DINASEPI y del MINSA. Las cercas pueden medir hasta 2.40 m a los lados y 2.10 m al frente (1.50 m en Ancón). Todo se tramita en línea desde mupa.gob.pa, en Alcaldía Digital, sección Obras y Construcciones. Revisa la <a href={MUPA} target="_blank" rel="noopener noreferrer">lista oficial de requisitos</a> antes de empezar.</p>
+
+    <h2 id="cocle">Penonomé y el resto de Coclé</h2>
+    <p>Al {checkedOn}, el <a href="https://penonome.municipios.gob.pa/" target="_blank" rel="noopener noreferrer">Municipio de Penonomé</a> no publica en su sitio los requisitos, las tasas ni los plazos de los permisos. Su Acuerdo 015 de 2007 solo dice que el ingeniero municipal autoriza o niega cada permiso según el plan normativo. Tampoco encontramos nada publicado por Aguadulce, Antón, Natá ni La Pintada. Antes de comprar materiales, pregunta en la oficina de ingeniería de tu municipio qué documentos piden y cuánto cobran.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
