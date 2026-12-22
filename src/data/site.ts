@@ -166,6 +166,12 @@ export const GUIDES = [
     description: 'Cuántos años y cuántos intereses cuesta pagar solo el mínimo, comparado con pagos fijos, con un ejemplo de B/.2,000.'
   },
   {
+    path: '/guias/tarifa-de-agua-idaan/',
+    topic: 'Servicios',
+    title: 'Tarifa de agua del IDAAN: cuánto cuesta el m³',
+    description: 'Cargo fijo, precio por metro cúbico por tramo y cómo reclamar un recibo de agua alto ante el IDAAN y la ASEP.'
+  },
+  {
     path: '/guias/cuanto-cuesta-financiar-un-auto-en-panama/',
     topic: 'Finanzas',
     title: '¿Cuánto cuesta financiar un automóvil en Panamá?',
