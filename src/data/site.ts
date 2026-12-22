@@ -112,6 +112,12 @@ export const GUIDES = [
     description: 'Ejemplos calculados para repartir el décimo entre deudas, ahorro, gastos de diciembre y planes familiares.'
   },
   {
+    path: '/guias/pasaporte-panameno-costo-y-requisitos/',
+    topic: 'Trámites',
+    title: 'Pasaporte panameño: costo, requisitos y urgencias',
+    description: 'Cuánto cuesta el pasaporte, qué llevar, cómo lo sacan los menores y qué hacer si es urgente, según la APAP.'
+  },
+  {
     path: '/guias/gastos-de-comprar-vivienda/',
     topic: 'Vivienda',
     title: 'Gastos de comprar vivienda en Panamá',
@@ -122,6 +128,12 @@ export const GUIDES = [
     topic: 'Trabajo',
     title: 'Renuncia en Panamá: preaviso y qué te pagan',
     description: 'Cuántos días de aviso exige el Código de Trabajo, qué pasa si no avisas y qué incluye tu liquidación al renunciar.'
+  },
+  {
+    path: '/guias/record-policivo-panama/',
+    topic: 'Trámites',
+    title: 'Récord policivo en Panamá: cómo sacarlo y validez',
+    description: 'Cómo pedir el récord policivo en línea o en la DIJ, cuánto dura, quién debe ir en persona y cómo apostillarlo.'
   },
   {
     path: '/guias/declaracion-de-renta-2027/',
@@ -136,6 +148,12 @@ export const GUIDES = [
     description: 'Saldos, crecimiento y morosidad de las tarjetas, los préstamos de autos y el consumo según la Superintendencia de Bancos, octubre de 2026.'
   },
   {
+    path: '/guias/becas-ifarhu-2027/',
+    topic: 'Educación',
+    title: 'Becas del IFARHU 2027: promedio, montos y requisitos',
+    description: 'Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel y qué se sabe del concurso 2027.'
+  },
+  {
     path: '/guias/interes-de-tarjeta-de-credito-en-panama/',
     topic: 'Finanzas',
     title: '¿Cuánto interés cobra una tarjeta de crédito en Panamá?',
@@ -146,6 +164,12 @@ export const GUIDES = [
     topic: 'Finanzas',
     title: '¿Qué pasa si solo pagas el mínimo de tu tarjeta de crédito?',
     description: 'Cuántos años y cuántos intereses cuesta pagar solo el mínimo, comparado con pagos fijos, con un ejemplo de B/.2,000.'
+  },
+  {
+    path: '/guias/tarifa-de-agua-idaan/',
+    topic: 'Servicios',
+    title: 'Tarifa de agua del IDAAN: cuánto cuesta el m³',
+    description: 'Cargo fijo, precio por metro cúbico por tramo y cómo reclamar un recibo de agua alto ante el IDAAN y la ASEP.'
   },
   {
     path: '/guias/cuanto-cuesta-financiar-un-auto-en-panama/',
@@ -164,5 +188,11 @@ export const GUIDES = [
     topic: 'Fechas',
     title: 'Calendario 2027 de Panamá: feriados, Carnaval y fechas clave',
     description: 'Feriados, fines de semana largos, Carnaval, Semana Santa, año escolar, décimo y declaración de renta de 2027, con la fuente oficial de cada fecha.'
+  },
+  {
+    path: '/guias/permiso-de-construccion-panama/',
+    topic: 'Vivienda',
+    title: 'Permiso de construcción en Panamá: qué piden',
+    description: 'Quién da el permiso de construcción, qué pide el Municipio de Panamá y qué se sabe de Penonomé y Coclé.'
   }
 ] as const;
