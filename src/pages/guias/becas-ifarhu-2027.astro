@@ -1,0 +1,85 @@
+---
+/**
+ * Becas del IFARHU 2027 (BLS-CP-EXP-001, página 5). Reglamento vigente: Resolución No. 024 de 30 de diciembre de 2024 del
+ * Consejo Nacional del IFARHU (G.O. 30189 de 2 de enero de 2025), leído en ifarhu.gob.pa el 22-12-2026.
+ * La fecha del concurso 2027 no es oficial: se marca como pendiente y se da la de 2026 solo como referencia.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/becas-ifarhu-2027/')!;
+const checkedOn = '22 de diciembre de 2026';
+const base = import.meta.env.BASE_URL;
+const REGLAMENTO = 'https://www.ifarhu.gob.pa/wp-content/uploads/2026/01/REGLAMENTO-DE-BECAS-2025.pdf';
+
+const rows = [
+  { type: 'Concurso Nacional (estudiantes distinguidos)', level: 'Primaria (desde 2.º grado)', avg: '4.5 de 5.0', amount: 'B/.45 al mes' },
+  { type: 'Concurso Nacional (estudiantes distinguidos)', level: 'Premedia', avg: '4.5 de 5.0', amount: 'B/.55 al mes' },
+  { type: 'Concurso Nacional (estudiantes distinguidos)', level: 'Media', avg: '4.5 de 5.0', amount: 'B/.65 al mes' },
+  { type: 'Concurso Nacional (estudiantes distinguidos)', level: 'Universidad pública: primer ingreso', avg: '4.5 de 5.0 (de la media)', amount: 'B/.150 al mes' },
+  { type: 'Concurso Nacional (estudiantes distinguidos)', level: 'Universidad pública: carrera en curso', avg: '2.0 de 3.0', amount: 'B/.150 al mes' },
+  { type: 'Puesto Distinguido', level: 'De 9.º grado a la media', avg: '4.0 de 5.0', amount: 'B/.80 al mes' },
+  { type: 'Puesto Distinguido', level: 'De la media a la universidad', avg: '4.0 de 5.0', amount: 'B/.200 al mes' },
+  { type: 'Discapacidad', level: 'Primaria, premedia y media', avg: 'El reglamento no fija promedio', amount: 'B/.45, B/.55 y B/.65 al mes' },
+  { type: 'Socioeconómica nacional', level: 'Técnico superior y licenciatura', avg: '4.0 de 5.0 o 1.8 de 3.0', amount: 'B/.150 al mes' }
+];
+
+const sources = [
+  { title: 'Reglamento de becas (Resolución No. 024 de 30 de diciembre de 2024)', institution: 'IFARHU, Consejo Nacional; Gaceta Oficial 30189 de 2 de enero de 2025', url: REGLAMENTO, detail: 'Tipos de beca (art. 10), promedios mínimos, montos mensuales (arts. 12, 13, 18 y 20), requisitos (arts. 3 y 8) y plazo de 30 días para entregar documentos (art. 27).', kind: 'oficial' as const },
+  { title: 'El concurso general de becas 2026 del IFARHU tiene fecha', institution: 'La Prensa', url: 'https://www.prensa.com/sociedad/el-concurso-general-de-becas-2026-del-ifarhu-tiene-fecha-inicia-este-12-de-enero/', detail: 'El concurso 2026 se abrió el 12 de enero y cerró el 23 de enero, en línea.', kind: 'secundaria' as const },
+  { title: 'Concurso de becas para el próximo año tendrá menos seleccionados', institution: 'Panamá América, 17 de noviembre de 2026', url: 'https://www.panamaamerica.com.pa/sociedad/concurso-de-becas-para-el-proximo-ano-tendra-menos-seleccionados-1282224', detail: 'El IFARHU anunció un tope de seleccionados para 2027; el concurso suele anunciarse en las primeras semanas del año.', kind: 'secundaria' as const }
+];
+const pending = [
+  'La fecha del Concurso Nacional 2027 y cuántos estudiantes se seleccionarán: el IFARHU no la ha anunciado al 22 de diciembre de 2026.',
+  'La lista completa de documentos de cada tipo de beca para 2027 (el reglamento da los requisitos generales).',
+  'Las carreras prioritarias para 2027, que el IFARHU presentará en el primer trimestre del año.'
+];
+
+const faq = [
+  { q: '¿Qué promedio necesito para la beca del IFARHU?', a: 'Para el Concurso Nacional, 4.5 en una escala de 5.0 en primaria, premedia, media y primer ingreso a la universidad, y 2.0 de 3.0 si ya estás en la carrera. Para Puesto Distinguido, 4.0 de 5.0.' },
+  { q: '¿Cuánto paga la beca del IFARHU?', a: 'En el Concurso Nacional, B/.45 al mes en primaria, B/.55 en premedia, B/.65 en media y B/.150 en universidad pública. En Puesto Distinguido, B/.80 en media y B/.200 en universidad. En la escuela se paga en los meses del año escolar.' },
+  { q: '¿Cuándo abre el concurso de becas 2027?', a: 'Al 22 de diciembre de 2026 el IFARHU no lo ha anunciado. El de 2026 se abrió el 12 de enero y cerró el 23 de enero, en línea, y el IFARHU dijo que el de 2027 tendrá un tope de seleccionados.' },
+  { q: '¿Pueden aplicar los extranjeros?', a: 'Sí, si tienen más de diez años de residencia certificada por el Servicio Nacional de Migración, y presentan pasaporte y cédula E.' }
+];
+---
+<EditorialPage title="Becas del IFARHU 2027: promedio, montos y requisitos" description="Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel, quién puede aplicar y qué se sabe del concurso 2027, según el reglamento vigente." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="El Concurso Nacional pide 4.5 de promedio y paga de B/.45 a B/.150 al mes. La fecha del concurso 2027 todavía no es oficial." meta={[`Verificado el ${checkedOn}`, 'Nacional: IFARHU']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Becas del IFARHU', path: guide.path }]} related={[
+  { label: 'Promedio de notas', path: '/educacion/promedio-de-notas/', note: 'Calcula tu promedio antes de aplicar.' },
+  { label: 'Calendario 2027', path: '/guias/calendario-2027-panama/', note: 'Inicio de clases y recesos del año escolar.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Promedio del Concurso Nacional:</strong> 4.5 de 5.0 en la escuela; 2.0 de 3.0 en la universidad.</li>
+      <li><strong>Promedio de Puesto Distinguido:</strong> 4.0 de 5.0.</li>
+      <li><strong>Montos del Concurso Nacional:</strong> B/.45 al mes en primaria, B/.55 en premedia, B/.65 en media y B/.150 en universidad pública.</li>
+      <li><strong>Concurso 2027:</strong> sin fecha oficial; el de 2026 fue del 12 al 23 de enero, en línea.</li>
+      <li><strong>Para mantener la beca:</strong> promedio de 4.2 al cierre del año en la escuela, o 2.0 de 3.0 en la universidad.</li>
+    </ul>
+    <p>¿No sabes tu promedio? Sácalo con la <a href={`${base}educacion/promedio-de-notas/`}>calculadora de promedio de notas</a>.</p>
+
+    <h2 id="tabla">Promedio y monto por tipo de beca</h2>
+    <div class="table-wrap">
+      <table id="tabla-becas">
+        <thead><tr><th scope="col">Beca</th><th scope="col">Nivel</th><th scope="col">Promedio mínimo</th><th scope="col">Monto</th></tr></thead>
+        <tbody>{rows.map(r => <tr><th scope="row">{r.type}</th><td>{r.level}</td><td>{r.avg}</td><td>{r.amount}</td></tr>)}</tbody>
+        <caption>IFARHU, Reglamento de becas (Resolución No. 024 de 30 de diciembre de 2024), arts. 10, 12, 13, 18 y 20. En primaria, premedia y media se paga en los meses del año escolar; en la universidad, Puesto Distinguido y Socioeconómica se pagan todo el año. Los postgrados cubren costos de estudio, no un monto mensual fijo.</caption>
+      </table>
+    </div>
+
+    <h2 id="requisitos">Quién puede aplicar y qué se pide</h2>
+    <ul>
+      <li><strong>Nacionalidad:</strong> panameños, o extranjeros con más de diez años de residencia certificada por Migración.</li>
+      <li><strong>Identificación:</strong> cédula; los extranjeros, pasaporte y cédula E.</li>
+      <li><strong>Notas y matrícula:</strong> créditos o diploma legalizado, recibos de matrícula y calificaciones de cada período.</li>
+      <li><strong>Después de ganar:</strong> firmar el acta o contrato de beca y entregar matrícula y notas en un plazo de 30 días.</li>
+      <li><strong>Centro de estudios:</strong> debe estar registrado o acreditado; en la universidad, por el CONEAUPA.</li>
+    </ul>
+    <p>Además del promedio, el IFARHU puntúa otros criterios: en las becas por mérito el ingreso familiar pesa 5 % y en las socioeconómicas, 15 %. El reglamento no fija un tope de ingreso.</p>
+
+    <h2 id="concurso-2027">Concurso 2027</h2>
+    <p>Al {checkedOn} el IFARHU no ha anunciado la fecha. En noviembre de 2026 su director dijo que habrá un tope de seleccionados. Cuando abra, la inscripción se hace en el sitio oficial, <a href="https://www.ifarhu.gob.pa/" target="_blank" rel="noopener noreferrer">ifarhu.gob.pa</a>. Desconfía de quien cobre por inscribirte.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
