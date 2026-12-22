@@ -130,6 +130,12 @@ export const GUIDES = [
     description: 'Cuántos días de aviso exige el Código de Trabajo, qué pasa si no avisas y qué incluye tu liquidación al renunciar.'
   },
   {
+    path: '/guias/record-policivo-panama/',
+    topic: 'Trámites',
+    title: 'Récord policivo en Panamá: cómo sacarlo y validez',
+    description: 'Cómo pedir el récord policivo en línea o en la DIJ, cuánto dura, quién debe ir en persona y cómo apostillarlo.'
+  },
+  {
     path: '/guias/declaracion-de-renta-2027/',
     topic: 'Impuestos',
     title: 'Declaración de renta 2027 en Panamá: plazos y deducciones',

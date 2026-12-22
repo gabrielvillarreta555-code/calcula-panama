@@ -1,0 +1,80 @@
+---
+/**
+ * Récord policivo (BLS-CP-EXP-001, página 3). Certificado de antecedentes personales de la Dirección de Investigación
+ * Judicial (DIJ). Trámite nacional. Fuente oficial: comunicado de Panamá Digital (2021); validez y suspensión de agosto de
+ * 2026 según prensa; oficinas y uso internacional según la guía oficial del gobierno de Canadá (IRCC, 2025).
+ * El costo local no aparece en ninguna fuente leída el 22-12-2026: se dice así, sin inventar un monto.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/record-policivo-panama/')!;
+const checkedOn = '22 de diciembre de 2026';
+
+const ways = [
+  { who: 'Panameño con cédula, para uso en Panamá', how: 'En línea, en el portal Panamá Digital', bring: 'Cuenta de Panamá Digital con tu cédula. Llega un correo cuando está aprobado y lo descargas.' },
+  { who: 'Extranjero con carné de residente (letra E)', how: 'En línea, en el portal Panamá Digital', bring: 'Cuenta de Panamá Digital con tu carné.' },
+  { who: 'Extranjero con pasaporte', how: 'En persona en la DIJ', bring: 'Pasaporte.' },
+  { who: 'Otra persona lo pide por ti para uso internacional', how: 'Oficinas de la DIJ', bring: 'Tu autorización notariada.' },
+  { who: 'Para usar en otro país', how: 'Oficinas de la DIJ en Ancón, San Miguelito o La Chorrera', bring: 'Pide que diga «Uso Internacional». Luego se apostilla en Panamá Conecta, del MIRE.' }
+];
+
+const sources = [
+  { title: 'Comunicado: trámite de solicitud de récord policivo', institution: 'Panamá Digital (Gobierno de Panamá), 15 de febrero de 2021', url: 'https://www.panamadigital.gob.pa/Noticia/comunicado-tramite-de-solicitud-de-record-policivo', detail: 'Solicitud en línea para panameños con cédula y residentes con carné E; extranjeros con pasaporte, en persona en la DIJ; consultas al 311.', kind: 'oficial' as const },
+  { title: 'Autenticaciones y legalizaciones', institution: 'Ministerio de Relaciones Exteriores', url: 'https://mire.gob.pa/autenticaciones-y-legalizaciones/', detail: 'Las apostillas se tramitan en Panamá Conecta.', kind: 'oficial' as const },
+  { title: 'Police certificates: Panama', institution: 'Gobierno de Canadá (IRCC), página modificada el 17 de junio de 2025', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/panama.html', detail: 'Oficinas de la DIJ en Ancón, San Miguelito y La Chorrera; récord de «Uso Internacional»; autorización notariada para un representante.', kind: 'oficial' as const },
+  { title: 'DIJ habilita nuevamente la solicitud en línea del récord policivo', institution: 'La Estrella de Panamá, 6 de agosto de 2026', url: 'https://www.laestrella.com.pa/panama/nacional/dij-habilita-nuevamente-la-solicitud-en-linea-del-record-policivo-FG24669590', detail: 'Validez de 30 días desde la emisión; vuelve el trámite en línea tras la suspensión del 4 de agosto.', kind: 'secundaria' as const },
+  { title: 'La DIJ suspende la emisión del récord policivo', institution: 'La Estrella de Panamá, 4 de agosto de 2026', url: 'https://www.laestrella.com.pa/panama/nacional/la-dij-suspende-la-emision-del-record-policivo-en-ventanillas-y-plataforma-digital-FA24609387', detail: 'Suspensión en ventanillas y en línea por mantenimiento de sistemas.', kind: 'secundaria' as const }
+];
+const pending = [
+  'El costo del récord policivo en Panamá, en línea o en persona: ninguna fuente leída lo indica.',
+  'El tiempo de entrega dentro de Panamá.',
+  'Qué pasa si la persona tiene antecedentes o sentencias: ninguna fuente lo explica.',
+  'Qué documento necesita otra persona para pedirlo por ti dentro de Panamá, y si las empresas deben dar una nota.'
+];
+
+const faq = [
+  { q: '¿Cuánto dura el récord policivo?', a: '30 días desde la fecha en que se emite, según la DIJ citada por La Estrella de Panamá en agosto de 2026. Sácalo cerca de la fecha en que lo vas a entregar.' },
+  { q: '¿Cómo saco el récord policivo por internet?', a: 'En el portal Panamá Digital, si eres panameño con cédula o residente con carné E. Entras con tu cuenta, llenas el formulario, esperas el correo de aprobación y lo descargas. Los extranjeros con pasaporte deben ir en persona a la DIJ.' },
+  { q: '¿Cuánto cuesta el récord policivo?', a: 'No encontramos el costo local en una fuente oficial al 22 de diciembre de 2026. Confírmalo en Panamá Digital o llamando al 311 antes de hacer el trámite.' },
+  { q: '¿Cómo saco el récord policivo para otro país?', a: 'Pídelo en una oficina de la DIJ (Ancón, San Miguelito o La Chorrera) indicando que es para «Uso Internacional», y luego apostíllalo en Panamá Conecta, la plataforma del Ministerio de Relaciones Exteriores.' }
+];
+---
+<EditorialPage title="Récord policivo en Panamá: cómo sacarlo y validez" description="Cómo sacar el récord policivo en Panamá, en línea o en la DIJ, cuánto dura (30 días), quién debe ir en persona y cómo apostillarlo." canonicalPath={guide.path} kicker="Guía · Trámites" heading={guide.title} lede="Dura 30 días desde que se emite. Si tienes cédula, lo pides en línea en Panamá Digital; si no, en la DIJ. Aquí tienes cada caso." meta={[`Verificado el ${checkedOn}`, 'Trámite nacional: Dirección de Investigación Judicial']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Récord policivo', path: guide.path }]} related={[
+  { label: 'Renuncia y preaviso', path: '/guias/renuncia-y-preaviso-en-panama/', note: 'Si cambias de trabajo, lo que dice el Código.' },
+  { label: 'Salario neto', path: '/calculadoras/salario-neto/', note: 'Cuánto te queda de la oferta de trabajo.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Validez:</strong> 30 días desde que se emite.</li>
+      <li><strong>En línea:</strong> en Panamá Digital, para panameños con cédula y residentes con carné E.</li>
+      <li><strong>En persona:</strong> en la DIJ; los extranjeros con pasaporte, siempre en persona.</li>
+      <li><strong>Uso:</strong> el de Panamá Digital es para temas laborales; para otro país se pide de «Uso Internacional».</li>
+      <li><strong>Costo:</strong> no aparece en las fuentes oficiales; confírmalo al 311 antes de ir.</li>
+    </ul>
+
+    <h2 id="como">Cómo pedirlo según tu caso</h2>
+    <div class="table-wrap">
+      <table id="tabla-record">
+        <thead><tr><th scope="col">Caso</th><th scope="col">Dónde</th><th scope="col">Qué llevar</th></tr></thead>
+        <tbody>{ways.map(w => <tr><th scope="row">{w.who}</th><td>{w.how}</td><td>{w.bring}</td></tr>)}</tbody>
+        <caption>Panamá Digital (2021) y Gobierno de Canadá (2025). Es un trámite nacional de la DIJ.</caption>
+      </table>
+    </div>
+
+    <h2 id="en-linea">Paso a paso en línea</h2>
+    <ol>
+      <li>Entra a <a href="https://www.panamadigital.gob.pa/" target="_blank" rel="noopener noreferrer">panamadigital.gob.pa</a> con tu cuenta, o regístrate con tu cédula.</li>
+      <li>Busca el trámite de récord policivo y llena el formulario con tus datos.</li>
+      <li>Espera el correo de aprobación y descarga el documento.</li>
+    </ol>
+    <p>El trámite en línea se suspendió el 4 de agosto de 2026 por mantenimiento y volvió el 6 de agosto. Si no carga, consulta al 311.</p>
+
+    <h2 id="internacional">Récord para usar en otro país</h2>
+    <p>Pídelo en una oficina de la DIJ (Ancón, San Miguelito o La Chorrera) e indica que es para <strong>«Uso Internacional»</strong>. Si lo retira otra persona, necesita tu autorización notariada. Después se apostilla en Panamá Conecta, la plataforma del <a href="https://mire.gob.pa/autenticaciones-y-legalizaciones/" target="_blank" rel="noopener noreferrer">Ministerio de Relaciones Exteriores</a>.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
