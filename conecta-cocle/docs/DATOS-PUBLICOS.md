@@ -6,12 +6,14 @@ Idea de Gabriel (21 dic 2026): que el buscador sea útil desde el primer día, a
 
 | Fuente | Qué aporta | Estado en la 0.4 |
 |---|---|---|
-| OpenStreetMap | Comercios con nombre, tipo, ubicación, dirección, horario y web | Importador listo. No descargado: este entorno no tiene salida a overpass-api.de |
+| OpenStreetMap | Comercios con nombre, tipo, ubicación, dirección, horario y web | Importador listo. No descargado: el 22 dic, después de que Gabriel añadió overpass-api.de, la conexión ya no se rechaza pero se corta antes de conectar. También se puede bajar el archivo desde overpass-turbo.eu y pasarlo con `--archivo` |
 | Sitios web de los propios negocios | Productos con precio y horario que el negocio publica en JSON-LD | Lector listo; deja una lista para revisión humana |
 | INEC, precios recibidos por el productor | Precio de referencia del maíz y otros granos | 1 precio cargado (maíz seco, promedio nacional 2025), oculto hasta que una persona lo compare con el PDF |
 | MEF/INEC, canasta básica (CBFA) | Costo de la canasta en el «Resto urbano», que incluye Penonomé | No se usa: publica el costo calórico, no un precio por libra o por kilo |
 | ACODECO | Sondeos y comparaciones de precios | No encontramos datos por tienda de Penonomé; queda para cuando haya un informe con ese detalle |
-| Google Maps | — | No se copia ni se raspa: sus condiciones no lo permiten. Solo se enlaza para «cómo llegar» |
+| Google Maps, Facebook, Instagram, TikTok | — | No se copian: sus condiciones no lo permiten. Google Maps solo se enlaza para «cómo llegar» |
+| Panamá Emprende (avisos de operación) | Sería ideal: nombre comercial y actividad | No hay descarga abierta; solo consulta una por una. Además trae nombres de personas |
+| Datos abiertos de la CSS (inscripción de empresas) | — | Solo totales por región, sin negocios: no sirve para fichas |
 
 ## OpenStreetMap: reglas
 
@@ -47,6 +49,20 @@ Modelo en `publico.json → precios`: producto del catálogo, descripción tal c
 ## Sitios web de los negocios
 
 `node scripts/revisar-sitios.mjs` lee la página principal de cada ficha con web https, solo si su `robots.txt` lo permite, una por una con pausa, y extrae lo que el negocio publica en JSON-LD (schema.org). Ignora teléfonos y correos. El resultado (`revision/sitios.json`, fuera de git) es una lista de candidatos: una persona decide si se convierten en ofertas con evidencia «publicado-establecimiento». No hay IA de pago en este paso.
+
+## Usar información pública sin pedir permiso uno por uno
+
+Gabriel lo pidió el 22 dic 2026: llenar Conecta con información pública, como hace un buscador que resume sitios. Eso ya es lo que hace la 0.4, con dos límites que vienen de sus propias reglas y de la Ley 81 de 2019:
+
+- **Sí se usa sin pedir permiso:** nombre del comercio, tipo, ubicación, horario, web, y lo que el negocio publica en su propio sitio (productos, precios). Todo marcado como no verificado o «publicado por el establecimiento», con su fuente y fecha.
+- **No se publica sin autorización escrita:** teléfonos, WhatsApp, correos y nombres de personas. Muchos números de negocios pequeños son personales.
+- **Siempre hay salida:** cada ficha tiene «Reclamar esta ficha» y «Pídenos que quitemos esta ficha». Una ficha quitada va a `retiradas` en `publico.json` y el importador no la vuelve a traer.
+
+### Sitios que encuentren Gabriel o Mare
+
+1. Anota en un archivo de texto una dirección https por línea (sitios o páginas del propio negocio; no redes sociales ni mapas).
+2. `node scripts/revisar-sitios.mjs --lista sitios.txt`: respeta `robots.txt`, va de uno en uno y deja la lista en `revision/sitios.json`.
+3. Para cada sitio que valga la pena, escribe una decisión (`url`, `categoria`, `sector`, y solo los productos que el sitio publica) y corre `node scripts/web-a-referencia.mjs decision.json`. Revisa el resultado y repite con `--escribir`.
 
 ## Fuentes consultadas el 21 dic 2026
 

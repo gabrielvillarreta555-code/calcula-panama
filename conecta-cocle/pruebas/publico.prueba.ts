@@ -147,3 +147,31 @@ test('JSON-LD: se leen productos con precio y el horario, y se ignoran teléfono
   assert.ok(!JSON.stringify(r).includes('6000-0000'));
   assert.deepEqual(r.productos, [{ nombre: 'Maíz en grano, quintal', ofertas: [{ precio: 27.5, moneda: 'USD', disponibilidad: 'https://schema.org/InStock' }] }]);
 });
+
+test('una ficha retirada a pedido de su dueño no puede seguir publicada', () => {
+  const base = leer('comercio/prueba/publico.json');
+  const opciones = { mapeo, catalogo, categorias, sectores, idsEstablecimientos: new Set<string>(negociosPrueba.map((n: any) => n.id)), hoy: '2026-12-21', modo: 'prueba' as const };
+  assert.deepEqual(validarPublico({ ...base, retiradas: ['osm-node-1'] }, opciones), []);
+  assert.ok(validarPublico({ ...base, retiradas: [base.fichas[0].id] }, opciones).some(e => /retirada/.test(e)));
+});
+
+test('un sitio del propio negocio se convierte en referencia «publicado por el establecimiento», sin inventar', async () => {
+  const { candidatoAReferencia, extraerMeta } = await import('../src/lib/sitios.mjs');
+  const html = `<title> Agro Real | Inicio </title><meta name="description" content="Granos y semillas">
+    <script type="application/ld+json">{"@type":"Store","name":"Agro Real","address":{"streetAddress":"Vía Interamericana","addressLocality":"Penonomé"},"geo":{"latitude":"8.51","longitude":"-80.36"},"telephone":"+507 6000-0000"}</script>`;
+  const datos = extraerJsonLd(html);
+  assert.deepEqual(extraerMeta(html), { titulo: 'Agro Real | Inicio', descripcion: 'Granos y semillas' });
+  assert.equal((datos.negocio as any).direccion, 'Vía Interamericana, Penonomé');
+  const c = { nombre: 'agro.example.com', url: 'https://agro.example.com/', leido: '2026-12-22', ...datos };
+  const r = candidatoAReferencia(c, { catalogo, categoria: 'agropecuarias', sector: 'penonome-cabecera', productos: [{ producto: 'Maíz en grano', venta: 'mayor', unidad: 'quintal', precio: 27.5 }] });
+  assert.deepEqual(r.errores, []);
+  assert.equal(r.fuente.tipo, 'publicacion-establecimiento');
+  assert.equal(r.ofertas[0].evidencia, 'publicado-establecimiento');
+  assert.equal(r.ofertas[0].disponibilidad, 'desconocida', 'un sitio no confirma existencias');
+  assert.ok(!JSON.stringify(r).includes('6000-0000'), 'sin teléfonos');
+  const { validarComercio } = await import('../src/lib/comercio.mjs');
+  const errores = validarComercio({ catalogo, rubros: leer('comercio/rubros.json'), lugares: [], establecimientos: [r.referencia], ofertas: r.ofertas, fuentes: [r.fuente], negocios: [], categorias, sectores }, { modo: 'produccion', hoy: '2026-12-22' });
+  assert.deepEqual(errores, []);
+  const sinLugar = candidatoAReferencia({ nombre: 'x', url: 'https://x.example.com/', leido: '2026-12-22', negocio: {} }, { catalogo, categoria: 'agropecuarias', sector: 'penonome-cabecera', productos: [] });
+  assert.ok(sinLugar.errores.some((e: string) => /no dice dónde está/.test(e)));
+});

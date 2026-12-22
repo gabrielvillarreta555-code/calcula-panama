@@ -30,7 +30,7 @@ const tipos = x => [].concat(x?.['@type'] ?? []);
 /** Extrae productos con precio y datos del negocio de los bloques JSON-LD de una página. */
 export function extraerJsonLd(html) {
   const productos = [];
-  /** @type {{nombre?: string, horario?: string, rangoPrecios?: string}} */
+  /** @type {{nombre?: string, horario?: string, rangoPrecios?: string, direccion?: string, geo?: {lat:number,lng:number}}} */
   const negocio = {};
   const bloques = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
   const visitar = x => {
@@ -45,10 +45,64 @@ export function extraerJsonLd(html) {
       if (typeof x.name === 'string') negocio.nombre = x.name.slice(0, 120);
       if (x.openingHours) negocio.horario = [].concat(x.openingHours).join('; ').slice(0, 200);
       if (typeof x.priceRange === 'string') negocio.rangoPrecios = x.priceRange.slice(0, 20);
+      const dir = [].concat(x.address ?? [])[0];
+      if (typeof dir === 'string') negocio.direccion = dir.slice(0, 200);
+      else if (dir && typeof dir === 'object') negocio.direccion = [dir.streetAddress, dir.addressLocality].filter(v => typeof v === 'string').join(', ').slice(0, 200) || undefined;
+      const geo = x.geo;
+      if (geo && Number.isFinite(Number(geo.latitude)) && Number.isFinite(Number(geo.longitude))) negocio.geo = { lat: Number(geo.latitude), lng: Number(geo.longitude) };
       // Teléfonos y correos se ignoran a propósito: se publican solo con autorización escrita.
     }
     for (const v of Object.values(x)) if (v && typeof v === 'object') visitar(v);
   };
   for (const b of bloques) { try { visitar(JSON.parse(b)); } catch { /* bloque mal formado: se ignora */ } }
   return { productos, negocio };
+}
+
+/** Título y descripción de la página (para cuando el sitio no tiene JSON-LD). Solo ayudan a la revisión humana. */
+export function extraerMeta(html) {
+  const de = re => (re.exec(html)?.[1] ?? '').replace(/\s+/g, ' ').trim().slice(0, 200) || undefined;
+  return {
+    titulo: de(/<title[^>]*>([\s\S]*?)<\/title>/i),
+    descripcion: de(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ?? de(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)["']/i)
+  };
+}
+
+const SLUG = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+const normal = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * Convierte un candidato revisado (lo que el negocio publica en su propio sitio) en una referencia
+ * editorial con su fuente «publicacion-establecimiento» y sus ofertas. La persona que revisa elige la
+ * categoría, el corregimiento y qué productos del catálogo corresponden; nada se adivina.
+ * @param {{nombre:string, url:string, leido:string, negocio?:any}} c
+ * @param {{catalogo:any[], categoria:string, sector:string, tipo?:string, productos:{producto:string, venta?:string, unidad?:string, precio?:number, precioNota?:string}[], referencias?:string}} o
+ */
+export function candidatoAReferencia(c, o) {
+  const errores = [];
+  const slug = SLUG(c.negocio?.nombre ?? c.nombre);
+  const fuenteId = `fw-${slug}-${c.leido}`;
+  const geo = c.negocio?.geo;
+  const referencias = o.referencias ?? c.negocio?.direccion;
+  if (!geo && !referencias) errores.push('el sitio no dice dónde está: agrega referencias de ubicación que el propio sitio publique.');
+  const ofertas = [];
+  o.productos.forEach((v, i) => {
+    const n = normal(v.producto);
+    const p = o.catalogo.find(x => x.id === v.producto || normal(x.nombre) === n || x.sinonimos.some(s => normal(s) === n));
+    if (!p) { errores.push(`«${v.producto}» no está en el catálogo.`); return; }
+    ofertas.push({
+      id: `ow-${slug}-${i + 1}`, producto: p.id, establecimiento: `ew-${slug}`, venta: v.venta ?? 'detal',
+      unidad: v.unidad ?? (p.tipo === 'servicio' ? 'servicio' : 'unidad'),
+      ...(typeof v.precio === 'number' ? { precio: { monto: v.precio, ...(v.precioNota ? { nota: v.precioNota } : {}) } } : {}),
+      disponibilidad: 'desconocida', comprobado: c.leido, evidencia: 'publicado-establecimiento', fuentes: [fuenteId]
+    });
+  });
+  const referencia = {
+    id: `ew-${slug}`, slug, nombre: c.negocio?.nombre ?? c.nombre, tipo: o.tipo ?? 'tienda', categoria: o.categoria, sector: o.sector,
+    ubicacion: { ...(geo ? { lat: geo.lat, lng: geo.lng } : {}), ...(referencias ? { referencias } : {}), fuente: fuenteId },
+    ...(c.negocio?.horario ? { horario: { texto: c.negocio.horario, fuente: fuenteId } } : {}),
+    presencia: { web: true },
+    actualizado: c.leido, fuentes: [fuenteId]
+  };
+  const fuente = { id: fuenteId, tipo: 'publicacion-establecimiento', descripcion: `Publicado por el negocio en su sitio web (${new URL(c.url).hostname})`, fecha: c.leido, url: c.url };
+  return { errores, referencia, fuente, ofertas };
 }

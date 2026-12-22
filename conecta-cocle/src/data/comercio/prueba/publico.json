@@ -13,5 +13,6 @@
   ],
   "precios": [
     { "id": "pp-precio-maiz", "producto": "maiz", "descripcion": "Maíz en grano seco (dato ficticio)", "monto": 25.5, "unidad": "quintal", "naturaleza": "productor", "ambito": "Promedio nacional ficticio", "periodo": "2025", "fuente": { "organismo": "Organismo de prueba", "titulo": "Informe ficticio de precios", "url": "https://example.com/informe-ficticio.pdf", "ubicacion": "Cuadro 1", "consultado": "2026-12-10" }, "prueba": true }
-  ]
+  ],
+  "retiradas": []
 }

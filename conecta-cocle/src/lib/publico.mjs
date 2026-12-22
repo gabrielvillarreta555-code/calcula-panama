@@ -291,6 +291,10 @@ export function validarPublico(pub, o) {
     marca(f, err);
   });
 
+  // Fichas que su dueño pidió quitar: el importador no las vuelve a traer.
+  if (pub.retiradas !== undefined && (!Array.isArray(pub.retiradas) || pub.retiradas.some(x => typeof x !== 'string'))) errores.push('«retiradas» debe ser una lista de ids.');
+  for (const id of pub.retiradas ?? []) if (ids.has(id)) errores.push(`La ficha «${id}» está retirada y no puede seguir en la lista de fichas.`);
+
   const idsPrecio = new Set();
   (pub.precios ?? []).forEach((p, i) => {
     const err = t => errores.push(`Precio oficial #${i + 1} («${p?.id ?? '?'}»): ${t}`);

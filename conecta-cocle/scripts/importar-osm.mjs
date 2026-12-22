@@ -46,6 +46,9 @@ const anterior = JSON.parse(readFileSync(salida, 'utf8'));
 // Una ficha que ya reclamó su dueño sigue marcada como reemplazada.
 const reclamadas = new Map(anterior.fichas.filter(f => f.reemplazadaPor).map(f => [f.id, f.reemplazadaPor]));
 for (const f of fichas) if (reclamadas.has(f.id)) f.reemplazadaPor = reclamadas.get(f.id);
+// Las que su dueño pidió quitar no vuelven, aunque sigan en OpenStreetMap.
+const retiradas = new Set(anterior.retiradas ?? []);
+const sinRetiradas = fichas.filter(f => !retiradas.has(f.id));
 
 const nuevo = {
   fuentes: [{
@@ -53,8 +56,9 @@ const nuevo = {
     descripcion: `OpenStreetMap: comercios con nombre del distrito de Penonomé, descargados el ${fecha}`,
     fecha, url: LICENCIA_OSM.url, licencia: LICENCIA_OSM.codigo, credito: LICENCIA_OSM.credito
   }],
-  fichas,
-  precios: anterior.precios ?? []
+  fichas: sinRetiradas,
+  precios: anterior.precios ?? [],
+  retiradas: [...retiradas]
 };
 
 const negocios = leer('negocios.json');
@@ -66,6 +70,6 @@ const errores = validarPublico(nuevo, {
 if (errores.length) { console.error(`✗ ${errores.length} error(es):\n- ${errores.slice(0, 30).join('\n- ')}`); process.exit(1); }
 
 writeFileSync(salida, JSON.stringify(nuevo, null, 2) + '\n');
-const conSector = fichas.filter(f => f.sector).length;
-console.log(`✓ ${fichas.length} fichas (${conSector} con corregimiento, ${limites.length} límites leídos).`);
+const conSector = sinRetiradas.filter(f => f.sector).length;
+console.log(`✓ ${sinRetiradas.length} fichas (${conSector} con corregimiento, ${limites.length} límites leídos).`);
 console.log(`  Descartados: ${descartados.sinNombre} sin nombre, ${descartados.sinTipoConocido} de tipos que no usamos, ${descartados.sinUbicacion} sin ubicación, ${descartados.fueraDeCocle} fuera de Coclé.`);

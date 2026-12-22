@@ -42,13 +42,14 @@ export interface FuentePublica { id: string; tipo: string; descripcion: string; 
 export interface FichaPublica { id: string; slug: string; nombre: string; etiqueta: string; categoria: string; sector?: string; ubicacion: { lat: number; lng: number }; direccion?: string; horario?: string; web?: string; osm: { tipo: string; id: number }; fuente: string; actualizado: string; reemplazadaPor?: string }
 export interface PrecioOficial { id: string; producto: string; descripcion: string; monto: number; unidad: string; naturaleza: string; ambito: string; periodo: string; fuente: { organismo: string; titulo: string; url: string; ubicacion?: string; consultado: string }; revisado?: string }
 export interface ReglaOsm { etiqueta: string; clase: string; categoria: string; productos: string[] }
-const publico = (ES_PRUEBA ? publicoPrueba : publicoProd) as { fuentes: FuentePublica[]; fichas: FichaPublica[]; precios: PrecioOficial[] };
+const publico = (ES_PRUEBA ? publicoPrueba : publicoProd) as { fuentes: FuentePublica[]; fichas: FichaPublica[]; precios: PrecioOficial[]; retiradas?: string[] };
 export const mapeoOsm = mapeoOsmJson as ReglaOsm[];
 export const reglaPorEtiqueta = new Map(mapeoOsm.map(r => [r.etiqueta, r]));
 export const fuentesPublicas = publico.fuentes;
 export const fuentePublicaPorId = new Map(fuentesPublicas.map(f => [f.id, f]));
 /** Las fichas que un negocio ya reclamó no se muestran: su ficha registrada las reemplaza. */
-export const fichasPublicas = publico.fichas.filter(f => !f.reemplazadaPor);
+const retiradas = new Set(publico.retiradas ?? []);
+export const fichasPublicas = publico.fichas.filter(f => !f.reemplazadaPor && !retiradas.has(f.id));
 export const preciosOficiales = publico.precios.filter(p => precioVisible(p, ES_PRUEBA ? 'prueba' : 'produccion'));
 export const licenciaOsm = LICENCIA_OSM;
 export const etiquetaNaturaleza = (n: string): string => (NATURALEZAS_PRECIO as Record<string, string>)[n] ?? n;
