@@ -1,0 +1,91 @@
+---
+/**
+ * Tarifa de agua del IDAAN (BLS-CP-EXP-001, página 6). Tarifa residencial publicada por la ASEP (documento tarifario del
+ * IDAAN) y procedimiento de reclamaciones de la ASEP, leídos el 22-12-2026. El documento no trae número ni fecha de
+ * resolución, y su texto y su tabla no coinciden en dos límites: la página usa la tabla y explica las diferencias.
+ * No se calcula un recibo de ejemplo porque el documento no explica cómo se combinan el cargo fijo y el consumo mínimo.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/tarifa-de-agua-idaan/')!;
+const checkedOn = '22 de diciembre de 2026';
+const TARIFA = 'https://asep.gob.pa/wp-content/uploads/agua/tarifas/tarifa_1_IDAAN.pdf';
+const RECLAMOS = 'https://www.asep.gob.pa/wp-content/uploads/transparencia/articulo_9/9_6_seguimiento_documentos/usuario/procedimiento_reclamaciones.pdf';
+
+const fixed = [
+  { zone: 'Panamá y Colón', water: 'B/.6.40', sewer: 'B/.1.52', min: '30 m³' },
+  { zone: 'Interior urbano', water: 'B/.5.68', sewer: 'B/.1.52', min: '30 m³' },
+  { zone: 'Especial (sectores marginales)', water: 'B/.4.26', sewer: 'B/.0.66', min: '23 m³' },
+  { zone: 'Juntas Pueblo-Gobierno', water: 'B/.2.50', sewer: 'B/.0.39', min: '13 m³' }
+];
+const blocks = [
+  { range: '0 a 41 m³', pc: 'B/.0.21', int: 'B/.0.19', sewer: 'B/.0.05' },
+  { range: '42 a 60 m³', pc: 'B/.0.36', int: 'B/.0.36', sewer: 'B/.0.10' },
+  { range: '61 a 78 m³', pc: 'B/.0.40', int: 'B/.0.40', sewer: 'B/.0.13' },
+  { range: '79 a 116 m³', pc: 'B/.0.43', int: 'B/.0.43', sewer: 'B/.0.13' },
+  { range: '117 a 192 m³', pc: 'B/.0.44', int: 'B/.0.44', sewer: 'B/.0.13' }
+];
+
+const sources = [
+  { title: 'Tarifa del IDAAN (documento tarifario)', institution: 'Autoridad Nacional de los Servicios Públicos (ASEP); sin número ni fecha de resolución en el documento', url: TARIFA, detail: 'Cargos fijos por zona, consumo mínimo y precio por metro cúbico de agua y alcantarillado para clientes residenciales.', kind: 'oficial' as const },
+  { title: 'Procedimiento de reclamaciones', institution: 'Autoridad Nacional de los Servicios Públicos (ASEP)', url: RECLAMOS, detail: 'Primero se reclama a la empresa antes del vencimiento de la factura; la empresa tiene 30 días calendario para responder; luego se puede acudir a la ASEP.', kind: 'oficial' as const }
+];
+const pending = [
+  'El número y la fecha de la resolución que fija esta tarifa: el documento de la ASEP no los dice. No encontramos un cambio de tarifa aprobado para 2026 o 2027.',
+  'Qué precio se aplica entre 39 y 41 m³: el texto del documento pone el primer bloque hasta 38 m³ y la tabla hasta 41 m³.',
+  'Cómo se cobra el consumo mínimo junto al cargo fijo en la factura.',
+  'El plazo para acudir a la ASEP después de la respuesta del IDAAN.'
+];
+
+const faq = [
+  { q: '¿Cuánto cobra el IDAAN por metro cúbico de agua?', a: 'En una casa de Panamá o Colón, B/.0.21 por metro cúbico de agua en los primeros 41 m³ del mes (B/.0.19 en el interior), más B/.0.05 de alcantarillado. Después sube por tramos hasta B/.0.44 por metro cúbico entre 117 y 192 m³.' },
+  { q: '¿Cuál es el cargo fijo del agua?', a: 'B/.6.40 de agua y B/.1.52 de alcantarillado al mes en Panamá y Colón, y B/.5.68 y B/.1.52 en el interior urbano, según la tarifa publicada por la ASEP.' },
+  { q: '¿Cómo reclamo un recibo de agua alto?', a: 'Primero reclama al IDAAN antes de la fecha de vencimiento de la factura. El IDAAN tiene 30 días calendario para responder. Si no te satisface, reclama ante la ASEP con el comprobante del reclamo, la respuesta del IDAAN, las facturas y tu cédula.' },
+  { q: '¿Qué pasa si gasto más de 192 m³ al mes?', a: 'El texto del documento tarifario dice que a más de 192 m³ al mes se aplica la tarifa comercial e industrial, aunque su tabla muestra un tramo residencial de 193 a 381 m³. Si llegas a ese consumo, pide al IDAAN que te explique con qué tarifa te cobra.' }
+];
+---
+<EditorialPage title="Tarifa de agua del IDAAN: cuánto cuesta el m³" description="Cuánto cobra el IDAAN por el agua en una casa: cargo fijo, precio por metro cúbico por tramo y cómo reclamar un recibo alto ante el IDAAN y la ASEP." canonicalPath={guide.path} kicker="Guía · Servicios públicos" heading={guide.title} lede="En una casa de Panamá o Colón pagas B/.6.40 de cargo fijo y B/.0.21 por metro cúbico en los primeros 41 m³. Aquí tienes todos los tramos y cómo reclamar." meta={[`Verificado el ${checkedOn}`, 'Nacional: IDAAN, regulado por la ASEP']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Tarifa de agua', path: guide.path }]} related={[
+  { label: 'Consumo eléctrico', path: '/vida-cotidiana/consumo-electrico/', note: 'Cuánto gasta cada aparato de la casa.' },
+  { label: 'Nueva factura eléctrica 2027', path: '/economia/nueva-factura-electrica-2027/', note: 'Cómo cambia el recibo de luz en enero.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Cargo fijo en Panamá y Colón:</strong> B/.6.40 de agua y B/.1.52 de alcantarillado al mes.</li>
+      <li><strong>Primeros 41 m³:</strong> B/.0.21 por m³ en Panamá y Colón, B/.0.19 en el interior, más B/.0.05 de alcantarillado.</li>
+      <li><strong>Consumo mínimo:</strong> 30 m³ al mes en zonas urbanas.</li>
+      <li><strong>Recibo alto:</strong> reclama primero al IDAAN antes del vencimiento; si no te responde bien en 30 días, a la ASEP.</li>
+    </ul>
+
+    <h2 id="cargo-fijo">Cargo fijo y consumo mínimo por zona</h2>
+    <div class="table-wrap">
+      <table id="tabla-agua-fijo">
+        <thead><tr><th scope="col">Zona</th><th scope="col">Agua al mes</th><th scope="col">Alcantarillado al mes</th><th scope="col">Consumo mínimo</th></tr></thead>
+        <tbody>{fixed.map(f => <tr><th scope="row">{f.zone}</th><td>{f.water}</td><td>{f.sewer}</td><td>{f.min}</td></tr>)}</tbody>
+        <caption>Tarifa residencial del IDAAN publicada por la ASEP. Aplica a los clientes del IDAAN en todo el país; cambia según la zona donde está la casa.</caption>
+      </table>
+    </div>
+
+    <h2 id="precio-m3">Precio por metro cúbico</h2>
+    <div class="table-wrap">
+      <table id="tabla-agua-m3">
+        <thead><tr><th scope="col">Consumo del mes</th><th scope="col">Agua, Panamá y Colón</th><th scope="col">Agua, interior</th><th scope="col">Alcantarillado</th></tr></thead>
+        <tbody>{blocks.map(b => <tr><th scope="row">{b.range}</th><td>{b.pc}</td><td>{b.int}</td><td>{b.sewer}</td></tr>)}</tbody>
+        <caption>Tarifa residencial del IDAAN publicada por la ASEP. Para consumos mayores de 192 m³ el documento remite a la tarifa comercial e industrial.</caption>
+      </table>
+    </div>
+    <p class="callout"><strong>Dos diferencias en el documento oficial:</strong> el texto pone el primer tramo hasta 38 m³ y la tabla hasta 41 m³, y el texto manda a la tarifa comercial a partir de 192 m³ mientras la tabla muestra un tramo residencial hasta 381 m³. Aquí usamos la tabla. Si tu consumo cae en esos tramos, pide al IDAAN que te explique el cobro.</p>
+
+    <h2 id="reclamo">Cómo reclamar un recibo alto</h2>
+    <ol>
+      <li><strong>Reclama al IDAAN antes de la fecha de vencimiento de la factura.</strong> Guarda el comprobante del reclamo.</li>
+      <li><strong>Espera la respuesta:</strong> el IDAAN tiene 30 días calendario para contestar.</li>
+      <li><strong>Si no te satisface, reclama ante la ASEP</strong> con el comprobante del reclamo, la respuesta del IDAAN, las facturas y tu cédula.</li>
+    </ol>
+    <p>El procedimiento completo está en el documento de <a href={RECLAMOS} target="_blank" rel="noopener noreferrer">reclamaciones de la ASEP</a>. Para pagos y reportes de fugas, usa el sitio oficial del <a href="https://www.idaan.gob.pa/" target="_blank" rel="noopener noreferrer">IDAAN</a>.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>

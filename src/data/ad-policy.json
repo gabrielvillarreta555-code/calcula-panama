@@ -255,6 +255,10 @@
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
+    "/guias/tarifa-de-agua-idaan/": {
+      "tier": "never",
+      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
     "/economia/perspectivas-2027/": {
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
