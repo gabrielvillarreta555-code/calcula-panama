@@ -223,3 +223,10 @@ test('los nombres de negocios piden coincidencia fuerte: «maíz» no trae «Má
   assert.deepEqual(responder(ind, 'maíz').establecimientos.map(e => e.slug), []);
   assert.deepEqual(responder(ind, 'max clean').establecimientos.map(e => e.slug), ['b']);
 });
+
+test('materiales de ferretería: «varilla de 3/8», «tubos pvc», «alambre de amarre»', () => {
+  assert.equal(primero('¿quién tiene varilla de 3/8?')!.producto.id, 'varilla');
+  assert.equal(primero('tubos pvc')!.producto.id, 'tuberia-pvc');
+  assert.equal(primero('alambre de amarre')!.producto.id, 'clavos-tornillos');
+  assert.equal(primero('saco de cemento')!.producto.id, 'cemento');
+});

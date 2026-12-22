@@ -136,7 +136,8 @@ const VACIAS = new Set(('donde adonde puedo puede pueden podria se comprar compr
   'me mi mis cerca penonome cocle panama hacer hacen sacar tienda tiendas negocio negocios lugar lugares algun alguna alguien ' +
   'producto productos cosa cosas aqui alli venda vendo como cual cuanto cuesta precio precios favor sitio ' +
   // Calificativos que no cambian qué se busca («buen maíz», «el mejor cerrajero»): el orden ya pone primero lo mejor comprobado.
-  'buen bueno buena buenos buenas mejor mejore mejores calidad cercano cercana rapido rapida confiable').split(' '));
+  'buen bueno buena buenos buenas mejor mejore mejores calidad cercano cercana rapido rapida confiable ' +
+  'quien quienes tiene tienen tengan tenga').split(' '));
 
 // Grupos de sinónimos generales (los propios de cada producto viven en el catálogo).
 const GRUPOS: string[][] = [
@@ -186,7 +187,8 @@ export function interpretar(texto: string, sectores: { slug: string; nombre: str
   }
   const mercado = /\bmercado(s)?\b/.test(t);
   t = t.replace(/\bmercados?\b/g, ' ');
-  const palabras = t.split(' ').filter(Boolean).map(raiz).filter(w => !VACIAS.has(w) && !(mayor && /^(mayorista|distribuidor|distribuidora)$/.test(w)));
+  // Los números sueltos son medidas («varilla de 3/8», «bloque de 6»): no deciden qué producto es.
+  const palabras = t.split(' ').filter(Boolean).map(raiz).filter(w => !VACIAS.has(w) && !/^\d+$/.test(w) && !(mayor && /^(mayorista|distribuidor|distribuidora)$/.test(w)));
   return { texto, palabras, mayor, detal, ...(unidad ? { unidad } : {}), ...(sector ? { sector } : {}), mercado };
 }
 

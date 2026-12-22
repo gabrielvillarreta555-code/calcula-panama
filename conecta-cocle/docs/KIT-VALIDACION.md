@@ -4,35 +4,32 @@ Para los días 4 a 6 del plan de 12 días: validar Conecta Coclé con 5 negocios
 
 > Ningún mensaje sale solo: Gabriel lo envía desde su teléfono, a quien él decida. Nada se publica sin su sí.
 
-## 1. Una sola necesidad
+## 1. Una sola necesidad: «¿quién tiene este material?»
 
-Probar una necesidad a la vez deja comparar. Sugerencia: **«¿Dónde arreglan bicicletas o motos en Penonomé?»**
+Gabriel eligió **ferreterías** (22 dic 2026). La necesidad que se prueba es la incertidumbre de siempre: quien construye o repara no sabe qué ferretería tiene el material, a qué precio ni si hay existencias, y la ferretería no sabe cómo llegarle a esa persona.
 
-- Es algo que la gente busca con urgencia, cuando se le daña.
-- Hay talleres pequeños, muchos sin web, que es justo el hueco de Conecta.
-- Ya hay talleres de bici, moto y llanterías en los datos públicos de Penonomé: sirven de lista para empezar.
-
-Otras opciones, si prefieres: copia de llaves, o maíz y productos agrícolas.
+Materiales para empezar (ya están en el buscador): cemento, varilla, bloques, zinc, tubería PVC y plomería, cable y material eléctrico, pintura, clavos y alambre, herramientas, arena y piedra. La portada tiene atajos para los más buscados.
 
 ## 2. Los 5 negocios
 
-- Del mismo tipo (talleres de bici o moto) y repartidos en dos o tres corregimientos.
-- Que atiendan personas, no cadenas.
+- La lista está en `plantillas/candidatos-ferreterias-y-construccion.csv`: 39 ferreterías, centros de materiales, pinturas y aserraderos del distrito de Penonomé, tomadas de OpenStreetMap, con cómo llegar y su ficha en Conecta. Son datos públicos sin verificar: confírmalos en la visita. No trae teléfonos ni nombres de personas.
+- Elige 5 que se puedan comparar: ferreterías de barrio, no cadenas grandes, en dos o tres zonas.
 - Anota a todos en `plantillas/registro-validacion.csv`, también a los que digan que no: ese «no» también es un dato.
 
 ## 3. Mensaje para escribirles (lo envías tú)
 
-> Hola, soy Gabriel, de Penonomé. Estoy armando Conecta Coclé, una página gratis donde la gente busca dónde arreglar su bici o su moto aquí en Penonomé. ¿Te gustaría que tu taller aparezca? No cobro nada y tú decides qué datos se publican. Si quieres, paso un momento y te explico.
+> Buenas, soy Gabriel, de Penonomé. Estoy armando Conecta Coclé, una página gratis donde la gente busca quién tiene un material, por ejemplo cemento o varilla, aquí en Penonomé. ¿Le gustaría que su ferretería aparezca con lo que vende? No cobro nada y usted decide qué datos se publican. Si quiere, paso un momento y le explico.
 
 En persona, con tus palabras:
 
-1. Qué es: una página donde la gente busca «¿dónde arreglan bicicletas?» y le sale tu taller, con cómo llegar y tu horario.
+1. Qué es: una página donde la gente busca «¿quién tiene varilla de 3/8?» y le sale su ferretería, con cómo llegar, horario y, si quiere, el precio.
 2. Que es gratis y que no vendemos nada.
-3. Que tú publicas solo lo que el dueño autorice, y que puede salir cuando quiera.
+3. Que se publica solo lo que el dueño autorice, y que puede salir cuando quiera.
+4. Que su ferretería ya aparece como dato público del mapa: puede reclamar la ficha y corregirla.
 
 ## 4. Lo que anotas en la visita
 
-Usa `plantillas/alta-negocio.json`: nombre, corregimiento, punto de referencia, horario, qué arregla o vende (con precio si lo dice), formas de pago, y si quiere publicar WhatsApp, teléfono o ubicación.
+Usa `plantillas/alta-negocio.json`: nombre, corregimiento, punto de referencia, horario, los materiales que vende (con unidad y precio si lo dice: «cemento, saco, $9.50»), si vende al por mayor, formas de pago, si hace entregas, y si quiere publicar WhatsApp, teléfono o ubicación.
 
 ### Autorización por escrito (Ley 81 de 2019)
 
@@ -46,11 +43,11 @@ Guarda ese mensaje o papel **fuera del repositorio** y ponle una referencia `AUT
 
 Pregunta por lo que ya hacen, no por lo que «harían». Las respuestas sobre el futuro casi siempre son un «sí» amable.
 
-1. ¿Cómo te encuentran hoy los clientes nuevos?
-2. ¿Cuántos clientes nuevos te llegan en una semana normal?
-3. ¿Pagas algo hoy para anunciarte (volantes, redes, radio)? ¿Cuánto?
-4. La última vez que quisiste más clientes, ¿qué hiciste?
-5. ¿Qué te serviría más: que te encuentren, mandar presupuestos por WhatsApp, llevar cuentas o fiados?
+1. ¿Cuántas personas llaman o escriben en una semana para preguntar si tiene un material?
+2. ¿Qué materiales le piden más? ¿Y cuáles le piden y no tiene?
+3. ¿Cómo lo encuentran hoy los clientes nuevos?
+4. ¿Paga algo hoy para anunciarse (volantes, redes, radio)? ¿Cuánto?
+5. ¿Qué le serviría más: que lo encuentren, mandar cotizaciones por WhatsApp, avisar de ofertas o llevar fiados?
 
 En los días 7 a 9, con los que respondieron bien: ofrecer algo concreto (por ejemplo, aparecer primero en su corregimiento o una página con su catálogo) a B/.5 al mes. Ese precio es una hipótesis para probar, no una tarifa.
 
@@ -72,6 +69,7 @@ En los días 7 a 9, con los que respondieron bien: ofrecer algo concreto (por ej
 
 Contar consultas reales exige que el sitio esté publicado. Hoy no lo está, y eso es decisión de Gabriel:
 
+- **Volver a bajar el mapa:** cuando se quiera actualizar, se repite la descarga de overpass-turbo y `npm run importar:osm -- --archivo export.json`.
 - **Repositorio propio:** crear el repositorio `conecta-cocle` (público, para que GitHub Pages sea gratis) y mover allí la carpeta.
 - **Formularios y contacto:** el WhatsApp o correo de Conecta para los botones de reportar y reclamar.
 - **Tu sí para publicar.**
