@@ -2,7 +2,7 @@
  * Calendario de registro y pago de salarios del sector público, segundo semestre de 2026.
  * Transcrito del documento firmado por el MEF (Dirección General de Tesorería) y la Contraloría General
  * (Dirección Nacional de Métodos y Sistemas de Contabilidad). Solo se recogen las columnas «Fecha de pago»
- * y «XIII mes aprox.». Consulta: 1 de diciembre de 2026. El MEF aún no había publicado el calendario de 2027.
+ * y «XIII mes aprox.». Consulta: 1 de diciembre de 2026. El primer semestre de 2027 está más abajo (PUBLIC_PAY_2027_H1).
  */
 export const PUBLIC_PAY_SOURCE = {
   title: 'MEF y Contraloría — Calendario de registro y pago de salarios, segundo semestre de 2026',
@@ -30,3 +30,28 @@ export const PUBLIC_PAY_GROUPS: Record<Exclude<PayGroup, 'jubilados'>, string[]>
   grupo2: ['Pensiones alimenticias (grupos 2 y 3)', 'Asamblea Nacional', 'Contraloría General', 'Ministerio de la Presidencia', 'Ministerio de Relaciones Exteriores', 'Ministerio de Comercio e Industrias', 'Ministerio de Obras Públicas', 'Ministerio de Economía y Finanzas', 'Ministerio de Gobierno', 'Ministerio de Seguridad Pública', 'Ministerio de Ambiente', 'Tribunal Administrativo de la Función Pública', 'Defensoría del Pueblo'],
   grupo3: ['Ministerio de Desarrollo Agropecuario', 'Ministerio de Salud', 'Ministerio de Trabajo y Desarrollo Laboral', 'Ministerio de Vivienda', 'Ministerio de Desarrollo Social', 'Tribunal Administrativo Tributario', 'Ministerio de la Mujer', 'Órgano Judicial', 'Procuraduría General de la Nación', 'Procuraduría de la Administración', 'Tribunal Electoral', 'Fiscalía General Electoral', 'Otros gastos de administración', 'Tribunal de Cuentas', 'Fiscalía de Cuentas'],
 };
+
+/**
+ * Calendario de registro y pago de salarios del sector público, primer semestre de 2027.
+ * Transcrito del documento escaneado firmado por el MEF (Dirección General de Tesorería, Lcdo. Vladimir Sáenz) y la
+ * Contraloría General (Dirección Nacional de Métodos y Sistemas de Contabilidad, Lcdo. Héctor R. Sandoval B.),
+ * publicado en la sección de calendarios de pago del MEF. Solo se recogen «Fecha de pago» y «XIII mes aprox.».
+ * El documento llama «Educación y Fuerza Pública No. 1» a la fila del grupo 1. Consulta: 22 de diciembre de 2026.
+ * El calendario del segundo semestre de 2027 aún no se ha publicado.
+ */
+export const PUBLIC_PAY_SOURCE_2027_H1 = {
+  title: 'MEF y Contraloría — Calendario de registro y pago de salarios, primer semestre de 2027',
+  url: 'https://www.mef.gob.pa/wp-content/uploads/2026/12/CALENDARIO-DE-PAGO-PRIMER-SEMESTRE-2027.pdf',
+  index: 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/',
+  consultedOn: '2026-12-22',
+} as const;
+
+/** Fechas de pago [primera quincena, segunda quincena] por mes y grupo, enero a junio de 2027. «Gastos de representación» coincide con jubilados. */
+export const PUBLIC_PAY_2027_H1: { month: string; dates: Record<PayGroup, [string, string]>; thirteenth?: string }[] = [
+  { month: 'enero', dates: { jubilados: ['2027-01-05', '2027-01-18'], grupo1: ['2027-01-13', '2027-01-27'], grupo2: ['2027-01-14', '2027-01-28'], grupo3: ['2027-01-15', '2027-01-29'] } },
+  { month: 'febrero', dates: { jubilados: ['2027-02-02', '2027-02-17'], grupo1: ['2027-02-11', '2027-02-24'], grupo2: ['2027-02-12', '2027-02-25'], grupo3: ['2027-02-15', '2027-02-26'] }, thirteenth: '2027-02-19' },
+  { month: 'marzo', dates: { jubilados: ['2027-03-04', '2027-03-18'], grupo1: ['2027-03-11', '2027-03-24'], grupo2: ['2027-03-12', '2027-03-29'], grupo3: ['2027-03-15', '2027-03-30'] } },
+  { month: 'abril', dates: { jubilados: ['2027-04-02', '2027-04-16'], grupo1: ['2027-04-12', '2027-04-27'], grupo2: ['2027-04-13', '2027-04-28'], grupo3: ['2027-04-14', '2027-04-29'] } },
+  { month: 'mayo', dates: { jubilados: ['2027-05-03', '2027-05-18'], grupo1: ['2027-05-12', '2027-05-26'], grupo2: ['2027-05-13', '2027-05-27'], grupo3: ['2027-05-14', '2027-05-28'] } },
+  { month: 'junio', dates: { jubilados: ['2027-06-02', '2027-06-17'], grupo1: ['2027-06-11', '2027-06-25'], grupo2: ['2027-06-14', '2027-06-28'], grupo3: ['2027-06-14', '2027-06-29'] } },
+];
