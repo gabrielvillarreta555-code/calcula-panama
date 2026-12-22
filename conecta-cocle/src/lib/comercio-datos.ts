@@ -56,6 +56,16 @@ export const etiquetaNaturaleza = (n: string): string => (NATURALEZAS_PRECIO as 
 export const fichaEsVieja = (f: FichaPublica): boolean => fichaVieja(f, FECHA_COMPILACION);
 export const horarioPublico = (f: FichaPublica): string | undefined => (f.horario ? horarioEnPalabras(f.horario) : undefined);
 export const mapaPublico = (f: FichaPublica): string => enlaceMaps({ lat: f.ubicacion.lat, lng: f.ubicacion.lng })!;
+/** Título corto y único de cada ficha pública: nombre, tipo y, si se repite, su dirección o referencia. */
+const recortar = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const titulosBase = new Map<string, number>();
+const baseTitulo = (f: FichaPublica) => `${recortar(f.nombre, 34)} · ${reglaPorEtiqueta.get(f.etiqueta)?.clase ?? ''}`;
+for (const f of fichasPublicas) titulosBase.set(baseTitulo(f), (titulosBase.get(baseTitulo(f)) ?? 0) + 1);
+export function tituloFicha(f: FichaPublica): string {
+  // Con « · Conecta Coclé» el título completo queda en 70 caracteres o menos.
+  const repetido = (titulosBase.get(baseTitulo(f)) ?? 0) > 1;
+  return repetido ? `${recortar(baseTitulo(f), 34)} (${f.osm.tipo[0]}${f.osm.id})` : recortar(baseTitulo(f), 48);
+}
 export const enlaceOsm = (f: FichaPublica): string => `https://www.openstreetmap.org/${f.osm.tipo}/${f.osm.id}`;
 export const dondePublico = (f: FichaPublica): string | undefined => [f.direccion, f.sector ? sectorPorSlug.get(f.sector)?.nombre : undefined].filter(Boolean).join(' · ') || undefined;
 export function precioOficialTexto(p: PrecioOficial): string {
@@ -183,6 +193,22 @@ export function indiceComercial(): Indice {
       ofertas: ofertasDe(p.id).map(ofertaIndice)
     };
   });
+  const precios: PrecioOficialIndice[] = preciosOficiales.map(p => ({
+    producto: p.producto, texto: precioOficialTexto(p), descripcion: p.descripcion, naturaleza: etiquetaNaturaleza(p.naturaleza),
+    ambito: p.ambito, periodo: p.periodo, organismo: p.fuente.organismo, url: p.fuente.url
+  }));
+  return {
+    productos,
+    establecimientos: establecimientos.map(e => ({ slug: e.slug, nombre: e.nombre, sector: e.sector, categoria: categoriaPorSlug.get(e.categoria)?.nombre ?? e.categoria, relacion: e.relacion })),
+    sectores: sectores.map(s => ({ slug: s.slug, nombre: s.nombre })),
+    // Los lugares públicos (cientos) viajan aparte, en datos/indice-publico.json, para que la portada cargue rápido.
+    publicos: [],
+    precios
+  };
+}
+
+/** Lugares de datos públicos para el buscador: se descargan después de cargar la portada. */
+export function indicePublico(): Pick<Indice, 'publicos' | 'establecimientos'> {
   const publicos: FichaPublicaIndice[] = fichasPublicas.map(f => {
     const regla = reglaPorEtiqueta.get(f.etiqueta)!;
     const donde = dondePublico(f);
@@ -196,18 +222,8 @@ export function indiceComercial(): Indice {
       actualizado: f.actualizado
     };
   });
-  const precios: PrecioOficialIndice[] = preciosOficiales.map(p => ({
-    producto: p.producto, texto: precioOficialTexto(p), descripcion: p.descripcion, naturaleza: etiquetaNaturaleza(p.naturaleza),
-    ambito: p.ambito, periodo: p.periodo, organismo: p.fuente.organismo, url: p.fuente.url
-  }));
   return {
-    productos,
-    establecimientos: [
-      ...establecimientos.map(e => ({ slug: e.slug, nombre: e.nombre, sector: e.sector, categoria: categoriaPorSlug.get(e.categoria)?.nombre ?? e.categoria, relacion: e.relacion })),
-      ...fichasPublicas.map(f => ({ slug: f.slug, nombre: f.nombre, ...(f.sector ? { sector: f.sector } : {}), categoria: reglaPorEtiqueta.get(f.etiqueta)!.clase, relacion: 'publico' as const, ruta: `lugares/${f.slug}/` }))
-    ],
-    sectores: sectores.map(s => ({ slug: s.slug, nombre: s.nombre })),
     publicos,
-    precios
+    establecimientos: fichasPublicas.map(f => ({ slug: f.slug, nombre: f.nombre, ...(f.sector ? { sector: f.sector } : {}), categoria: reglaPorEtiqueta.get(f.etiqueta)!.clase, relacion: 'publico' as const, ruta: `lugares/${f.slug}/` }))
   };
 }

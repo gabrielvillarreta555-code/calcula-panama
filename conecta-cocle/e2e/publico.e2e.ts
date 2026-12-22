@@ -61,11 +61,15 @@ test('el pie da crédito a OpenStreetMap y comparte la base con la misma licenci
   expect(JSON.stringify(datos)).not.toMatch(/telefono|whatsapp|correo/i);
 });
 
-test('producción: sin fichas públicas todavía y el precio oficial sin revisar no se muestra', async ({ page, request }) => {
-  await page.goto(`${PRODUCCION}?q=${encodeURIComponent('maíz')}`);
-  await expect(page.locator('[data-necesidades]')).toBeVisible();
-  await expect(page.locator('[data-posibles]')).toHaveCount(0);
+test('producción: lugares reales de OpenStreetMap, marcados sin verificar, y el precio sin revisar oculto', async ({ page, request }) => {
+  await page.goto(`${PRODUCCION}?q=${encodeURIComponent('¿Dónde compro buen maíz?')}`);
+  const posibles = page.locator('[data-posibles]');
+  await expect(posibles).toBeVisible();
+  await expect(posibles).toContainText('No sabemos si lo tienen hoy');
+  await expect(posibles).toContainText('Dato público sin verificar');
+  await expect(page.locator('[data-necesidades] .oferta')).toHaveCount(0);
   await expect(page.locator('[data-precio-oficial]')).toHaveCount(0);
   const datos = await (await request.get(`${PRODUCCION}datos/lugares-osm.json`)).json();
-  expect(datos.lugares).toEqual([]);
+  expect(datos.lugares.length).toBeGreaterThan(300);
+  expect(JSON.stringify(datos)).not.toMatch(/\+507|telefono|whatsapp|correo/i);
 });

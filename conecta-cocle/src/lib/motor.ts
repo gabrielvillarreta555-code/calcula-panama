@@ -294,7 +294,8 @@ export function responder(indice: Indice, texto: string, filtros: { sector?: str
   const establecimientos = palabras.length
     ? indice.establecimientos.filter(e => {
         const ws = normalizar(e.nombre).split(' ').map(raiz);
-        return palabras.every(q => ws.some(w => coincide(q, w)));
+        // Para nombres de negocios se pide una coincidencia fuerte: «maíz» no debe traer «Más» ni «Max».
+        return palabras.every(q => ws.some(w => (coincide(q, w)?.peso ?? 0) >= 0.8));
       }).filter(e => !c.sector || e.sector === c.sector).slice(0, 6)
     : [];
 

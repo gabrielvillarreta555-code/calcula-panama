@@ -36,7 +36,7 @@ const jsonld = [
   </section>
 
   <div class="contenedor">
-    <section class="necesidades" data-necesidades tabindex="-1" aria-labelledby="titulo-necesidades" aria-live="polite" hidden
+    <section class="necesidades" data-necesidades data-indice-publico={ruta('datos/indice-publico.json')} tabindex="-1" aria-labelledby="titulo-necesidades" aria-live="polite" hidden
       data-base={ruta('')} data-form-aporte={SITIO.formAporte} data-form-no-encuentro={SITIO.formNoEncuentro}></section>
     <noscript><p class="nota" style="margin-top:1rem">El buscador por necesidades necesita JavaScript. También puedes ver las <a href={ruta('categorias/')}>categorías</a> y los <a href={ruta('sectores/')}>sectores</a>.</p></noscript>
 

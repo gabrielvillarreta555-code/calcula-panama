@@ -213,3 +213,13 @@ test('los calificativos no estorban: «buen maíz», «el mejor cerrajero cercan
   assert.equal(primero('¿Dónde compro buen maíz?')!.producto.id, 'maiz');
   assert.equal(primero('el mejor cerrajero cercano')!.producto.id, 'cerrajero');
 });
+
+test('los nombres de negocios piden coincidencia fuerte: «maíz» no trae «Más» ni «Max»', () => {
+  const ind: Indice = { ...indice, establecimientos: [
+    { slug: 'a', nombre: 'Almacén A Dólar y Más', categoria: '', relacion: 'publico' },
+    { slug: 'b', nombre: 'Max Clean', categoria: '', relacion: 'publico' },
+    { slug: 'c', nombre: 'Maicería La Espiga', categoria: '', relacion: 'publico' }
+  ] };
+  assert.deepEqual(responder(ind, 'maíz').establecimientos.map(e => e.slug), []);
+  assert.deepEqual(responder(ind, 'max clean').establecimientos.map(e => e.slug), ['b']);
+});

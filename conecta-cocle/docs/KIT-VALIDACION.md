@@ -10,7 +10,7 @@ Probar una necesidad a la vez deja comparar. Sugerencia: **«¿Dónde arreglan b
 
 - Es algo que la gente busca con urgencia, cuando se le daña.
 - Hay talleres pequeños, muchos sin web, que es justo el hueco de Conecta.
-- El primero puede ser el taller de tu hermano, si él quiere.
+- Ya hay talleres de bici, moto y llanterías en los datos públicos de Penonomé: sirven de lista para empezar.
 
 Otras opciones, si prefieres: copia de llaves, o maíz y productos agrícolas.
 

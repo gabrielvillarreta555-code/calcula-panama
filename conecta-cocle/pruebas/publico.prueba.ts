@@ -103,7 +103,8 @@ test('los datos públicos de producción son válidos', () => {
   const pub = leer('comercio/produccion/publico.json');
   const establecimientos = leer('comercio/produccion/establecimientos.json');
   const negocios = leer('negocios.json');
-  assert.deepEqual(validarPublico(pub, { modo: 'produccion', hoy: '2026-12-21', mapeo, catalogo, categorias, sectores, idsEstablecimientos: new Set([...negocios, ...establecimientos].map((x: any) => x.id)) }), []);
+  const hoy = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+  assert.deepEqual(validarPublico(pub, { modo: 'produccion', hoy, mapeo, catalogo, categorias, sectores, idsEstablecimientos: new Set([...negocios, ...establecimientos].map((x: any) => x.id)) }), []);
 });
 
 test('un precio oficial no se muestra en producción hasta que una persona lo revisa', () => {

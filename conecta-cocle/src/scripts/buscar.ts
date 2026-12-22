@@ -75,4 +75,17 @@ if (form && zona && datosComercio) {
   mayor.addEventListener('change', () => aplicar(true));
   form.addEventListener('submit', ev => { ev.preventDefault(); aplicar(true); (zona.hidden ? lista : zona)?.focus(); });
   aplicar(false);
+
+  // Los lugares de datos públicos (OpenStreetMap) llegan después, para no hacer pesada la portada.
+  if (zona.dataset.indicePublico) {
+    fetch(zona.dataset.indicePublico)
+      .then(r => (r.ok ? r.json() : null))
+      .then((extra: Pick<Indice, 'publicos' | 'establecimientos'> | null) => {
+        if (!extra) return;
+        indiceComercial.publicos.push(...extra.publicos);
+        indiceComercial.establecimientos.push(...extra.establecimientos);
+        if (q.value.trim() || sec.value || mayor.checked) mostrarNecesidad(q.value, { ...(sec.value ? { sector: sec.value } : {}), mayor: mayor.checked });
+      })
+      .catch(() => { /* sin conexión: el buscador sigue con lo comprobado */ });
+  }
 }
