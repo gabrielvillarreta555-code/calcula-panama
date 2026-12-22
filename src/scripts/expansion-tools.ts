@@ -1,4 +1,5 @@
 import { affordability, mortgage, rentOrBuy } from '../lib/tools/housing';
+import { wallMaterials } from '../lib/tools/materials';
 import { businessDays, creditCard, minimumWage, type CardMode, type WageRegion, type WorkWeek } from '../lib/tools/calculations';
 import { carFinancing, carMonthlyCost, compareUnits, decimal, electricity, fuelTrip, grades, itbms, promotion, savings, splitBill, type EfficiencyUnit, type Frequency, type ItbmsMode, type Promotion, type SplitRounding, type Unit } from '../lib/tools/calculations';
 /** Actividad fijada como monto mensual (trabajo doméstico): no usa horas. */
@@ -167,6 +168,13 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
           line(`Letra máxima sin seguros: ${money(r.maxPayment)} (todas tus deudas: hasta ${money(r.maxTotal)} al mes). Préstamo máximo: ${money(r.maxLoan)}.`);
           if (r.maxPrice > 0) line(`Tu abono sería el ${number(r.downShare, 1)}% del precio. Comprueba la letra exacta en la calculadora de hipoteca.`);
           break;
+        }
+        case 'materials': {
+          const r = wallMaterials({ length: num('length'), height: num('height'), openings: num('openings'), faces: Number(value('faces')), waste: num('waste') });
+          line(`Bloques de ${value('block')} pulgadas: ${r.blocks.toLocaleString('es-PA')}`);
+          line(`Cemento: ${r.cementBags.toLocaleString('es-PA')} sacos (${number(r.cement)} exactos: ${number(r.wallCement)} para la pared${r.plasterCement > 0 ? ` y ${number(r.plasterCement)} para el repello` : ''}).`);
+          line(`Arena: ${number(r.sandFt3)} pie³, unos ${number(r.sandM3)} m³.`);
+          line(`Área neta de pared: ${number(r.area)} m². Cantidades de la Contraloría sin desperdicio${num('waste') > 0 ? `, más el ${number(num('waste'), 1)}% que sumaste` : ''}.`); break;
         }
         case 'rentbuy': {
           const r = rentOrBuy({ rent: num('rent'), rentIncrease: num('rentIncrease'), price: num('price'), downPayment: num('down'), closingCosts: num('closing'), annualRate: num('rate'), years: num('years'), ownerCosts: num('ownerCosts'), appreciation: num('appreciation'), savingsReturn: num('savingsReturn'), horizon: num('horizon') });
