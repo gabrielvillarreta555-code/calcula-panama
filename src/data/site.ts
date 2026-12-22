@@ -136,6 +136,12 @@ export const GUIDES = [
     description: 'Saldos, crecimiento y morosidad de las tarjetas, los préstamos de autos y el consumo según la Superintendencia de Bancos, octubre de 2026.'
   },
   {
+    path: '/guias/becas-ifarhu-2027/',
+    topic: 'Educación',
+    title: 'Becas del IFARHU 2027: promedio, montos y requisitos',
+    description: 'Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel y qué se sabe del concurso 2027.'
+  },
+  {
     path: '/guias/interes-de-tarjeta-de-credito-en-panama/',
     topic: 'Finanzas',
     title: '¿Cuánto interés cobra una tarjeta de crédito en Panamá?',
