@@ -1,4 +1,4 @@
-export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy';
+export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'materials';
 export interface Field {
   key: string; label: string; value?: string; type?: 'date' | 'select';
   options?: { value: string; label: string }[]; optional?: boolean; digits?: number;
@@ -399,6 +399,38 @@ export const expansionTools: Tool[] = [
     faq: [
       { q: '¿Qué porcentaje de mi salario puede ir a la hipoteca?', a: 'No hay un porcentaje fijado por ley para todos los bancos. Cada entidad evalúa la relación entre tus deudas y tu ingreso con sus políticas. Pregúntalo y escríbelo en la calculadora.' },
       { q: '¿Cuenta el ingreso de mi pareja?', a: 'En un préstamo mancomunado, el banco suma los ingresos y las deudas de ambos. Escribe los totales del hogar.' },
+    ],
+  },
+  {
+    id: 'materials', path: '/vivienda/materiales-para-paredes/', category: 'Vivienda', title: 'Calculadora de bloques, cemento y arena para paredes',
+    seoTitle: 'Bloques, cemento y arena para una pared en Panamá',
+    description: 'Calcula cuántos bloques de 4 o 6 pulgadas, sacos de cemento y pies cúbicos de arena necesitas para una pared y su repello, con las cantidades de la Contraloría.',
+    intro: 'Escribe el largo y el alto de la pared, descuenta puertas y ventanas, y elige cuántas caras vas a repellar. La calculadora usa las cantidades por metro cuadrado que publica la Contraloría.',
+    fields: [
+      { key: 'length', label: 'Largo de la pared (m)', digits: 2 },
+      { key: 'height', label: 'Alto de la pared (m)', digits: 2 },
+      { key: 'openings', label: 'Área de puertas y ventanas a descontar (m²)', value: '0', digits: 2 },
+      { key: 'block', label: 'Tipo de bloque', type: 'select', options: [{ value: '4', label: 'Bloque de 4 pulgadas' }, { value: '6', label: 'Bloque de 6 pulgadas' }] },
+      { key: 'faces', label: 'Caras a repellar', type: 'select', options: [{ value: '0', label: 'Ninguna' }, { value: '1', label: 'Una cara' }, { value: '2', label: 'Las dos caras' }] },
+      { key: 'waste', label: 'Desperdicio que quieres sumar (%)', value: '0', digits: 1 },
+    ],
+    steps: ['Mide el largo y el alto de la pared en metros.', 'Suma el área de puertas y ventanas (ancho × alto de cada una) y escríbela para descontarla.', 'Elige el tipo de bloque y cuántas caras vas a repellar.', 'Si quieres comprar de más por roturas o cortes, escribe un porcentaje de desperdicio. La Contraloría da cantidades sin desperdicio.'],
+    formula: 'Área neta = largo × alto − puertas y ventanas. Bloques = área × 12. Cemento = área × 0.22 saco para levantar la pared + área × caras × 0.22 saco de repello. Arena = área × 0.66 pie³ + área × caras × 0.66 pie³. Todo se multiplica por (1 + desperdicio/100). Los bloques y los sacos se redondean hacia arriba.',
+    example: 'Ejemplo: una pared de 4 m de largo y 2.5 m de alto, con una ventana de 1 m², repellada por las dos caras y sin desperdicio. Área neta: 9 m². Bloques: 108. Cemento: 1.98 sacos para la pared y 3.96 para el repello, 5.94 en total, es decir 6 sacos. Arena: 17.82 pie³, unos 0.50 m³.',
+    limits: ['Usa las cantidades netas de la Contraloría para pared de bloque sin refuerzo; no incluye columnas, vigas, varillas, relleno de celdas, cimientos ni pintura.', 'La Contraloría no indica el largo del bloque ni el peso del saco de cemento. Si tu bloque es más largo, se usan menos por metro cuadrado; confirma con tu ferretería.', 'El repello de la Contraloría es para paredes de hasta 6 m de alto y no indica el espesor.', 'Largo de 0.1 a 1,000 m, alto de 0.1 a 20 m y desperdicio de 0% a 50%. No da precios: los costos dependen de cada ferretería.'],
+    context: [
+      'La Contraloría General de la República publica una base de costos directos de obra gris con las cantidades de material por metro cuadrado que usa para revisar obras públicas. Para una pared de bloque de 4 o de 6 pulgadas sin refuerzo da 12 bloques, 0.22 saco de cemento y 0.66 pie³ de arena por metro cuadrado.',
+      'Para repellar una cara de la pared, la misma base da otros 0.22 saco de cemento y 0.66 pie³ de arena por metro cuadrado. Si repellas las dos caras, se cuenta dos veces.',
+      'Antes de construir o ampliar, revisa qué permiso pide tu municipio: los requisitos cambian de un distrito a otro.',
+    ],
+    checkedOn: '2026-12-22',
+    sources: [{ title: 'Contraloría General — Base de Costos Directos, Obra Gris V10.4 (25 de enero de 2023)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/2223p2-obra-gris.pdf' }, { title: 'Contraloría General — Base de Costos Directos, Obra Gris V5 (4 de febrero de 2021)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/1920p-obra-gris-v5.pdf' }],
+    related: [{ title: 'Calcular la hipoteca', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }],
+    tables: [{ title: 'Cantidades por metro cuadrado', caption: 'Contraloría General de la República, Base de Costos Directos – Obra Gris V10.4. Cantidades netas, sin desperdicio.', headers: ['Trabajo', 'Bloques', 'Cemento', 'Arena'], rows: [['Pared de bloque de 4" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Pared de bloque de 6" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Repello, por cada cara', '—', '0.22 saco', '0.66 pie³']] }],
+    faq: [
+      { q: '¿Cuántos bloques lleva un metro cuadrado de pared?', a: 'Doce, según la base de costos de obra gris de la Contraloría, tanto para bloque de 4 como de 6 pulgadas sin refuerzo. Es una cantidad neta: si quieres comprar de más por roturas, suma un porcentaje de desperdicio.' },
+      { q: '¿Cuánto cemento lleva un metro cuadrado de pared?', a: 'Para levantar la pared, 0.22 saco por metro cuadrado. Si además la repellas, 0.22 saco más por cada cara repellada.' },
+      { q: '¿La calculadora incluye columnas y varillas?', a: 'No. Calcula solo la pared de bloque sin refuerzo y su repello. Las columnas, vigas, varillas y el relleno de celdas dependen del diseño del profesional que firma los planos.' },
     ],
   },
   {
