@@ -45,3 +45,24 @@ Revertir el commit de fusión del PR. No cambia URLs, canonical ni títulos exis
 - **Procesos especiales por facultad:** sección «Procesos especiales de algunas facultades» con Arquitectura, Psicología, Economía/Administración Pública, Enfermería, Odontología (prueba psicomotora en enero), Bellas Artes/Educación Física/Inglés y curso propedéutico, todo del instructivo oficial.
 - **Actualizar con los resultados de enero de 2027:** pendiente marcado en la página; se propone una tarea programada para revisar la página entre el 11 y el 16 de enero de 2027.
 - **Sin fechas inventadas de 2028:** la página solo dice que no hay fechas y da 2026 como referencia; prueba que lo vigila.
+
+## Corrección del 23 de diciembre de 2026 (fechas de matrícula y clases)
+Aviso recibido por Gabriel: la guía confundía el primer semestre con el primer ciclo.
+Verificado contra el calendario académico 2027 oficial (Consejo Académico, reunión N.º 10-26, 22 oct 2026, págs. 2–3):
+https://secretariageneral.up.ac.pa/sites/secretariageneral/files/2026-12/C_Acad_N%C2%B010-26.pdf
+- Primer semestre (pág. 2): matrícula de primer ingreso 1–6 mar; regulares 8–20 mar; pago 2 mar–3 abr; clases 22 mar 2027.
+- Primer ciclo (pág. 3): matrícula 25–29 ene; pago 26 ene–27 feb; clases 1 feb 2027. Sin matrícula de primer ingreso propia.
+- El calendario no dice qué carreras usan ciclo o semestre.
+
+| Lugar | Antes (publicado) | Después |
+|---|---|---|
+| Lo principal | «matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027, según la prensa» | «matrícula de primer ingreso del 1 al 6 de marzo y clases desde el 22 de marzo de 2027, según el calendario oficial de la UP» |
+| Tabla | «Matrícula del primer semestre: 25 al 29 de enero de 2027 (Solo prensa)» | «Matrícula de primer ingreso (primer semestre): 1 al 6 de marzo de 2027 (Oficial UP)» |
+| Tabla | «Inicio de clases: lunes 1 de febrero de 2027 (Solo prensa)» | «Inicio de clases del primer semestre: lunes 22 de marzo de 2027 (Oficial UP)» |
+| Bajo la tabla | — | Párrafo que separa el primer ciclo (25–29 ene, clases 1 feb) y pide confirmarlo con la facultad |
+| Fuentes | Telemetro, 16 dic 2026 (secundaria) | Calendario académico 2027 de la UP (oficial) |
+| Pendientes | «matrícula e inicio de clases: solo prensa» | «qué carreras usan el primer ciclo en vez del semestre» |
+| Sin cambio | Resultados de preselección: 11–15 ene 2027 (Oficial UP) | igual |
+
+Origen del error: la nota de Telemetro del 16 dic citaba las fechas del primer ciclo como calendario general.
+Pruebas: 3 de unidad nuevas (466 en total), e2e de navegadores comprueba «1 al 6 de marzo de 2027». URL, título y canonical sin cambios.

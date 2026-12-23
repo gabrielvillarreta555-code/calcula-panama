@@ -5,7 +5,7 @@ test('guía admision-up-2027: respuesta, tabla, fecha y fuentes', async ({ page 
   await page.goto('/guias/admision-universidad-de-panama-2027/');
   await expect(page.locator('h1')).toContainText("Admisión a la Universidad de Panamá");
   await expect(page.locator('#tabla-admision tbody tr').first()).toBeVisible();
-  await expect(page.getByText(/Verificado el 22 de diciembre de 2026/).first()).toBeVisible();
+  await expect(page.getByText(/Verificado el 23 de diciembre de 2026/).first()).toBeVisible();
   await expect(page.locator('#fuentes')).toBeVisible();
   expect(await page.locator('.source-list a[href^="https://"]').count()).toBeGreaterThan(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-ads', 'loaded');
