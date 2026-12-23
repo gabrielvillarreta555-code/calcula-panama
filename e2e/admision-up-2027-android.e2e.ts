@@ -15,3 +15,9 @@ test('Android: admisión UP 2027 cabe en la pantalla', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('Android: la tabla del calendario no se corta en la pantalla', async ({ page }) => {
+  await page.goto('/guias/admision-universidad-de-panama-2027/');
+  const wrap = page.locator('#tabla-admision').locator('xpath=..');
+  expect(await wrap.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});

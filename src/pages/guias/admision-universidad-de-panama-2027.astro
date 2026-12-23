@@ -18,12 +18,12 @@ const MURAL = 'https://facodontologia.up.ac.pa/sites/facodontologia/files/2026-0
 const PAGO = 'https://diradmision.up.ac.pa/formas-de-pago';
 
 const rows = [
-  { step: 'Inscripción en línea en el SIU', when: '30 de junio al 30 de septiembre de 2026', status: 'Cerrada', source: 'UP (Odontología)' },
-  { step: 'Prueba de Capacidades Académicas (PCA)', when: 'Del 17 al 30 de octubre de 2026, según facultad y sede', status: 'Terminada', source: 'UP (Odontología) y prensa' },
-  { step: 'Prueba de Conocimientos Generales (PCG)', when: 'Del 14 al 21 de noviembre de 2026', status: 'Terminada', source: 'UP (Odontología) y prensa' },
-  { step: 'Resultados de preselección', when: '11 al 15 de enero de 2027', status: 'Próximo paso', source: 'UP (Odontología) y prensa' },
-  { step: 'Matrícula del primer semestre', when: '25 al 29 de enero de 2027', status: 'Según la prensa', source: 'Prensa' },
-  { step: 'Inicio de clases', when: 'Lunes 1 de febrero de 2027', status: 'Según la prensa', source: 'Prensa' }
+  { step: 'Inscripción en línea en el SIU (cerrada)', when: '30 de junio al 30 de septiembre de 2026' },
+  { step: 'Prueba de Capacidades Académicas (PCA)', when: 'Del 17 al 30 de octubre de 2026, según facultad y sede' },
+  { step: 'Prueba de Conocimientos Generales (PCG)', when: 'Del 14 al 21 de noviembre de 2026' },
+  { step: 'Resultados de preselección (próximo paso)', when: '11 al 15 de enero de 2027' },
+  { step: 'Matrícula del primer semestre', when: '25 al 29 de enero de 2027 (según la prensa)' },
+  { step: 'Inicio de clases', when: 'Lunes 1 de febrero de 2027 (según la prensa)' }
 ];
 
 const sources = [
@@ -64,9 +64,9 @@ const faq = [
     <h2 id="calendario">Calendario del proceso 2027</h2>
     <div class="table-wrap">
       <table id="tabla-admision">
-        <thead><tr><th scope="col">Paso</th><th scope="col">Fecha</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead>
-        <tbody>{rows.map(r => <tr><th scope="row">{r.step}</th><td>{r.when}</td><td>{r.status}</td><td>{r.source}</td></tr>)}</tbody>
-        <caption>Fechas de la Universidad de Panamá publicadas por la Facultad de Odontología, completadas con la prensa donde la UP no tiene una página oficial. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
+        <thead><tr><th scope="col">Paso</th><th scope="col">Fecha</th></tr></thead>
+        <tbody>{rows.map(r => <tr><th scope="row">{r.step}</th><td>{r.when}</td></tr>)}</tbody>
+        <caption>Fechas de la Universidad de Panamá publicadas por su Facultad de Odontología. La PCA movida en algunas sedes, la matrícula y el inicio de clases vienen de la prensa. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
       </table>
     </div>
 
