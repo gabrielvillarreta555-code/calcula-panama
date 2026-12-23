@@ -53,3 +53,41 @@ describe('índice académico universitario', () => {
     expect(grades.related.map(r => r.path)).toContain('/educacion/indice-academico-universitario/');
   });
 });
+
+describe('índice académico: redondeo y casos de la autorización BLS-CP-EST-001', () => {
+  it('redondea a dos decimales sin error de coma flotante y la letra usa ese valor', async () => {
+    const { round2 } = await import('../src/lib/tools/academic-index');
+    expect(round2(1.745)).toBe(1.75); expect(round2(2.495)).toBe(2.5); expect(round2(0.995)).toBe(1);
+    expect(round2(1.744999)).toBe(1.74); expect(round2(1.875)).toBe(1.88);
+    expect(letterOfIndex(1.745)).toBe('B'); expect(letterOfIndex(2.495)).toBe('A');
+  });
+  it('lo mostrado, la letra y el aviso de condición siempre coinciden', () => {
+    // 0.995 se muestra como 1.00: no puede decir «menor de 1.00» al lado de «1.00».
+    const r = academicIndex([{ letter: 'C', credits: 1 }], { index: 0.99, credits: 199 });
+    expect(r.total).toBeCloseTo(0.99005, 6); expect(r.shown).toBe(0.99); expect(r.conditional).toBe(true);
+    const s = academicIndex([{ letter: 'C', credits: 1 }], { index: 0.995, credits: 1 });
+    expect(s.shown).toBe(1); expect(s.letter).toBe('C'); expect(s.conditional).toBe(false);
+  });
+  it('acumulado con muchos créditos anteriores y créditos con decimales', () => {
+    const r = academicIndex([{ letter: 'A', credits: 1.5 }, { letter: 'F', credits: 0.5 }], { index: 2.2, credits: 150 });
+    expect(r.totalCredits).toBe(152); expect(r.totalPoints).toBeCloseTo(334.5, 10); expect(r.shown).toBe(2.2);
+  });
+  it('una materia repetida se escribe una sola vez: escribirla dos veces cambia el índice', () => {
+    const once = academicIndex([{ letter: 'B', credits: 3 }]);
+    const twice = academicIndex([{ letter: 'D', credits: 3 }, { letter: 'B', credits: 3 }]);
+    expect(once.shown).toBe(2); expect(twice.shown).toBe(1);
+  });
+  it('rechaza créditos negativos, no numéricos e índice anterior negativo', () => {
+    expect(() => academicIndex([{ letter: 'A', credits: -3 }])).toThrow();
+    expect(() => academicIndex([{ letter: 'A', credits: Number.NaN }])).toThrow();
+    expect(() => academicIndex([{ letter: 'A', credits: 3 }], { index: -1, credits: 10 })).toThrow();
+  });
+  it('la ficha identifica la escala de la UTP, explica sus límites y no la atribuye a otras universidades', () => {
+    const tool = expansionTools.find(t => t.id === 'academic-index')!;
+    expect(tool.intro).toContain('Universidad Tecnológica de Panamá (UTP)');
+    expect(tool.intro).toContain('no la atribuye a otras universidades');
+    expect(tool.limits.join(' ')).toMatch(/repetida/); expect(tool.limits.join(' ')).toMatch(/redondeado/);
+    expect(tool.sourceNote).toContain('Vigencia');
+    expect(tool.sources.some(s => s.url.includes('convenios.utp.ac.pa'))).toBe(true);
+  });
+});

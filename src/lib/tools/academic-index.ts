@@ -1,6 +1,7 @@
 /**
  * Índice académico universitario con la escala de la Universidad Tecnológica de Panamá (BLS-CP-EST-001).
- * Estatuto Universitario de la UTP, publicado en su Libreta Estudiantil (I semestre de 2022):
+ * Estatuto Universitario de la UTP, publicado en su Libreta Estudiantil (I semestre de 2022; numeración de esa edición).
+ * El convenio de intercambio UTP-Politecnico di Torino (firmado por la UTP el 21-11-2024, art. 6) confirma la escala y la fórmula.
  * - Art. 209: A equivale a 3, B a 2, C a 1, D y F a 0.
  * - Art. 210: puntos de calificación = valor de la letra × créditos de la asignatura; índice = puntos ÷ créditos cursados.
  * - Art. 211: de 1.00 a 1.74 equivale a C, de 1.75 a 2.49 a B y de 2.50 a 3.00 a A.
@@ -13,8 +14,13 @@ export const UTP_POINTS = { A: 3, B: 2, C: 1, D: 0, F: 0 } as const;
 export type Letter = keyof typeof UTP_POINTS;
 export interface Course { letter: Letter; credits: number }
 
+/** Redondea a dos decimales sin el error de coma flotante (1.745 da 1.75, no 1.74). */
+export function round2(value: number): number {
+  return Math.round(Number((value * 100).toFixed(6))) / 100;
+}
+
 export function letterOfIndex(index: number): 'A' | 'B' | 'C' | null {
-  const r = Math.round(index * 100) / 100;
+  const r = round2(index);
   if (r >= 2.5) return 'A';
   if (r >= 1.75) return 'B';
   if (r >= 1) return 'C';
@@ -36,5 +42,7 @@ export function academicIndex(courses: Course[], previous?: { index: number; cre
     totalPoints = points + previous.index * previous.credits; totalCredits = credits + previous.credits;
     total = totalPoints / totalCredits;
   }
-  return { points, credits, term, total, totalPoints, totalCredits, letter: letterOfIndex(total), conditional: Math.round(total * 100) / 100 < 1 };
+  // El resultado se muestra con dos decimales; la letra y el aviso de condición usan ese mismo valor redondeado.
+  const shown = round2(total);
+  return { points, credits, term, total, totalPoints, totalCredits, shown, termShown: round2(term), letter: letterOfIndex(total), conditional: shown < 1 };
 }

@@ -35,3 +35,14 @@ Calcula el índice del semestre y, si se escribe el índice actual con sus créd
 
 ## Reversión
 Revertir el commit de fusión del PR. No cambia URLs, canonical ni títulos existentes.
+
+## Autorización condicionada (23 dic 2026, BLS-CP-EST-001)
+Gabriel autorizó publicar con condiciones. Cómo se cumplió cada una:
+- **Escala identificada:** título, introducción y fórmula dicen «escala de la UTP, de 0 a 3».
+- **No atribuir a otras universidades:** la introducción lo dice; la nota de la UP aclara que no se confirmó su valor por letra; los límites piden no usarla para otra universidad.
+- **Vigencia de los artículos:** el Estatuto modificado (CGU 8-5-2025) cambió la numeración (calificaciones en el art. 177, repetición en el 178) y el lector no alcanzó su parte del índice. La escala y la fórmula las confirma el convenio UTP–Politecnico di Torino (art. 6; firma UTP 21-11-2024). Equivalencias y regla del 1.00: edición de 2022. La página lo dice en su nota de vigencia y cita los artículos «en la edición de 2022».
+- **Redondeo:** nuevo `round2` sin error de coma flotante (1.745 → 1.75). Lo mostrado, la letra y el aviso de condición usan el mismo valor (0.995 se muestra 1.00 y no se marca condicional).
+- **Créditos acumulados:** pruebas con 150 créditos previos y créditos con decimales.
+- **Materias repetidas:** se explica en límites (escribir solo la calificación que cuenta la universidad); prueba que muestra el efecto de escribirla dos veces.
+- **Valores inválidos:** rechaza créditos negativos, NaN, cero, más de 20, letras fuera de A–F e índice anterior negativo o mayor de 3.
+- **Limitaciones:** seis límites en la página (escala, repetidas/retiradas/convalidadas, acumulado, redondeo, rangos, privacidad).

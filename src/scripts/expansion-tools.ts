@@ -182,10 +182,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tool]')) {
           const prevIndex = optional('prevIndex'), prevCredits = optional('prevCredits');
           if ((prevIndex === undefined) !== (prevCredits === undefined)) throw new Error('Para el acumulado escribe tu índice actual y los créditos ya cursados, o deja los dos vacíos.');
           const r = academicIndex(courses, prevIndex !== undefined && prevCredits !== undefined ? { index: prevIndex, credits: prevCredits } : undefined);
-          line(`${r.totalCredits > r.credits ? 'Índice acumulado' : 'Índice del semestre'}: ${r.total.toFixed(2)}${r.letter ? ` (equivale a ${r.letter})` : ''}`);
-          if (r.totalCredits > r.credits) line(`Índice del semestre: ${r.term.toFixed(2)}, con ${number(r.points)} puntos en ${number(r.credits, 1)} créditos.`);
+          line(`${r.totalCredits > r.credits ? 'Índice acumulado' : 'Índice del semestre'}: ${r.shown.toFixed(2)}${r.letter ? ` (equivale a ${r.letter})` : ''}`);
+          if (r.totalCredits > r.credits) line(`Índice del semestre: ${r.termShown.toFixed(2)}, con ${number(r.points)} puntos en ${number(r.credits, 1)} créditos.`);
           else line(`${number(r.points)} puntos de calificación en ${number(r.credits, 1)} créditos.`);
-          if (r.conditional) line('Con un índice menor de 1.00, en la UTP solo podrías matricularte como estudiante condicional los dos períodos siguientes (art. 212 del Estatuto).');
+          if (r.conditional) line('Con un índice menor de 1.00, en la UTP solo podrías matricularte como estudiante condicional los dos períodos siguientes, según su Estatuto (art. 212 en la edición de 2022).');
           break;
         }
         case 'rentbuy': {
