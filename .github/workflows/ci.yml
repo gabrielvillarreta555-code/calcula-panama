@@ -84,6 +84,25 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Guardar capturas móviles de las páginas para estudiantes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: estudiantes-capturas
+          path: capturas/estudiantes/*.jpg
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Copiar las capturas de estudiantes al registro (para revisarlas sin descargar artefactos)
+        if: always()
+        run: |
+          for f in capturas/estudiantes/*.jpg; do
+            [ -f "$f" ] || continue
+            echo "CAPTURA-INICIO $(basename "$f")"
+            base64 -w0 "$f"; echo
+            echo "CAPTURA-FIN"
+          done
+
       - name: Guardar capturas de Mi Quincena (datos de ejemplo)
         if: always()
         uses: actions/upload-artifact@v4
