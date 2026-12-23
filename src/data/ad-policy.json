@@ -291,6 +291,10 @@
       "tier": "never",
       "reason": "BLS-CP-EXP-001: calculadora de materiales (medidas de una pared, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
+    "/educacion/indice-academico-universitario/": {
+      "tier": "never",
+      "reason": "BLS-CP-EST-001: calculadora de índice académico (letras y créditos, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
     "/economia/tema/estructura-de-la-economia/": {
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
