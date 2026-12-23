@@ -37,6 +37,14 @@ if (pagina) {
     return div;
   }
 
+  // Encuadre: si la mayoría está en el mismo pueblo, se acerca ahí y no a un lugar suelto lejano.
+  function cercanos(vis: Punto[]) {
+    const med = (a: number[]) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)]!;
+    const c = L.latLng(med(vis.map(p => p.lat)), med(vis.map(p => p.lng)));
+    const cerca = vis.filter(p => c.distanceTo([p.lat, p.lng]) < 6000);
+    return cerca.length >= vis.length * 0.7 ? cerca : vis;
+  }
+
   function pintar(id: string, ajustar = true) {
     const b = BOTONES.find(x => x.id === id);
     const vis = puntos.filter(p => coincide(p, b));
@@ -46,7 +54,7 @@ if (pagina) {
       L.circleMarker([p.lat, p.lng], { radius: 8, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.95 })
         .bindPopup(() => ficha(p)).addTo(capa);
     }
-    if (ajustar && vis.length) mapa.fitBounds(L.latLngBounds(vis.map(p => [p.lat, p.lng] as L.LatLngTuple)), { padding: [30, 30], maxZoom: 16 });
+    if (ajustar && vis.length) mapa.fitBounds(L.latLngBounds(cercanos(vis).map(p => [p.lat, p.lng] as L.LatLngTuple)), { padding: [30, 30], maxZoom: 16 });
     tituloLista.textContent = `${b ? b.nombre : 'Todos los lugares'} (${vis.length})`;
     lista.replaceChildren(...vis.slice().sort((x, y) => x.nombre.localeCompare(y.nombre, 'es')).map(p => {
       const li = document.createElement('li');
