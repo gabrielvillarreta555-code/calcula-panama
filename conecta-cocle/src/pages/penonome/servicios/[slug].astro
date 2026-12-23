@@ -1,0 +1,9 @@
+---
+import PaginaProducto from '../../../components/PaginaProducto.astro';
+import { catalogo, plan, type Producto } from '../../../lib/comercio-datos.ts';
+export function getStaticPaths() {
+  return catalogo.filter(p => p.tipo === 'servicio' && plan.productos.get(p.id)?.generar).map(p => ({ params: { slug: p.slug }, props: { producto: p } }));
+}
+interface Props { producto: Producto }
+---
+<PaginaProducto producto={Astro.props.producto} />

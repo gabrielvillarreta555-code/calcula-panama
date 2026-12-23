@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+import { enlaceFormulario } from '../lib/enlaces.ts';
+const form = enlaceFormulario(SITIO.formReporte, {});
+---
+<Base titulo="Reportar un dato incorrecto" descripcion="Si un horario, un número o una ubicación de Conecta Coclé está mal o cambió, avísanos y lo revisamos." canonica="reportar/">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Reportar un dato incorrecto</h1>
+    <p>Si un negocio cerró, cambió de horario o de número, o algo en su ficha no es cierto, avísanos. Revisamos cada reporte con el negocio antes de cambiar la ficha.</p>
+    <p>Lo más rápido es usar el botón <strong>«Reportar un dato incorrecto»</strong> dentro de la ficha del negocio, porque ya lleva su referencia.</p>
+    {form && <p><a class="boton" href={form} rel="noopener" target="_blank">Abrir el formulario de reporte<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>}
+    {SITIO.whatsappContacto && <p><a class="boton secundario" href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Quiero reportar un dato incorrecto en Conecta Coclé: ')}`} rel="nofollow noopener" target="_blank">Reportar por WhatsApp</a></p>}
+    {!form && !SITIO.whatsappContacto && <p><span class="boton" aria-disabled="true">Formulario de reporte: muy pronto</span></p>}
+    <h2>Qué incluir</h2>
+    <ul>
+      <li>El nombre del negocio o la referencia de la ficha (por ejemplo, <code>cc-2026-001</code>).</li>
+      <li>Qué dato está mal y cuál es el correcto, si lo sabes.</li>
+      <li>Si eres el dueño, dilo: así lo corregimos contigo directamente.</li>
+    </ul>
+    <p class="nota">No pongas datos personales de otras personas en el reporte. Si quieres que tu negocio salga del directorio, también puedes pedirlo aquí. Más detalles en la <a href={ruta('privacidad/')}>política de privacidad</a>.</p>
+  </div>
+</Base>

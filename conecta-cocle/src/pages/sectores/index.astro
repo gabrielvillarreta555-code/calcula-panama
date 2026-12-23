@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../config.ts';
+import { sectores, negocios } from '../../lib/datos.ts';
+const conteo = (slug: string) => negocios.filter(n => n.sector === slug).length;
+---
+<Base titulo="Sectores de Penonomé" descripcion="Negocios por corregimiento del distrito de Penonomé: cabecera, Cañaveral, Coclé, Chiguirí Arriba, El Coco, Pajonal, Río Grande, Río Indio, Toabré y Tulú." canonica="sectores/" actual="sectores">
+  <div class="contenedor">
+    <h1 style="margin-top:1.5rem">Sectores</h1>
+    <p>Los sectores son los corregimientos del distrito de Penonomé. Cada ficha también puede tener una referencia más precisa (barrio, calle o punto conocido).</p>
+    <ul class="mosaico">
+      {sectores.map(s => conteo(s.slug) > 0
+        ? <li><a href={ruta(`sectores/${s.slug}/`)}>{s.nombre}<span class="cuenta">{conteo(s.slug)}</span></a></li>
+        : <li><span style="display:flex;justify-content:space-between;padding:.85rem 1rem;border:1px dashed var(--borde);border-radius:14px;color:var(--gris)">{s.nombre}<span>pronto</span></span></li>)}
+    </ul>
+  </div>
+</Base>

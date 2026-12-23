@@ -1,0 +1,43 @@
+---
+import { ruta } from '../config.ts';
+import { fechaLarga } from '../lib/fechas.ts';
+import {
+  establecimientoPorId, fuentePorId, dondeTexto, comoLlegar, mapaDe, horarioDe, precioTexto, minimoTexto,
+  etiquetaEvidencia, etiquetaVenta, etiquetaDisponibilidad, evidenciaHoy, productoPorId, type Oferta
+} from '../lib/comercio-datos.ts';
+interface Props { oferta: Oferta; mostrar?: 'establecimiento' | 'producto' }
+const { oferta: o, mostrar = 'establecimiento' } = Astro.props;
+const e = establecimientoPorId.get(o.establecimiento)!;
+const p = productoPorId.get(o.producto)!;
+const ev = evidenciaHoy(o);
+const llegar = comoLlegar(e);
+const mapa = mapaDe(e);
+const horario = horarioDe(e);
+const precio = precioTexto(o);
+const minimo = minimoTexto(o);
+const fs = o.fuentes.map(id => fuentePorId.get(id)).filter(Boolean);
+---
+<li class="oferta" data-oferta={o.id} data-evidencia={ev} data-comprobado={o.comprobado}>
+  {mostrar === 'establecimiento'
+    ? <h3><a href={ruta(`negocios/${e.slug}/`)}>{e.nombre}</a></h3>
+    : <h3>{p.nombre}</h3>}
+  {mostrar === 'establecimiento' && e.relacion === 'referencia' && <p class="relacion">No registrado en Conecta Coclé: referencia de nuestra investigación.</p>}
+  {mostrar === 'establecimiento' && <p class="donde"><strong>Dónde: </strong>{dondeTexto(e)}</p>}
+  {mostrar === 'establecimiento' && llegar && <p class="llegar"><strong>Cómo llegar: </strong>{llegar}</p>}
+  <dl class="datos">
+    <dt>Precio conocido</dt><dd>{precio ? `${precio}${o.precio?.nota ? ` (${o.precio.nota})` : ''}` : 'Sin precio comprobado'}</dd>
+    <dt>Venta</dt><dd>{etiquetaVenta(o.venta)}</dd>
+    {minimo && <><dt>Compra mínima</dt><dd>{minimo}</dd></>}
+    {mostrar === 'establecimiento' && horario && <><dt>Horario</dt><dd>{horario}</dd></>}
+    <dt>Disponibilidad</dt><dd>{etiquetaDisponibilidad(o.disponibilidad)}</dd>
+  </dl>
+  {o.nota && <p class="nota">{o.nota}</p>}
+  <p class={`evidencia ev-${ev}`}><span class="sello" data-sello>{etiquetaEvidencia(ev)}</span> · comprobado el <time datetime={o.comprobado}>{fechaLarga(o.comprobado)}</time></p>
+  {fs.length > 0 && (
+    <details class="fuentes">
+      <summary>Fuentes ({fs.length})</summary>
+      <ul>{fs.map(f => <li>{f!.descripcion} ({fechaLarga(f!.fecha)}){f!.url && <> · <a href={f!.url} rel="noopener nofollow">ver fuente</a></>}</li>)}</ul>
+    </details>
+  )}
+  {mostrar === 'establecimiento' && mapa && <a class="enlace-mapa" href={mapa} rel="noopener" target="_blank">Ver en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>}
+</li>

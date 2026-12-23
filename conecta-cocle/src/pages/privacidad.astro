@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+const actualizada = '2026-12-19';
+---
+<Base titulo="Política de privacidad" descripcion="Cómo Conecta Coclé trata los datos de los negocios y de los visitantes, según la Ley 81 de 2019 de Panamá." canonica="privacidad/">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Política de privacidad</h1>
+    <p class="nota">Vigente desde el <time datetime={actualizada}>19 de diciembre de 2026</time>.</p>
+    <p>Conecta Coclé es un proyecto de {SITIO.responsable}. Esta política explica qué datos tratamos, para qué y cuáles son tus derechos según la Ley 81 de 2019 sobre protección de datos personales de Panamá y su reglamento, el Decreto Ejecutivo 285 de 2021.</p>
+
+    <h2>Datos de los negocios</h2>
+    <ul>
+      <li>Publicamos el nombre del negocio, lo que ofrece, su sector, su horario y las formas de pago que nos indique.</li>
+      <li>Solo publicamos WhatsApp, teléfono, ubicación o fotos si el negocio nos da su <strong>autorización por escrito</strong> para cada uno de esos datos. Guardamos esa autorización con su fecha, aparte del sitio, y en la ficha solo figura una referencia interna.</li>
+      <li>Muchos números de negocios pequeños son números personales. Por eso no publicamos ninguno sin autorización, aunque sea fácil de encontrar en otro lugar.</li>
+      <li>El negocio puede pedir en cualquier momento que corrijamos sus datos, que dejemos de publicar uno de ellos o que retiremos su ficha.</li>
+    </ul>
+
+    <h2>Establecimientos no registrados (referencias de investigación)</h2>
+    <ul>
+      <li>Publicamos información comercial de establecimientos que no se registraron, como puestos de mercado, cuando la obtuvimos de forma legítima: observación directa, lo que el propio establecimiento publica, consultas comerciales o aportes de la comunidad que revisamos.</li>
+      <li>Solo publicamos datos del comercio (qué vende, dónde está, horario y precios que vimos), con su fuente y fecha. No publicamos nombres de personas, teléfonos, fotos de personas ni opiniones.</li>
+      <li>No copiamos fotos ni reseñas de otros sitios, ni usamos logotipos de manera que sugiera una afiliación.</li>
+      <li>El encargado de un establecimiento puede pedir que corrijamos su información o que la retiremos, y lo hacemos.</li>
+    </ul>
+
+    <h2>Datos públicos de OpenStreetMap</h2>
+    <ul>
+      <li>De OpenStreetMap copiamos solo datos comerciales: nombre del comercio, tipo, ubicación, dirección, horario y página web. Nunca copiamos teléfonos, correos, WhatsApp ni nombres de dueños, aunque estén en el mapa.</li>
+      <li>Cada ficha dice que es un dato público sin verificar, de dónde salió y cuándo.</li>
+      <li>El dueño puede reclamar la ficha, pedir que la corrijamos o que la retiremos. Su teléfono solo se publica con su autorización escrita.</li>
+      <li>Las fichas públicas no se ofrecen a los buscadores como contenido propio.</li>
+    </ul>
+
+    <h2>Aportes de la comunidad y pedidos de investigación</h2>
+    <ul>
+      <li>Los formularios «¿Sabes dónde conseguirlo?» y «No encuentro lo que busco» son de un servicio externo gratuito. Revisamos cada aporte a mano antes de publicar algo.</li>
+      <li>No publicamos quién hizo un aporte. Si dejas un contacto para que te avisemos, solo lo usamos para eso.</li>
+      <li>Si envías fotos, deben ser tuyas, sin personas, y con permiso del lugar.</li>
+    </ul>
+
+    <h2>Datos de los visitantes</h2>
+    <ul>
+      <li>No hay cuentas de usuario, no usamos cookies propias y no instalamos herramientas de publicidad ni de seguimiento.</li>
+      <li>El buscador funciona dentro de tu navegador: lo que escribes no se envía a ningún servidor nuestro.</li>
+      <li>La plantilla de visitas del equipo guarda lo que se escribe solo en el teléfono donde se llena.</li>
+      <li>El sitio se aloja en GitHub Pages. GitHub puede registrar datos técnicos de las visitas, como la dirección IP, según su propia política de privacidad.</li>
+      <li>Los botones de WhatsApp y Google Maps te llevan a esos servicios, que tienen sus propias políticas.</li>
+      <li>Los formularios de registro y de reporte son de un servicio externo gratuito. Lo que escribas allí lo recibimos nosotros y también queda en ese servicio, según su política.</li>
+    </ul>
+
+    <h2>Para qué usamos los datos</h2>
+    <p>Solo para mostrar la ficha del negocio, mantenerla al día y atender reportes y solicitudes. No vendemos ni compartimos datos con terceros con fines comerciales.</p>
+
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación, cancelación u oposición al tratamiento de tus datos, y su portabilidad. También puedes retirar tu consentimiento cuando quieras; eso no afecta lo publicado antes de retirarlo.</p>
+    <p>
+      {SITIO.correoContacto
+        ? <>Escríbenos a <a href={`mailto:${SITIO.correoContacto}`}>{SITIO.correoContacto}</a></>
+        : <>Usa el <a href={ruta('reportar/')}>formulario de reporte</a></>}
+      {' '}indicando qué necesitas. Si no quedas conforme con nuestra respuesta, puedes acudir a la Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI).
+    </p>
+
+    <h2>Cuánto tiempo guardamos los datos</h2>
+    <p>Mientras la ficha esté publicada. Si el negocio pide salir, retiramos la ficha y guardamos solo el registro de su autorización y de su retiro, como prueba de que actuamos con su permiso.</p>
+
+    <h2>Cambios</h2>
+    <p>Si cambiamos esta política, actualizaremos la fecha de arriba.</p>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+import TarjetaNegocio from './TarjetaNegocio.astro';
+import type { Negocio } from '../lib/datos.ts';
+interface Props { lista: Negocio[] }
+const { lista } = Astro.props;
+---
+<h2 class="visualmente-oculto">Negocios</h2>
+<p class="resumen">{lista.length} {lista.length === 1 ? 'negocio' : 'negocios'}</p>
+<ul class="rejilla">{lista.map(n => <TarjetaNegocio negocio={n} />)}</ul>
+<script>
+  import '../scripts/vigencia.ts';
+</script>

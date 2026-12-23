@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../config.ts';
+---
+<Base titulo="Página no encontrada" noIndexar>
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">No encontramos esta página</h1>
+    <p>Puede que el negocio ya no esté en el directorio o que la dirección tenga un error.</p>
+    <p><a class="boton" href={ruta('')}>Ir al buscador</a></p>
+  </div>
+</Base>
