@@ -1,0 +1,53 @@
+---
+// Un mercado por dentro: qué se consigue en cada planta y pasillo. No se inventa ninguna ubicación:
+// solo aparecen puestos con su fuente.
+import Base from '../../../layouts/Base.astro';
+import OfertaCard from '../../../components/OfertaCard.astro';
+import { ruta } from '../../../config.ts';
+import { fechaLarga } from '../../../lib/fechas.ts';
+import { sectorPorSlug } from '../../../lib/datos.ts';
+import { lugares, plan, referencias, ofertasEn, fuentePorId, type Lugar } from '../../../lib/comercio-datos.ts';
+import { enlaceMaps } from '../../../lib/enlaces.ts';
+
+export function getStaticPaths() {
+  return lugares.filter(l => l.tipo === 'mercado' && plan.mercados.get(l.id)?.generar).map(l => ({ params: { slug: l.slug }, props: { lugar: l } }));
+}
+interface Props { lugar: Lugar }
+const { lugar: l } = Astro.props;
+const puestos = referencias.filter(r => r.ubicacion.lugar === l.id && ofertasEn(r.id).some(o => o.evidencia !== 'pendiente'));
+const plantas = [...(l.plantas ?? []), 'Sin planta indicada'];
+const enPlanta = (pl: string) => puestos.filter(r => (r.ubicacion.planta ?? 'Sin planta indicada') === pl)
+  .sort((a, b) => (a.ubicacion.pasillo ?? '').localeCompare(b.ubicacion.pasillo ?? '', 'es', { numeric: true }) || (a.ubicacion.local ?? '').localeCompare(b.ubicacion.local ?? '', 'es', { numeric: true }));
+const idDe = (pl: string) => `planta-${pl.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')}`;
+const mapa = l.ubicacion ? enlaceMaps(l.ubicacion) : null;
+const sector = sectorPorSlug.get(l.sector)?.nombre;
+---
+<Base titulo={`${l.nombre}: qué se consigue dentro`} descripcion={`Qué se consigue en ${l.nombre} (${sector}, Penonomé): puestos por planta y pasillo, precios conocidos y fecha de comprobación.`} canonica={`penonome/mercados/${l.slug}/`} noIndexar={!plan.mercados.get(l.id)?.indexar}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href={ruta('')}>Inicio</a></li><li><a href={ruta('penonome/mercados/')}>Mercados</a></li><li aria-current="page">{l.nombre}</li></ol></nav>
+    <h1>{l.nombre}</h1>
+    <dl class="datos">
+      <dt>Sector</dt><dd>{sector}</dd>
+      {l.referencias && <><dt>Referencias</dt><dd>{l.referencias}</dd></>}
+      {l.indicaciones && <><dt>Cómo llegar</dt><dd>{l.indicaciones}</dd></>}
+      {l.horario && <><dt>Horario</dt><dd>{l.horario}</dd></>}
+      <dt>Actualizado</dt><dd><time datetime={l.actualizado}>{fechaLarga(l.actualizado)}</time> · fuentes: {l.fuentes.map(f => fuentePorId.get(f)?.descripcion).join('; ')}</dd>
+    </dl>
+    {mapa && <p><a class="enlace-mapa" href={mapa} rel="noopener" target="_blank">Ver el mercado en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>}
+    {plantas.filter(pl => enPlanta(pl).length).map(pl => (
+      <section aria-labelledby={idDe(pl)}>
+        <h2 id={idDe(pl)}>{pl}</h2>
+        {enPlanta(pl).map(r => (
+          <article class="necesidad">
+            <h3><a href={ruta(`negocios/${r.slug}/`)}>{r.nombre}</a> <small>{[r.ubicacion.pasillo, r.ubicacion.local, r.ubicacion.referencias].filter(Boolean).join(' · ')}</small></h3>
+            <ol class="ofertas">{ofertasEn(r.id).filter(o => o.evidencia !== 'pendiente').map(o => <OfertaCard oferta={o} mostrar="producto" />)}</ol>
+          </article>
+        ))}
+      </section>
+    ))}
+    <p class="nota">Los puestos que aparecen aquí no están afiliados a Conecta Coclé: son referencias de nuestra investigación, con su fecha y fuente.</p>
+  </div>
+  <script>
+    import '../../../scripts/vigencia.ts';
+  </script>
+</Base>

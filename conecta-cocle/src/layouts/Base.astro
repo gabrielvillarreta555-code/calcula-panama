@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { SITIO, ruta } from '../config.ts';
+import { ES_PRUEBA } from '../lib/datos.ts';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  /** Ruta canónica relativa a la base, por ejemplo «negocios/mi-negocio/». */
+  canonica?: string;
+  noIndexar?: boolean;
+  jsonld?: Record<string, unknown>[];
+  actual?: 'inicio' | 'mapa' | 'categorias' | 'sectores' | 'registrar' | 'como-funciona' | 'aportar';
+}
+const { titulo, descripcion = SITIO.descripcion, canonica, noIndexar = false, jsonld = [], actual } = Astro.props;
+const tituloCompleto = titulo === SITIO.nombre ? `${SITIO.nombre} · ${SITIO.lema}` : `${titulo} · ${SITIO.nombre}`;
+const urlCanonica = new URL(ruta(canonica ?? Astro.url.pathname.replace(import.meta.env.BASE_URL, '')), Astro.site).href;
+const robots = ES_PRUEBA || noIndexar ? 'noindex, nofollow' : 'index, follow';
+const enlacesNav = [
+  { id: 'inicio', texto: 'Buscar', href: ruta('') },
+  { id: 'mapa', texto: 'Mapa', href: ruta('mapa/') },
+  { id: 'categorias', texto: 'Categorías', href: ruta('categorias/') },
+  { id: 'sectores', texto: 'Sectores', href: ruta('sectores/') },
+  { id: 'aportar', texto: '¿Sabes dónde conseguirlo?', href: ruta('aportar/') },
+  { id: 'registrar', texto: 'Registra tu negocio', href: ruta('registrar/') }
+];
+---
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content={robots} />
+    {!noIndexar && <link rel="canonical" href={urlCanonica} />}
+    <link rel="icon" href={ruta('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#1e5b44" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PA" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    {!noIndexar && <meta property="og:url" content={urlCanonica} />}
+    <meta name="twitter:card" content="summary" />
+    {!ES_PRUEBA && <link rel="sitemap" href={ruta('sitemap-index.xml')} />}
+    {jsonld.map(d => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    {ES_PRUEBA && (
+      <section class="aviso-prueba" aria-label="Aviso de versión de prueba" data-aviso-prueba>
+        <div class="contenedor"><strong>Versión de prueba.</strong> Todos los negocios que ves aquí son ficticios y sus números no existen. Esta versión no está publicada.</div>
+      </section>
+    )}
+    <header class="encabezado">
+      <div class="contenedor">
+        <a class="marca" href={ruta('')}>
+          <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="32" r="13" fill="none" stroke="#FBF6EE" stroke-width="6"/><circle cx="39" cy="32" r="13" fill="none" stroke="#F0A56B" stroke-width="6"/></svg>
+          <span>Conecta Coclé<small>Penonomé · Coclé · Panamá</small></span>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          {enlacesNav.map(e => <a href={e.href} aria-current={actual === e.id ? 'page' : undefined}>{e.texto}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor">
+        <nav aria-label="Información">
+          <a href={ruta('como-funciona/')}>Cómo funciona</a>
+          <a href={ruta('reportar/')}>Reportar un dato incorrecto</a>
+          <a href={ruta('no-encuentro/')}>No encuentro lo que busco</a>
+          <a href={ruta('privacidad/')}>Privacidad</a>
+          <a href={ruta('terminos/')}>Términos de uso</a>
+        </nav>
+        <p class="credito-mapa" data-credito-osm>Algunos lugares vienen de <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> (© colaboradores de OpenStreetMap, licencia ODbL) y se marcan como «dato público sin verificar». Los compartimos con la misma licencia en <a href={ruta('datos/lugares-osm.json')}>este archivo</a>.</p>
+        <p>Conecta Coclé es un proyecto de {SITIO.responsable}, hecho en Coclé. Es gratis para compradores y negocios. No vendemos ni cobramos nada en este sitio: los acuerdos son directamente entre tú y cada negocio.</p>
+      </div>
+    </footer>
+  </body>
+</html>

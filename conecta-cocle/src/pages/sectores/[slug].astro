@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaFiltrada from '../../components/ListaFiltrada.astro';
+import { ruta } from '../../config.ts';
+import { negocios, sectoresConNegocios, type Sector } from '../../lib/datos.ts';
+export function getStaticPaths() {
+  return sectoresConNegocios.map(s => ({ params: { slug: s.slug }, props: { sector: s } }));
+}
+interface Props { sector: Sector }
+const { sector: s } = Astro.props;
+const lista = negocios.filter(n => n.sector === s.slug);
+---
+<Base titulo={`Negocios en ${s.nombre}`} descripcion={`Negocios en ${s.nombre}, distrito de Penonomé: qué venden, horarios y contacto.`} canonica={`sectores/${s.slug}/`} actual="sectores">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href={ruta('')}>Inicio</a></li><li><a href={ruta('sectores/')}>Sectores</a></li><li aria-current="page">{s.nombre}</li></ol></nav>
+    <h1>Negocios en {s.nombre}</h1>
+    <p><a href={ruta(`?sector=${s.slug}`)}>Buscar dentro de este sector</a></p>
+    <ListaFiltrada lista={lista} />
+  </div>
+</Base>

@@ -36,6 +36,21 @@ jobs:
         run: npm run verify:seo
         env:
           SITE_URL: https://calculapanama.com/
+      # Conecta Coclé: sitio aparte en /conecta-cocle/, con sus propias pruebas. Va después de la
+      # verificación de Calcula para que esa verificación no revise sus páginas.
+      # Para quitarlo: borrar este paso; el siguiente despliegue publica Calcula sin la carpeta.
+      - name: Construir Conecta Coclé en /conecta-cocle/
+        working-directory: conecta-cocle
+        run: |
+          npm ci
+          npm test
+          OUT_DIR=../dist/conecta-cocle npm run build
+          npm run verificar:publicado
+        env:
+          SITE_URL: https://calculapanama.com/
+          BASE_PATH: /conecta-cocle/
+          WHATSAPP_CONTACTO: ${{ vars.CONECTA_WHATSAPP }}
+          CORREO_CONTACTO: ${{ vars.CONECTA_CORREO }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

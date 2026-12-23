@@ -1,0 +1,17 @@
+{
+  "fuente": "Listado oficial de distritos y corregimientos, AMUPA (Asociación de Municipios de Panamá), 2019. Revisar si se crean corregimientos nuevos.",
+  "distrito": "Penonomé",
+  "provincia": "Coclé",
+  "sectores": [
+    { "slug": "penonome-cabecera", "nombre": "Penonomé (cabecera)", "tipo": "corregimiento" },
+    { "slug": "canaveral", "nombre": "Cañaveral", "tipo": "corregimiento" },
+    { "slug": "cocle", "nombre": "Coclé", "tipo": "corregimiento" },
+    { "slug": "chiguiri-arriba", "nombre": "Chiguirí Arriba", "tipo": "corregimiento" },
+    { "slug": "el-coco", "nombre": "El Coco", "tipo": "corregimiento" },
+    { "slug": "pajonal", "nombre": "Pajonal", "tipo": "corregimiento" },
+    { "slug": "rio-grande", "nombre": "Río Grande", "tipo": "corregimiento" },
+    { "slug": "rio-indio", "nombre": "Río Indio", "tipo": "corregimiento" },
+    { "slug": "toabre", "nombre": "Toabré", "tipo": "corregimiento" },
+    { "slug": "tulu", "nombre": "Tulú", "tipo": "corregimiento" }
+  ]
+}
