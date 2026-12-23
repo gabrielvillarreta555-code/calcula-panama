@@ -2,7 +2,8 @@
 /**
  * Admisión a la Universidad de Panamá 2027 (BLS-CP-EST-001). Fuentes oficiales leídas el 22-12-2026:
  * instructivo de la PCA de la Dirección General de Admisión (julio de 2026), mural del proceso 2027 de la
- * Facultad de Odontología y la página de formas de pago. El costo de B/.30 y las fechas generales vienen de la prensa
+ * Facultad de Odontología, la página de formas de pago y el calendario académico 2027 del Consejo Académico
+ * (reunión N.º 10-26, 22-10-2026). El costo de B/.30 y algunas fechas de pruebas vienen de la prensa
  * y se marcan como tal; el proceso 2028 no tiene fechas oficiales.
  */
 import EditorialPage from '../../layouts/EditorialPage.astro';
@@ -11,11 +12,12 @@ import OfficialSources from '../../components/OfficialSources.astro';
 import { GUIDES } from '../../data/site';
 
 const guide = GUIDES.find(g => g.path === '/guias/admision-universidad-de-panama-2027/')!;
-const checkedOn = '22 de diciembre de 2026';
+const checkedOn = '23 de diciembre de 2026';
 const base = import.meta.env.BASE_URL;
 const INSTRUCTIVO = 'https://diradmision.up.ac.pa/sites/diradmision/files/2026-06/INSTRUCTIVO2027_1.docx_.pdf';
 const MURAL = 'https://facodontologia.up.ac.pa/sites/facodontologia/files/2026-06/PROCESO%20DE%20ADMISI%C3%93N%20-%20MURAL%202027.pdf';
 const PAGO = 'https://diradmision.up.ac.pa/formas-de-pago';
+const CALENDARIO = 'https://secretariageneral.up.ac.pa/sites/secretariageneral/files/2026-12/C_Acad_N%C2%B010-26.pdf';
 
 const rows = [
   { step: 'Inscripción en línea en el SIU (cerrada)', when: '30 de junio al 30 de septiembre de 2026', origin: 'UP' },
@@ -23,8 +25,8 @@ const rows = [
   { step: 'Prueba de Conocimientos Generales (PCG)', when: '21 de noviembre de 2026 en Odontología; del 14 al 21 de noviembre según la prensa', origin: 'UP y prensa' },
   { step: 'Resultados de preselección (próximo paso)', when: '11 al 15 de enero de 2027', origin: 'UP' },
   { step: 'Selección final de cada facultad', when: 'Pendiente: cada facultad con pruebas propias la anuncia', origin: 'Pendiente' },
-  { step: 'Matrícula del primer semestre', when: '25 al 29 de enero de 2027', origin: 'Prensa' },
-  { step: 'Inicio de clases', when: 'Lunes 1 de febrero de 2027', origin: 'Prensa' }
+  { step: 'Matrícula de primer ingreso (primer semestre)', when: '1 al 6 de marzo de 2027', origin: 'UP' },
+  { step: 'Inicio de clases del primer semestre', when: 'Lunes 22 de marzo de 2027', origin: 'UP' }
 ];
 const ORIGIN_LABEL: Record<string, string> = { 'UP': 'Oficial (UP)', 'UP y prensa': 'Oficial (UP) y prensa', 'Prensa': 'Solo prensa', 'Pendiente': 'Pendiente' };
 
@@ -34,11 +36,11 @@ const sources = [
   { title: 'Formas de pago', institution: 'Universidad de Panamá, Dirección General de Admisión', url: PAGO, detail: 'Después de la preinscripción, la UP envía por correo la autorización de pago, que se paga por banca en línea o UPPAGO.', kind: 'oficial' as const },
   { title: 'Universidad de Panamá abre admisión 2027: estas son las fechas y pruebas para ingresar', institution: 'La Prensa, 17 de mayo de 2026', url: 'https://www.prensa.com/sociedad/universidad-de-panama-abre-admision-2027-estas-son-las-fechas-y-pruebas-para-ingresar/', detail: 'Costo de B/.30; calendario general de pruebas; resultados del 11 al 15 de enero de 2027; trámite de extranjeros por SIREXUP.', kind: 'secundaria' as const },
   { title: 'Universidad de Panamá cambia fechas de pruebas de admisión 2027', institution: 'Telemetro, 22 de octubre de 2026', url: 'https://www.telemetro.com/nacionales/universidad-panama-cambia-fechas-pruebas-admision-2027-n6096157', detail: 'La UP movió la PCA de algunas facultades y sedes regionales hasta el 30 de octubre de 2026.', kind: 'secundaria' as const },
-  { title: 'Universidad de Panamá anuncia su calendario académico 2027', institution: 'Telemetro, 16 de diciembre de 2026', url: 'https://www.telemetro.com/nacionales/universidad-panama-anuncia-su-calendario-academico-2027-estas-son-las-fechas-que-debes-conocer-n6101646', detail: 'Según la Secretaría General: matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027.', kind: 'secundaria' as const }
+  { title: 'Calendario académico 2027 (semestre y ciclo)', institution: 'Universidad de Panamá, Consejo Académico, reunión N.º 10-26 de 22 de octubre de 2026 (páginas 2 y 3)', url: CALENDARIO, detail: 'Primer semestre: matrícula de primer ingreso del 1 al 6 de marzo y clases desde el 22 de marzo de 2027. Primer ciclo: matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027.', kind: 'oficial' as const }
 ];
 const pending = [
   'El costo de inscripción de B/.30: lo publicó la prensa; la página oficial de pagos no muestra el monto.',
-  'La matrícula y el inicio de clases de 2027: los dio la prensa citando a la Secretaría General; no encontramos el calendario oficial publicado.',
+  'Qué carreras o sedes usan el primer ciclo (enero) en lugar del primer semestre (marzo): el calendario oficial no lo dice; confírmalo con tu facultad.',
   'Las fechas del proceso de admisión 2028: la UP no las ha anunciado. En 2026 la inscripción abrió el 30 de junio.',
   'La fecha de los resultados finales de cada facultad: algunas, como Odontología, la anunciarán después de sus pruebas propias.',
   'Los resultados de enero de 2027: esta página se actualizará cuando la UP los publique.'
@@ -51,7 +53,7 @@ const faq = [
   { q: '¿Todavía me puedo inscribir para 2027?', a: 'No. La inscripción cerró el 30 de septiembre de 2026. Si no te inscribiste, el próximo proceso es para 2028; la UP no ha dado fechas, pero en 2026 abrió a finales de junio.' }
 ];
 ---
-<EditorialPage title="Admisión Universidad de Panamá 2027: resultados, pruebas y costo" description="Cuándo salen los resultados de admisión 2027 de la Universidad de Panamá, cómo es la PCA, cuánto cuesta inscribirse y qué sigue después, con fuentes oficiales." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="Los resultados de preselección salen del 11 al 15 de enero de 2027. La inscripción para 2027 ya cerró y el proceso 2028 todavía no tiene fechas." meta={[`Verificado el ${checkedOn}`, 'Universidad de Panamá']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Admisión UP 2027', path: guide.path }]} related={[
+<EditorialPage title="Admisión Universidad de Panamá 2027: resultados, pruebas y costo" description="Cuándo salen los resultados de admisión 2027 de la Universidad de Panamá, cómo es la PCA, cuánto cuesta inscribirse y qué sigue después, con fuentes oficiales." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="Los resultados de preselección salen del 11 al 15 de enero de 2027. La inscripción para 2027 ya cerró y el proceso 2028 todavía no tiene fechas." meta={[`Verificado el ${checkedOn}`, 'Universidad de Panamá']} modified="2026-12-23" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Admisión UP 2027', path: guide.path }]} related={[
   { label: 'Promedio de notas', path: '/educacion/promedio-de-notas/', note: 'Calcula tu promedio de secundaria.' },
   { label: 'Becas del IFARHU 2027', path: '/guias/becas-ifarhu-2027/', note: 'Promedio y montos para universidad pública.' }
 ]}>
@@ -61,7 +63,7 @@ const faq = [
       <li><strong>Inscripción 2027:</strong> cerró el 30 de septiembre de 2026.</li>
       <li><strong>Costo:</strong> sin confirmar. La prensa informó B/.30, pero la página oficial de pagos de la UP no muestra el monto. Se paga en línea con la autorización que la UP envía por correo.</li>
       <li><strong>Prueba principal:</strong> la PCA, con 100 preguntas (60 verbales y 40 numéricas).</li>
-      <li><strong>Después:</strong> matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027, según la prensa.</li>
+      <li><strong>Después:</strong> matrícula de primer ingreso del 1 al 6 de marzo y clases desde el 22 de marzo de 2027, según el calendario oficial de la UP.</li>
     </ul>
 
     <h2 id="calendario">Calendario del proceso 2027</h2>
@@ -70,9 +72,11 @@ const faq = [
       <table id="tabla-admision">
         <thead><tr><th scope="col">Paso</th><th scope="col">Fecha</th></tr></thead>
         <tbody>{rows.map(r => <tr><th scope="row">{r.step}</th><td>{r.when}<br /><small class="origen">{ORIGIN_LABEL[r.origin]}</small></td></tr>)}</tbody>
-        <caption>«Oficial (UP)»: publicado por la Universidad de Panamá (su Facultad de Odontología o su Dirección General de Admisión). «Solo prensa»: lo informaron medios y no encontramos la página oficial. «Pendiente»: sin fecha anunciada. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
+        <caption>«Oficial (UP)»: publicado por la Universidad de Panamá (su Facultad de Odontología o su Dirección General de Admisión). «Solo prensa»: lo informaron medios y no encontramos la página oficial. La matrícula y el inicio de clases son del primer semestre, según el calendario académico 2027 de la UP. «Pendiente»: sin fecha anunciada. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
       </table>
     </div>
+
+    <p>El calendario oficial también tiene un <strong>primer ciclo</strong>, con matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027. Es otro período, no la matrícula de primer ingreso del semestre, y la UP no dice qué carreras lo usan: si tu carrera es por ciclo, confírmalo con tu facultad.</p>
 
     <h2 id="pasos">Cómo funciona el proceso</h2>
     <ol>

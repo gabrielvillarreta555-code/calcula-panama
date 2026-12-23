@@ -57,3 +57,22 @@ describe('guía admisión UP 2027: condiciones de publicación BLS-CP-EST-001', 
     for (const f of ['Arquitectura', 'Psicología', 'Enfermería', 'Odontología', 'Bellas Artes']) expect(page).toContain(`<strong>${f}`);
   });
 });
+
+describe('guía admisión UP 2027: primer semestre y primer ciclo (corrección del 23 dic 2026)', () => {
+  const page = readFileSync('src/pages/guias/admision-universidad-de-panama-2027.astro', 'utf8');
+  it('la matrícula de primer ingreso y las clases son del primer semestre, con fuente oficial', () => {
+    expect(page).toContain("{ step: 'Matrícula de primer ingreso (primer semestre)', when: '1 al 6 de marzo de 2027', origin: 'UP' }");
+    expect(page).toContain("{ step: 'Inicio de clases del primer semestre', when: 'Lunes 22 de marzo de 2027', origin: 'UP' }");
+    expect(page).toContain('C_Acad_N%C2%B010-26.pdf');
+    expect(page).toContain('matrícula de primer ingreso del 1 al 6 de marzo y clases desde el 22 de marzo de 2027');
+  });
+  it('el primer ciclo de enero queda separado y no se presenta como matrícula de primer ingreso', () => {
+    const rows = page.slice(page.indexOf('const rows = ['), page.indexOf('];', page.indexOf('const rows = [')));
+    expect(rows).not.toContain('25 al 29 de enero');
+    expect(rows).not.toContain('1 de febrero');
+    expect(page).toContain('<strong>primer ciclo</strong>, con matrícula del 25 al 29 de enero');
+  });
+  it('mantiene la preselección del 11 al 15 de enero', () => {
+    expect(page).toContain("{ step: 'Resultados de preselección (próximo paso)', when: '11 al 15 de enero de 2027', origin: 'UP' }");
+  });
+});
