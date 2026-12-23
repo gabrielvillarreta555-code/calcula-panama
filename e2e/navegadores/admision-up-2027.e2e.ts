@@ -6,6 +6,7 @@ test('admisión UP 2027 se lee y cabe en la pantalla', async ({ page }) => {
   await page.goto('/guias/admision-universidad-de-panama-2027/');
   await expect(page.locator('h1')).toContainText('Admisión a la Universidad de Panamá');
   await expect(page.locator('#tabla-admision')).toContainText('11 al 15 de enero de 2027');
+  await expect(page.locator('#tabla-admision')).toContainText('Solo prensa');
   await expect(page.locator('#pendiente')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(errors).toEqual([]);

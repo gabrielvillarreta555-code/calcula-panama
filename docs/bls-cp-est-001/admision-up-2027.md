@@ -38,3 +38,10 @@ Prensa (marcada como tal en la página):
 
 ## Reversión
 Revertir el commit de fusión del PR. No cambia URLs, canonical ni títulos existentes.
+
+## Autorización condicionada (23 dic 2026, BLS-CP-EST-001)
+- **Oficial, prensa y pendiente:** cada fila del calendario lleva su origen («Oficial (UP)», «Oficial (UP) y prensa», «Solo prensa», «Pendiente»); la PCA y la PCG separan la fecha oficial de Odontología de las de prensa; nueva fila «Selección final de cada facultad: pendiente». Prueba de unidad que exige un origen válido en las 7 filas.
+- **Costo no definitivo:** «Costo: sin confirmar. La prensa informó B/.30…» en lo principal y en la pregunta frecuente; prueba que impide presentarlo como cierto.
+- **Procesos especiales por facultad:** sección «Procesos especiales de algunas facultades» con Arquitectura, Psicología, Economía/Administración Pública, Enfermería, Odontología (prueba psicomotora en enero), Bellas Artes/Educación Física/Inglés y curso propedéutico, todo del instructivo oficial.
+- **Actualizar con los resultados de enero de 2027:** pendiente marcado en la página; se propone una tarea programada para revisar la página entre el 11 y el 16 de enero de 2027.
+- **Sin fechas inventadas de 2028:** la página solo dice que no hay fechas y da 2026 como referencia; prueba que lo vigila.

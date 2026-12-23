@@ -26,12 +26,34 @@ describe('guía admisión UP 2027: contenido', () => {
   const page = readFileSync('src/pages/guias/admision-universidad-de-panama-2027.astro', 'utf8');
   it('da las fechas de resultados y marca el costo como dato de prensa', () => {
     expect(page).toContain('11 al 15 de enero de 2027');
-    expect(page).toContain('B/.30, según la prensa');
+    expect(page).toContain('sin confirmar. La prensa informó B/.30');
     expect(page).toMatch(/El costo de inscripción de B\/\.30: lo publicó la prensa/);
   });
   it('enlaza a las fuentes oficiales de la UP y la becas del IFARHU enlaza de vuelta', () => {
     expect(page).toContain('diradmision.up.ac.pa');
     expect(page).toContain('facodontologia.up.ac.pa');
     expect(readFileSync('src/pages/guias/becas-ifarhu-2027.astro', 'utf8')).toContain('/guias/admision-universidad-de-panama-2027/');
+  });
+});
+
+describe('guía admisión UP 2027: condiciones de publicación BLS-CP-EST-001', () => {
+  const page = readFileSync('src/pages/guias/admision-universidad-de-panama-2027.astro', 'utf8');
+  it('cada fila del calendario dice si es oficial, prensa o pendiente', () => {
+    const rows = page.slice(page.indexOf('const rows = ['), page.indexOf('];', page.indexOf('const rows = [')));
+    const origins = [...rows.matchAll(/origin: '([^']+)'/g)].map(m => m[1]);
+    expect(origins.length).toBe(7);
+    for (const o of origins) expect(['UP', 'UP y prensa', 'Prensa', 'Pendiente']).toContain(o);
+    expect(origins).toContain('Pendiente');
+  });
+  it('no presenta el costo como definitivo', () => {
+    expect(page).not.toMatch(/cuesta B\/\.30|costo es de B\/\.30|Costo:<\/strong> B\/\.30/);
+    expect(page).toContain('No está confirmado por la UP');
+  });
+  it('no inventa fechas del proceso 2028', () => {
+    expect(page).not.toMatch(/2028[^.]*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 2027/);
+    expect(page).toMatch(/no ha anunciado sus fechas/);
+  });
+  it('separa los procesos especiales de las facultades', () => {
+    for (const f of ['Arquitectura', 'Psicología', 'Enfermería', 'Odontología', 'Bellas Artes']) expect(page).toContain(`<strong>${f}`);
   });
 });

@@ -18,13 +18,15 @@ const MURAL = 'https://facodontologia.up.ac.pa/sites/facodontologia/files/2026-0
 const PAGO = 'https://diradmision.up.ac.pa/formas-de-pago';
 
 const rows = [
-  { step: 'Inscripción en línea en el SIU (cerrada)', when: '30 de junio al 30 de septiembre de 2026' },
-  { step: 'Prueba de Capacidades Académicas (PCA)', when: 'Del 17 al 30 de octubre de 2026, según facultad y sede' },
-  { step: 'Prueba de Conocimientos Generales (PCG)', when: 'Del 14 al 21 de noviembre de 2026' },
-  { step: 'Resultados de preselección (próximo paso)', when: '11 al 15 de enero de 2027' },
-  { step: 'Matrícula del primer semestre', when: '25 al 29 de enero de 2027 (según la prensa)' },
-  { step: 'Inicio de clases', when: 'Lunes 1 de febrero de 2027 (según la prensa)' }
+  { step: 'Inscripción en línea en el SIU (cerrada)', when: '30 de junio al 30 de septiembre de 2026', origin: 'UP' },
+  { step: 'Prueba de Capacidades Académicas (PCA)', when: '24 de octubre de 2026 en Odontología; en otras facultades y sedes, del 17 al 30 de octubre', origin: 'UP y prensa' },
+  { step: 'Prueba de Conocimientos Generales (PCG)', when: '21 de noviembre de 2026 en Odontología; del 14 al 21 de noviembre según la prensa', origin: 'UP y prensa' },
+  { step: 'Resultados de preselección (próximo paso)', when: '11 al 15 de enero de 2027', origin: 'UP' },
+  { step: 'Selección final de cada facultad', when: 'Pendiente: cada facultad con pruebas propias la anuncia', origin: 'Pendiente' },
+  { step: 'Matrícula del primer semestre', when: '25 al 29 de enero de 2027', origin: 'Prensa' },
+  { step: 'Inicio de clases', when: 'Lunes 1 de febrero de 2027', origin: 'Prensa' }
 ];
+const ORIGIN_LABEL: Record<string, string> = { 'UP': 'Oficial (UP)', 'UP y prensa': 'Oficial (UP) y prensa', 'Prensa': 'Solo prensa', 'Pendiente': 'Pendiente' };
 
 const sources = [
   { title: 'Instructivo para la Prueba de Capacidades Académicas y Boletín Informativo', institution: 'Universidad de Panamá, Dirección General de Admisión (julio de 2026)', url: INSTRUCTIVO, detail: 'La PCA tiene 100 preguntas (60 verbales y 40 numéricas); pruebas y requisitos de cada facultad, como la PCG, la prueba psicológica o el curso propedéutico; cupos por carrera.', kind: 'oficial' as const },
@@ -38,12 +40,13 @@ const pending = [
   'El costo de inscripción de B/.30: lo publicó la prensa; la página oficial de pagos no muestra el monto.',
   'La matrícula y el inicio de clases de 2027: los dio la prensa citando a la Secretaría General; no encontramos el calendario oficial publicado.',
   'Las fechas del proceso de admisión 2028: la UP no las ha anunciado. En 2026 la inscripción abrió el 30 de junio.',
-  'La fecha de los resultados finales de cada facultad: algunas, como Odontología, la anunciarán después de sus pruebas propias.'
+  'La fecha de los resultados finales de cada facultad: algunas, como Odontología, la anunciarán después de sus pruebas propias.',
+  'Los resultados de enero de 2027: esta página se actualizará cuando la UP los publique.'
 ];
 
 const faq = [
   { q: '¿Cuándo salen los resultados de admisión 2027 de la Universidad de Panamá?', a: 'Del 11 al 15 de enero de 2027, según la UP y la prensa. Algunas facultades, como Odontología, hacen después pruebas propias y publican su selección final más tarde.' },
-  { q: '¿Cuánto cuesta inscribirse en la Universidad de Panamá?', a: 'La prensa informó B/.30 para el proceso 2027. La UP envía la autorización de pago por correo después de la preinscripción y se paga por banca en línea o UPPAGO; no se paga en ventanilla del Banco Nacional.' },
+  { q: '¿Cuánto cuesta inscribirse en la Universidad de Panamá?', a: 'No está confirmado por la UP: la prensa informó B/.30 para el proceso 2027 y la página oficial de pagos no muestra el monto. La UP envía la autorización de pago por correo después de la preinscripción y se paga por banca en línea o UPPAGO; no se paga en ventanilla del Banco Nacional.' },
   { q: '¿Cómo es la Prueba de Capacidades Académicas?', a: 'Tiene 100 preguntas de selección: 60 del área verbal (vocabulario, lectura y redacción) y 40 del área numérica (operaciones y razonamiento). La UP dice que no requiere estudio específico.' },
   { q: '¿Todavía me puedo inscribir para 2027?', a: 'No. La inscripción cerró el 30 de septiembre de 2026. Si no te inscribiste, el próximo proceso es para 2028; la UP no ha dado fechas, pero en 2026 abrió a finales de junio.' }
 ];
@@ -56,17 +59,18 @@ const faq = [
     <ul>
       <li><strong>Resultados:</strong> del 11 al 15 de enero de 2027.</li>
       <li><strong>Inscripción 2027:</strong> cerró el 30 de septiembre de 2026.</li>
-      <li><strong>Costo:</strong> B/.30, según la prensa; se paga en línea con la autorización que la UP envía por correo.</li>
+      <li><strong>Costo:</strong> sin confirmar. La prensa informó B/.30, pero la página oficial de pagos de la UP no muestra el monto. Se paga en línea con la autorización que la UP envía por correo.</li>
       <li><strong>Prueba principal:</strong> la PCA, con 100 preguntas (60 verbales y 40 numéricas).</li>
       <li><strong>Después:</strong> matrícula del 25 al 29 de enero y clases desde el 1 de febrero de 2027, según la prensa.</li>
     </ul>
 
     <h2 id="calendario">Calendario del proceso 2027</h2>
+    <p>Cada fecha dice de dónde viene: de la Universidad de Panamá, solo de la prensa o pendiente.</p>
     <div class="table-wrap">
       <table id="tabla-admision">
         <thead><tr><th scope="col">Paso</th><th scope="col">Fecha</th></tr></thead>
-        <tbody>{rows.map(r => <tr><th scope="row">{r.step}</th><td>{r.when}</td></tr>)}</tbody>
-        <caption>Fechas de la Universidad de Panamá publicadas por su Facultad de Odontología. La PCA movida en algunas sedes, la matrícula y el inicio de clases vienen de la prensa. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
+        <tbody>{rows.map(r => <tr><th scope="row">{r.step}</th><td>{r.when}<br /><small class="origen">{ORIGIN_LABEL[r.origin]}</small></td></tr>)}</tbody>
+        <caption>«Oficial (UP)»: publicado por la Universidad de Panamá (su Facultad de Odontología o su Dirección General de Admisión). «Solo prensa»: lo informaron medios y no encontramos la página oficial. «Pendiente»: sin fecha anunciada. Cada facultad puede tener fechas propias: confírmalas con ella.</caption>
       </table>
     </div>
 
@@ -79,12 +83,16 @@ const faq = [
       <li><strong>Resultados y selección:</strong> la preselección sale del 11 al 15 de enero. Algunas facultades hacen una prueba más y publican su selección final después.</li>
     </ol>
 
-    <h2 id="requisitos">Requisitos de algunas facultades</h2>
+    <h2 id="requisitos">Procesos especiales de algunas facultades</h2>
+    <p>Además de la PCA, cada facultad puede pedir pruebas o requisitos propios. Estos vienen del instructivo oficial de la Dirección General de Admisión; si tu carrera no aparece, revisa su apartado en el instructivo.</p>
     <ul>
       <li><strong>Arquitectura:</strong> la suma de los promedios de 10.º y 11.º debe ser 4.0 o más, y hay prueba psicológica.</li>
       <li><strong>Psicología:</strong> promedio de secundaria de 3.5 o más, evaluación psicológica y entrevista.</li>
       <li><strong>Economía y Administración Pública:</strong> índice mínimo de 1.00 (1.50 en Administración Pública Aduanera).</li>
       <li><strong>Enfermería:</strong> certificados de salud física, mental y dental, copia de la tarjeta de vacunas, seminario y entrevista; los cupos se dan por índice de mayor a menor.</li>
+      <li><strong>Odontología:</strong> PCA y PCG; los preseleccionados hacen una prueba psicomotora en enero de 2027 y la selección final sale después, en fecha por anunciar.</li>
+      <li><strong>Bellas Artes, Educación Física e Inglés:</strong> prueba de capacidades artísticas, pruebas físicas y de natación, o examen de inglés, según la carrera.</li>
+      <li><strong>Curso propedéutico:</strong> lo piden varias facultades, como Administración Pública, Ciencias Agropecuarias y Humanidades.</li>
     </ul>
     <p>Cada facultad publica sus cupos por carrera y sede en el instructivo de la Dirección General de Admisión. ¿Quieres revisar tus notas? Usa la <a href={`${base}educacion/promedio-de-notas/`}>calculadora de promedio de notas</a>.</p>
 
@@ -95,6 +103,7 @@ const faq = [
     <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
 </EditorialPage>
 <style>
+  #tabla-admision .origen { color: var(--muted); font-size: 12px; letter-spacing: .02em; }
   /* El calendario de admisión cabe en un teléfono: dos columnas que se ajustan en vez de desplazarse. */
   #tabla-admision { table-layout: fixed; width: 100%; }
   #tabla-admision th, #tabla-admision td, #tabla-admision caption { white-space: normal; overflow-wrap: anywhere; }
