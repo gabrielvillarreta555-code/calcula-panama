@@ -94,3 +94,9 @@ const faq = [
     <Faq items={faq} />
     <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
 </EditorialPage>
+<style>
+  /* El calendario de admisión cabe en un teléfono: dos columnas que se ajustan en vez de desplazarse. */
+  #tabla-admision { table-layout: fixed; width: 100%; }
+  #tabla-admision th, #tabla-admision td, #tabla-admision caption { white-space: normal; overflow-wrap: anywhere; }
+  #tabla-admision thead th:first-child { width: 55%; }
+</style>
