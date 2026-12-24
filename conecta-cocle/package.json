@@ -19,7 +19,9 @@
     "build:todo": "OUT_DIR=./dist-produccion astro build && DATOS=prueba OUT_DIR=./dist-prueba astro build",
     "verificar": "node scripts/verificar-seo.mjs dist-produccion produccion && node scripts/verificar-enlaces.mjs dist-produccion && node scripts/verificar-seo.mjs dist-prueba prueba && node scripts/verificar-enlaces.mjs dist-prueba && node scripts/verificar-sin-ficticios.mjs dist-produccion",
     "importar:osm": "node scripts/importar-osm.mjs",
-    "revisar:sitios": "node scripts/revisar-sitios.mjs"
+    "revisar:sitios": "node scripts/revisar-sitios.mjs",
+    "auditar:fichas": "node scripts/auditar-fichas.mjs",
+    "registrar:solicitud": "node scripts/registrar-solicitud.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

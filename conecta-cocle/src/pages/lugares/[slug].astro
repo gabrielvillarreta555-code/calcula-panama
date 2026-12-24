@@ -2,7 +2,8 @@
 // Ficha de un lugar tomado de datos públicos (OpenStreetMap). Conecta Coclé no lo ha visitado ni
 // comprobado: la página lo dice arriba, muestra de dónde y cuándo salió cada dato, qué PODRÍA tener
 // por su tipo (sin afirmarlo) y cómo su dueño la reclama o corrige. Sin teléfonos ni datos personales.
-// No se indexa: no es contenido comprobado (BLS-CC-003, sección 11).
+// Se indexa solo si la auditoría dice que aporta información útil (24 dic 2026); si no, sigue visible con noindex.
+// Cada ficha trae su botón para pedir corrección o retiro por correo, con su referencia ya escrita.
 import Base from '../../layouts/Base.astro';
 import { SITIO, ruta } from '../../config.ts';
 import { categoriaPorSlug, sectorPorSlug } from '../../lib/datos.ts';
@@ -11,7 +12,7 @@ import { enlaceFormulario } from '../../lib/enlaces.ts';
 import { rutaProducto } from '../../lib/comercio.mjs';
 import {
   fichasPublicas, reglaPorEtiqueta, fuentePublicaPorId, productoPorId, plan, fichaEsVieja, horarioPublico, mapaPublico,
-  enlaceOsm, licenciaOsm, tituloFicha, type FichaPublica
+  enlaceOsm, licenciaOsm, tituloFicha, fichaIndexable, type FichaPublica
 } from '../../lib/comercio-datos.ts';
 
 export function getStaticPaths() {
@@ -29,10 +30,16 @@ const posibles = regla.productos.map(id => productoPorId.get(id)!).filter(Boolea
 const url = new URL(ruta(`lugares/${f.slug}/`), Astro.site).href;
 const reclamar = enlaceFormulario(SITIO.formReclamar, { id: f.id, nombre: f.nombre, url })
   ?? ruta(`registrar/?ficha=${encodeURIComponent(f.id)}&nombre=${encodeURIComponent(f.nombre)}`);
-const reporte = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url }) ?? ruta('reportar/');
+const correo = (asunto: string, pedido: string) => SITIO.correoContacto
+  ? `mailto:${SITIO.correoContacto}?subject=${encodeURIComponent(`${asunto}: ${f.nombre}`)}&body=${encodeURIComponent(`Ficha: ${f.nombre}\nReferencia: ${f.id}\nEnlace: ${url}\n\n${pedido}\n¿Eres el dueño o encargado?:\n`)}`
+  : undefined;
+const reporte = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url })
+  ?? correo('Corrección en Conecta Coclé', 'Qué dato está mal y cuál es el correcto:') ?? ruta('reportar/');
+const quitar = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url })
+  ?? correo('Quitar ficha de Conecta Coclé', 'Quiero que quiten esta ficha. Motivo (opcional):') ?? ruta('reportar/');
 const descripcion = `${f.nombre}, ${regla.clase.toLowerCase()} en ${sec ? `${sec.nombre}, ` : ''}Penonomé, según OpenStreetMap. Dato público sin verificar.`.slice(0, 165);
 ---
-<Base titulo={tituloFicha(f)} descripcion={descripcion} noIndexar={false}>
+<Base titulo={tituloFicha(f)} descripcion={descripcion} noIndexar={!fichaIndexable(f)}>
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta de navegación">
       <ol>
@@ -84,8 +91,9 @@ const descripcion = `${f.nombre}, ${regla.clase.toLowerCase()} en ${sec ? `${sec
         <a class="boton" href={reclamar} {...(reclamar.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})} data-boton-reclamar>Reclamar esta ficha</a>
         <a class="boton secundario" href={mapaPublico(f)} rel="noopener" target="_blank">Ver en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>
         <hr style="width:100%;border:0;border-top:1px solid var(--borde)" />
-        <a class="boton secundario" href={reporte}>Reportar un dato incorrecto</a>
-        <p class="nota">¿Prefieres que tu negocio no aparezca? <a href={reporte}>Pídenos que quitemos esta ficha</a> y la retiramos.</p>
+        <a class="boton secundario" href={reporte} data-pedir-correccion>Reportar un dato incorrecto</a>
+        <p class="nota">¿Prefieres que tu negocio no aparezca? <a href={quitar} data-pedir-retiro>Pídenos que quitemos esta ficha</a> y la retiramos.</p>
+        {SITIO.correoContacto && <p class="nota">Los botones abren tu correo con la referencia ya escrita. Si no se abre, escribe a <a href={`mailto:${SITIO.correoContacto}`}>{SITIO.correoContacto}</a>.</p>}
         <p class="nota">Referencia: <code>{f.id}</code></p>
       </section>
     </div>

@@ -1,0 +1,3771 @@
+{
+  "fecha": "2026-12-24",
+  "fuente": [
+    "osm-2026-12-22"
+  ],
+  "resumen": {
+    "total": 362,
+    "indexables": 279,
+    "sinIndexar": 83,
+    "tipos": {
+      "contenido-insuficiente": 80,
+      "nombre-poco-claro": 2,
+      "mismo-nombre-lejos": 15,
+      "duplicado": 2
+    }
+  },
+  "fichas": [
+    {
+      "id": "osm-node-12574196968",
+      "nombre": "11:11 Salón",
+      "slug": "11-11-salon-n12574196968",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-669549696",
+      "nombre": "Abarrotería Cristina Milagro",
+      "slug": "abarroteria-cristina-milagro-w669549696",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-8672624406",
+      "nombre": "Abarrotería Yanelis",
+      "slug": "abarroteria-yanelis-n8672624406",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9416466317",
+      "nombre": "Activa",
+      "slug": "activa-n9416466317",
+      "tipo": "Farmacia o tienda de cuidado personal",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443153734",
+      "nombre": "Agro Coclé, S.A.",
+      "slug": "agro-cocle-s-a-n14443153734",
+      "tipo": "Agropecuaria o tienda agrícola",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566314800",
+      "nombre": "Agro Cruz",
+      "slug": "agro-cruz-n12566314800",
+      "tipo": "Venta de productos de finca",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579082698",
+      "nombre": "Agro Ferretería y Almacén La Entrada",
+      "slug": "agro-ferreteria-y-almacen-la-entrada-n12579082698",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563202521",
+      "nombre": "Agrotienda Penonomé",
+      "slug": "agrotienda-penonome-n12563202521",
+      "tipo": "Venta de productos de finca",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12056183774",
+      "nombre": "Almacén 33",
+      "slug": "almacen-33-n12056183774",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14454240950",
+      "nombre": "Almacén A Dolar y Más",
+      "slug": "almacen-a-dolar-y-mas-n14454240950",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580275572",
+      "nombre": "Almacén a Dollar",
+      "slug": "almacen-a-dollar-n12580275572",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563978344",
+      "nombre": "Almacén Central Moda",
+      "slug": "almacen-central-moda-n12563978344",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9415827917",
+      "nombre": "Almacén El Combate",
+      "slug": "almacen-el-combate-n9415827917",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12052066082",
+      "nombre": "Almacén El Punto Maravilloso",
+      "slug": "almacen-el-punto-maravilloso-n12052066082",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-857683587",
+      "nombre": "Almacén La Amistad",
+      "slug": "almacen-la-amistad-w857683587",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051958288",
+      "nombre": "Almacén La Exitosa",
+      "slug": "almacen-la-exitosa-n12051958288",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12056183771",
+      "nombre": "Almacén Los Campesinos / Ferretería Herbisida",
+      "slug": "almacen-los-campesinos-ferreteria-herbisida-n12056183771",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12564003004",
+      "nombre": "Almacén Luty Lui",
+      "slug": "almacen-luty-lui-n12564003004",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9415820417",
+      "nombre": "Almacén Nuevo Famoso",
+      "slug": "almacen-nuevo-famoso-n9415820417",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12563214939",
+      "nombre": "Almacén Pan Yau N°2",
+      "slug": "almacen-pan-yau-n-2-n12563214939",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9025299819",
+      "nombre": "Almacén Stylo",
+      "slug": "almacen-stylo-n9025299819",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12051958292",
+      "nombre": "Almacén y Distribuidora La Fortuna",
+      "slug": "almacen-y-distribuidora-la-fortuna-n12051958292",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565808551",
+      "nombre": "Almacén y Distribuidora Nueva Era",
+      "slug": "almacen-y-distribuidora-nueva-era-n12565808551",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449651087",
+      "nombre": "American Pets",
+      "slug": "american-pets-n14449651087",
+      "tipo": "Tienda de mascotas",
+      "categoria": "veterinarias-y-mascotas",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1297783567",
+      "nombre": "Amore Mío",
+      "slug": "amore-mio-w1297783567",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576962173",
+      "nombre": "Araya Barbershop",
+      "slug": "araya-barbershop-n12576962173",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14499605184",
+      "nombre": "Arlett Beauty",
+      "slug": "arlett-beauty-n14499605184",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9138498018",
+      "nombre": "Arrocha",
+      "slug": "arrocha-n9138498018",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1302772251",
+      "nombre": "Artestampados Serigrafía",
+      "slug": "artestampados-serigrafia-w1302772251",
+      "tipo": "Sastrería o costura",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443138104",
+      "nombre": "Auto Pares El Coche",
+      "slug": "auto-pares-el-coche-n14443138104",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11969482258",
+      "nombre": "Auto Repuestos y Refrigeración NG",
+      "slug": "auto-repuestos-y-refrigeracion-ng-n11969482258",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1030799047",
+      "nombre": "Auto Servicio El Dinamico",
+      "slug": "auto-servicio-el-dinamico-w1030799047",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443576239",
+      "nombre": "Barber Revolución",
+      "slug": "barber-revolucion-n14443576239",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14443525946",
+      "nombre": "Barbería Aaron",
+      "slug": "barberia-aaron-n14443525946",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14472110191",
+      "nombre": "Barbería Solutions",
+      "slug": "barberia-solutions-n14472110191",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12576961811",
+      "nombre": "Barbería Tanque 888",
+      "slug": "barberia-tanque-888-n12576961811",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-1030799043",
+      "nombre": "Barberland507",
+      "slug": "barberland507-w1030799043",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565830916",
+      "nombre": "Bazar Palestina",
+      "slug": "bazar-palestina-n12565830916",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14500320236",
+      "nombre": "bbb",
+      "slug": "bbb-n14500320236",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "nombre-poco-claro",
+          "detalle": "«bbb» no dice qué es"
+        },
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14499450439",
+      "nombre": "BC essence",
+      "slug": "bc-essence-n14499450439",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12146801722",
+      "nombre": "Bella K Super Store",
+      "slug": "bella-k-super-store-n12146801722",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12568336855",
+      "nombre": "Berbería La Capra",
+      "slug": "berberia-la-capra-n12568336855",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12576887548",
+      "nombre": "Best Mobile",
+      "slug": "best-mobile-n12576887548",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576948115",
+      "nombre": "Best Repair",
+      "slug": "best-repair-n12576948115",
+      "tipo": "Reparación de electrónicos",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481815556",
+      "nombre": "BestValue",
+      "slug": "bestvalue-n14481815556",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14502742373",
+      "nombre": "Bici Moto ZW",
+      "slug": "bici-moto-zw-n14502742373",
+      "tipo": "Tienda o taller de bicicletas",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14477087329",
+      "nombre": "blinq.",
+      "slug": "blinq-n14477087329",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11991180893",
+      "nombre": "Blush & Krmin American Clothing",
+      "slug": "blush-krmin-american-clothing-n11991180893",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12576956383",
+      "nombre": "Boom! Outlet",
+      "slug": "boom-outlet-n12576956383",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14499640168",
+      "nombre": "Cadiva Studio",
+      "slug": "cadiva-studio-n14499640168",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12565819500",
+      "nombre": "Calza Shoes",
+      "slug": "calza-shoes-n12565819500",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12052066079",
+      "nombre": "Calzados Ángel",
+      "slug": "calzados-angel-n12052066079",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9120402239",
+      "nombre": "Calzados Bomba de Colombia",
+      "slug": "calzados-bomba-de-colombia-n9120402239",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952718",
+      "nombre": "Casa Alicia",
+      "slug": "casa-alicia-n12051952718",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481820402",
+      "nombre": "Casa de Materiales Loo",
+      "slug": "casa-de-materiales-loo-n14481820402",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12568348481",
+      "nombre": "Casa Erika",
+      "slug": "casa-erika-n12568348481",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472268715",
+      "nombre": "Casa Golosina Penonomé",
+      "slug": "casa-golosina-penonome-n14472268715",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-8300365322",
+      "nombre": "Casa Issac",
+      "slug": "casa-issac-n8300365322",
+      "tipo": "Distribuidora al por mayor",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051957909",
+      "nombre": "Casa Joyce",
+      "slug": "casa-joyce-n12051957909",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Casa Joyce» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14500299012",
+      "nombre": "Casa Joyce",
+      "slug": "casa-joyce-n14500299012",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Casa Joyce» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12051944942",
+      "nombre": "Casa La Preferida",
+      "slug": "casa-la-preferida-n12051944942",
+      "tipo": "Tienda de regalos y recuerdos",
+      "categoria": "artesanias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565826739",
+      "nombre": "Celular Copy Center",
+      "slug": "celular-copy-center-n12565826739",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579158668",
+      "nombre": "Celulares Celine Dof",
+      "slug": "celulares-celine-dof-n12579158668",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9077162317",
+      "nombre": "Celulares Dof",
+      "slug": "celulares-dof-n9077162317",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9415820418",
+      "nombre": "Celulares Oscar",
+      "slug": "celulares-oscar-n9415820418",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970563624",
+      "nombre": "Centro Auto Respuestos",
+      "slug": "centro-auto-respuestos-n11970563624",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566417209",
+      "nombre": "Centro Comercial Jaime",
+      "slug": "centro-comercial-jaime-n12566417209",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146729294",
+      "nombre": "Centro de Celulares Penonomé",
+      "slug": "centro-de-celulares-penonome-n12146729294",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12564007474",
+      "nombre": "Centro Jk",
+      "slug": "centro-jk-n12564007474",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576948116",
+      "nombre": "Centro Naturista Mi Salud",
+      "slug": "centro-naturista-mi-salud-n12576948116",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579134982",
+      "nombre": "Chris Barber Shop",
+      "slug": "chris-barber-shop-n12579134982",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14497624715",
+      "nombre": "Colón Town",
+      "slug": "colon-town-n14497624715",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12077078494",
+      "nombre": "Comisariato La Piquera",
+      "slug": "comisariato-la-piquera-n12077078494",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443138313",
+      "nombre": "Creaciones y Artesanías Soy Coclé",
+      "slug": "creaciones-y-artesanias-soy-cocle-n14443138313",
+      "tipo": "Tienda de artesanías",
+      "categoria": "artesanias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12029649718",
+      "nombre": "Crocs",
+      "slug": "crocs-n12029649718",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13151692197",
+      "nombre": "Dara",
+      "slug": "dara-n13151692197",
+      "tipo": "Sastrería o costura",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9138502218",
+      "nombre": "DDP",
+      "slug": "ddp-n9138502218",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481797348",
+      "nombre": "Decocentro",
+      "slug": "decocentro-n14481797348",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-908560773",
+      "nombre": "Depósito de Ferretería Coclé",
+      "slug": "deposito-de-ferreteria-cocle-w908560773",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14473530870",
+      "nombre": "Depot 33",
+      "slug": "depot-33-n14473530870",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-6276912597",
+      "nombre": "Distribución Hermanos Wang",
+      "slug": "distribucion-hermanos-wang-n6276912597",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051958291",
+      "nombre": "Distribudora Penonomé",
+      "slug": "distribudora-penonome-n12051958291",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051958289",
+      "nombre": "Distribuidora de Lo Más Pritty",
+      "slug": "distribuidora-de-lo-mas-pritty-n12051958289",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566314799",
+      "nombre": "Distribuidora Hermanos Bomberito",
+      "slug": "distribuidora-hermanos-bomberito-n12566314799",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566417211",
+      "nombre": "Distribuidora Las Victorias",
+      "slug": "distribuidora-las-victorias-n12566417211",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566408443",
+      "nombre": "Distribuidora Lili",
+      "slug": "distribuidora-lili-n12566408443",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9077163918",
+      "nombre": "Dlash",
+      "slug": "dlash-n9077163918",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-7945018270",
+      "nombre": "Do It Center",
+      "slug": "do-it-center-n7945018270",
+      "tipo": "Ferretería grande o centro de materiales",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13151670391",
+      "nombre": "Dolce Vita Salon",
+      "slug": "dolce-vita-salon-n13151670391",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11914287969",
+      "nombre": "Dravton Barber Club",
+      "slug": "dravton-barber-club-n11914287969",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9501639040",
+      "nombre": "Dulce Billy",
+      "slug": "dulce-billy-n9501639040",
+      "tipo": "Pastelería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580276886",
+      "nombre": "Dulcería Chelita",
+      "slug": "dulceria-chelita-n12580276886",
+      "tipo": "Pastelería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580276631",
+      "nombre": "Eben Ezer - Taller de Zapatería",
+      "slug": "eben-ezer-taller-de-zapateria-n12580276631",
+      "tipo": "Zapatero",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-10314757430",
+      "nombre": "Eco Market",
+      "slug": "eco-market-n10314757430",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563940984",
+      "nombre": "Econo América",
+      "slug": "econo-america-n12563940984",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12046570453",
+      "nombre": "Econo Llantas",
+      "slug": "econo-llantas-n12046570453",
+      "tipo": "Llantera",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472244905",
+      "nombre": "Eheh Store",
+      "slug": "eheh-store-n14472244905",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565830422",
+      "nombre": "El Ahorro",
+      "slug": "el-ahorro-n12565830422",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12568331621",
+      "nombre": "El Ahorro",
+      "slug": "el-ahorro-n12568331621",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "duplicado",
+          "detalle": "mismo nombre que osm-node-12565830422 a 37 m"
+        }
+      ],
+      "duplicadoDe": "osm-node-12565830422"
+    },
+    {
+      "id": "osm-node-12563211429",
+      "nombre": "El Artesano Penonomé",
+      "slug": "el-artesano-penonome-n12563211429",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9415828117",
+      "nombre": "El Clon",
+      "slug": "el-clon-n9415828117",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-988957126",
+      "nombre": "El Machetazo",
+      "slug": "el-machetazo-w988957126",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9415828017",
+      "nombre": "El Nuevo Sólo A Dólar",
+      "slug": "el-nuevo-solo-a-dolar-n9415828017",
+      "tipo": "Tienda de artículos para el hogar",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-6289672337",
+      "nombre": "El Paisa",
+      "slug": "el-paisa-n6289672337",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051957908",
+      "nombre": "El Punto del Hogar",
+      "slug": "el-punto-del-hogar-n12051957908",
+      "tipo": "Tienda de artículos para el hogar",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565808552",
+      "nombre": "El Rey del Dolar",
+      "slug": "el-rey-del-dolar-n12565808552",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565806788",
+      "nombre": "El Rey del Remate",
+      "slug": "el-rey-del-remate-n12565806788",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14449661003",
+      "nombre": "El Taller de Julito",
+      "slug": "el-taller-de-julito-n14449661003",
+      "tipo": "Zapatero",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12148513090",
+      "nombre": "El Toro Montañero",
+      "slug": "el-toro-montanero-n12148513090",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576955577",
+      "nombre": "Electro Shoppe",
+      "slug": "electro-shoppe-n12576955577",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443149022",
+      "nombre": "Electronic RJ",
+      "slug": "electronic-rj-n14443149022",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9102193592",
+      "nombre": "Electrónica Ajá",
+      "slug": "electronica-aja-n9102193592",
+      "tipo": "Reparación de electrónicos",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563997516",
+      "nombre": "Electrónica América",
+      "slug": "electronica-america-n12563997516",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14499424669",
+      "nombre": "Electrónica Forway",
+      "slug": "electronica-forway-n14499424669",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12052066076",
+      "nombre": "Electrónica Nur",
+      "slug": "electronica-nur-n12052066076",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565823996",
+      "nombre": "Electrónica Nur N.°2",
+      "slug": "electronica-nur-n-2-n12565823996",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12056394162",
+      "nombre": "Electrónica Penonomé",
+      "slug": "electronica-penonome-n12056394162",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472184088",
+      "nombre": "Elegant Store",
+      "slug": "elegant-store-n14472184088",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12568356835",
+      "nombre": "Espacio F",
+      "slug": "espacio-f-n12568356835",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9138498021",
+      "nombre": "Estampa",
+      "slug": "estampa-n9138498021",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14493631109",
+      "nombre": "Estudio de Belleza Unisex Indigo",
+      "slug": "estudio-de-belleza-unisex-indigo-n14493631109",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12565831352",
+      "nombre": "Express Móvil",
+      "slug": "express-movil-n12565831352",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146728782",
+      "nombre": "Farma Ahorro",
+      "slug": "farma-ahorro-n12146728782",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14497177077",
+      "nombre": "Farma Value",
+      "slug": "farma-value-n14497177077",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Farma Value» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-907351965",
+      "nombre": "Farma Value",
+      "slug": "farma-value-w907351965",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Farma Value» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-13227156021",
+      "nombre": "Farmacia Angelito #2",
+      "slug": "farmacia-angelito-2-n13227156021",
+      "tipo": "Farmacia o tienda de cuidado personal",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14502744944",
+      "nombre": "Farmacia Casa Peter",
+      "slug": "farmacia-casa-peter-n14502744944",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11971067889",
+      "nombre": "Farmacia El Javillo",
+      "slug": "farmacia-el-javillo-n11971067889",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Farmacia El Javillo» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14443059937",
+      "nombre": "Farmacia El Javillo",
+      "slug": "farmacia-el-javillo-n14443059937",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Farmacia El Javillo» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11144912105",
+      "nombre": "Farmacia Esmeralda",
+      "slug": "farmacia-esmeralda-n11144912105",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565793053",
+      "nombre": "Farmacia Juancito",
+      "slug": "farmacia-juancito-n12565793053",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13227159707",
+      "nombre": "Farmacia Juancito #2",
+      "slug": "farmacia-juancito-2-n13227159707",
+      "tipo": "Farmacia o tienda de cuidado personal",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-7179534981",
+      "nombre": "Farmacia Juancito Mercado",
+      "slug": "farmacia-juancito-mercado-n7179534981",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579156530",
+      "nombre": "Farmacia La Botánica",
+      "slug": "farmacia-la-botanica-n12579156530",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11972159099",
+      "nombre": "Farmacia Metro",
+      "slug": "farmacia-metro-n11972159099",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11144934607",
+      "nombre": "Farmacia Santa Lucía",
+      "slug": "farmacia-santa-lucia-n11144934607",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-3685795277",
+      "nombre": "Farmacia Vega N3",
+      "slug": "farmacia-vega-n3-n3685795277",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12568339558",
+      "nombre": "Farmavida Salud, S.A.",
+      "slug": "farmavida-salud-s-a-n12568339558",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14500289218",
+      "nombre": "Fashion Ten 00",
+      "slug": "fashion-ten-00-n14500289218",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1295829682",
+      "nombre": "Ferretería & Electrónica El Mercado",
+      "slug": "ferreteria-electronica-el-mercado-w1295829682",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146612446",
+      "nombre": "Ferretería Churuquita",
+      "slug": "ferreteria-churuquita-n12146612446",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051882239",
+      "nombre": "Ferretería Coclé",
+      "slug": "ferreteria-cocle-n12051882239",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11969482259",
+      "nombre": "Ferretería Grupo Zou, S.A.",
+      "slug": "ferreteria-grupo-zou-s-a-n11969482259",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146590473",
+      "nombre": "Ferretería Jiang",
+      "slug": "ferreteria-jiang-n12146590473",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580275573",
+      "nombre": "Ferretería Mega Obra",
+      "slug": "ferreteria-mega-obra-n12580275573",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566342578",
+      "nombre": "Ferretería Progreso",
+      "slug": "ferreteria-progreso-n12566342578",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12056183773",
+      "nombre": "Ferriagro El Bomberito",
+      "slug": "ferriagro-el-bomberito-n12056183773",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1299391182",
+      "nombre": "Ferricentro Las Lomas (Depósito de Materiales Lucy)",
+      "slug": "ferricentro-las-lomas-deposito-de-materiales-lucy-w1299391182",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970563625",
+      "nombre": "Ferrimax",
+      "slug": "ferrimax-n11970563625",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9415828118",
+      "nombre": "Flash Store",
+      "slug": "flash-store-n9415828118",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12564007475",
+      "nombre": "Fraiche perfumes y esencias",
+      "slug": "fraiche-perfumes-y-esencias-n12564007475",
+      "tipo": "Perfumería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970059970",
+      "nombre": "Friolin S.A.",
+      "slug": "friolin-s-a-n11970059970",
+      "tipo": "Tienda de electrodomésticos",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9138498022",
+      "nombre": "Full Drop",
+      "slug": "full-drop-n9138498022",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565828148",
+      "nombre": "Glamour Beauty & Supply",
+      "slug": "glamour-beauty-supply-n12565828148",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12051952728",
+      "nombre": "Glidden",
+      "slug": "glidden-n12051952728",
+      "tipo": "Tienda de pinturas",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565821980",
+      "nombre": "Green Beauty",
+      "slug": "green-beauty-n12565821980",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12007839021",
+      "nombre": "Hansvers Barber",
+      "slug": "hansvers-barber-n12007839021",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14482272202",
+      "nombre": "Hernández Refricool Car Service",
+      "slug": "hernandez-refricool-car-service-n14482272202",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-511111819",
+      "nombre": "HOPSA",
+      "slug": "hopsa-w511111819",
+      "tipo": "Ferretería grande o centro de materiales",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579126538",
+      "nombre": "Ivana Bella Boutique",
+      "slug": "ivana-bella-boutique-n12579126538",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14473548012",
+      "nombre": "Joe's Barbershop",
+      "slug": "joe-s-barbershop-n14473548012",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12565815190",
+      "nombre": "Karma Salon de Belleza",
+      "slug": "karma-salon-de-belleza-n12565815190",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-8663234617",
+      "nombre": "Kevin",
+      "slug": "kevin-n8663234617",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14497621719",
+      "nombre": "KL #3 Electronic",
+      "slug": "kl-3-electronic-n14497621719",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12117352462",
+      "nombre": "La Bodega",
+      "slug": "la-bodega-n12117352462",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-934052205",
+      "nombre": "La Casa de Las Baterías",
+      "slug": "la-casa-de-las-baterias-w934052205",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579134021",
+      "nombre": "La Tahoma",
+      "slug": "la-tahoma-n12579134021",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449604507",
+      "nombre": "La Tienda de Moy",
+      "slug": "la-tienda-de-moy-n14449604507",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11144905705",
+      "nombre": "Lavamático El Favorito",
+      "slug": "lavamatico-el-favorito-n11144905705",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14493614805",
+      "nombre": "Lavamático J&M",
+      "slug": "lavamatico-j-m-n14493614805",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-909729956",
+      "nombre": "Lavandería Cham",
+      "slug": "lavanderia-cham-w909729956",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579158669",
+      "nombre": "Lavandería El Sol",
+      "slug": "lavanderia-el-sol-n12579158669",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14500283185",
+      "nombre": "Lavandería Eva",
+      "slug": "lavanderia-eva-n14500283185",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481765979",
+      "nombre": "Lavandería H2O Clean",
+      "slug": "lavanderia-h2o-clean-n14481765979",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970563630",
+      "nombre": "Liza Salón",
+      "slug": "liza-salon-n11970563630",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9394923417",
+      "nombre": "Llantería Betania",
+      "slug": "llanteria-betania-n9394923417",
+      "tipo": "Llantera",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-670831669",
+      "nombre": "Llantería Jackson",
+      "slug": "llanteria-jackson-w670831669",
+      "tipo": "Llantera",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449624924",
+      "nombre": "Lords Barbershop",
+      "slug": "lords-barbershop-n14449624924",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12579135552",
+      "nombre": "Lynn Market",
+      "slug": "lynn-market-n12579135552",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051958287",
+      "nombre": "Manualidades Center",
+      "slug": "manualidades-center-n12051958287",
+      "tipo": "Tienda de regalos y recuerdos",
+      "categoria": "artesanias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566427271",
+      "nombre": "Materiales de Construcción Liu",
+      "slug": "materiales-de-construccion-liu-n12566427271",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952726",
+      "nombre": "Materiales de Construcción Loo",
+      "slug": "materiales-de-construccion-loo-n12051952726",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9025299818",
+      "nombre": "Materiales Lucy",
+      "slug": "materiales-lucy-n9025299818",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449643669",
+      "nombre": "Materiales Trilli",
+      "slug": "materiales-trilli-n14449643669",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1030799051",
+      "nombre": "Materiales y Ferretería Cham",
+      "slug": "materiales-y-ferreteria-cham-w1030799051",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566406454",
+      "nombre": "Materiales y Ferretería Cham #2",
+      "slug": "materiales-y-ferreteria-cham-2-n12566406454",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13151706498",
+      "nombre": "Materiales y Ferretería Nuevos Horizontes",
+      "slug": "materiales-y-ferreteria-nuevos-horizontes-n13151706498",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579142188",
+      "nombre": "Max Clean",
+      "slug": "max-clean-n12579142188",
+      "tipo": "Lavandería",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12052066081",
+      "nombre": "Máximo 0.99 y Más",
+      "slug": "maximo-0-99-y-mas-n12052066081",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Máximo 0.99 y Más» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14500324401",
+      "nombre": "Máximo 0.99 y Más",
+      "slug": "maximo-0-99-y-mas-n14500324401",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "duplicado",
+          "detalle": "mismo nombre que osm-node-9138498019 a 159 m"
+        }
+      ],
+      "duplicadoDe": "osm-node-9138498019"
+    },
+    {
+      "id": "osm-node-9138498019",
+      "nombre": "Máximo 0.99 y Más",
+      "slug": "maximo-0-99-y-mas-n9138498019",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Máximo 0.99 y Más» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12063868416",
+      "nombre": "Mega Autopartes",
+      "slug": "mega-autopartes-n12063868416",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-7195269852",
+      "nombre": "Melo Pet & Garden",
+      "slug": "melo-pet-garden-n7195269852",
+      "tipo": "Tienda de mascotas",
+      "categoria": "veterinarias-y-mascotas",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-341259614",
+      "nombre": "Melo y Cia",
+      "slug": "melo-y-cia-n341259614",
+      "tipo": "Agropecuaria o tienda agrícola",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Melo y Cia» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-5317265101",
+      "nombre": "Melo y Cía",
+      "slug": "melo-y-cia-n5317265101",
+      "tipo": "Venta de productos de finca",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Melo y Cía» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12568339497",
+      "nombre": "Mercado de Artesania Craft Market",
+      "slug": "mercado-de-artesania-craft-market-n12568339497",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-5317246713",
+      "nombre": "Mercado de Artesanías",
+      "slug": "mercado-de-artesanias-n5317246713",
+      "tipo": "Artesanías",
+      "categoria": "artesanias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-670270261",
+      "nombre": "Mercado Público de Penonomé",
+      "slug": "mercado-publico-de-penonome-w670270261",
+      "tipo": "Mercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472236855",
+      "nombre": "Mini Agrotienda Penonomé",
+      "slug": "mini-agrotienda-penonome-n14472236855",
+      "tipo": "Venta de productos de finca",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449655615",
+      "nombre": "Mini Market",
+      "slug": "mini-market-n14449655615",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565830915",
+      "nombre": "Mini Market Cham",
+      "slug": "mini-market-cham-n12565830915",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12564009889",
+      "nombre": "Mini Super 66",
+      "slug": "mini-super-66-n12564009889",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952727",
+      "nombre": "Mini Super Bienvenido",
+      "slug": "mini-super-bienvenido-n12051952727",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12044728451",
+      "nombre": "Mini Super Buena Ventura",
+      "slug": "mini-super-buena-ventura-n12044728451",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1287747301",
+      "nombre": "Mini Super Candy",
+      "slug": "mini-super-candy-w1287747301",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952716",
+      "nombre": "Mini Super Casa Loo",
+      "slug": "mini-super-casa-loo-n12051952716",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1295829680",
+      "nombre": "Mini Super Ceeline",
+      "slug": "mini-super-ceeline-w1295829680",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1319632030",
+      "nombre": "Mini Super Chigoré",
+      "slug": "mini-super-chigore-w1319632030",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146084519",
+      "nombre": "Mini Super Churuquira",
+      "slug": "mini-super-churuquira-n12146084519",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051882236",
+      "nombre": "Mini Super Coclé",
+      "slug": "mini-super-cocle-n12051882236",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12564008499",
+      "nombre": "Mini Super El Bajito",
+      "slug": "mini-super-el-bajito-n12564008499",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12089408580",
+      "nombre": "Mini Super El Bomberito",
+      "slug": "mini-super-el-bomberito-n12089408580",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14482251836",
+      "nombre": "Mini Super El Chorrillo",
+      "slug": "mini-super-el-chorrillo-n14482251836",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9501639038",
+      "nombre": "Mini Super El Superior",
+      "slug": "mini-super-el-superior-n9501639038",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1297783568",
+      "nombre": "Mini Super Jonathan",
+      "slug": "mini-super-jonathan-w1297783568",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-4719004823",
+      "nombre": "Mini Super La Estrella",
+      "slug": "mini-super-la-estrella-n4719004823",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12579149130",
+      "nombre": "Mini Super La Parada",
+      "slug": "mini-super-la-parada-n12579149130",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1319632037",
+      "nombre": "Mini súper Mariposa",
+      "slug": "mini-super-mariposa-w1319632037",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1295829683",
+      "nombre": "Mini Super Mega",
+      "slug": "mini-super-mega-w1295829683",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1292953335",
+      "nombre": "Mini Super Miraflores",
+      "slug": "mini-super-miraflores-w1292953335",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1292953336",
+      "nombre": "Mini Super Palo Alto",
+      "slug": "mini-super-palo-alto-w1292953336",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-913297409",
+      "nombre": "Mini Super Susan",
+      "slug": "mini-super-susan-w913297409",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12574205022",
+      "nombre": "Mini Super Villa Lucy",
+      "slug": "mini-super-villa-lucy-n12574205022",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1295426153",
+      "nombre": "Mini Super Wily",
+      "slug": "mini-super-wily-w1295426153",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11144934606",
+      "nombre": "Mini Supermercado Ana",
+      "slug": "mini-supermercado-ana-n11144934606",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9274973260",
+      "nombre": "Momi",
+      "slug": "momi-n9274973260",
+      "tipo": "Pastelería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-3475730418",
+      "nombre": "Moto Perfecto S.A.",
+      "slug": "moto-perfecto-s-a-n3475730418",
+      "tipo": "Tienda de motos y repuestos",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576956384",
+      "nombre": "Móvil Cell",
+      "slug": "movil-cell-n12576956384",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565828431",
+      "nombre": "Móvil Center",
+      "slug": "movil-center-n12565828431",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-8033178092",
+      "nombre": "Móvil Shop",
+      "slug": "movil-shop-n8033178092",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576962765",
+      "nombre": "Movilcom",
+      "slug": "movilcom-n12576962765",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563963366",
+      "nombre": "Movilcom N°2",
+      "slug": "movilcom-n-2-n12563963366",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970563632",
+      "nombre": "MPT2 Moto Part's",
+      "slug": "mpt2-moto-part-s-n11970563632",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-673238677",
+      "nombre": "MS Compa Rica",
+      "slug": "ms-compa-rica-w673238677",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443138046",
+      "nombre": "Mud House Barbershop",
+      "slug": "mud-house-barbershop-n14443138046",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12051952715",
+      "nombre": "Multihogar",
+      "slug": "multihogar-n12051952715",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449651085",
+      "nombre": "Multiservicios Automotriz Jhowan",
+      "slug": "multiservicios-automotriz-jhowan-n14449651085",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9138498020",
+      "nombre": "Mumuso",
+      "slug": "mumuso-n9138498020",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9077164617",
+      "nombre": "Mundifiestas",
+      "slug": "mundifiestas-n9077164617",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576958646",
+      "nombre": "Nail Art & Lash",
+      "slug": "nail-art-lash-n12576958646",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-1204330213",
+      "nombre": "Nails HoneyBee",
+      "slug": "nails-honeybee-w1204330213",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472197816",
+      "nombre": "New Barber",
+      "slug": "new-barber-n14472197816",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14472236856",
+      "nombre": "Nicole Salon & Raquel Nails",
+      "slug": "nicole-salon-raquel-nails-n14472236856",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12565808757",
+      "nombre": "Nissi",
+      "slug": "nissi-n12565808757",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12565822308",
+      "nombre": "Novedades Vicky",
+      "slug": "novedades-vicky-n12565822308",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-388464634",
+      "nombre": "Novey",
+      "slug": "novey-w388464634",
+      "tipo": "Tienda de artículos para el hogar",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576945038",
+      "nombre": "Nuevo Almacén Loo",
+      "slug": "nuevo-almacen-loo-n12576945038",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11972159097",
+      "nombre": "Outdoor Adventure",
+      "slug": "outdoor-adventure-n11972159097",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576960390",
+      "nombre": "Palace Barber",
+      "slug": "palace-barber-n12576960390",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12621445505",
+      "nombre": "Panadería & Dulcería Sabores",
+      "slug": "panaderia-dulceria-sabores-n12621445505",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-907351976",
+      "nombre": "Panadería Fulo Guardia",
+      "slug": "panaderia-fulo-guardia-w907351976",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14500299013",
+      "nombre": "Panadería Rey",
+      "slug": "panaderia-rey-n14500299013",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566417212",
+      "nombre": "Panadería Sabores Liang",
+      "slug": "panaderia-sabores-liang-n12566417212",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9773293617",
+      "nombre": "Panadería y Cafetería Wynn",
+      "slug": "panaderia-y-cafeteria-wynn-n9773293617",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-5317265099",
+      "nombre": "Panadería y Dulcería Romellini",
+      "slug": "panaderia-y-dulceria-romellini-n5317265099",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566382733",
+      "nombre": "Panadería y Refresquería El Mercado",
+      "slug": "panaderia-y-refresqueria-el-mercado-n12566382733",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12568371567",
+      "nombre": "Panadería, Dulcería y Refresquería Aurora",
+      "slug": "panaderia-dulceria-y-refresqueria-aurora-n12568371567",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-907351969",
+      "nombre": "Panda Store",
+      "slug": "panda-store-w907351969",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12148492185",
+      "nombre": "Paris La Barbería",
+      "slug": "paris-la-barberia-n12148492185",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 3 fichas «Paris La Barbería» en sitios distintos (¿sucursales?)"
+        },
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11170748037",
+      "nombre": "París La Barbería",
+      "slug": "paris-la-barberia-n11170748037",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 3 fichas «París La Barbería» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12576950369",
+      "nombre": "París La Barbería",
+      "slug": "paris-la-barberia-n12576950369",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 3 fichas «París La Barbería» en sitios distintos (¿sucursales?)"
+        },
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9138502417",
+      "nombre": "Payless ShoeSource",
+      "slug": "payless-shoesource-n9138502417",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1292943600",
+      "nombre": "Pedal Bike-Store",
+      "slug": "pedal-bike-store-w1292943600",
+      "tipo": "Tienda o taller de bicicletas",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449641063",
+      "nombre": "Peluquería Celeste",
+      "slug": "peluqueria-celeste-n14449641063",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-13932506209",
+      "nombre": "Penonome Shop",
+      "slug": "penonome-shop-n13932506209",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472268714",
+      "nombre": "Perfumarte",
+      "slug": "perfumarte-n14472268714",
+      "tipo": "Perfumería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14472244680",
+      "nombre": "Perfumería Pure Aroma",
+      "slug": "perfumeria-pure-aroma-n14472244680",
+      "tipo": "Perfumería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11991180892",
+      "nombre": "Pinturas y Servicios Carlos",
+      "slug": "pinturas-y-servicios-carlos-n11991180892",
+      "tipo": "Tienda de pinturas",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-909079262",
+      "nombre": "PROIASA",
+      "slug": "proiasa-w909079262",
+      "tipo": "Agropecuaria o tienda agrícola",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576948117",
+      "nombre": "PuntoNet",
+      "slug": "puntonet-n12576948117",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14473533089",
+      "nombre": "Rap Port Fragancias",
+      "slug": "rap-port-fragancias-n14473533089",
+      "tipo": "Perfumería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12579134983",
+      "nombre": "Rapi Pan",
+      "slug": "rapi-pan-n12579134983",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11972159098",
+      "nombre": "Rebajamoda",
+      "slug": "rebajamoda-n11972159098",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14473552888",
+      "nombre": "Reparación de Comutadoras Servicomp_Pme",
+      "slug": "reparacion-de-comutadoras-servicomp-pme-n14473552888",
+      "tipo": "Taller de reparaciones",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14454232785",
+      "nombre": "Reparaciones Celulares Celine Dof",
+      "slug": "reparaciones-celulares-celine-dof-n14454232785",
+      "tipo": "Taller de reparaciones",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443140429",
+      "nombre": "Reparaciones, accesorios y celulares",
+      "slug": "reparaciones-accesorios-y-celulares-n14443140429",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481797347",
+      "nombre": "Repuestos Auto-Center",
+      "slug": "repuestos-auto-center-n14481797347",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-8300365321",
+      "nombre": "Repuestos Casa Chang",
+      "slug": "repuestos-casa-chang-n8300365321",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563980202",
+      "nombre": "Repuestos Los Caobos",
+      "slug": "repuestos-los-caobos-n12563980202",
+      "tipo": "Tienda o taller de bicicletas",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576919283",
+      "nombre": "Repuestos New Car Penonomé",
+      "slug": "repuestos-new-car-penonome-n12576919283",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13227159746",
+      "nombre": "Revolution Graphic",
+      "slug": "revolution-graphic-n13227159746",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-7945018268",
+      "nombre": "Rey",
+      "slug": "rey-n7945018268",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449651086",
+      "nombre": "Rey del Tapicero",
+      "slug": "rey-del-tapicero-n14449651086",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565831351",
+      "nombre": "Rincón Artesanal Tableño",
+      "slug": "rincon-artesanal-tableno-n12565831351",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9077162017",
+      "nombre": "Rodelag",
+      "slug": "rodelag-n9077162017",
+      "tipo": "Tienda de electrónica",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481785446",
+      "nombre": "Rosa Premium Bakery",
+      "slug": "rosa-premium-bakery-n14481785446",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-907351966",
+      "nombre": "Ruth American Outlet",
+      "slug": "ruth-american-outlet-w907351966",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12579137771",
+      "nombre": "Sabores",
+      "slug": "sabores-n12579137771",
+      "tipo": "Panadería",
+      "categoria": "panaderias-y-comida",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051944941",
+      "nombre": "Sala de Belleza Juana",
+      "slug": "sala-de-belleza-juana-n12051944941",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14497612977",
+      "nombre": "Salón Belén",
+      "slug": "salon-belen-n14497612977",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12209957663",
+      "nombre": "Salón de Belleza Ana",
+      "slug": "salon-de-belleza-ana-n12209957663",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580293692",
+      "nombre": "Salón de Belleza Carlos",
+      "slug": "salon-de-belleza-carlos-n12580293692",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12566417116",
+      "nombre": "Salón de Belleza Inés",
+      "slug": "salon-de-belleza-ines-n12566417116",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14449652353",
+      "nombre": "Salón Runway",
+      "slug": "salon-runway-n14449652353",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-8300349191",
+      "nombre": "San Martín No2",
+      "slug": "san-martin-no2-n8300349191",
+      "tipo": "Farmacia o tienda de cuidado personal",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14456094501",
+      "nombre": "Santorini",
+      "slug": "santorini-n14456094501",
+      "tipo": "Tienda de cosméticos",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-1299416802",
+      "nombre": "Servi Centro El Cauchero",
+      "slug": "servi-centro-el-cauchero-w1299416802",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1299416801",
+      "nombre": "Servi Coaster",
+      "slug": "servi-coaster-w1299416801",
+      "tipo": "Repuestos de auto",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11970563626",
+      "nombre": "Servicentro Advance",
+      "slug": "servicentro-advance-n11970563626",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12015581755",
+      "nombre": "Servicentro El Mejor",
+      "slug": "servicentro-el-mejor-n12015581755",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12576953253",
+      "nombre": "Services Solutions M.R. Penonomé",
+      "slug": "services-solutions-m-r-penonome-n12576953253",
+      "tipo": "Reparación de electrónicos",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14443134907",
+      "nombre": "Shaddai Ropa & Accesorios",
+      "slug": "shaddai-ropa-accesorios-n14443134907",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14449655616",
+      "nombre": "Sherwin Williams",
+      "slug": "sherwin-williams-n14449655616",
+      "tipo": "Tienda de pinturas",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Sherwin Williams» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9025142917",
+      "nombre": "Sherwin-Williams",
+      "slug": "sherwin-williams-n9025142917",
+      "tipo": "Tienda de pinturas",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": [
+        {
+          "tipo": "mismo-nombre-lejos",
+          "detalle": "hay 2 fichas «Sherwin-Williams» en sitios distintos (¿sucursales?)"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9415820419",
+      "nombre": "SK Móvil",
+      "slug": "sk-movil-n9415820419",
+      "tipo": "Taller de reparaciones",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12146064345",
+      "nombre": "Sonadora Market",
+      "slug": "sonadora-market-n12146064345",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14477085735",
+      "nombre": "Spa Barber Penonomé",
+      "slug": "spa-barber-penonome-n14477085735",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12576957972",
+      "nombre": "Stilos Ropa Americana",
+      "slug": "stilos-ropa-americana-n12576957972",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-605959678",
+      "nombre": "Super 99",
+      "slug": "super-99-w605959678",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-686510637",
+      "nombre": "Super Carnes",
+      "slug": "super-carnes-w686510637",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952724",
+      "nombre": "Super Cell",
+      "slug": "super-cell-n12051952724",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952719",
+      "nombre": "Super Centro Casa Peter",
+      "slug": "super-centro-casa-peter-n12051952719",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-769114393",
+      "nombre": "Super Centro El Mercado",
+      "slug": "super-centro-el-mercado-w769114393",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12621445506",
+      "nombre": "Super Centro Eva",
+      "slug": "super-centro-eva-n12621445506",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-8300349190",
+      "nombre": "Super Centro Horizonte",
+      "slug": "super-centro-horizonte-n8300349190",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14456062199",
+      "nombre": "Super Dollar",
+      "slug": "super-dollar-n14456062199",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9773293717",
+      "nombre": "Super Farmacia Coclé",
+      "slug": "super-farmacia-cocle-n9773293717",
+      "tipo": "Farmacia o tienda de cuidado personal",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-907517521",
+      "nombre": "Super Fuerte",
+      "slug": "super-fuerte-w907517521",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14499438204",
+      "nombre": "Super Market Asia | 蒙恩国货",
+      "slug": "super-market-asia-n14499438204",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952721",
+      "nombre": "Super Mercado El Nuevo Progreso",
+      "slug": "super-mercado-el-nuevo-progreso-n12051952721",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-857683590",
+      "nombre": "Supercentro Coclé",
+      "slug": "supercentro-cocle-w857683590",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-857683591",
+      "nombre": "Supercentro Mi Pueblo",
+      "slug": "supercentro-mi-pueblo-w857683591",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-770904936",
+      "nombre": "Superiores",
+      "slug": "superiores-w770904936",
+      "tipo": "Agropecuaria o tienda agrícola",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12051952714",
+      "nombre": "Supermercado Comisariato Penonomé",
+      "slug": "supermercado-comisariato-penonome-n12051952714",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12566382933",
+      "nombre": "Supermercado Tato",
+      "slug": "supermercado-tato-n12566382933",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580275574",
+      "nombre": "Sweaters Store",
+      "slug": "sweaters-store-n12580275574",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9138502317",
+      "nombre": "Tad",
+      "slug": "tad-n9138502317",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "nombre-poco-claro",
+          "detalle": "«Tad» no dice qué es"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-511112596",
+      "nombre": "Taller",
+      "slug": "taller-w511112596",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-11986375755",
+      "nombre": "Taller de Refrigeración Automotriz Reyes",
+      "slug": "taller-de-refrigeracion-automotriz-reyes-n11986375755",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449638957",
+      "nombre": "Taller de Zapatería Raulin",
+      "slug": "taller-de-zapateria-raulin-n14449638957",
+      "tipo": "Zapatero",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-1295106247",
+      "nombre": "Taller Mecánico Tauro",
+      "slug": "taller-mecanico-tauro-w1295106247",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14484922072",
+      "nombre": "Taller Morán",
+      "slug": "taller-moran-n14484922072",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12580308525",
+      "nombre": "Taller Ortega Soladura",
+      "slug": "taller-ortega-soladura-n12580308525",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-1287821092",
+      "nombre": "Taller San Judas Tadeo",
+      "slug": "taller-san-judas-tadeo-w1287821092",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12563997515",
+      "nombre": "Tendi Outlet",
+      "slug": "tendi-outlet-n12563997515",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14499671501",
+      "nombre": "Tétik",
+      "slug": "tetik-n14499671501",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14504647138",
+      "nombre": "The Fat Barber",
+      "slug": "the-fat-barber-n14504647138",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-13151629182",
+      "nombre": "The Village Barbershop",
+      "slug": "the-village-barbershop-n13151629182",
+      "tipo": "Salón de belleza o barbería",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14506507203",
+      "nombre": "Tienda SUR",
+      "slug": "tienda-sur-n14506507203",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14472246374",
+      "nombre": "Toda Cultura Industrial",
+      "slug": "toda-cultura-industrial-n14472246374",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12565803925",
+      "nombre": "Todo a Dollar",
+      "slug": "todo-a-dollar-n12565803925",
+      "tipo": "Tienda de variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-5317246711",
+      "nombre": "Total One-Stop Tools Solution",
+      "slug": "total-one-stop-tools-solution-n5317246711",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481817327",
+      "nombre": "Total Store",
+      "slug": "total-store-n14481817327",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-911651052",
+      "nombre": "ToxicTec",
+      "slug": "toxictec-w911651052",
+      "tipo": "Reparación de electrónicos",
+      "categoria": "servicios-del-hogar",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14473547453",
+      "nombre": "Tropa 22",
+      "slug": "tropa-22-n14473547453",
+      "tipo": "Tienda de abarrotes y variedades",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14497667864",
+      "nombre": "Unlimited Sound Car Center",
+      "slug": "unlimited-sound-car-center-n14497667864",
+      "tipo": "Taller mecánico",
+      "categoria": "talleres-y-autos",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-909085199",
+      "nombre": "USA Outlet Store",
+      "slug": "usa-outlet-store-w909085199",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-388469054",
+      "nombre": "Va & Ven",
+      "slug": "va-ven-w388469054",
+      "tipo": "Abarrotería o minisúper",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14449661401",
+      "nombre": "Vértice Barber Studio / Nicol's Nails",
+      "slug": "vertice-barber-studio-nicol-s-nails-n14449661401",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14472195460",
+      "nombre": "Villareal Salón Spa & Nails",
+      "slug": "villareal-salon-spa-nails-n14472195460",
+      "tipo": "Salón de belleza",
+      "categoria": "belleza-y-barberias",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-14449638958",
+      "nombre": "Vivero Castillo",
+      "slug": "vivero-castillo-n14449638958",
+      "tipo": "Vivero",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-6303697950",
+      "nombre": "Vivero El Guyacan",
+      "slug": "vivero-el-guyacan-n6303697950",
+      "tipo": "Vivero",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14493691488",
+      "nombre": "Vivero Penonomé",
+      "slug": "vivero-penonome-n14493691488",
+      "tipo": "Vivero",
+      "categoria": "agropecuarias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14454248543",
+      "nombre": "Vivo",
+      "slug": "vivo-n14454248543",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14481824362",
+      "nombre": "Wadfow",
+      "slug": "wadfow-n14481824362",
+      "tipo": "Ferretería",
+      "categoria": "ferreterias-y-construccion",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-14499619101",
+      "nombre": "World Cell",
+      "slug": "world-cell-n14499619101",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-12052066080",
+      "nombre": "World Cellular",
+      "slug": "world-cellular-n12052066080",
+      "tipo": "Tienda de celulares",
+      "categoria": "celulares-y-tecnologia",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-way-933942778",
+      "nombre": "Xtra",
+      "slug": "xtra-w933942778",
+      "tipo": "Supermercado",
+      "categoria": "abarroterias-y-minisuper",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-13664842077",
+      "nombre": "Xtra Farma",
+      "slug": "xtra-farma-n13664842077",
+      "tipo": "Farmacia",
+      "categoria": "farmacias",
+      "indexar": true,
+      "problemas": []
+    },
+    {
+      "id": "osm-node-9102214164",
+      "nombre": "Yajois",
+      "slug": "yajois-n9102214164",
+      "tipo": "Tienda de ropa",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12579126537",
+      "nombre": "Zapatería Daniel",
+      "slug": "zapateria-daniel-n12579126537",
+      "tipo": "Zapatería",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12566360595",
+      "nombre": "Zapatería Rodríguez",
+      "slug": "zapateria-rodriguez-n12566360595",
+      "tipo": "Zapatero",
+      "categoria": "ropa-y-calzado",
+      "indexar": false,
+      "problemas": [
+        {
+          "tipo": "contenido-insuficiente",
+          "detalle": "solo tiene nombre, tipo y punto en el mapa"
+        }
+      ]
+    }
+  ]
+}

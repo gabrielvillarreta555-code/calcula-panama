@@ -50,7 +50,11 @@ for (const p of paginas) {
   if (modo === 'produccion' && robots !== 'index, follow' && !(puedeNoIndexar && robots === 'noindex, nofollow')) err(`robots inesperado: ${robots}`);
   if (modo === 'produccion' && rel.startsWith('herramientas/') && robots !== 'noindex, nofollow') err('las herramientas internas no se indexan');
   // Desde el 23 dic 2026 (decisión de Gabriel) las fichas públicas se indexan, siempre con su sello «sin verificar».
-  if (modo === 'produccion' && rel.startsWith('lugares/') && robots !== 'index, follow') err('las fichas públicas se indexan');
+  if (rel.startsWith('lugares/')) {
+    // Cada ficha debe dejar pedir corrección y retiro (orden del 24 dic 2026).
+    if (!/data-pedir-correccion/.test(html) || !/data-pedir-retiro/.test(html)) err('ficha sin botón para pedir corrección o retiro');
+    if (modo === 'produccion' && !/href="(mailto:[^"]*|https:\/\/[^"]*)"[^>]*data-pedir-retiro/.test(html)) err('el retiro de la ficha no lleva a un canal real (correo o formulario)');
+  }
   if (rel.startsWith('lugares/') && !/data-sello-publico/.test(html)) err('ficha pública sin el aviso «dato público sin verificar»');
   if (modo === 'produccion' && rel === '404.html' && robots !== 'noindex, nofollow') err('404 debe ser noindex');
   if (robots === 'index, follow') indexables.push(canon[0]);

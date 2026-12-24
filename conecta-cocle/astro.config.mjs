@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { validarNegocios } from './src/lib/validacion.mjs';
 import { validarComercio, planPublicacion, rutaProducto } from './src/lib/comercio.mjs';
 import { validarPublico } from './src/lib/publico.mjs';
+import { auditarFichas } from './src/lib/auditoria.mjs';
+import { validarRegistro } from './src/lib/registro-solicitudes.mjs';
 
 // Conecta Coclé (BLS-CC-001). Sitio 100 % estático, compatible con GitHub Pages.
 //
@@ -54,6 +56,15 @@ if (erroresPublico.length) {
   throw new Error(`Conecta Coclé: los datos públicos (${modo}) tienen ${erroresPublico.length} error(es):\n- ${erroresPublico.join('\n- ')}`);
 }
 
+// Registro público de solicitudes de corrección y retiro: sin datos personales y coherente con «retiradas».
+if (modo === 'produccion') {
+  const erroresRegistro = validarRegistro(leer('./src/data/solicitudes.json'), {
+    fichas: new Set([...publico.fichas.map(f => f.id), ...comercio.establecimientos.map(e => e.id)]),
+    retiradas: new Set(publico.retiradas ?? []), hoy: hoyPanama
+  });
+  if (erroresRegistro.length) throw new Error(`Conecta Coclé: el registro de solicitudes tiene ${erroresRegistro.length} error(es):\n- ${erroresRegistro.join('\n- ')}`);
+}
+
 // Páginas por necesidad que existen pero aún no tienen información suficiente: noindex y fuera del sitemap.
 const plan = planPublicacion(comercio, hoyPanama);
 const noIndexables = new Set();
@@ -61,6 +72,14 @@ for (const p of comercio.catalogo) { const e = plan.productos.get(p.id); if (e.g
 if (plan.mayoristas.generar && !plan.mayoristas.indexar) noIndexables.add('/penonome/mayoristas/');
 for (const l of comercio.lugares) { const e = plan.mercados.get(l.id); if (e?.generar && !e.indexar) noIndexables.add(`/penonome/mercados/${l.slug}/`); }
 if (plan.hayMercados && !plan.mercadosIndexar) noIndexables.add('/penonome/mercados/');
+// Fichas públicas que la auditoría marca sin información útil: visibles, pero noindex y fuera del sitemap.
+{
+  const retiradas = new Set(publico.retiradas ?? []);
+  const visibles = publico.fichas.filter(f => !f.reemplazadaPor && !retiradas.has(f.id));
+  const reglas = new Map(leer('./src/data/comercio/mapeo-osm.json').map(r => [r.etiqueta, r]));
+  const aud = auditarFichas(visibles, reglas, sectores);
+  for (const f of visibles) if (!aud.get(f.id).indexar) noIndexables.add(`/lugares/${f.slug}/`);
+}
 
 const site = process.env.SITE_URL || 'https://gabrielvillarreta555-code.github.io/';
 const base = process.env.BASE_PATH || '/conecta-cocle/';
