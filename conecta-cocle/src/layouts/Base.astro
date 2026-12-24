@@ -56,8 +56,8 @@ const enlacesNav = [
     <header class="encabezado">
       <div class="contenedor">
         <a class="marca" href={ruta('')}>
-          <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="32" r="13" fill="none" stroke="#FBF6EE" stroke-width="6"/><circle cx="39" cy="32" r="13" fill="none" stroke="#F0A56B" stroke-width="6"/></svg>
-          <span>Conecta Coclé<small>Penonomé · Coclé · Panamá</small></span>
+          <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="32" r="13" fill="none" stroke="#15152A" stroke-width="6"/><circle cx="39" cy="32" r="13" fill="none" stroke="#3A3AD6" stroke-width="6"/></svg>
+          <span>Conecta <em>Coclé</em><small>Penonomé · Coclé · Panamá</small></span>
         </a>
         <nav class="nav" aria-label="Principal">
           {enlacesNav.map(e => <a href={e.href} aria-current={actual === e.id ? 'page' : undefined}>{e.texto}</a>)}

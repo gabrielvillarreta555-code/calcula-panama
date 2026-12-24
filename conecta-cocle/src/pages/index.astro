@@ -29,13 +29,14 @@ const jsonld = [
 <Base titulo={SITIO.nombre} canonica="" jsonld={jsonld} actual="inicio">
   <section class="portada">
     <div class="contenedor">
-      <h1>¿Qué necesitas conseguir en Penonomé?</h1>
-      <p>Escribe lo que buscas, como «cemento», «varilla de 3/8» o «reparar una nevera». Te decimos dónde conseguirlo, cómo llegar, el precio conocido y cuándo lo comprobamos.</p>
+      <h1>Pregunta. <span>Te decimos quién lo tiene en Penonomé.</span></h1>
+      <p>Escribe lo que necesitas como se lo dirías a un vecino. Te decimos dónde conseguirlo, cómo llegar y qué tan seguro es el dato.</p>
       <Buscador />
-      <nav class="atajos" aria-label="Materiales de construcción" data-atajos>
-        <span>Materiales de construcción:</span>
-        {['Cemento', 'Varilla', 'Bloques', 'Zinc', 'Tubería PVC', 'Pintura', 'Clavos'].map(m => <a href={`${ruta('')}?q=${encodeURIComponent(m.toLowerCase())}`}>{m}</a>)}
+      <nav class="atajos" aria-label="Lo que la gente pregunta" data-atajos>
+        <span>La gente pregunta:</span>
+        {['maíz por quintal', 'vacuna para mi perro', 'varilla de 3/8', 'pintura', 'copia de llave', 'reparar una nevera'].map(m => <a href={`${ruta('')}?q=${encodeURIComponent(m)}`}>{m}</a>)}
       </nav>
+      <p class="confianza"><strong>Cómo sabemos lo que te decimos</strong>Primero salen los negocios que confirmaron sus datos con nosotros. Después, lugares del mapa público marcados como «sin verificar».</p>
     </div>
   </section>
 
