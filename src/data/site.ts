@@ -218,5 +218,11 @@ export const GUIDES = [
     topic: 'Vivienda',
     title: 'Permiso de construcción en Panamá: qué piden',
     description: 'Quién da el permiso de construcción, qué pide el Municipio de Panamá y qué se sabe de Penonomé y Coclé.'
+  },
+  {
+    path: '/guias/carnavales-2027-panama/',
+    topic: 'Fechas',
+    title: 'Carnavales 2027 en Panamá: dónde ir, cuánto cuesta y cómo llegar',
+    description: 'Los lugares más conocidos, el pasaje y el tiempo de viaje al interior, y en qué se va el dinero del carnaval.'
   }
 ] as const;

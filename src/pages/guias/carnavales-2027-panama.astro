@@ -1,0 +1,123 @@
+---
+/**
+ * Carnavales 2027 en Panamá: dónde ir, cuánto cuesta y cómo llegar (pedido del CEO, 24-12-2026).
+ * - Fechas: se calculan desde la Pascua, igual que en el calendario 2027 (martes de carnaval feriado, art. 46).
+ * - Lugares: lo que hubo en el Carnaval 2025 según TVN (28-02-2025) y Panamá América (02-03-2025). Los programas de
+ *   2027 todavía no se han anunciado.
+ * - Pasaje y tiempo: Telemetro, 27-02-2025 (B/.11 a B/.12 y unas 4 horas de Albrook a Los Santos). No hay tarifa
+ *   oficial publicada de la ATTT para 2027.
+ * - Movimiento de la terminal en 2026: La Estrella de Panamá, 13-02-2026.
+ * - Gasto por familia: estimación de un economista citada por La Estrella de Panamá, 14-02-2026. No es un dato oficial.
+ * - Gasolina: Secretaría Nacional de Energía, precios del 11 al 25 de diciembre de 2026 (vía La Prensa, 09-12-2026).
+ * No se inventa ningún precio de hospedaje, comida ni entradas.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+import { easter } from '../../lib/overtime';
+
+const guide = GUIDES.find(g => g.path === '/guias/carnavales-2027-panama/')!;
+const base = import.meta.env.BASE_URL;
+const checkedOn = '24 de diciembre de 2026';
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const at = (iso: string) => new Date(`${iso}T00:00:00Z`);
+const shift = (iso: string, days: number) => { const d = at(iso); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+const label = (iso: string) => { const d = at(iso); return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} de ${MONTHS[d.getUTCMonth()]}`; };
+const easterSunday = easter(2027);
+const saturday = shift(easterSunday, -50), tuesday = shift(easterSunday, -47), ash = shift(easterSunday, -46);
+
+/** Lugares y lo que los distinguió en 2025, según TVN y Panamá América. */
+const places = [
+  { name: 'Las Tablas (Los Santos)', what: 'El carnaval más grande del país, con la competencia de Calle Arriba y Calle Abajo. El martes hay desfile folclórico con traje típico y el miércoles de ceniza se entierra la sardina frente a la iglesia de Santa Librada, con fuegos artificiales.' },
+  { name: 'Chitré (Herrera)', what: 'Arranca el viernes en la noche con el «Pechugón», que abre los culecos nocturnos.' },
+  { name: 'Penonomé (Coclé)', what: 'Carnaval acuático: culecos en El Manguito, en el barrio San Antonio, y las princesas desfilan en balsas en el balneario Las Mendozas.' },
+  { name: 'Aguadulce (Coclé)', what: 'El lunes de carnaval, las reinas de Calle Arriba y Calle Abajo hacen el topón en la Avenida Central.' },
+  { name: 'Ocú (Herrera)', what: 'Princesas de Calle Arriba, Calle Abajo y Calle del Medio en el Parque San Sebastián. Un plan para ir en familia.' },
+  { name: 'Monagrillo (Herrera)', what: 'Gran amanecida el martes de carnaval, con tambor, saloma y caja.' },
+  { name: 'Santiago (Veraguas)', what: 'Culecos en la Placita San Juan de Dios que suelen terminar más tarde que en otros lugares.' },
+  { name: 'Isla Colón (Bocas del Toro)', what: 'Fiesta en la playa y presentaciones folclóricas en las avenidas, como el drama de los Diablitos.' }
+];
+const nearby = [
+  { name: 'Cinta Costera (ciudad de Panamá)', what: 'Festival con tarimas, juegos e inflables. En 2025 la entrada fue libre; se pagaba la comida, la bebida y los juegos mecánicos.' },
+  { name: 'Capira (Panamá Oeste)', what: 'Culecos con carros cisterna, murgas y reinas.' },
+  { name: 'Arraiján y San Miguelito', what: 'En 2025 hubo culecos en Hato Montaña (Arraiján) y el carnaval «Wawancó» en San Miguelito.' }
+];
+const budget = [
+  { item: 'Transporte', how: 'Pasaje de bus ida y vuelta por persona, o la gasolina y los peajes si vas en carro.' },
+  { item: 'Hospedaje', how: 'Hotel, cuarto o casa alquilada. En carnaval se llena todo y sube de precio: reserva con tiempo y confirma por escrito.' },
+  { item: 'Comida y bebida', how: 'Calcula por día y por persona, incluido el agua para los culecos al sol.' },
+  { item: 'Entradas', how: 'Las tarimas públicas suelen ser gratis; los toldos y eventos privados cobran entrada.' },
+  { item: 'Imprevistos', how: 'Un margen para taxis, hielo, protector solar o un día más.' }
+];
+
+const sources = [
+  { title: 'Mapa de los lugares para celebrar el Carnaval', institution: 'TVN, 28 de febrero de 2025', url: 'https://www.tvn-2.com/contenido-exclusivo/mapa-lugares-celebrar-carnaval-panama-fiestas-reinas-noticias-descontrol-jolgorio-imagenes-videos-tranques-las-tablas-los-santos-chitre-penonome-calle-arriba-calle-abajo_1_2036049.html', detail: 'Lo que distingue a Las Tablas, Chitré, Penonomé, Aguadulce, Ocú, Monagrillo, Santiago y Bocas.', kind: 'secundaria' as const },
+  { title: '¿Dónde pueden ir los panameños en carnavales?', institution: 'Panamá América, 2 de marzo de 2025', url: 'https://www.panamaamerica.com.pa/sociedad/donde-pueden-ir-los-panamenos-en-carnavales-1246822', detail: 'Coclé, Capira, Arraiján, San Miguelito y la Cinta Costera, con entrada libre en 2025.', kind: 'secundaria' as const },
+  { title: 'Carnavales en Las Tablas: costo del pasaje y tiempo de viaje', institution: 'Telemetro, 27 de febrero de 2025', url: 'https://www.telemetro.com/nacionales/carnavales-las-tablas-2025-costo-del-pasaje-tiempo-viaje-y-donde-tomar-el-bus-n6030460', detail: 'Pasaje de B/.11 a B/.12 desde Albrook hacia Los Santos y unas 4 horas de viaje.', kind: 'secundaria' as const },
+  { title: 'Inicia éxodo de Carnaval 2026: mayoría viaja hacia Las Tablas', institution: 'La Estrella de Panamá, 13 de febrero de 2026', url: 'https://www.laestrella.com.pa/panama/nacional/inicia-exodo-de-carnaval-2026-mayoria-viaja-hacia-las-tablas-FC19938850', detail: 'La Gran Terminal estimó entre 56,000 y 59,000 pasajeros el viernes de carnaval.', kind: 'secundaria' as const },
+  { title: 'Carnaval 2026 podría inyectar más de $300 millones', institution: 'La Estrella de Panamá, 14 de febrero de 2026', url: 'https://www.laestrella.com.pa/economia/panama-carnaval-2026-podria-inyectar-mas-de-300-millones-en-la-economia-DD19925767', detail: 'Un economista estima que cada grupo familiar gasta entre $1,000 y $2,000; hoteles de playa del interior cerca del 100 %.', kind: 'secundaria' as const },
+  { title: 'Precios del combustible del 11 al 25 de diciembre de 2026', institution: 'Secretaría Nacional de Energía, vía La Prensa, 9 de diciembre de 2026', url: 'https://www.prensa.com/economia/gasolinas-aumentan-un-centavo-y-el-diesel-registra-una-baja-de-12-centavos/', detail: 'Gasolina de 91 octanos a B/.1.01 por litro y de 95 a B/.1.14 (precios de referencia).', kind: 'secundaria' as const }
+];
+const pending = [
+  'Los programas del Carnaval 2027 (tarimas, artistas y horarios): los municipios y juntas de carnaval suelen anunciarlos en enero.',
+  'El pasaje de bus de 2027: no encontramos una tarifa oficial publicada; la cifra de esta página es de 2025.',
+  'Si el Gobierno dará libre el lunes o el miércoles de carnaval en las oficinas públicas: en 2026 lo hizo por decreto.',
+  'El precio de la gasolina en febrero: la Secretaría Nacional de Energía lo cambia cada 14 días.'
+];
+
+const faq = [
+  { q: '¿Dónde son los mejores carnavales de Panamá?', a: 'Los más concurridos están en Azuero: Las Tablas, que es el más grande, Chitré, La Villa de Los Santos y Ocú. Penonomé y Aguadulce, en Coclé, son conocidos por el carnaval acuático y el topón. Si prefieres no viajar lejos, la Cinta Costera, Capira y Arraiján tienen culecos cerca de la ciudad.' },
+  { q: '¿Cuánto cuesta el pasaje de Panamá a Las Tablas?', a: 'En el Carnaval 2025 el pasaje desde la Terminal de Albrook hacia Los Santos costaba entre B/.11 y B/.12 por tramo, según Telemetro. Para 2027 no hay una tarifa oficial publicada todavía; confirma en la ventanilla de la empresa.' },
+  { q: '¿Cuántas horas son de Panamá a Las Tablas?', a: 'Unas 4 horas en bus, según Telemetro (2025). En carnaval puede tardar más por el tráfico, sobre todo el viernes y el sábado de salida y el martes o miércoles de regreso.' },
+  { q: '¿Cuánto dinero necesito para los carnavales?', a: 'No hay una cifra oficial. Un economista citado por La Estrella de Panamá estimó en 2026 que cada grupo familiar gasta entre $1,000 y $2,000. Tu gasto depende sobre todo del hospedaje y del transporte, así que empieza por esos dos.' },
+  { q: '¿Los culecos son gratis?', a: 'Las tarimas públicas suelen ser gratis. Los toldos y eventos privados cobran entrada, y la comida y la bebida se pagan aparte.' }
+];
+---
+<EditorialPage title="Carnavales 2027 en Panamá: dónde ir, cuánto cuesta y cómo llegar" description="Dónde celebrar los carnavales 2027 (del 6 al 9 de febrero), cuánto cuesta el pasaje a Las Tablas, cuántas horas son y cómo armar tu presupuesto." canonicalPath={guide.path} kicker="Guía · Fechas" heading={guide.title} lede={`Los carnavales 2027 van del ${label(saturday)} al ${label(tuesday)}. Aquí tienes los lugares más conocidos, cómo llegar desde la ciudad y en qué se va el dinero, con fuentes y sin precios inventados.`} meta={[`Verificado el ${checkedOn}`, 'Programas de 2027 aún sin anunciar']} modified="2026-12-24" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Carnavales 2027', path: guide.path }]} related={[
+  { label: 'Calendario 2027', path: '/guias/calendario-2027-panama/', note: 'Qué días son feriado en carnaval.' },
+  { label: 'Combustible por viaje', path: '/vehiculos/combustible-por-viaje/', note: 'Cuánto cuesta ir en carro al interior.' },
+  { label: 'Mi Quincena', path: '/finanzas/mi-quincena/', note: 'Aparta el dinero del viaje.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Fechas:</strong> del {label(saturday)} al {label(tuesday)}; solo el martes es feriado. El miércoles de ceniza es el {label(ash)}.</li>
+      <li><strong>El más grande:</strong> Las Tablas, en Los Santos.</li>
+      <li><strong>Pasaje a Los Santos:</strong> B/.11 a B/.12 por tramo en 2025, unas 4 horas desde Albrook.</li>
+      <li><strong>Lo que más pesa en el presupuesto:</strong> el hospedaje y el transporte.</li>
+    </ul>
+
+    <h2 id="donde-ir">Dónde celebrar los carnavales</h2>
+    <p>Esto fue lo que distinguió a cada lugar en el Carnaval 2025. Los programas de 2027 todavía no se han anunciado.</p>
+    <ul id="lugares-carnaval">{places.map(p => <li><strong>{p.name}:</strong> {p.what}</li>)}</ul>
+    <h3>Cerca de la ciudad</h3>
+    <ul>{nearby.map(p => <li><strong>{p.name}:</strong> {p.what}</li>)}</ul>
+
+    <h2 id="como-llegar">Cómo llegar desde la ciudad de Panamá</h2>
+    <p><strong>En bus:</strong> salen de la Gran Terminal Nacional de Transporte de Albrook. En 2025 el pasaje hacia Los Santos costaba entre B/.11 y B/.12 por tramo y el viaje tomaba unas 4 horas. Compra el boleto con anticipación: el viernes de carnaval de 2026 la terminal calculó entre 56,000 y 59,000 pasajeros en un solo día.</p>
+    <p><strong>En carro:</strong> el gasto principal es la gasolina. Del 11 al 25 de diciembre de 2026 la gasolina de 91 octanos estaba a B/.1.01 por litro y la de 95 a B/.1.14, como referencia nacional; el precio cambia cada 14 días. Pon tu distancia, el rendimiento de tu carro y el precio del día en la <a href={`${base}vehiculos/combustible-por-viaje/`}>calculadora de combustible por viaje</a>, y suma los peajes. Si viajan varios, la calculadora reparte el gasto.</p>
+    <p><strong>En avión:</strong> hay vuelos desde el aeropuerto de Albrook (Marcos A. Gelabert) hasta Chitré.</p>
+
+    <h2 id="presupuesto">Cuánto dinero llevar</h2>
+    <p>No hay una cifra oficial. Un economista citado por La Estrella de Panamá estimó en 2026 que <strong>cada grupo familiar gasta entre $1,000 y $2,000</strong> en carnaval, y los hoteles de playa del interior llegaron cerca del 100 % de ocupación. Tu gasto puede ser mucho menor si vas por el día o te quedas con familia. Arma tu presupuesto con estas partes:</p>
+    <div class="table-wrap">
+      <table id="tabla-presupuesto-carnaval">
+        <thead><tr><th scope="col">Gasto</th><th scope="col">Qué tener en cuenta</th></tr></thead>
+        <tbody>{budget.map(b => <tr><th scope="row">{b.item}</th><td>{b.how}</td></tr>)}</tbody>
+        <caption>Lista para armar tu propio presupuesto. Calcula Panamá no publica precios de hospedaje, comida ni entradas porque cambian por lugar y por año.</caption>
+      </table>
+    </div>
+    <p>Para apartar el dinero desde ahora, usa <a href={`${base}finanzas/mi-quincena/`}>Mi Quincena</a>.</p>
+
+    <h2 id="consejos">Consejos para el viaje</h2>
+    <ul>
+      <li><strong>Sal temprano:</strong> el viernes en la tarde y el sábado en la mañana se llenan la terminal y las carreteras.</li>
+      <li><strong>Reserva por escrito:</strong> pide la confirmación del hospedaje y desconfía de quien pide el pago completo por adelantado a una cuenta personal.</li>
+      <li><strong>Agua y sol:</strong> en los culecos se pasa el día al sol; lleva agua y protector solar.</li>
+      <li><strong>Si trabajas el martes:</strong> el martes de carnaval es feriado y se paga con recargo; revisa la <a href={`${base}guias/calendario-2027-panama/#carnaval-2027`}>sección de carnaval del calendario 2027</a>.</li>
+    </ul>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>

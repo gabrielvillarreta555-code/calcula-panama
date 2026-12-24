@@ -398,6 +398,10 @@
     "/guias/portabilidad-numerica-panama/": {
       "tier": "never",
       "reason": "Guía nueva (BLS-CP-GROWTH-005): sin publicidad hasta que el CEO decida la etapa. Propuesta: primera etapa, no tiene campos de datos personales."
+    },
+    "/guias/carnavales-2027-panama/": {
+      "tier": "never",
+      "reason": "Guía nueva del 24-12-2026; sin publicidad hasta que el CEO decida su etapa."
     }
   }
 }
