@@ -196,8 +196,8 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/guias/pasaporte-panameno-costo-y-requisitos/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/cobre-panama/": {
       "tier": "never",
@@ -212,8 +212,8 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/guias/record-policivo-panama/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/costo-de-vida/": {
       "tier": "never",
@@ -240,12 +240,12 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/guias/becas-ifarhu-2027/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/guias/admision-universidad-de-panama-2027/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/fotografias-y-metodo/": {
       "tier": "never",
@@ -260,8 +260,8 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/guias/tarifa-de-agua-idaan/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/perspectivas-2027/": {
       "tier": "never",
@@ -276,8 +276,8 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/guias/permiso-de-construccion-panama/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/tema/claves-para-entender/": {
       "tier": "never",
@@ -288,12 +288,12 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/vivienda/materiales-para-paredes/": {
-      "tier": "never",
-      "reason": "BLS-CP-EXP-001: calculadora de materiales (medidas de una pared, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage1",
+      "reason": "Calculadora de materiales: solo medidas de una pared, sin datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/educacion/indice-academico-universitario/": {
-      "tier": "never",
-      "reason": "BLS-CP-EST-001: calculadora de índice académico (letras y créditos, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: pide calificaciones e índice acumulado, igual que el promedio de notas (BLS-CP-GROWTH-002)."
     },
     "/economia/tema/estructura-de-la-economia/": {
       "tier": "never",
