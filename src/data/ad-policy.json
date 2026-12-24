@@ -386,6 +386,10 @@
     "/economia/agricultura-productiva-cocle/": {
       "tier": "never",
       "reason": "CP-ECON-006: investigación sin publicidad."
+    },
+    "/guias/portabilidad-numerica-panama/": {
+      "tier": "never",
+      "reason": "Guía nueva (BLS-CP-GROWTH-005): sin publicidad hasta que el CEO decida la etapa al publicar. Propuesta: primera etapa, no tiene campos de datos personales."
     }
   }
 }
