@@ -213,7 +213,7 @@ export function mensajeRegistro({ rol, producto: prod, cantidad, unidad, distrit
   const lineas = [
     'CONECTA-AGRO-1',
     `${rol === 'vendo' ? 'VENDO' : 'BUSCO'}: ${p.nombre}`,
-    `Cantidad: ${cantidad} ${UNIDADES[unidad]}`,
+    `Cantidad: ${cantidadTexto(Number(cantidad), unidad)}`,
     `Lugar: ${corregimiento ? corregimiento + ', ' : ''}${distrito}`,
     `Entrega: ${(entrega ?? []).map(e => ENTREGAS[e]).join('; ') || 'a conversar'}`,
     `Precio: ${precio ? 'B/. ' + Number(precio).toFixed(2) + ' por ' + UNIDADES[unidad] : 'a conversar'}`,

@@ -109,6 +109,10 @@ Pensado para personas mayores, con teléfonos sencillos, sol fuerte y poco saldo
 - Las publicaciones vencidas no se indexan ni entran al sitemap. Las fichas de productores solo se indexan con autorización y contenido suficiente, como ya hace la auditoría de fichas.
 - El buscador general de Conecta Coclé puede mandar a Conecta Agro cuando la pregunta es agrícola («¿dónde compro maíz?»).
 
+## Páginas en Conecta Coclé (borrador)
+
+`src/pages/agro/[...vista].astro` genera cinco páginas **solo en la compilación de prueba** (`DATOS=prueba`): `/agro/`, `/agro/disponible/`, `/agro/se-busca/`, `/agro/productores/` y `/agro/publicar/`. En producción `getStaticPaths` devuelve una lista vacía, así que no existe ninguna ruta `/agro/` aunque la rama se fusione; las pruebas `e2e/agro-paginas.e2e.ts` lo comprueban (404 en producción) y `verificar-sin-ficticios` revisa que no se cuele nada ficticio. Las listas se pintan en el servidor (funcionan sin JavaScript) y el buscador solo filtra en el teléfono. Para publicar hará falta el sí del CEO, datos reales autorizados y quitar la condición de prueba.
+
 ## Qué hay en el prototipo
 
 `agro/prototipo/conecta-agro-prototipo.html`: un solo archivo que se abre en el teléfono sin internet. Tiene la portada, el buscador con filtros por distrito y tipo de producto, las tres pestañas (Disponible, Se busca, Productores), el botón de WhatsApp (muestra el mensaje y avisa que el número es ficticio), el registro asistido y un simulador de días para ver la caducidad. Los datos son 10 productores, 14 ofertas y 8 solicitudes inventados, marcados como ficticios uno por uno.

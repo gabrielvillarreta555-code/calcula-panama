@@ -1,0 +1,351 @@
+---
+// Conecta Agro (BLS-CC-AGRO-001), en borrador. Estas páginas SOLO existen en la compilación de prueba
+// (DATOS=prueba), con los datos ficticios de agro/datos/ficticios.json. En producción getStaticPaths
+// devuelve una lista vacía: no se genera ninguna página /agro/ hasta que el CEO lo apruebe.
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../config.ts';
+import datos from '../../../agro/datos/ficticios.json';
+import {
+  CATALOGO, GRUPOS, DISTRITOS, ENTREGAS, UNIDADES, TIPOS_COMPRADOR,
+  producto, estado, visibles, textoCaducidad, cantidadTexto, mensajeContacto
+} from '../../../agro/lib/agro.mjs';
+
+export function getStaticPaths() {
+  if (__MODO__ !== 'prueba') return [];
+  return [undefined, 'disponible', 'se-busca', 'productores', 'publicar'].map(vista => ({ params: { vista } }));
+}
+
+type Vista = 'inicio' | 'disponible' | 'se-busca' | 'productores' | 'publicar';
+const vista = (Astro.params.vista ?? 'inicio') as Vista;
+const hoy = datos.hoy;
+const ICONOS: Record<string, string> = { granos: '🌽', raices: '🥔', frutas: '🍊', hortalizas: '🥬', aves: '🥚', leche: '🥛', ganado: '🐄', insumos: '🌱', servicios: '🚚' };
+const VERIF: Record<string, string> = { visita: 'Visitado en persona', whatsapp: 'Confirmado por WhatsApp', 'sin-verificar': 'Sin verificar todavía' };
+const TIPO_PRODUCTOR: Record<string, string> = { productor: 'Productor', asociacion: 'Asociación o grupo', transportista: 'Transportista', proveedor: 'Proveedor de insumos' };
+const productores = new Map(datos.productores.map(p => [p.id, p]));
+const ofertas = visibles(datos.ofertas, hoy);
+const solicitudes = visibles(datos.solicitudes, hoy);
+const dinero = (n: number) => `B/. ${n.toFixed(2)}`;
+const E = ENTREGAS as Record<string, string>;
+const U = UNIDADES as Record<string, string>;
+const T = TIPOS_COMPRADOR as Record<string, string>;
+const prod = (id: string) => producto(id)!;
+
+const PAGINAS: Record<Vista, { titulo: string; h1: string; descripcion: string }> = {
+  inicio: { titulo: 'Conecta Agro: compra y vende del campo', h1: 'Compra y vende del campo sin dar vueltas', descripcion: 'Productores, fondas, comerciantes y transportistas de Coclé en un solo lugar. Versión de prueba con datos ficticios.' },
+  disponible: { titulo: 'Conecta Agro: productos disponibles', h1: 'Productos del campo disponibles', descripcion: 'Cosechas, huevos, leche, ganado y transporte que productores de Coclé tienen disponibles ahora. Datos ficticios de prueba.' },
+  'se-busca': { titulo: 'Conecta Agro: lo que se busca', h1: 'Lo que fondas y comerciantes buscan', descripcion: 'Pedidos de fondas, restaurantes, comerciantes y productores de Coclé que buscan productos del campo. Datos ficticios de prueba.' },
+  productores: { titulo: 'Conecta Agro: productores de Coclé', h1: 'Productores, transportistas y proveedores', descripcion: 'Directorio de productores, asociaciones, transportistas y proveedores de insumos de Coclé. Datos ficticios de prueba.' },
+  publicar: { titulo: 'Conecta Agro: te ayudo a publicar', h1: 'Te ayudo a publicar', descripcion: 'Cuatro preguntas para publicar lo que vendes o lo que buscas en Conecta Agro, con ayuda en persona o por WhatsApp.' }
+};
+const pagina = PAGINAS[vista];
+const pestanas = [
+  { id: 'disponible', texto: 'Disponible', n: ofertas.length },
+  { id: 'se-busca', texto: 'Se busca', n: solicitudes.length },
+  { id: 'productores', texto: 'Productores', n: datos.productores.length }
+];
+const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'productores';
+---
+<Base titulo={pagina.titulo} descripcion={pagina.descripcion} noIndexar>
+  <div class="agro" data-agro={vista}>
+    <p class="agro-aviso" data-agro-aviso><strong>Conecta Agro en borrador.</strong> Ningún nombre, teléfono, cantidad ni precio es real. Hoy de prueba: {hoy}.</p>
+
+    {vista === 'inicio' && (
+      <section class="contenedor agro-portada">
+        <h1>{pagina.h1}</h1>
+        <p class="agro-lema">Productores, fondas, comerciantes y transportistas de Coclé, en un solo lugar. Sin instalar nada: todo termina en WhatsApp.</p>
+        <form class="agro-buscador" role="search" action={ruta('agro/disponible/')} method="get">
+          <label for="agro-q">¿Qué buscas o qué tienes?</label>
+          <div class="agro-fila"><input id="agro-q" name="q" type="search" placeholder="Ej.: maíz nuevo en Toabré" autocomplete="off" /><button class="agro-boton" type="submit">Buscar</button></div>
+        </form>
+        <div class="agro-grandes">
+          <a class="agro-grande" href={ruta('agro/disponible/')}><span aria-hidden="true">🛒</span>Quiero comprar</a>
+          <a class="agro-grande" href={ruta('agro/se-busca/')}><span aria-hidden="true">🌽</span>Quiero vender</a>
+          <a class="agro-grande" href={ruta('agro/disponible/?q=transporte')}><span aria-hidden="true">🚚</span>Busco transporte</a>
+          <a class="agro-grande agro-grande-claro" href={ruta('agro/publicar/')}><span aria-hidden="true">🤝</span>Te ayudo a publicar</a>
+        </div>
+        <h2>Qué hay en Coclé esta semana</h2>
+        <ul class="agro-grupos">
+          {Object.entries(GRUPOS).map(([id, nombre]) => {
+            const n = ofertas.filter(o => prod(o.producto).grupo === id).length;
+            return <li><a href={ruta(`agro/disponible/?grupo=${id}`)}><span aria-hidden="true">{ICONOS[id]}</span> {nombre} <b>{n}</b></a></li>;
+          })}
+        </ul>
+        <p class="nota">Si no sabes usar la página, alguien de Conecta te ayuda en persona o por WhatsApp. Conecta Agro no cobra ni maneja pagos.</p>
+      </section>
+    )}
+
+    {esLista && (
+      <section class="contenedor">
+        <h1 class="agro-h1">{pagina.h1}</h1>
+        <form class="agro-buscador" role="search" data-agro-buscar>
+          <label for="agro-q">¿Qué buscas o qué tienes?</label>
+          <div class="agro-fila"><input id="agro-q" name="q" type="search" placeholder="Ej.: huevos en Antón" autocomplete="off" /><button class="agro-boton" type="submit">Buscar</button></div>
+          <label for="agro-distrito">Distrito</label>
+          <select id="agro-distrito" name="distrito"><option value="">Toda Coclé</option>{DISTRITOS.map(d => <option value={d}>{d}</option>)}</select>
+          <p class="agro-entendi" data-agro-entendi aria-live="polite"></p>
+        </form>
+        <nav class="agro-pestanas" aria-label="Conecta Agro">
+          {pestanas.map(p => <a href={ruta(`agro/${p.id}/`)} aria-current={vista === p.id ? 'page' : undefined} data-agro-pestana={p.id}>{p.texto} <b>{p.n}</b></a>)}
+        </nav>
+        <div class="agro-chips" aria-label="Tipo de producto">
+          <button type="button" class="agro-chip" aria-pressed="true" data-agro-grupo="">Todo</button>
+          {Object.entries(GRUPOS).map(([id, nombre]) => <button type="button" class="agro-chip" aria-pressed="false" data-agro-grupo={id}>{ICONOS[id]} {nombre}</button>)}
+        </div>
+
+        <div class="agro-lista" data-agro-lista>
+          {vista === 'disponible' && ofertas.map(o => {
+            const p = prod(o.producto);
+            const quien = productores.get(o.productor)!;
+            return (
+              <article class="agro-tarjeta" data-agro-item data-id={o.id} data-grupo={p.grupo}>
+                <div class="agro-cabeza"><span class="agro-icono" aria-hidden="true">{ICONOS[p.grupo]}</span><div><h2>{p.nombre}</h2><p class="agro-detalle">{o.detalle}</p></div></div>
+                <dl class="agro-datos">
+                  <div><dt>Cantidad</dt><dd>{cantidadTexto(o.cantidad, o.unidad)}</dd></div>
+                  <div><dt>Precio</dt><dd>{o.precio ? `${dinero(o.precio)} por ${U[o.unidad]}` : 'A conversar'}</dd></div>
+                  <div><dt>Dónde</dt><dd>{o.corregimiento}, {o.distrito}</dd></div>
+                  <div><dt>Entrega</dt><dd>{o.entrega.map(e => E[e]).join(' · ')}</dd></div>
+                </dl>
+                <p class="agro-quien">{quien.nombre} · <span class={`agro-sello agro-sello-${quien.verificado}`}>{VERIF[quien.verificado]}</span></p>
+                <p class="agro-vence">{estado(o, hoy) === 'proxima' ? `Disponible desde el ${o.desde} · ` : ''}{textoCaducidad(o, hoy)}</p>
+                <button type="button" class="agro-boton agro-boton-wa" data-agro-mensaje={mensajeContacto(o, 'oferta')} data-agro-numero={quien.contacto.whatsapp}>Escribir por WhatsApp</button>
+              </article>
+            );
+          })}
+          {vista === 'se-busca' && solicitudes.map(s => {
+            const p = prod(s.producto);
+            return (
+              <article class="agro-tarjeta" data-agro-item data-id={s.id} data-grupo={p.grupo}>
+                <div class="agro-cabeza"><span class="agro-icono" aria-hidden="true">{ICONOS[p.grupo]}</span><div><h2>Se busca: {p.nombre.toLowerCase()}</h2><p class="agro-detalle">{T[s.comprador]} · {s.nombre}</p></div></div>
+                <dl class="agro-datos">
+                  <div><dt>Cantidad</dt><dd>{cantidadTexto(s.cantidad, s.unidad)}{s.frecuencia && s.frecuencia !== 'una_vez' ? ` (${s.frecuencia})` : ''}</dd></div>
+                  <div><dt>Paga</dt><dd>{s.precio ? `Hasta ${dinero(s.precio)} por ${U[s.unidad]}` : 'A conversar'}</dd></div>
+                  <div><dt>Para</dt><dd>{s.lugar}</dd></div>
+                  <div><dt>Entrega</dt><dd>{s.entrega.map(e => E[e]).join(' · ')}</dd></div>
+                </dl>
+                <p class="agro-vence">{textoCaducidad(s, hoy)}</p>
+                <button type="button" class="agro-boton agro-boton-wa" data-agro-mensaje={mensajeContacto(s, 'solicitud')} data-agro-numero={s.contacto.whatsapp}>Ofrecer por WhatsApp</button>
+              </article>
+            );
+          })}
+          {vista === 'productores' && datos.productores.map(p => (
+            <article class="agro-tarjeta" data-agro-item data-id={p.id} data-grupo={prod(p.productos[0]).grupo} data-productos={p.productos.join(' ')} data-distrito={p.distrito}>
+              <div class="agro-cabeza"><span class="agro-icono" aria-hidden="true">{ICONOS[prod(p.productos[0]).grupo]}</span><div><h2>{p.nombre}</h2><p class="agro-detalle">{TIPO_PRODUCTOR[p.tipo]} · {p.corregimiento}, {p.distrito}</p></div></div>
+              <p>Ofrece: {p.productos.map(id => prod(id).nombre).join(', ')}</p>
+              <p class="agro-quien"><span class={`agro-sello agro-sello-${p.verificado}`}>{VERIF[p.verificado]}</span> · Entrega: {p.entrega.map(e => E[e].toLowerCase()).join(', ')}</p>
+            </article>
+          ))}
+        </div>
+        <div class="agro-vacio" data-agro-vacio hidden>
+          <p>{vista === 'se-busca' ? 'Nadie está buscando eso todavía.' : vista === 'productores' ? 'No hay productores con eso en el directorio.' : 'Nadie ha publicado eso todavía.'}</p>
+          <a class="agro-boton" href={ruta('agro/publicar/')}>{vista === 'disponible' ? 'Publicar que lo busco' : 'Publicar que lo tengo'}</a>
+        </div>
+      </section>
+    )}
+
+    {vista === 'publicar' && (
+      <section class="contenedor agro-estrecho">
+        <h1 class="agro-h1">{pagina.h1}</h1>
+        <p>Cuatro preguntas. Lo puede llenar la persona o quien la ayuda en el mercado o la feria. Nada se publica sin que la persona responda <b>AUTORIZO</b>.</p>
+        <form class="agro-registro" data-agro-registro>
+          <fieldset><legend>1. ¿Vende o busca?</legend>
+            <label class="agro-opcion"><input type="radio" name="rol" value="vendo" checked /> Vendo</label>
+            <label class="agro-opcion"><input type="radio" name="rol" value="busco" /> Busco</label>
+          </fieldset>
+          <label for="reg-producto">2. ¿Qué producto?</label>
+          <select id="reg-producto" name="producto">
+            {Object.entries(GRUPOS).map(([g, nombre]) => <optgroup label={nombre}>{CATALOGO.filter(p => p.grupo === g).map(p => <option value={p.id} data-unidades={p.unidades.join(' ')}>{p.nombre}</option>)}</optgroup>)}
+          </select>
+          <div class="agro-dos">
+            <div><label for="reg-cantidad">3. ¿Cuánto?</label><input id="reg-cantidad" name="cantidad" type="number" min="1" inputmode="numeric" required /></div>
+            <div><label for="reg-unidad">Unidad</label><select id="reg-unidad" name="unidad">{CATALOGO[0].unidades.map(u => <option value={u}>{U[u]}</option>)}</select></div>
+          </div>
+          <div class="agro-dos">
+            <div><label for="reg-distrito">4. Distrito</label><select id="reg-distrito" name="distrito">{DISTRITOS.map(d => <option value={d}>{d}</option>)}</select></div>
+            <div><label for="reg-corregimiento">Corregimiento</label><input id="reg-corregimiento" name="corregimiento" placeholder="Ej.: Pajonal" /></div>
+          </div>
+          <fieldset><legend>¿Cómo se entrega? (puede marcar varias)</legend>
+            {Object.entries(ENTREGAS).map(([id, texto]) => <label class="agro-opcion"><input type="checkbox" name="entrega" value={id} /> {texto}</label>)}
+          </fieldset>
+          <label for="reg-precio">Precio por unidad (si quiere ponerlo)</label>
+          <input id="reg-precio" name="precio" type="number" min="0" step="0.25" inputmode="decimal" placeholder="Se puede dejar en blanco" />
+          <label for="reg-nombre">Nombre para mostrar (puede ser el de la finca)</label>
+          <input id="reg-nombre" name="nombre" placeholder="Ej.: Finca El Guayabo" />
+          <ul class="agro-errores" data-agro-errores aria-live="assertive"></ul>
+          <button class="agro-boton agro-ancho" type="submit">Preparar mensaje</button>
+        </form>
+        <div class="agro-resultado" data-agro-resultado hidden>
+          <h2>Este es el mensaje para WhatsApp</h2>
+          <pre data-agro-texto></pre>
+          <button type="button" class="agro-boton agro-boton-wa" data-agro-copiar>Copiar mensaje</button>
+          <p data-agro-copiado aria-live="polite"></p>
+        </div>
+      </section>
+    )}
+
+    <dialog class="agro-dialogo" data-agro-dialogo aria-labelledby="agro-dialogo-titulo">
+      <h2 id="agro-dialogo-titulo">Mensaje listo</h2>
+      <pre data-agro-dialogo-texto></pre>
+      <p class="nota" data-agro-dialogo-numero></p>
+      <p class="nota"><strong>Cuídate:</strong> no pagues por adelantado a alguien que no conoces. Conecta Agro no cobra ni maneja pagos.</p>
+      <button type="button" class="agro-boton" data-agro-cerrar>Cerrar</button>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import datos from '../../../agro/datos/ficticios.json';
+  import { buscar, interpretar, producto, mensajeRegistro, UNIDADES } from '../../../agro/lib/agro.mjs';
+
+  const raiz = document.querySelector<HTMLElement>('[data-agro]');
+  const vista = raiz?.dataset.agro;
+
+  // Botón de WhatsApp: en la versión de prueba los números no existen, así que solo se muestra el mensaje.
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-agro-dialogo]');
+  document.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-agro-mensaje]');
+    if (b && dialogo) {
+      dialogo.querySelector('[data-agro-dialogo-texto]')!.textContent = b.dataset.agroMensaje ?? '';
+      dialogo.querySelector('[data-agro-dialogo-numero]')!.textContent = `Número de prueba: +${b.dataset.agroNumero} (no existe). En la versión real, este botón abriría WhatsApp con el mensaje listo.`;
+      dialogo.showModal();
+    }
+    if ((e.target as HTMLElement).closest('[data-agro-cerrar]')) dialogo?.close();
+  });
+
+  // Listas: el servidor ya pintó todo; aquí solo se filtra con la búsqueda, el distrito y el grupo.
+  const form = document.querySelector<HTMLFormElement>('[data-agro-buscar]');
+  if (form && vista) {
+    const q = form.querySelector<HTMLInputElement>('#agro-q')!;
+    const dist = form.querySelector<HTMLSelectElement>('#agro-distrito')!;
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('q') ?? '';
+    dist.value = params.get('distrito') ?? '';
+    let grupo = params.get('grupo') ?? '';
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-agro-grupo]')];
+    const items = [...document.querySelectorAll<HTMLElement>('[data-agro-item]')];
+    const pintar = () => {
+      const r = buscar(datos, q.value, { hoy: datos.hoy, distrito: dist.value, tipo: 'todo' });
+      const ids = new Set(vista === 'disponible' ? r.ofertas.map(o => o.id) : vista === 'se-busca' ? r.solicitudes.map(s => s.id) : r.productores.map(p => p.id));
+      let n = 0;
+      for (const it of items) {
+        const enGrupo = !grupo || it.dataset.grupo === grupo || (it.dataset.productos ?? '').split(' ').some(id => producto(id)?.grupo === grupo);
+        it.hidden = !(ids.has(it.dataset.id!) && enGrupo);
+        if (!it.hidden) n++;
+      }
+      document.querySelector<HTMLElement>('[data-agro-vacio]')!.hidden = n > 0;
+      for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.agroGrupo === grupo));
+      const i = r.interpretacion;
+      const partes = [i.productos.map(id => producto(id)?.nombre.toLowerCase()).join(', '), i.distrito ? `en ${i.distrito}` : ''].filter(Boolean);
+      document.querySelector('[data-agro-entendi]')!.textContent = q.value.trim() ? (i.productos.length ? `Busco: ${partes.join(' ')}` : 'No reconocí el producto; muestro lo que se parece.') : '';
+      // Las pestañas conservan la búsqueda.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-agro-pestana]')) {
+        const u = new URL(a.href); u.search = ''; if (q.value.trim()) u.searchParams.set('q', q.value.trim()); if (dist.value) u.searchParams.set('distrito', dist.value); a.href = u.href;
+      }
+    };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const i = interpretar(q.value);
+      const destino = i.intencion === 'vender' && vista !== 'se-busca' ? 'se-busca' : i.intencion === 'comprar' && vista === 'se-busca' ? 'disponible' : null;
+      if (destino) { const u = new URL(`../${destino}/`, location.href); u.searchParams.set('q', q.value); location.href = u.href; return; }
+      pintar();
+    });
+    q.addEventListener('input', pintar);
+    dist.addEventListener('change', pintar);
+    for (const c of chips) c.addEventListener('click', () => { grupo = c.dataset.agroGrupo ?? ''; pintar(); });
+    pintar();
+  }
+
+  // Registro asistido
+  const reg = document.querySelector<HTMLFormElement>('[data-agro-registro]');
+  if (reg) {
+    const prod = reg.querySelector<HTMLSelectElement>('#reg-producto')!;
+    const uni = reg.querySelector<HTMLSelectElement>('#reg-unidad')!;
+    const ponerUnidades = () => {
+      uni.replaceChildren(...(producto(prod.value)?.unidades ?? []).map((u: string) => { const o = document.createElement('option'); o.value = u; o.textContent = UNIDADES[u as keyof typeof UNIDADES]; return o; }));
+    };
+    prod.addEventListener('change', ponerUnidades);
+    reg.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(reg);
+      const r = mensajeRegistro({
+        rol: f.get('rol'), producto: f.get('producto'), cantidad: f.get('cantidad'), unidad: f.get('unidad'),
+        distrito: f.get('distrito'), corregimiento: String(f.get('corregimiento') ?? '').trim(), entrega: f.getAll('entrega'),
+        precio: f.get('precio'), nombre: String(f.get('nombre') ?? '').trim()
+      });
+      document.querySelector('[data-agro-errores]')!.replaceChildren(...r.errores.map((x: string) => { const li = document.createElement('li'); li.textContent = x; return li; }));
+      const res = document.querySelector<HTMLElement>('[data-agro-resultado]')!;
+      res.hidden = !r.texto;
+      document.querySelector('[data-agro-texto]')!.textContent = r.texto;
+      if (r.texto) res.scrollIntoView({ block: 'start' });
+    });
+    document.querySelector('[data-agro-copiar]')?.addEventListener('click', async () => {
+      const aviso = document.querySelector('[data-agro-copiado]')!;
+      try { await navigator.clipboard.writeText(document.querySelector('[data-agro-texto]')!.textContent ?? ''); aviso.textContent = 'Copiado. En la versión real se enviaría por WhatsApp al equipo de Conecta.'; }
+      catch { aviso.textContent = 'No se pudo copiar; selecciona el texto y cópialo.'; }
+    });
+  }
+</script>
+
+<style>
+  .agro { --wa: #0b7a3e; font-size: 1.06rem; }
+  .agro-aviso { background: var(--aviso-fondo); color: var(--aviso-texto); margin: 0; padding: .55rem 1rem; font-size: .92rem; text-align: center; border-bottom: 2px solid #e6c65c; }
+  .agro-portada h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); margin-top: 1.5rem; }
+  .agro-lema { color: var(--gris); max-width: 52ch; }
+  .agro-h1 { margin-top: 1.25rem; }
+  .agro-estrecho { max-width: 660px; }
+  .agro-buscador { background: var(--arena-2); border-radius: 22px; padding: 1rem; margin: 1rem 0; }
+  .agro label { display: block; font-weight: 700; margin: .75rem 0 .3rem; }
+  .agro-buscador label:first-child { margin-top: 0; }
+  .agro input:not([type=radio]):not([type=checkbox]), .agro select { width: 100%; min-height: 56px; font: inherit; padding: .6rem .8rem; border: 2px solid var(--borde); border-radius: 14px; background: #fff; color: var(--tinta); }
+  .agro input[type=radio], .agro input[type=checkbox] { width: 26px; height: 26px; margin: 0 .6rem 0 0; accent-color: var(--verde); }
+  .agro-fila { display: flex; gap: .5rem; }
+  .agro-fila input { flex: 1; }
+  .agro-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: .6rem 1.2rem; border: 0; border-radius: 14px; background: var(--verde); color: #fff; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; }
+  .agro-boton:hover { color: #fff; background: var(--verde-hondo); }
+  .agro-boton-wa { background: var(--wa); width: 100%; margin-top: .5rem; }
+  .agro-boton-wa:hover { background: #095e30; }
+  .agro-ancho { width: 100%; margin-top: 1rem; }
+  .agro-grandes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1.25rem 0; }
+  .agro-grande { display: flex; flex-direction: column; gap: .35rem; min-height: 110px; padding: 1rem; border-radius: 20px; background: var(--verde); color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+  .agro-grande:hover { color: #fff; background: var(--verde-hondo); }
+  .agro-grande span { font-size: 1.8rem; }
+  .agro-grande-claro { background: var(--arena-2); color: var(--verde-hondo); border: 2px solid var(--borde); }
+  .agro-grande-claro:hover { color: var(--verde-hondo); background: #e9e9f8; }
+  .agro-grupos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; }
+  .agro-grupos a { display: flex; align-items: center; gap: .5rem; min-height: 52px; padding: .5rem .9rem; border: 1.5px solid var(--borde); border-radius: 14px; color: var(--tinta); text-decoration: none; font-weight: 700; }
+  .agro-grupos b { margin-left: auto; background: var(--arena-2); border-radius: 999px; padding: 0 .5rem; font-size: .85rem; }
+  .agro-entendi { font-size: .95rem; color: var(--verde-hondo); margin: .5rem 0 0; min-height: 1.2em; }
+  .agro-pestanas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; background: var(--arena-2); padding: .3rem; border-radius: 16px; }
+  .agro-pestanas a { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 52px; border-radius: 12px; color: var(--gris); text-decoration: none; font-weight: 700; font-size: .95rem; }
+  .agro-pestanas a[aria-current=page] { background: #fff; color: var(--verde-hondo); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+  .agro-pestanas b { background: var(--borde); color: var(--tinta); border-radius: 999px; padding: 0 .35rem; font-size: .8rem; }
+  .agro-chips { display: flex; gap: .5rem; overflow-x: auto; padding: .9rem 0 .4rem; }
+  .agro-chip { flex: none; min-height: 48px; padding: .4rem .9rem; border-radius: 999px; border: 2px solid var(--borde); background: #fff; font: inherit; font-size: .95rem; font-weight: 700; color: var(--tinta); cursor: pointer; }
+  .agro-chip[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .agro-lista { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); margin: .5rem 0 2rem; }
+  .agro-tarjeta { border: 1.5px solid var(--borde); border-radius: var(--radio); padding: 1rem; background: #fff; }
+  .agro-tarjeta[hidden] { display: none; }
+  .agro-cabeza { display: flex; gap: .75rem; align-items: flex-start; }
+  .agro-cabeza h2 { font-size: 1.15rem; margin: 0; }
+  .agro-icono { font-size: 1.9rem; line-height: 1; }
+  .agro-detalle { margin: .2rem 0 0; color: var(--gris); font-size: .95rem; }
+  .agro-datos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; margin: .9rem 0 .4rem; }
+  .agro-datos dt { font-size: .8rem; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+  .agro-datos dd { margin: 0; font-weight: 700; }
+  .agro-quien, .agro-vence { font-size: .92rem; margin: .35rem 0; }
+  .agro-vence { color: var(--gris); }
+  .agro-sello { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .agro-sello-visita { background: #dcf5e6; color: #0b5a30; }
+  .agro-sello-whatsapp { background: #e4e4fb; color: var(--verde-hondo); }
+  .agro-sello-sin-verificar { background: var(--aviso-fondo); color: var(--aviso-texto); }
+  .agro-vacio { text-align: center; padding: 2rem 1rem; background: var(--arena-2); border-radius: var(--radio); margin-bottom: 2rem; }
+  .agro fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+  .agro legend { font-weight: 700; margin-bottom: .3rem; }
+  .agro .agro-opcion { display: flex; align-items: center; font-weight: 500; min-height: 52px; margin: 0; padding: .3rem .6rem; border-radius: 12px; }
+  .agro-dos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .agro-errores { color: #a1001a; font-weight: 700; padding-left: 1.2rem; }
+  .agro-resultado { margin: 1.5rem 0 2rem; padding: 1rem; background: var(--arena-2); border-radius: var(--radio); }
+  .agro pre { white-space: pre-wrap; font: inherit; background: #fff; border: 1.5px solid var(--borde); border-radius: 12px; padding: .8rem; }
+  .agro-dialogo { border: 0; border-radius: 20px; padding: 1.25rem; width: min(460px, 100% - 2rem); }
+  .agro-dialogo::backdrop { background: rgb(21 21 42 / 55%); }
+  @media (max-width: 380px) { .agro-grandes, .agro-dos { grid-template-columns: 1fr; } }
+</style>
