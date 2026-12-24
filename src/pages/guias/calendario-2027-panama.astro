@@ -4,6 +4,8 @@
  * - Fiestas y duelos nacionales: art. 46 y 47 del Código de Trabajo (Ley 291 de 2022), con los mismos datos
  *   verificados de src/data/overtime-rules.ts que usan Días hábiles y el calendario de quincenas.
  * - Carnaval y Semana Santa: se derivan de la Pascua (martes de carnaval y viernes santo son feriados del art. 46).
+ *   Recargo por trabajar en fiesta nacional: art. 49 (150 %), mismo dato que src/data/overtime-rules.ts.
+ *   Cierre de oficinas públicas en carnaval 2026: Decreto Ejecutivo 3 de 2026, según Telemetro (2-2-2026); para 2027 sin decreto al 24-12-2026.
  * - Décimo tercer mes: Decreto de Gabinete 221 de 1971 (art. 3 modificado por el DG 52 de 1972).
  * - Declaración de renta: Código Fiscal, art. 710, según la DGI (mismo dato que la guía de renta 2027).
  * - Año escolar: Decreto Ejecutivo 43 de 5 de agosto de 2026 (Gaceta Oficial 30583-A), según el resumen de TVN;
@@ -50,7 +52,15 @@ const longWeekends = holidays.filter(h => weekday(h.date) === 1 || weekday(h.dat
 const onWeekend = holidays.filter(h => weekday(h.date) === 0 || weekday(h.date) === 6);
 
 const easterSunday = easter(year);
-const carnival = { saturday: shift(easterSunday, -50), tuesday: shift(easterSunday, -47), ash: shift(easterSunday, -46) };
+const carnival = { saturday: shift(easterSunday, -50), sunday: shift(easterSunday, -49), monday: shift(easterSunday, -48), tuesday: shift(easterSunday, -47), ash: shift(easterSunday, -46) };
+/** Días de carnaval y si son feriado según el art. 46 del Código de Trabajo (solo el martes). */
+const carnivalDays = [
+  { date: carnival.saturday, note: 'Empieza el Carnaval. No es feriado.' },
+  { date: carnival.sunday, note: 'Domingo de carnaval. No es feriado (es día de descanso semanal para muchos).' },
+  { date: carnival.monday, note: 'Lunes de carnaval. No es feriado por ley; el Gobierno puede dar libre a las oficinas públicas por decreto.' },
+  { date: carnival.tuesday, note: 'Martes de carnaval. Feriado nacional (art. 46 del Código de Trabajo).' },
+  { date: carnival.ash, note: 'Miércoles de ceniza. No es feriado.' }
+];
 const holyThursday = shift(easterSunday, -3), goodFriday = shift(easterSunday, -2);
 
 /** Año escolar 2027 (Decreto Ejecutivo 43 de 2026). */
@@ -85,6 +95,8 @@ const byMonth = MONTHS.map((month, m) => ({ month, rows: rows.filter(r => Number
 const faq = [
   { q: '¿Cuántos feriados tiene Panamá en 2027?', a: `El Código de Trabajo fija ${holidays.length - holidays.filter(h => h.law.startsWith('art. 47')).length} fiestas y duelos nacionales para 2027. Además, si una fiesta cae en domingo, el lunes siguiente es día de descanso (art. 47); en 2027 eso pasa ${holidays.filter(h => h.law.startsWith('art. 47')).length === 1 ? 'una vez' : `${holidays.filter(h => h.law.startsWith('art. 47')).length} veces`}. El Órgano Ejecutivo puede decretar días libres adicionales durante el año.` },
   { q: '¿Cuándo es el Carnaval 2027?', a: `Del sábado ${short(carnival.saturday)} al martes ${short(carnival.tuesday)}. Solo el martes de carnaval es feriado nacional. El miércoles de ceniza, ${short(carnival.ash)}, no es feriado según el Código de Trabajo.` },
+  { q: '¿El lunes de carnaval 2027 es libre?', a: `No por ley. El Código de Trabajo solo hace feriado el martes de carnaval, ${label(carnival.tuesday)}. El Gobierno puede cerrar las oficinas públicas el lunes por decreto, como hizo en 2026, pero eso no aplica a las empresas privadas. Al 24 de diciembre de 2026 no hay decreto para 2027.` },
+  { q: '¿Cuánto se paga si trabajo el martes de carnaval?', a: 'El martes de carnaval es fiesta nacional. Si trabajas ese día, el Código de Trabajo manda pagarlo con un recargo del 150 % sobre el salario de la jornada ordinaria (art. 49).' },
   { q: '¿Cuándo es Semana Santa 2027?', a: `El domingo de Pascua es el ${short(easterSunday)}. El viernes santo, ${short(goodFriday)}, es feriado nacional. El jueves santo, ${short(holyThursday)}, no es feriado según el Código de Trabajo, aunque el calendario escolar no tiene clases ese día.` },
   { q: '¿Cuándo empiezan las clases en 2027?', a: `El ${label(school.start)}, según el Decreto Ejecutivo 43 de 2026, que movió el inicio que estaba previsto para el 22 de febrero.` },
   { q: '¿Cuándo pagan el décimo en 2027?', a: 'En el sector privado, el 15 de abril, el 15 de agosto y el 15 de diciembre. El sector público tiene su propio calendario.' },
@@ -107,6 +119,17 @@ const faq = [
       <li><strong>Renta de personas naturales:</strong> hasta el 15 de marzo, o el 15 de abril con prórroga.</li>
     </ul>
 
+    <h2 id="carnaval-2027">¿Cuándo son los carnavales 2027 en Panamá?</h2>
+    <p>Los carnavales 2027 son del <strong>sábado {short(carnival.saturday)} al martes {short(carnival.tuesday)}</strong>. Solo el martes de carnaval, {label(carnival.tuesday)}, es feriado nacional. El miércoles de ceniza cae el {short(carnival.ash)}.</p>
+    <div class="table-wrap">
+      <table id="tabla-carnaval-2027">
+        <thead><tr><th scope="col">Día</th><th scope="col">¿Es feriado?</th></tr></thead>
+        <tbody>{carnivalDays.map(d => <tr><th scope="row">{label(d.date)}</th><td>{d.note}</td></tr>)}</tbody>
+        <caption>Fechas calculadas a partir de la Pascua de 2027 (domingo {short(easterSunday)}): el martes de carnaval es 47 días antes. Feriado según el art. 46 del Código de Trabajo.</caption>
+      </table>
+    </div>
+    <p>Si trabajas el martes de carnaval, ese día se paga con un recargo del 150 % sobre la jornada ordinaria (art. 49 del Código de Trabajo); puedes calcularlo en la <a href={`${base}calculadoras/horas-extras/`}>calculadora de horas extras</a>. En 2026, el Gobierno cerró las oficinas públicas el lunes y el miércoles de carnaval por decreto, solo para el sector público. Para 2027 todavía no hay decreto (consulta: 24 de diciembre de 2026).</p>
+
     <h2 id="feriados">Feriados nacionales de 2027</h2>
     <div class="table-wrap">
       <table id="tabla-feriados-2027">
@@ -120,8 +143,8 @@ const faq = [
     <p>En 2027, {longWeekends.length} feriados caen en lunes o viernes y forman un fin de semana de tres días: {longWeekends.map(h => `${label(h.date)} (${h.name})`).join('; ')}.</p>
     {onWeekend.length > 0 && <p>Caen en sábado o domingo: {onWeekend.map(h => `${label(h.date)} (${h.name})`).join('; ')}. Cuando la fiesta cae en domingo, el lunes siguiente es descanso obligatorio (art. 47 del Código de Trabajo).</p>}
 
-    <h2 id="carnaval-2027">Carnaval y Semana Santa 2027</h2>
-    <p>Las dos fechas dependen de la Pascua, que en 2027 es el domingo {short(easterSunday)}. El Carnaval va del <strong>sábado {short(carnival.saturday)} al martes {short(carnival.tuesday)}</strong>, y solo el martes de carnaval es feriado nacional. El miércoles de ceniza, {label(carnival.ash)}, no es feriado según el Código de Trabajo. En Semana Santa, el <strong>viernes santo, {label(goodFriday)}</strong>, es feriado nacional; el jueves santo no lo es.</p>
+    <h2 id="semana-santa-2027">Semana Santa 2027</h2>
+    <p>Semana Santa, igual que el Carnaval, depende de la Pascua, que en 2027 es el domingo {short(easterSunday)}. El <strong>viernes santo, {label(goodFriday)}</strong>, es feriado nacional; el jueves santo no lo es.</p>
 
     <AdSlot name="inArticle" />
 
