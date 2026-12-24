@@ -45,3 +45,10 @@ Descartado: rankings de bancos con afiliados, ventanas emergentes, rastreadores 
 ### 7 y 8
 - Sin cambios generales de títulos antes de la evaluación del PR 74 del 16 ene 2027.
 - Sin herramientas nuevas que no respondan a una oportunidad concreta.
+
+## 24 de diciembre de 2026 · Orden BLS-CP-GROWTH-002 (auditoría de Dark)
+- Inventario exacto y conciliación 94/96: `docs/bls-cp-growth-002/INVENTARIO-MONETIZACION.md`.
+- Propuesta de calculadoras insertables (sin implementar): `docs/bls-cp-growth-002/PROPUESTA-CALCULADORAS-INSERTABLES.md`.
+- Motivo del rechazo anterior de AdSense: solo visible en el panel del CEO (Sitios › calculapanama.com). Pendiente su captura.
+- PR 89 y 90: esperan el PDF del MEF o que el CEO acepte la captura del 22 dic.
+- Informes semanales y rendimiento de páginas nuevas: esperan el export de Search Console.
