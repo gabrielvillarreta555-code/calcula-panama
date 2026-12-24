@@ -15,6 +15,7 @@ import { ES_PRUEBA, FECHA_COMPILACION, negocios, sectores, sectorPorSlug, catego
 import { evidenciaVigente, planPublicacion, rutaProducto, EVIDENCIAS, VENTAS, DISPONIBILIDADES } from './comercio.mjs';
 import { enlaceMaps } from './enlaces.ts';
 import { normalizar, raiz, type Indice, type OfertaIndice, type ProductoIndice, type Evidencia, type FichaPublicaIndice, type PrecioOficialIndice } from './motor.ts';
+import { auditarFichas } from './auditoria.mjs';
 import { NATURALEZAS_PRECIO, horarioEnPalabras, precioVisible, fichaVieja, LICENCIA_OSM } from './publico.mjs';
 
 export interface Producto { id: string; slug: string; nombre: string; tipo: 'producto' | 'servicio'; rubro: string; sinonimos: string[]; etiquetas: string[]; descripcion?: string }
@@ -50,6 +51,9 @@ export const fuentePublicaPorId = new Map(fuentesPublicas.map(f => [f.id, f]));
 /** Las fichas que un negocio ya reclamó no se muestran: su ficha registrada las reemplaza. */
 const retiradas = new Set(publico.retiradas ?? []);
 export const fichasPublicas = publico.fichas.filter(f => !f.reemplazadaPor && !retiradas.has(f.id));
+/** Auditoría de las fichas (24 dic 2026): las que no aportan información útil siguen visibles, pero sin indexar. */
+export const auditoriaFichas = auditarFichas(fichasPublicas, reglaPorEtiqueta, sectores) as Map<string, { problemas: { tipo: string; detalle: string }[]; indexar: boolean; duplicadoDe?: string }>;
+export const fichaIndexable = (f: FichaPublica): boolean => auditoriaFichas.get(f.id)?.indexar ?? false;
 export const preciosOficiales = publico.precios.filter(p => precioVisible(p, ES_PRUEBA ? 'prueba' : 'produccion'));
 export const licenciaOsm = LICENCIA_OSM;
 export const etiquetaNaturaleza = (n: string): string => (NATURALEZAS_PRECIO as Record<string, string>)[n] ?? n;
