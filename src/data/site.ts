@@ -100,6 +100,12 @@ export const GUIDES = [
     description: 'Qué tarifa corresponde, cómo agregar o quitar el impuesto de un precio y los errores más comunes.'
   },
   {
+    path: '/guias/cedula-renovacion-y-duplicado/',
+    topic: 'Trámites',
+    title: 'Cédula en Panamá: renovación, duplicado y costos',
+    description: 'Cuánto cuesta renovar la cédula o sacar un duplicado, dónde se hace y qué llevar, con la fuente de cada dato.'
+  },
+  {
     path: '/guias/calendario-de-quincenas-2027/',
     topic: 'Trabajo',
     title: 'Calendario de quincenas 2027 en Panamá',
