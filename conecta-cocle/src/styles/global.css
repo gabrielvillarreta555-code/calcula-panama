@@ -1,20 +1,21 @@
-/* Conecta Coclé: identidad propia (monte y barro de Coclé), separada de Calcula Panamá. */
+/* Conecta Coclé: «Pregunta y te conecto» (elegido por Gabriel el 24 dic 2026). Blanco, tinta y un azul índigo.
+   Los nombres de las variables vienen de la identidad anterior; se mantienen para no tocar cada componente. */
 :root {
-  --verde: #1e5b44;
-  --verde-hondo: #133d2d;
-  --barro: #a8431c;
-  --barro-claro: #f0a56b;
-  --arena: #fbf6ee;
-  --arena-2: #f3ead9;
-  --tinta: #1f1a17;
-  --gris: #5b534c;
-  --borde: #ddd0bb;
+  --verde: #3a3ad6;
+  --verde-hondo: #2626a8;
+  --barro: #3a3ad6;
+  --barro-claro: #c9c9f5;
+  --arena: #ffffff;
+  --arena-2: #f3f3fb;
+  --tinta: #15152a;
+  --gris: #4b4b63;
+  --borde: #dcdcec;
   --aviso-fondo: #fff3c4;
   --aviso-texto: #5c4300;
   --radio: 14px;
-  --sombra: 0 1px 2px rgb(31 26 23 / 8%), 0 4px 16px rgb(31 26 23 / 6%);
+  --sombra: 0 1px 2px rgb(21 21 42 / 6%), 0 4px 16px rgb(21 21 42 / 5%);
   color-scheme: light;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: Manrope, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.55;
   color: var(--tinta);
   background: var(--arena);
@@ -26,7 +27,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--verde); text-underline-offset: 3px; }
 a:hover { color: var(--verde-hondo); }
 :focus-visible { outline: 3px solid var(--barro); outline-offset: 2px; border-radius: 4px; }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
 h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); margin: 0 0 .5rem; }
 h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .contenedor { width: min(1100px, 100% - 2rem); margin-inline: auto; }
@@ -35,23 +36,31 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .visualmente-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Encabezado */
-.encabezado { background: var(--verde); color: #fff; }
+.encabezado { background: #fff; color: var(--tinta); border-bottom: 1.5px solid var(--borde); }
 .encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; flex-wrap: wrap; }
-.marca { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
-.marca:hover { color: #fff; }
+.marca { display: inline-flex; align-items: center; gap: .6rem; color: var(--tinta); text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+.marca:hover { color: var(--tinta); }
+.marca em { font-style: normal; color: var(--verde); }
 .marca small { display: block; font-weight: 500; font-size: .72rem; opacity: .9; letter-spacing: .02em; }
 .nav { display: flex; gap: .25rem; flex-wrap: wrap; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; padding: .45rem .7rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
-.nav a:hover, .nav a[aria-current='page'] { background: rgb(255 255 255 / 16%); color: #fff; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta); text-decoration: none; padding: .45rem .7rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.nav a:hover, .nav a[aria-current='page'] { background: var(--arena-2); color: var(--verde-hondo); }
 
 /* Aviso de datos de prueba */
 .aviso-prueba { background: var(--aviso-fondo); color: var(--aviso-texto); border-bottom: 2px solid #e6c65c; font-size: .95rem; }
 .aviso-prueba .contenedor { padding-block: .6rem; }
 
 /* Portada */
-.portada { background: linear-gradient(180deg, var(--verde) 0%, var(--verde-hondo) 100%); color: #fff; padding: 2.5rem 0 3rem; }
-.portada p { max-width: 60ch; font-size: 1.08rem; margin: 0 0 1.5rem; }
-.portada h1 { color: #fff; }
+.portada { background: #fff; color: var(--tinta); padding: 2.25rem 0 2rem; }
+.portada .contenedor { max-width: 760px; }
+.portada h1 { font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.05; letter-spacing: -0.035em; margin-bottom: .75rem; }
+.portada h1 span { display: block; color: var(--verde); }
+.portada p { max-width: 52ch; font-size: 1.08rem; color: var(--gris); margin: 0 0 1.25rem; }
+.portada .buscador { background: var(--arena-2); box-shadow: none; border-radius: 22px; padding: 1.1rem; }
+.portada .buscador #q { font-size: 1.1rem; min-height: 56px; border-radius: 14px; border-color: transparent; }
+.portada .buscador select { border-color: transparent; }
+.confianza { border-top: 1.5px solid var(--borde); margin-top: 1.5rem; padding-top: 1rem; font-size: .95rem; color: var(--gris); max-width: 60ch; }
+.confianza strong { color: var(--tinta); display: block; margin-bottom: .2rem; }
 
 /* Buscador */
 .buscador { background: #fff; color: var(--tinta); border-radius: var(--radio); padding: 1rem; box-shadow: var(--sombra); display: grid; gap: .75rem; grid-template-columns: 1fr; }
@@ -135,7 +144,7 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .oferta p { margin: .25rem 0; }
 .relacion { font-size: .85rem; color: var(--gris); }
 .evidencia { font-size: .88rem; }
-.sello { display: inline-block; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: #e3f0e8; color: var(--verde-hondo); }
+.sello { display: inline-block; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: #e7e7fb; color: var(--verde-hondo); }
 .ev-pendiente .sello, .ev-desactualizado .sello { background: var(--aviso-fondo); color: var(--aviso-texto); }
 .ev-comunidad-revisado .sello { background: #ece6f5; color: #3d2b63; }
 .fuentes { font-size: .88rem; }
@@ -163,8 +172,9 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 2rem 0 .75rem; }
 .credito-mapa { font-size: .85rem; }
 /* Atajos de materiales de construcción (validación con ferreterías) */
 .atajos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: .9rem; font-size: .95rem; }
-.atajos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: rgba(255,255,255,.14); color: inherit; font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,.35); }
-.atajos a:hover, .atajos a:focus-visible { background: rgba(255,255,255,.25); }
+.atajos span { width: 100%; font-weight: 700; font-size: .85rem; color: var(--gris); }
+.atajos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #fff; color: var(--tinta); font-weight: 600; text-decoration: none; border: 1.5px solid var(--borde); }
+.atajos a:hover, .atajos a:focus-visible { border-color: var(--verde); color: var(--verde-hondo); }
 
 /* «Sube tu negocio» (0.4) */
 .alta [hidden], .envio-alta [hidden], .envio-alta[hidden] { display: none !important; }

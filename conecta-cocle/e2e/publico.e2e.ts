@@ -74,11 +74,11 @@ test('producción: lugares reales de OpenStreetMap, marcados sin verificar, y el
   expect(JSON.stringify(datos)).not.toMatch(/\+507|telefono|whatsapp|correo/i);
 });
 
-test('producción: los atajos de materiales llevan a ferreterías que podrían tenerlos', async ({ page }) => {
+test('producción: los atajos de «La gente pregunta» llevan a lugares que podrían tenerlo', async ({ page }) => {
   await page.goto(PRODUCCION);
-  await page.locator('[data-atajos]').getByRole('link', { name: 'Cemento' }).click();
-  await expect(page).toHaveURL(/\?q=cemento$/);
-  await expect(page.locator('[data-necesidades] .necesidad').first()).toHaveAttribute('data-producto', 'cemento');
+  await page.locator('[data-atajos]').getByRole('link', { name: 'varilla de 3/8' }).click();
+  await expect(page).toHaveURL(/\?q=varilla/);
+  await expect(page.locator('[data-necesidades] .necesidad').first()).toHaveAttribute('data-producto', 'varilla');
   const posibles = page.locator('[data-posibles]');
   await expect(posibles).toBeVisible();
   await expect(posibles.locator('li').first()).toContainText(/Ferreter|materiales|Do It/i);
