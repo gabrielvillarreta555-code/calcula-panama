@@ -1,0 +1,50 @@
+---
+/**
+ * BLS-CP-EMBED-001: página insertable de una calculadora. Se genera una por cada entrada de
+ * EMBEDDABLE_TOOLS. Usa la misma lógica que la calculadora del sitio (src/scripts/expansion-tools.ts).
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import ToolField from '../../../src/components/tools/ToolField.astro';
+import { expansionTools } from '../../../src/data/expansion-tools';
+import { EMBEDDABLE_TOOLS } from '../../../src/data/embeddable';
+import { MAIN_ORIGIN } from '../../../src/data/isolation';
+
+export function getStaticPaths() {
+  return EMBEDDABLE_TOOLS.map(embed => ({ params: { tool: embed.id }, props: { embed } }));
+}
+const { embed } = Astro.props;
+const tool = expansionTools.find(item => item.id === embed.id)!;
+---
+<AppLayout title={`${embed.heading} · Calcula Panamá`} description={`${embed.heading} de Calcula Panamá para insertar en otras webs.`} bare>
+  <div class="fx-wrap embed" data-embed={tool.id}>
+    <div class="fx-tool fx-generated" data-tool={tool.id}>
+      <form class="fx-panel fx-form" novalidate>
+        <h1 class="fx-panel-title">{embed.heading}</h1>
+        <div class="tool-fields">{tool.fields.map(field => <ToolField field={field} prefix={tool.id} />)}</div>
+        <p class="fx-error" role="alert" tabindex="-1" data-error hidden></p>
+        <div class="fx-actions-inline">
+          <button class="fx-btn is-block" type="submit" disabled>Calcular</button>
+          <button class="fx-btn is-ghost" type="reset">Limpiar</button>
+        </div>
+        <p class="fx-hint" data-nojs>Activa JavaScript para calcular.</p>
+      </form>
+      <section class="fx-panel tool-result" aria-labelledby="result-title" aria-live="polite">
+        <h2 class="fx-overline" id="result-title">Resultado</h2>
+        <p class="fx-sub" data-placeholder>Completa los datos y pulsa Calcular.</p>
+        <div class="fx-result" data-result role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="fx-result-details" data-details></div>
+      </section>
+    </div>
+    <p class="embed-credit" data-credit>
+      Calculadora de <a href={`${MAIN_ORIGIN}${tool.path}`} target="_blank" rel="noopener">Calcula Panamá</a>.
+      {embed.note} Tus datos no se guardan ni se envían.
+    </p>
+  </div>
+</AppLayout>
+<style>
+  .embed { padding-block: 12px; max-width: 520px; }
+  .embed .fx-panel { margin-block-end: 12px; }
+  .embed h1.fx-panel-title { font-size: 1.15rem; margin: 0 0 8px; }
+  .embed-credit { font-size: .85rem; margin: 0; }
+</style>
+<script>import '../../../src/scripts/expansion-tools';</script>

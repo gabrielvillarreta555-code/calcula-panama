@@ -1,0 +1,40 @@
+---
+/**
+ * BLS-CP-EMBED-001: documentación y demostración de las calculadoras insertables.
+ * No se enlaza desde el sitio principal hasta que el CEO lo autorice (Dark evalúa antes).
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { expansionTools } from '../../../src/data/expansion-tools';
+import { EMBEDDABLE_TOOLS, embedPath, embedSnippet } from '../../../src/data/embeddable';
+import { APP_ORIGIN, MAIN_ORIGIN } from '../../../src/data/isolation';
+const items = EMBEDDABLE_TOOLS.map(embed => {
+  const tool = expansionTools.find(t => t.id === embed.id)!;
+  return { embed, tool, snippet: embedSnippet(APP_ORIGIN, MAIN_ORIGIN, embed, tool.path, embed.heading.replace(/ \(Panamá\)$/, '')) };
+});
+---
+<AppLayout title="Calculadoras para insertar en tu web · Calcula Panamá" description="Calculadoras gratuitas de Calcula Panamá para insertar en otras webs panameñas.">
+  <article class="fx-wrap fx-prose">
+    <h1>Calculadoras gratuitas para tu web</h1>
+    <p>Si tienes una web en Panamá (un medio, una escuela, un despacho contable o una tienda), puedes mostrar nuestras calculadoras gratis. Copia el código y pégalo en tu página.</p>
+    <ul>
+      <li><strong>Gratis y sin anuncios</strong> dentro de la calculadora.</li>
+      <li><strong>Privada:</strong> los cálculos se hacen en el navegador de cada persona; no guardamos ni recibimos lo que escriben, y tu web tampoco puede leerlo.</li>
+      <li><strong>Sin cookies ni seguimiento.</strong></li>
+      <li><strong>Funciona en teléfonos.</strong></li>
+      <li>Solo pedimos que dejes visible el enlace «Calcula Panamá».</li>
+    </ul>
+    {items.map(({ embed, tool, snippet }) => (
+      <section>
+        <h2>{tool.title.split(':')[0]}</h2>
+        <p><strong>Código para copiar:</strong></p>
+        <pre data-snippet={embed.id}><code>{snippet}</code></pre>
+        <p><strong>Así se ve:</strong></p>
+        <iframe src={embedPath(embed.id)} title={`${embed.heading} de Calcula Panamá`} width="100%" height={embed.height} loading="lazy" style="border:0;max-width:520px" data-demo={embed.id}></iframe>
+      </section>
+    ))}
+    <h2>Preguntas</h2>
+    <p><strong>¿Cuesta algo?</strong> No.</p>
+    <p><strong>¿Puedo cambiar el diseño?</strong> Puedes cambiar el ancho y el alto del marco. El contenido de la calculadora no se puede modificar desde tu web, por seguridad.</p>
+    <p><strong>¿Qué pasa si cambia la ley?</strong> Actualizamos la calculadora y tu web muestra la versión nueva sin hacer nada.</p>
+  </article>
+</AppLayout>
