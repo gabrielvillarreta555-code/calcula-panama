@@ -49,6 +49,8 @@ const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'pro
 ---
 <Base titulo={pagina.titulo} descripcion={pagina.descripcion} noIndexar>
   <div class="agro" data-agro={vista}>
+    {/* Los datos ficticios van dentro de cada página de prueba y no en el JavaScript compartido, para que nada ficticio llegue a producción. */}
+    <script is:inline type="application/json" id="agro-datos" set:html={JSON.stringify(datos)}></script>
     <p class="agro-aviso" data-agro-aviso><strong>Conecta Agro en borrador.</strong> Ningún nombre, teléfono, cantidad ni precio es real. Hoy de prueba: {hoy}.</p>
 
     {vista === 'inicio' && (
@@ -195,10 +197,10 @@ const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'pro
 </Base>
 
 <script>
-  import datos from '../../../agro/datos/ficticios.json';
   import { buscar, interpretar, producto, mensajeRegistro, UNIDADES } from '../../../agro/lib/agro.mjs';
 
   const raiz = document.querySelector<HTMLElement>('[data-agro]');
+  const datos = JSON.parse(document.getElementById('agro-datos')?.textContent ?? '{"hoy":"","productores":[],"ofertas":[],"solicitudes":[]}');
   const vista = raiz?.dataset.agro;
 
   // Botón de WhatsApp: en la versión de prueba los números no existen, así que solo se muestra el mensaje.
