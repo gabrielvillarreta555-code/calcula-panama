@@ -32,7 +32,7 @@ const reclamar = enlaceFormulario(SITIO.formReclamar, { id: f.id, nombre: f.nomb
 const reporte = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url }) ?? ruta('reportar/');
 const descripcion = `${f.nombre}, ${regla.clase.toLowerCase()} en ${sec ? `${sec.nombre}, ` : ''}Penonomé, según OpenStreetMap. Dato público sin verificar.`.slice(0, 165);
 ---
-<Base titulo={tituloFicha(f)} descripcion={descripcion} noIndexar={true}>
+<Base titulo={tituloFicha(f)} descripcion={descripcion} noIndexar={false}>
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta de navegación">
       <ol>

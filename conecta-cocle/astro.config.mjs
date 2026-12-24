@@ -78,7 +78,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: modo === 'prueba' ? [] : [sitemap({ filter: pagina => {
     const ruta = new URL(pagina).pathname.replace(base.replace(/\/$/, ''), '');
-    return !/\/404\/?$/.test(ruta) && !ruta.startsWith('/herramientas/') && !ruta.startsWith('/lugares/') && !noIndexables.has(ruta);
+    return !/\/404\/?$/.test(ruta) && !ruta.startsWith('/herramientas/') && !noIndexables.has(ruta);
   } })],
   vite: {
     define: {
