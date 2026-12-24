@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+const form = SITIO.formNoEncuentro;
+const wa = SITIO.whatsappContacto;
+---
+<Base titulo="No encuentro lo que busco" descripcion="Dinos qué necesitas conseguir en Penonomé y no encontraste. Así sabemos qué investigar primero." canonica="no-encuentro/">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">No encuentro lo que busco</h1>
+    <p data-consulta hidden>Buscaste: <strong data-consulta-texto></strong></p>
+    <p>Si no encontraste dónde conseguir algo en Penonomé, dinos qué es. Con estos pedidos decidimos qué investigar primero.</p>
+    <p>No necesitas dejar tu nombre ni tu número. Si quieres que te avisemos, el formulario te deja dejar un contacto opcional, que solo usamos para eso.</p>
+    {form
+      ? <p><a class="boton" href={form.replaceAll('{q}', '')} data-form-plantilla={form} rel="noopener" target="_blank">Pedir una investigación<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>
+      : wa
+        ? <p><a class="boton" href={`https://wa.me/${wa}?text=${encodeURIComponent('No encuentro en Penonomé: ')}`} rel="nofollow noopener" target="_blank">Decirnos por WhatsApp</a></p>
+        : <p><span class="boton" aria-disabled="true">Pedir una investigación: muy pronto</span></p>}
+    <p>Mientras tanto, prueba a buscarlo con otras palabras en el <a href={ruta('')}>buscador</a>, o <a href={ruta('aportar/')}>cuéntanos</a> si sabes dónde lo venden.</p>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search).get('q')?.trim();
+    if (q) {
+      const p = document.querySelector<HTMLElement>('[data-consulta]');
+      const t = document.querySelector<HTMLElement>('[data-consulta-texto]');
+      if (p && t) { t.textContent = q; p.hidden = false; }
+      const a = document.querySelector<HTMLAnchorElement>('[data-form-plantilla]');
+      if (a) a.href = a.dataset.formPlantilla!.replaceAll('{q}', encodeURIComponent(q));
+    }
+  </script>
+</Base>

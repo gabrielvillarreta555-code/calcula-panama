@@ -1,0 +1,13 @@
+---
+// Fichas: negocios registrados (con su autorización) y establecimientos referenciados por la investigación.
+import FichaRegistrado from '../../components/FichaRegistrado.astro';
+import FichaReferencia from '../../components/FichaReferencia.astro';
+import { establecimientos, type Establecimiento } from '../../lib/comercio-datos.ts';
+
+export function getStaticPaths() {
+  return establecimientos.map(e => ({ params: { slug: e.slug }, props: { e } }));
+}
+interface Props { e: Establecimiento }
+const { e } = Astro.props;
+---
+{e.relacion === 'registrado' ? <FichaRegistrado negocio={e.negocio} /> : <FichaReferencia referencia={e.ref} />}

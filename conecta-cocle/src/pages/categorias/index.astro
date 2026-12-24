@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../config.ts';
+import { categorias, negocios } from '../../lib/datos.ts';
+const conteo = (slug: string) => negocios.filter(n => n.categoria === slug).length;
+---
+<Base titulo="Categorías de negocios en Penonomé" descripcion="Explora los negocios de Penonomé por categoría: comida, ferreterías, farmacias, talleres, belleza, tecnología, agropecuarias y más." canonica="categorias/" actual="categorias">
+  <div class="contenedor">
+    <h1 style="margin-top:1.5rem">Categorías</h1>
+    <p>Elige una categoría para ver los negocios de Penonomé que la ofrecen.</p>
+    <ul class="mosaico">
+      {categorias.map(c => conteo(c.slug) > 0
+        ? <li><a href={ruta(`categorias/${c.slug}/`)}>{c.nombre}<span class="cuenta">{conteo(c.slug)}</span></a></li>
+        : <li><span class="mosaico-vacio" style="display:flex;justify-content:space-between;padding:.85rem 1rem;border:1px dashed var(--borde);border-radius:14px;color:var(--gris)">{c.nombre}<span>pronto</span></span></li>)}
+    </ul>
+  </div>
+</Base>

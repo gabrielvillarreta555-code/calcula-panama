@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Buscador from '../components/Buscador.astro';
+import TarjetaNegocio from '../components/TarjetaNegocio.astro';
+import { SITIO, ruta } from '../config.ts';
+import { negocios, indiceBusqueda, categoriasConNegocios, negocios as todos } from '../lib/datos.ts';
+import { catalogo, plan, indiceComercial } from '../lib/comercio-datos.ts';
+import { rutaProducto } from '../lib/comercio.mjs';
+
+const url = new URL(ruta(''), Astro.site).href;
+const guias = catalogo.filter(p => plan.productos.get(p.id)?.generar);
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITIO.nombre,
+    url,
+    inLanguage: 'es-PA',
+    description: SITIO.descripcion,
+    publisher: { '@type': 'Organization', name: SITIO.responsable },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${url}?q={search_term_string}` },
+      'query-input': 'required name=search_term_string'
+    }
+  }
+];
+---
+<Base titulo={SITIO.nombre} canonica="" jsonld={jsonld} actual="inicio">
+  <section class="portada">
+    <div class="contenedor">
+      <h1>¿Qué necesitas conseguir en Penonomé?</h1>
+      <p>Escribe lo que buscas, como «cemento», «varilla de 3/8» o «reparar una nevera». Te decimos dónde conseguirlo, cómo llegar, el precio conocido y cuándo lo comprobamos.</p>
+      <Buscador />
+      <nav class="atajos" aria-label="Materiales de construcción" data-atajos>
+        <span>Materiales de construcción:</span>
+        {['Cemento', 'Varilla', 'Bloques', 'Zinc', 'Tubería PVC', 'Pintura', 'Clavos'].map(m => <a href={`${ruta('')}?q=${encodeURIComponent(m.toLowerCase())}`}>{m}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="contenedor">
+    <section class="necesidades" data-necesidades data-indice-publico={ruta('datos/indice-publico.json')} tabindex="-1" aria-labelledby="titulo-necesidades" aria-live="polite" hidden
+      data-base={ruta('')} data-form-aporte={SITIO.formAporte} data-form-no-encuentro={SITIO.formNoEncuentro}></section>
+    <noscript><p class="nota" style="margin-top:1rem">El buscador por necesidades necesita JavaScript. También puedes ver las <a href={ruta('categorias/')}>categorías</a> y los <a href={ruta('sectores/')}>sectores</a>.</p></noscript>
+
+    {(guias.length > 0 || plan.mayoristas.generar || plan.hayMercados) && (
+      <section aria-labelledby="titulo-guias">
+        <h2 id="titulo-guias">Dónde conseguirlo en Penonomé</h2>
+        <ul class="guias">
+          {guias.map(p => <li><a href={ruta(rutaProducto(p))}>{p.nombre}</a></li>)}
+          {plan.mayoristas.generar && <li><a href={ruta('penonome/mayoristas/')}>Venta al por mayor</a></li>}
+          {plan.hayMercados && <li><a href={ruta('penonome/mercados/')}>Mercados</a></li>}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Negocios registrados</h2>
+      {negocios.length === 0 ? (
+        <div class="vacio">
+          <p><strong>Estamos sumando los primeros negocios de Penonomé.</strong></p>
+          <p>Solo publicamos negocios reales que nos dan su permiso por escrito, así que esto toma un poco de tiempo.</p>
+          <a class="boton" href={ruta('registrar/')}>Registra tu negocio gratis</a>
+        </div>
+      ) : (
+        <>
+          <p class="resumen" data-resumen aria-live="polite">{negocios.length} {negocios.length === 1 ? 'negocio registrado' : 'negocios registrados'} en Conecta Coclé</p>
+          <ul class="rejilla" data-resultados tabindex="-1" aria-labelledby="titulo-resultados">
+            {negocios.map(n => <TarjetaNegocio negocio={n} />)}
+          </ul>
+          <div class="vacio" data-vacio hidden>
+            <p><strong>No encontramos negocios registrados con esa búsqueda.</strong></p>
+            <p>Prueba con otra palabra, quita un filtro o revisa la ortografía. ¿Conoces un negocio que debería estar aquí? <a href={ruta('registrar/')}>Cuéntale de Conecta Coclé</a>.</p>
+          </div>
+        </>
+      )}
+    </section>
+
+    {categoriasConNegocios.length > 0 && (
+      <section aria-labelledby="titulo-categorias">
+        <h2 id="titulo-categorias">Explorar por categoría</h2>
+        <ul class="mosaico">
+          {categoriasConNegocios.map(c => (
+            <li><a href={ruta(`categorias/${c.slug}/`)}>{c.nombre}<span class="cuenta">{todos.filter(n => n.categoria === c.slug).length}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+  <script type="application/json" id="indice-negocios" set:html={JSON.stringify(indiceBusqueda())} />
+  <script type="application/json" id="indice-comercial" set:html={JSON.stringify(indiceComercial())} />
+  <script>
+    import '../scripts/buscar.ts';
+    import '../scripts/vigencia.ts';
+  </script>
+</Base>

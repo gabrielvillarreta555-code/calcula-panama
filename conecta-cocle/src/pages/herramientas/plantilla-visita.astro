@@ -1,0 +1,239 @@
+---
+// Plantilla de investigación presencial (BLS-CC-003, sección 9), pensada para llenarse desde el teléfono.
+// Todo se queda en el teléfono: no se envía a ningún servidor. Al final genera una ficha en el formato de
+// los datos de Conecta Coclé para revisarla y agregarla a mano. No se indexa.
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../config.ts';
+import { categorias, sectores } from '../../lib/datos.ts';
+import { catalogo, rubros } from '../../lib/comercio-datos.ts';
+import { UNIDADES, VENTAS, DISPONIBILIDADES, TIPOS_ESTABLECIMIENTO } from '../../lib/comercio.mjs';
+---
+<Base titulo="Plantilla de visita a comercios" descripcion="Plantilla para registrar desde el teléfono lo que se comprueba en una visita a un comercio de Penonomé." canonica="herramientas/plantilla-visita/" noIndexar>
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">Plantilla de visita</h1>
+    <p>Para el equipo de Conecta Coclé. Llénala durante o justo después de la visita. Lo que escribes se guarda solo en este teléfono hasta que lo copies o lo descargues.</p>
+    <details class="panel" style="margin-bottom:1rem">
+      <summary><strong>Antes de empezar: reglas de la visita</strong></summary>
+      <ul>
+        <li>Anota solo lo que viste o te dijeron en el lugar. Si no sabes algo, déjalo vacío: no lo completes.</li>
+        <li>No anotes nombres, teléfonos ni datos de personas. Usa el nombre del negocio o una descripción («puesto de hamacas»).</li>
+        <li>Fotos: solo del producto o del letrero, sin personas, y pidiendo permiso al encargado.</li>
+        <li>Si el encargado pregunta, explica que es un directorio gratuito y que puede pedir que no lo pongamos.</li>
+        <li>Si te pide que no lo publiquemos, marca la casilla del final y no se publicará.</li>
+      </ul>
+    </details>
+
+    <form data-visita autocomplete="off">
+      <fieldset class="panel">
+        <legend><strong>1. La visita</strong></legend>
+        <label for="v-fecha">Fecha</label><input id="v-fecha" name="fecha" type="date" required />
+        <label for="v-fuente">Cómo obtuviste la información</label>
+        <select id="v-fuente" name="fuente">
+          <option value="visita">La vi en persona</option>
+          <option value="propietario">Me la confirmó el dueño o encargado</option>
+          <option value="publicacion-establecimiento">Está en un letrero o publicación del negocio</option>
+          <option value="comunidad">Me la contó otra persona (aporte de la comunidad)</option>
+        </select>
+        <label for="v-quien">Quién investigó (iniciales, opcional)</label><input id="v-quien" name="quien" maxlength="12" />
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend><strong>2. El establecimiento</strong></legend>
+        <label for="e-nombre">Nombre del negocio, o cómo se reconoce</label><input id="e-nombre" name="nombre" required placeholder="Ej.: Puesto de hamacas" />
+        <label for="e-tipo">Tipo</label>
+        <select id="e-tipo" name="tipo">{TIPOS_ESTABLECIMIENTO.map((t: string) => <option value={t}>{t}</option>)}</select>
+        <label for="e-categoria">Categoría</label>
+        <select id="e-categoria" name="categoria">{categorias.map(c => <option value={c.slug}>{c.nombre}</option>)}</select>
+        <label for="e-sector">Sector (corregimiento)</label>
+        <select id="e-sector" name="sector">{sectores.map(s => <option value={s.slug}>{s.nombre}</option>)}</select>
+        <label for="e-lugar">Edificio o mercado (si aplica)</label><input id="e-lugar" name="lugar" placeholder="Ej.: Mercado Público" />
+        <label for="e-planta">Planta o piso</label><input id="e-planta" name="planta" placeholder="Ej.: Planta alta" />
+        <label for="e-pasillo">Pasillo</label><input id="e-pasillo" name="pasillo" />
+        <label for="e-local">Número de local o puesto</label><input id="e-local" name="local" />
+        <label for="e-referencias">Referencias físicas</label><input id="e-referencias" name="referencias" placeholder="Ej.: frente a la escalera" />
+        <label for="e-indicaciones">Cómo llegar</label><textarea id="e-indicaciones" name="indicaciones" rows="2"></textarea>
+        <div class="fila-coordenadas">
+          <button class="boton secundario" type="button" data-ubicacion>Usar mi ubicación actual</button>
+          <span class="nota" data-coordenadas>Sin coordenadas</span>
+        </div>
+        <label for="e-horario">Horario que viste o te dijeron</label><input id="e-horario" name="horario" />
+        <p style="margin:.75rem 0 .25rem"><strong>¿Tiene presencia en internet?</strong></p>
+        <div class="opcion-mayor"><input id="e-web" name="web" type="checkbox" /><label for="e-web">Página web</label></div>
+        <div class="opcion-mayor"><input id="e-redes" name="redes" type="checkbox" /><label for="e-redes">Redes sociales</label></div>
+        <div class="opcion-mayor"><input id="e-maps" name="maps" type="checkbox" /><label for="e-maps">Aparece en Google Maps</label></div>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend><strong>3. Qué se consigue</strong></legend>
+        <datalist id="lista-productos">{catalogo.map(p => <option value={p.nombre} />)}</datalist>
+        <div data-productos></div>
+        <button class="boton secundario" type="button" data-agregar>Agregar otro producto o servicio</button>
+      </fieldset>
+
+      <fieldset class="panel">
+        <legend><strong>4. Permiso</strong></legend>
+        <div class="opcion-mayor"><input id="p-no" name="noPublicar" type="checkbox" /><label for="p-no">El encargado pidió que no lo publiquemos</label></div>
+        <label for="p-notas">Notas internas (no se publican)</label><textarea id="p-notas" name="notas" rows="2"></textarea>
+      </fieldset>
+
+      <div class="acciones-ayuda">
+        <button class="boton" type="button" data-copiar>Copiar ficha</button>
+        <button class="boton secundario" type="button" data-descargar>Descargar archivo</button>
+        <button class="boton secundario" type="button" data-compartir hidden>Compartir</button>
+        <button class="boton secundario" type="button" data-nueva>Empezar una nueva</button>
+      </div>
+      <p class="nota" role="status" data-estado></p>
+    </form>
+
+    <template data-fila>
+      <div class="producto-visita">
+        <label>Producto o servicio<input name="producto" list="lista-productos" placeholder="Ej.: Hamacas" /></label>
+        <label>Venta<select name="venta">{Object.entries(VENTAS).map(([k, v]) => <option value={k}>{v as string}</option>)}</select></label>
+        <label>Unidad<select name="unidad">{UNIDADES.map((u: string) => <option value={u}>{u}</option>)}</select></label>
+        <label>Precio que viste (en dólares)<input name="precio" inputmode="decimal" placeholder="Ej.: 18.00" /></label>
+        <label>Detalle del precio<input name="precioNota" placeholder="Ej.: hamaca sencilla de tela" /></label>
+        <label>Compra mínima (cantidad)<input name="minimo" inputmode="numeric" /></label>
+        <label>Disponibilidad<select name="disponibilidad">{Object.entries(DISPONIBILIDADES).map(([k, v]) => <option value={k}>{v as string}</option>)}</select></label>
+        <button class="boton secundario" type="button" data-quitar>Quitar</button>
+      </div>
+    </template>
+    <p class="nota">Categorías de la investigación: {rubros.map(r => r.nombre).join(', ')}. Guía completa en el plan de investigación del repositorio.</p>
+    <p><a href={ruta('')}>Volver al buscador</a></p>
+  </div>
+  <style>
+    form[data-visita] label { display: block; font-weight: 700; margin: .6rem 0 .2rem; }
+    form[data-visita] input:not([type='checkbox']), form[data-visita] select, form[data-visita] textarea { width: 100%; font: inherit; padding: .65rem .75rem; min-height: 48px; border: 1.5px solid var(--borde); border-radius: 10px; background: #fff; }
+    form[data-visita] fieldset { margin: 0 0 1rem; }
+    form[data-visita] legend { padding: 0 .25rem; }
+    .producto-visita { border: 1px dashed var(--borde); border-radius: 12px; padding: .5rem .75rem .75rem; margin-bottom: .75rem; }
+    .fila-coordenadas { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; }
+  </style>
+  <script>
+    import { catalogo } from '../../scripts/catalogo-visita.ts';
+
+    const CLAVE = 'conecta-cocle:visita';
+    const form = document.querySelector<HTMLFormElement>('[data-visita]')!;
+    const contenedor = form.querySelector<HTMLElement>('[data-productos]')!;
+    const plantilla = document.querySelector<HTMLTemplateElement>('[data-fila]')!;
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const coords = form.querySelector<HTMLElement>('[data-coordenadas]')!;
+    let ubicacion: { lat: number; lng: number } | null = null;
+
+    const hoy = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+    const slug = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    function agregarFila(valores: Record<string, string> = {}) {
+      const fila = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      // Cada fila tiene etiquetas propias: los ids se generan para que el lector de pantalla las asocie.
+      const n = contenedor.children.length + 1;
+      fila.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(c => { c.id = `f${n}-${c.name}`; if (valores[c.name]) c.value = valores[c.name]!; });
+      fila.querySelector('[data-quitar]')!.addEventListener('click', () => { fila.remove(); guardar(); });
+      contenedor.append(fila);
+    }
+
+    function leer() {
+      const d = new FormData(form);
+      const v = (k: string) => String(d.get(k) ?? '').trim();
+      const filas = [...contenedor.children].map(f => {
+        const g = (n: string) => (f.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value ?? '').trim();
+        return { producto: g('producto'), venta: g('venta'), unidad: g('unidad'), precio: g('precio'), precioNota: g('precioNota'), minimo: g('minimo'), disponibilidad: g('disponibilidad') };
+      }).filter(f => f.producto);
+      return { v, filas, check: (k: string) => d.get(k) === 'on' };
+    }
+
+    function guardar() {
+      const { v, filas, check } = leer();
+      const campos = ['fecha', 'fuente', 'quien', 'nombre', 'tipo', 'categoria', 'sector', 'lugar', 'planta', 'pasillo', 'local', 'referencias', 'indicaciones', 'horario', 'notas'];
+      const datos = Object.fromEntries(campos.map(k => [k, v(k)]));
+      localStorage.setItem(CLAVE, JSON.stringify({ ...datos, web: check('web'), redes: check('redes'), maps: check('maps'), noPublicar: check('noPublicar'), ubicacion, filas }));
+    }
+
+    function restaurar() {
+      const crudo = localStorage.getItem(CLAVE);
+      const d = crudo ? JSON.parse(crudo) : null;
+      (form.elements.namedItem('fecha') as HTMLInputElement).value = d?.fecha || hoy();
+      if (d) {
+        for (const [k, val] of Object.entries(d)) {
+          const el = form.elements.namedItem(k);
+          if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = Boolean(val);
+          else if (el && 'value' in (el as HTMLInputElement) && typeof val === 'string') (el as HTMLInputElement).value = val;
+        }
+        ubicacion = d.ubicacion ?? null;
+        if (ubicacion) coords.textContent = `${ubicacion.lat}, ${ubicacion.lng}`;
+      }
+      (d?.filas?.length ? d.filas : [{}]).forEach((f: Record<string, string>) => agregarFila(f));
+    }
+
+    const EVIDENCIA: Record<string, string> = { visita: 'comprobado-presencial', propietario: 'confirmado-propietario', 'publicacion-establecimiento': 'publicado-establecimiento', comunidad: 'pendiente' };
+
+    /** Ficha en el formato de src/data/comercio, para revisar y pegar a mano. Todo dato ausente queda fuera. */
+    function ficha() {
+      const { v, filas, check } = leer();
+      const fecha = v('fecha') || hoy();
+      const base = slug(v('nombre')) || 'sin-nombre';
+      const idFuente = `f-${fecha}-${base}`.slice(0, 60);
+      const idEst = `e-${base}`;
+      const sinVacios = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, x]) => x !== '' && x !== undefined && x !== null));
+      return {
+        _revisar: 'Revisar antes de publicar: completar el id del lugar si es un mercado ya registrado, comprobar la evidencia y borrar este campo.',
+        noPublicar: check('noPublicar'),
+        notasInternas: v('notas') || undefined,
+        fuente: sinVacios({ id: idFuente, tipo: v('fuente'), descripcion: `${v('fuente') === 'visita' ? 'Visita' : 'Información'} a ${v('nombre')}${v('quien') ? ` (${v('quien')})` : ''}`, fecha }),
+        establecimiento: sinVacios({
+          id: idEst, slug: base, nombre: v('nombre'), tipo: v('tipo'), categoria: v('categoria'), sector: v('sector'),
+          ubicacion: sinVacios({ lugarTexto: v('lugar'), planta: v('planta'), pasillo: v('pasillo'), local: v('local'), referencias: v('referencias'), indicaciones: v('indicaciones'), lat: ubicacion?.lat, lng: ubicacion?.lng, fuente: idFuente }),
+          horario: v('horario') ? { texto: v('horario'), fuente: idFuente } : undefined,
+          presencia: { web: check('web'), redes: check('redes'), maps: check('maps') },
+          actualizado: fecha, fuentes: [idFuente]
+        }),
+        ofertas: filas.map((f, i) => sinVacios({
+          id: `o-${base}-${i + 1}`,
+          producto: catalogo.find(p => p.nombre.toLowerCase() === f.producto.toLowerCase())?.id ?? `NUEVO: ${f.producto}`,
+          establecimiento: idEst, venta: f.venta, unidad: f.unidad,
+          precio: f.precio && Number(f.precio.replace(',', '.')) > 0 ? sinVacios({ monto: Number(f.precio.replace(',', '.')), nota: f.precioNota }) : undefined,
+          minimo: f.minimo && Number(f.minimo) > 0 ? { cantidad: Number(f.minimo), unidad: f.unidad } : undefined,
+          disponibilidad: f.disponibilidad, comprobado: fecha, evidencia: EVIDENCIA[v('fuente')] ?? 'pendiente', fuentes: [idFuente]
+        }))
+      };
+    }
+    const texto = () => JSON.stringify(ficha(), null, 2);
+
+    form.addEventListener('input', guardar);
+    form.querySelector('[data-agregar]')!.addEventListener('click', () => { agregarFila(); guardar(); });
+    form.querySelector('[data-ubicacion]')!.addEventListener('click', () => {
+      if (!navigator.geolocation) { estado.textContent = 'Este teléfono no permite leer la ubicación.'; return; }
+      estado.textContent = 'Buscando la ubicación…';
+      navigator.geolocation.getCurrentPosition(p => {
+        ubicacion = { lat: Number(p.coords.latitude.toFixed(5)), lng: Number(p.coords.longitude.toFixed(5)) };
+        coords.textContent = `${ubicacion.lat}, ${ubicacion.lng}`;
+        estado.textContent = 'Ubicación guardada. Revísala: dentro de edificios puede fallar.';
+        guardar();
+      }, () => { estado.textContent = 'No se pudo leer la ubicación. Puedes dejarla vacía.'; }, { enableHighAccuracy: true, timeout: 15000 });
+    });
+    form.querySelector('[data-copiar]')!.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(texto()); estado.textContent = 'Ficha copiada. Pégala donde guardas las visitas.'; }
+      catch { estado.textContent = 'No se pudo copiar. Usa «Descargar archivo».'; }
+    });
+    form.querySelector('[data-descargar]')!.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([texto()], { type: 'application/json' }));
+      a.download = `visita-${(form.elements.namedItem('fecha') as HTMLInputElement).value}-${slug((form.elements.namedItem('nombre') as HTMLInputElement).value) || 'comercio'}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      estado.textContent = 'Archivo descargado.';
+    });
+    const compartir = form.querySelector<HTMLButtonElement>('[data-compartir]')!;
+    if ('share' in navigator) {
+      compartir.hidden = false;
+      compartir.addEventListener('click', () => { navigator.share({ title: 'Visita Conecta Coclé', text: texto() }).catch(() => {}); });
+    }
+    form.querySelector('[data-nueva]')!.addEventListener('click', () => {
+      if (!confirm('¿Borrar esta ficha del teléfono y empezar una nueva?')) return;
+      localStorage.removeItem(CLAVE);
+      form.reset(); contenedor.replaceChildren(); ubicacion = null; coords.textContent = 'Sin coordenadas';
+      restaurar();
+      estado.textContent = 'Ficha nueva.';
+    });
+    restaurar();
+  </script>
+</Base>

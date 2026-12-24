@@ -1,0 +1,37 @@
+---
+// Mapa por botones (0.4): toca un icono y el mapa muestra solo esos lugares.
+import Base from '../layouts/Base.astro';
+import { ruta } from '../config.ts';
+import { fichasPublicas, reglaPorEtiqueta } from '../lib/comercio-datos.ts';
+import { ICONOS, puntosPublicos, contarBotones } from '../lib/mapa.mjs';
+const puntos = puntosPublicos(fichasPublicas, reglaPorEtiqueta);
+const botones = contarBotones(puntos);
+const icono = (id: string) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${(ICONOS as Record<string, string>)[id]}</svg>`;
+---
+<Base titulo="Mapa de negocios de Penonomé" descripcion="Toca un icono y mira en el mapa dónde hay ferreterías, veterinarias, agropecuarias y más en Penonomé." canonica="mapa/" actual="mapa" noIndexar={puntos.length === 0}>
+  <div class="mapa-pagina" data-mapa-pagina data-puntos={ruta('datos/mapa.json')} data-base={ruta('')}>
+    <div class="contenedor">
+      <h1 class="mapa-titulo">¿Qué buscas en Penonomé?</h1>
+    </div>
+    <nav class="botones-mapa" aria-label="Qué mostrar en el mapa" data-botones>
+      <button type="button" class="boton-mapa" data-boton="todo" aria-pressed="true" style="--c:#14532d">
+        <span class="icono-mapa" set:html={icono('todo')}></span><span>Todo</span><span class="cuantos">{puntos.length}</span>
+      </button>
+      {botones.map(b => (
+        <button type="button" class="boton-mapa" data-boton={b.id} aria-pressed="false" style={`--c:${b.color}`}>
+          <span class="icono-mapa" set:html={icono(b.id)}></span><span>{b.nombre}</span><span class="cuantos">{b.cuantos}</span>
+        </button>
+      ))}
+    </nav>
+    <div class="mapa-caja">
+      <div id="mapa" class="mapa" role="region" aria-label="Mapa de Penonomé con los lugares elegidos"></div>
+      <p class="mapa-cargando" data-mapa-estado>Cargando el mapa…</p>
+    </div>
+    <div class="contenedor">
+      <p class="nota">Los lugares vienen del mapa libre OpenStreetMap y son <strong>datos públicos sin verificar</strong>: no sabemos si hoy tienen lo que buscas. Si un negocio es tuyo, <a href={ruta('registrar/')}>regístralo gratis</a>.</p>
+      <h2 class="lista-mapa-titulo" data-lista-titulo>Todos los lugares ({puntos.length})</h2>
+      <ul class="lista-mapa" data-lista></ul>
+    </div>
+  </div>
+  <script>import '../scripts/mapa.ts';</script>
+</Base>

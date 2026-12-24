@@ -44,6 +44,7 @@ const faq = [
 ];
 ---
 <EditorialPage title="Permiso de construcción en Panamá: qué piden" description="Quién da el permiso de construcción en Panamá, qué pide el Municipio de Panamá, cuánto cuesta una obra menor y qué se sabe de Penonomé y Coclé." canonicalPath={guide.path} kicker="Guía · Vivienda" heading={guide.title} lede="El permiso lo da tu municipio, no una oficina nacional, y cada uno tiene sus requisitos. Aquí está lo que vale en todo el país y lo que publica cada municipio." meta={[`Verificado el ${checkedOn}`, 'Trámite municipal: cambia según el distrito']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Permiso de construcción', path: guide.path }]} related={[
+  { label: 'Materiales para paredes', path: '/vivienda/materiales-para-paredes/', note: 'Bloques, cemento y arena para una pared.' },
   { label: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/', note: 'Lo que pagas además del precio.' },
   { label: 'Calculadora de hipoteca', path: '/vivienda/calculadora-de-hipoteca/', note: 'Cuota mensual de un préstamo de vivienda.' }
 ]}>
@@ -76,7 +77,7 @@ const faq = [
     <p>Para el Visto Bueno se piden la solicitud y el croquis sellados por un profesional idóneo, el certificado del Registro Público de la propiedad, la cédula, el paz y salvo municipal, la resolución de la JTIA de la empresa y los permisos de DINASEPI y del MINSA. Las cercas pueden medir hasta 2.40 m a los lados y 2.10 m al frente (1.50 m en Ancón). Todo se tramita en línea desde mupa.gob.pa, en Alcaldía Digital, sección Obras y Construcciones. Revisa la <a href={MUPA} target="_blank" rel="noopener noreferrer">lista oficial de requisitos</a> antes de empezar.</p>
 
     <h2 id="cocle">Penonomé y el resto de Coclé</h2>
-    <p>Al {checkedOn}, el <a href="https://penonome.municipios.gob.pa/" target="_blank" rel="noopener noreferrer">Municipio de Penonomé</a> no publica en su sitio los requisitos, las tasas ni los plazos de los permisos. Su Acuerdo 015 de 2007 solo dice que el ingeniero municipal autoriza o niega cada permiso según el plan normativo. Tampoco encontramos nada publicado por Aguadulce, Antón, Natá ni La Pintada. Antes de comprar materiales, pregunta en la oficina de ingeniería de tu municipio qué documentos piden y cuánto cobran.</p>
+    <p>Al {checkedOn}, el <a href="https://penonome.municipios.gob.pa/" target="_blank" rel="noopener noreferrer">Municipio de Penonomé</a> no publica en su sitio los requisitos, las tasas ni los plazos de los permisos. Su Acuerdo 015 de 2007 solo dice que el ingeniero municipal autoriza o niega cada permiso según el plan normativo. Tampoco encontramos nada publicado por Aguadulce, Antón, Natá ni La Pintada. Antes de comprar materiales, pregunta en la oficina de ingeniería de tu municipio qué documentos piden y cuánto cobran. Para saber cuántos bloques, cemento y arena necesitas, usa la <a href={`${import.meta.env.BASE_URL}vivienda/materiales-para-paredes/`}>calculadora de materiales para paredes</a>.</p>
 
     <Faq items={faq} />
     <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
