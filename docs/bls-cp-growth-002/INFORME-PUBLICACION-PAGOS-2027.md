@@ -16,7 +16,7 @@ Fecha: 24-12-2026 (madrugada, hora de Panamá 23-12 noche). Autorización: orden
 4. **Grupos:** iguales al PDF (verificado en producción).
 5. **Pruebas de navegador:** verdes en el último commit de cada PR (test, Interfaz móvil, Navegadores Firefox y Safari, dependency-audit, blue-guard, Cloudflare Pages).
 6. **Sin evadir controles:** ningún control desactivado ni omitido.
-7. **Dependencias:** `dependency-audit` en verde; no hizo falta el PR #79.
+7. **Dependencias:** `dependency-audit` en verde porque el PR #79 ya estaba fusionado en `main` desde el 22-12-2026 (`622cda0`). *Corregido el 24-12: la versión anterior de este informe decía que no hizo falta el PR #79, lo cual era inexacto.*
 8. **#89 primero:** fusionado a las 03:38 UTC.
 9. **#90 actualizado con `main` y probado de nuevo:** base cambiada de la rama del #89 a `main`, `main` fusionado (conflictos resueltos tomando la versión de `main`), pruebas repetidas en verde, fusionado a las 03:52 UTC.
 10. **Producción comprobada** (abajo).
