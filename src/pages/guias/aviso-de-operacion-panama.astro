@@ -1,0 +1,89 @@
+---
+/**
+ * Aviso de operación (BLS-CP-GROWTH-005). Fuente oficial: Ley 5 de 11 de enero de 2007 (Gaceta Oficial 25709),
+ * leída el 24-12-2026. Impuesto anual vigente (2 %, mínimo B/.100, máximo B/.60,000, exentos con capital menor de
+ * B/.10,000) según KPMG Panamá 2026 y La Prensa (agosto de 2025), porque el tope máximo de la ley de 2007 ya cambió.
+ * El portal Panamá Emprende no respondió al leerlo: lo que depende de él se marca como pendiente.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/aviso-de-operacion-panama/')!;
+const checkedOn = '24 de diciembre de 2026';
+
+const costs = [
+  { what: 'Tasa del aviso (una sola vez), persona natural', amount: 'B/.15', note: 'Ley 5 de 2007, artículo 6. B/.5 van al municipio.' },
+  { what: 'Tasa del aviso (una sola vez), sociedad', amount: 'B/.55', note: 'Ley 5 de 2007, artículo 6. B/.5 van al municipio.' },
+  { what: 'Impuesto anual de aviso de operación', amount: '2 % del capital', note: 'Mínimo B/.100 y máximo B/.60,000 al año.' },
+  { what: 'Capital invertido menor de B/.10,000', amount: 'Exento del impuesto anual', note: 'Sigue necesitando el aviso y paga la tasa de inicio.' }
+];
+
+const exempt = [
+  'Actividades agrícolas, ganaderas y parecidas.',
+  'Industrias artesanales o caseras con hasta cinco trabajadores pagados.',
+  'Actividades sin fines de lucro.',
+  'Profesiones liberales (abogados, médicos, ingenieros y similares).'
+];
+
+const sources = [
+  { title: 'Ley 5 de 11 de enero de 2007, que agiliza la apertura de empresas', institution: 'Gaceta Oficial 25709, 12 de enero de 2007', url: 'https://www.gacetaoficial.gob.pa/pdfTemp/25709/2494.pdf', detail: 'Quién necesita el aviso, quién está exento, pasos en Panamá Emprende, tasa de B/.15 y B/.55, avisos de cambios y cierre en 30 días.', kind: 'oficial' as const },
+  { title: 'Invertir en Panamá 2026', institution: 'KPMG Panamá, 2026', url: 'https://assets.kpmg.com/content/dam/kpmgsites/pa/pdf/Panama-ES-Investment-2026.pdf', detail: 'Impuesto de aviso de operación: 2 % del capital, mínimo B/.100 y máximo B/.60,000.', kind: 'secundaria' as const },
+  { title: 'Notas tributarias al obtener un aviso de operación', institution: 'La Prensa, 16 de agosto de 2025', url: 'https://www.prensa.com/opinion/notas-tributarias-al-obtener-un-aviso-de-operacion/', detail: 'Exentos los capitales menores de B/.10,000; el impuesto se declara en la declaración de renta; cierre en 30 días.', kind: 'secundaria' as const }
+];
+const pending = [
+  'Si la tasa de inicio de B/.15 y B/.55 de la ley de 2007 sigue igual: el portal Panamá Emprende no respondió el 24 de diciembre de 2026. Confírmala al pagar.',
+  'Los impuestos municipales, que dependen de cada municipio y de la actividad.',
+  'Los permisos previos de actividades especiales (farmacias, venta de licor, hospedaje, servicios financieros y otras), que dependen de cada entidad.'
+];
+
+const faq = [
+  { q: '¿Cuánto cuesta sacar el aviso de operación?', a: 'La Ley 5 de 2007 fija una tasa única de B/.15 para persona natural y B/.55 para sociedades. Aparte está el impuesto anual del 2 % del capital, del que están exentos quienes invierten menos de B/.10,000.' },
+  { q: '¿Dónde se saca el aviso de operación?', a: 'En línea, en el sistema Panamá Emprende del Ministerio de Comercio e Industrias (MICI). Si no tienes internet, en las oficinas regionales del MICI.' },
+  { q: '¿Necesito aviso de operación para vender desde mi casa?', a: 'Si es una industria artesanal o casera con hasta cinco trabajadores pagados, la ley la exime, aunque puedes sacarlo gratis si quieres. Si es comercio, sí lo necesitas.' },
+  { q: '¿Qué pasa si cierro el negocio?', a: 'Debes avisar el cierre en Panamá Emprende dentro de los 30 días, y presentar la declaración jurada y el balance final para pagar lo pendiente.' },
+  { q: '¿Puedo usar el aviso de operación de otra persona si compro su negocio?', a: 'No. El aviso no se traspasa: el nuevo dueño debe sacar el suyo dentro de los 30 días.' }
+];
+---
+<EditorialPage title="Aviso de operación en Panamá: requisitos, costo y cómo sacarlo" description="Quién necesita aviso de operación en Panamá, cómo se saca en Panamá Emprende, la tasa de B/.15 o B/.55, el impuesto anual del 2 % y quién está exento." canonicalPath={guide.path} kicker="Guía · Trámites" heading={guide.title} lede="Lo saca todo negocio comercial o industrial, en línea en Panamá Emprende. La tasa de inicio es de B/.15 para persona natural; si inviertes menos de B/.10,000, no pagas el impuesto anual." meta={[`Verificado el ${checkedOn}`, 'Trámite nacional: Ministerio de Comercio e Industrias']} modified="2026-12-24" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Aviso de operación', path: guide.path }]} related={[
+  { label: 'ITBMS en Panamá', path: '/guias/itbms-en-panama/', note: 'Cuándo cobrar el 7 % y cómo calcularlo.' },
+  { label: 'Declaración de renta 2027', path: '/guias/declaracion-de-renta-2027/', note: 'Plazos y deducciones.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Quién:</strong> toda persona o sociedad con actividad comercial o industrial.</li>
+      <li><strong>Dónde:</strong> en línea en Panamá Emprende, del MICI.</li>
+      <li><strong>Tasa de inicio:</strong> B/.15 persona natural y B/.55 sociedad, según la ley.</li>
+      <li><strong>Impuesto anual:</strong> 2 % del capital, mínimo B/.100; exento si el capital es menor de B/.10,000.</li>
+      <li><strong>Número:</strong> tu número de aviso es tu RUC más un código de confirmación.</li>
+    </ul>
+
+    <h2 id="pasos">Cómo sacarlo</h2>
+    <ol>
+      <li>Si tu actividad necesita un permiso especial (farmacia, licor, hospedaje, servicios financieros y otras), obtenlo primero.</li>
+      <li>Entra a Panamá Emprende y registra la actividad con una declaración jurada: tus datos, la actividad, el nombre comercial y la dirección de cada local.</li>
+      <li>Paga la tasa en una sola transacción dentro del sistema.</li>
+      <li>Recibe tu número de aviso, imprime la confirmación, fírmala y tenla en el local.</li>
+    </ol>
+    <p>Si no tienes internet, puedes hacerlo en las oficinas regionales del MICI.</p>
+
+    <h2 id="costos">Cuánto cuesta</h2>
+    <div class="table-wrap">
+      <table id="tabla-aviso">
+        <thead><tr><th scope="col">Concepto</th><th scope="col">Monto</th><th scope="col">Detalle</th></tr></thead>
+        <tbody>{costs.map(c => <tr><th scope="row">{c.what}</th><td>{c.amount}</td><td>{c.note}</td></tr>)}</tbody>
+        <caption>Ley 5 de 2007 para la tasa de inicio; KPMG 2026 y La Prensa 2025 para el impuesto anual.</caption>
+      </table>
+    </div>
+
+    <h2 id="exentos">Quién no lo necesita</h2>
+    <ul>{exempt.map(e => <li>{e}</li>)}</ul>
+    <p>Pueden sacarlo de forma voluntaria y gratis. Aun así, siguen teniendo sus obligaciones de impuestos, Seguro Social y trabajo.</p>
+
+    <h2 id="cambios">Cambios, cierre o venta del negocio</h2>
+    <p>Cualquier cambio en el aviso, o el cierre del negocio, se avisa en Panamá Emprende dentro de los 30 días. El aviso no se traspasa: quien compre o alquile tu negocio debe sacar el suyo en ese mismo plazo.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
