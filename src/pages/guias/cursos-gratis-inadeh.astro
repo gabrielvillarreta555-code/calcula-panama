@@ -1,0 +1,80 @@
+---
+/**
+ * Cursos gratis del INADEH (BLS-CP-GROWTH-005). Fuentes: sitio oficial del INADEH (portal de preinscripción,
+ * servicios en línea y teléfono), leído el 24-12-2026; paso a paso, requisitos y períodos según Telemetro, que
+ * cita al INADEH. Lo que no aparece en una fuente leída se marca como pendiente, sin inventarlo.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/cursos-gratis-inadeh/')!;
+const checkedOn = '24 de diciembre de 2026';
+
+const periods = [
+  { when: 'Enero de 2026', note: 'Telemetro publicó los métodos de inscripción el 12 de enero.' },
+  { when: 'Febrero y marzo de 2026', note: 'Oferta de cursos de marzo publicada el 23 de febrero.' },
+  { when: 'Abril de 2026', note: 'Segundo período de inscripciones, anunciado el 31 de marzo.' },
+  { when: 'Noviembre de 2026', note: 'Paso a paso publicado el 17 de noviembre.' }
+];
+
+const sources = [
+  { title: 'Preinscripción en línea', institution: 'INADEH (sitio oficial)', url: 'https://digital.inadeh.edu.pa/preinscrip/', detail: 'Portal donde te registras y te preinscribes en los cursos de formación profesional y capacitación.', kind: 'oficial' as const },
+  { title: 'Servicios en línea', institution: 'INADEH (sitio oficial)', url: 'https://www.inadeh.edu.pa/servicios-en-linea/', detail: 'Portal del Aprendiz para actualizar datos y descargar certificados virtuales; enlace a la preinscripción.', kind: 'oficial' as const },
+  { title: 'Bolsa de empleo', institution: 'Empleos Panamá, enlazada desde el sitio del INADEH', url: 'https://www.empleospanama.gob.pa/', detail: 'Bolsa de empleo nacional.', kind: 'oficial' as const },
+  { title: 'INADEH: conoce el paso a paso para inscribirte en los cursos disponibles', institution: 'Telemetro, 17 de noviembre de 2026', url: 'https://www.telemetro.com/nacionales/inadeh-conoce-el-paso-paso-inscribirte-los-cursos-disponibles-n6098811', detail: 'Pasos de la preinscripción, confirmación por correo y teléfono 538-2300.', kind: 'secundaria' as const },
+  { title: 'Cursos del INADEH: esto necesitan los panameños y extranjeros para inscribirse', institution: 'Telemetro, 6 de octubre de 2025', url: 'https://www.telemetro.com/nacionales/cursos-del-inadeh-esto-necesitan-los-panamenos-y-extranjeros-inscribirse-n6056516', detail: 'Mayores de 18 años; de 16 y 17 con permiso del MITRADEL; panameños o extranjeros con cédula E o N; cursos gratuitos.', kind: 'secundaria' as const }
+];
+const pending = [
+  'Las fechas del primer período de 2027: el INADEH aún no las había anunciado al 24 de diciembre de 2026.',
+  'Si algún curso concreto pide un nivel de estudios mínimo: depende del curso y se ve en el portal.',
+  'Los requisitos de edad y documentos vienen de una nota de prensa de octubre de 2025; confírmalos al preinscribirte.'
+];
+
+const faq = [
+  { q: '¿Los cursos del INADEH son gratis?', a: 'Sí, según lo que el INADEH informa a la prensa. Si un curso pidiera algún pago, lo verías en el portal antes de preinscribirte.' },
+  { q: '¿Cuál es la página para inscribirse en el INADEH?', a: 'La preinscripción se hace en el portal oficial digital.inadeh.edu.pa/preinscrip/. Te registras con tus datos, eliges centro, modalidad y horario, y te preinscribes en el curso.' },
+  { q: '¿Pueden inscribirse los extranjeros?', a: 'Sí, si tienen cédula de residente (letra E) o de nacionalizado (letra N), según el INADEH citado por Telemetro en octubre de 2025.' },
+  { q: '¿Desde qué edad puedo tomar un curso del INADEH?', a: 'Desde los 18 años. Si tienes 16 o 17, necesitas un permiso del Ministerio de Trabajo (MITRADEL), según la misma nota.' },
+  { q: '¿Dónde descargo mi certificado del INADEH?', a: 'En el Portal del Aprendiz (portal.inadeh.edu.pa), desde la página de servicios en línea del INADEH. Ahí también ves dónde está tu certificado físico.' }
+];
+---
+<EditorialPage title="Cursos gratis del INADEH: cómo inscribirte paso a paso" description="Cómo preinscribirte en los cursos gratuitos del INADEH en línea, quién puede inscribirse, cuándo abren los períodos y dónde descargar tu certificado." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="Te preinscribes en línea, en el portal oficial del INADEH, y esperas el correo de confirmación. Los cursos son gratuitos; abren varios períodos al año." meta={[`Verificado el ${checkedOn}`, 'Instituto Nacional de Formación Profesional y Capacitación para el Desarrollo Humano']} modified="2026-12-24" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Cursos del INADEH', path: guide.path }]} related={[
+  { label: 'Becas del IFARHU 2027', path: '/guias/becas-ifarhu-2027/', note: 'Promedio, montos y requisitos.' },
+  { label: 'Salario mínimo', path: '/calculadoras/salario-minimo/', note: 'Cuánto se paga por región y actividad.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Dónde:</strong> en el portal oficial de preinscripción del INADEH.</li>
+      <li><strong>Costo:</strong> gratis, según el INADEH.</li>
+      <li><strong>Quién:</strong> mayores de 18 años, panameños o extranjeros con cédula E o N; de 16 y 17, con permiso del MITRADEL.</li>
+      <li><strong>Cuándo:</strong> hay varios períodos al año; en 2026 hubo inscripciones en enero, marzo, abril y noviembre.</li>
+      <li><strong>Dudas:</strong> al 538-2300 o en cualquier centro del INADEH.</li>
+    </ul>
+
+    <h2 id="paso-a-paso">Paso a paso para preinscribirte</h2>
+    <ol>
+      <li>Entra al portal de <a href="https://digital.inadeh.edu.pa/preinscrip/" target="_blank" rel="noopener noreferrer">preinscripción del INADEH</a>.</li>
+      <li>Pulsa «Registrarme» y llena el formulario con tus datos. Si ya tienes cuenta, inicia sesión.</li>
+      <li>Usa los filtros para elegir el centro de formación, la modalidad (presencial o virtual) y el horario.</li>
+      <li>Elige el curso, pulsa «Preinscribirme» y acepta las condiciones.</li>
+      <li>Espera el correo de confirmación. Cuando sale la lista oficial, el INADEH envía las instrucciones y el código del aula.</li>
+    </ol>
+    <p>Preinscribirte no asegura el cupo: el INADEH confirma después quién entra en cada curso.</p>
+
+    <h2 id="periodos">Cuándo abren las inscripciones</h2>
+    <div class="table-wrap">
+      <table id="tabla-periodos">
+        <thead><tr><th scope="col">Período</th><th scope="col">Qué se publicó</th></tr></thead>
+        <tbody>{periods.map(p => <tr><th scope="row">{p.when}</th><td>{p.note}</td></tr>)}</tbody>
+        <caption>Períodos de inscripción de 2026 según Telemetro. Las fechas de 2027 aún no están anunciadas.</caption>
+      </table>
+    </div>
+
+    <h2 id="certificado">Tu certificado y la bolsa de empleo</h2>
+    <p>Al terminar, el certificado virtual se descarga en el Portal del Aprendiz, desde los <a href="https://www.inadeh.edu.pa/servicios-en-linea/" target="_blank" rel="noopener noreferrer">servicios en línea del INADEH</a>. El sitio del INADEH también enlaza la <a href="https://www.empleospanama.gob.pa/" target="_blank" rel="noopener noreferrer">bolsa de empleo nacional</a>.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>

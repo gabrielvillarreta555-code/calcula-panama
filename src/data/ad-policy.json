@@ -386,6 +386,10 @@
     "/economia/agricultura-productiva-cocle/": {
       "tier": "never",
       "reason": "CP-ECON-006: investigación sin publicidad."
+    },
+    "/guias/cursos-gratis-inadeh/": {
+      "tier": "stage1",
+      "reason": "Guía informativa sin campos de datos personales (BLS-CP-GROWTH-005). Etapa sujeta a la aprobación del CEO al publicar."
     }
   }
 }
