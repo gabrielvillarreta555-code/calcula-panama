@@ -15,9 +15,9 @@ describe('guía permiso-construccion', () => {
     expect(page).toContain('<OfficialSources');
     expect(page).toMatch(/kind: 'oficial'|kind: 'secundaria'/);
   });
-  it('nunca carga publicidad y AdSense sigue pausado', () => {
+  it('es apta para publicidad (primera etapa) y AdSense sigue pausado', () => {
     const policy = JSON.parse(readFileSync('src/data/ad-policy.json', 'utf8'));
     expect(policy.active).toBe(false);
-    expect(policy.pages['/guias/permiso-de-construccion-panama/'].tier).toBe('never');
+    expect(policy.pages['/guias/permiso-de-construccion-panama/'].tier).toBe('stage1');
   });
 });

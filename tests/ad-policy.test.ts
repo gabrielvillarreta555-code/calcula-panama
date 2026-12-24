@@ -25,16 +25,16 @@ describe('política de publicidad por página (CP-ADS-002)', () => {
   it('las herramientas con datos personales quedan en la segunda etapa', () => {
     expect(pagesByTier('stage2').sort()).toEqual([
       '/calculadoras/decimo-tercer-mes/', '/calculadoras/horas-extras/', '/calculadoras/liquidacion-laboral/', '/calculadoras/salario-neto/', '/calculadoras/vacaciones/',
-      '/compras/modo-pasillo/', '/educacion/promedio-de-notas/', '/finanzas/calculadora-prestamos/', '/finanzas/meta-de-ahorro/', '/finanzas/tarjeta-de-credito/',
+      '/compras/modo-pasillo/', '/educacion/indice-academico-universitario/', '/educacion/promedio-de-notas/', '/finanzas/calculadora-prestamos/', '/finanzas/meta-de-ahorro/', '/finanzas/tarjeta-de-credito/',
       '/vehiculos/costo-mensual-de-un-auto/', '/vehiculos/financiamiento-de-auto/', '/vivienda/alquilar-o-comprar/', '/vivienda/calculadora-de-hipoteca/', '/vivienda/capacidad-de-compra/'
     ]);
   });
   it('la primera etapa contiene solo guías, directorios y herramientas sin datos personales', () => {
     expect(pagesByTier('stage1').sort()).toEqual([
-      '/', '/calculadoras/salario-minimo/', '/compras/', '/compras/descuentos-y-promociones/', '/compras/dividir-la-cuenta/', '/compras/precio-por-unidad/', '/guias/', '/guias/calendario-2027-panama/', '/guias/calendario-de-quincenas-2027/',
+      '/', '/calculadoras/salario-minimo/', '/compras/', '/compras/descuentos-y-promociones/', '/compras/dividir-la-cuenta/', '/compras/precio-por-unidad/', '/guias/', '/guias/admision-universidad-de-panama-2027/', '/guias/becas-ifarhu-2027/', '/guias/calendario-2027-panama/', '/guias/calendario-de-quincenas-2027/',
       '/guias/como-administrar-el-decimo/', '/guias/como-calcular-los-intereses-de-una-deuda/', '/guias/cuanto-cuesta-financiar-un-auto-en-panama/', '/guias/declaracion-de-renta-2027/', '/guias/descuentos-del-salario-en-panama/', '/guias/deuda-con-tarjetas-de-credito-en-panama/', '/guias/fechas-de-pago-del-decimo-tercer-mes/', '/guias/gastos-de-comprar-vivienda/',
-      '/guias/horas-extras-en-panama/', '/guias/interes-de-tarjeta-de-credito-en-panama/', '/guias/itbms-en-panama/', '/guias/pagar-solo-el-minimo-de-la-tarjeta/', '/guias/prima-de-antiguedad-e-indemnizacion/', '/guias/renuncia-y-preaviso-en-panama/', '/herramientas/', '/impuestos/itbms/',
-      '/vehiculos/combustible-por-viaje/', '/vida-cotidiana/consumo-electrico/', '/vida-cotidiana/dias-habiles-y-feriados/', '/vivienda/'
+      '/guias/horas-extras-en-panama/', '/guias/interes-de-tarjeta-de-credito-en-panama/', '/guias/itbms-en-panama/', '/guias/pagar-solo-el-minimo-de-la-tarjeta/', '/guias/pasaporte-panameno-costo-y-requisitos/', '/guias/permiso-de-construccion-panama/', '/guias/prima-de-antiguedad-e-indemnizacion/', '/guias/record-policivo-panama/', '/guias/renuncia-y-preaviso-en-panama/', '/guias/tarifa-de-agua-idaan/', '/herramientas/', '/impuestos/itbms/',
+      '/vehiculos/combustible-por-viaje/', '/vida-cotidiana/consumo-electrico/', '/vida-cotidiana/dias-habiles-y-feriados/', '/vivienda/', '/vivienda/materiales-para-paredes/'
     ]);
   });
   it('una ruta desconocida no admite publicidad y las rutas se normalizan', () => {
