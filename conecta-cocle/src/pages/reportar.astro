@@ -11,7 +11,9 @@ const form = enlaceFormulario(SITIO.formReporte, {});
     <p>Lo más rápido es usar el botón <strong>«Reportar un dato incorrecto»</strong> dentro de la ficha del negocio, porque ya lleva su referencia.</p>
     {form && <p><a class="boton" href={form} rel="noopener" target="_blank">Abrir el formulario de reporte<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>}
     {SITIO.whatsappContacto && <p><a class="boton secundario" href={`https://wa.me/${SITIO.whatsappContacto}?text=${encodeURIComponent('Quiero reportar un dato incorrecto en Conecta Coclé: ')}`} rel="nofollow noopener" target="_blank">Reportar por WhatsApp</a></p>}
-    {!form && !SITIO.whatsappContacto && <p><span class="boton" aria-disabled="true">Formulario de reporte: muy pronto</span></p>}
+    {SITIO.correoContacto && <p><a class="boton secundario" href={`mailto:${SITIO.correoContacto}?subject=${encodeURIComponent('Reporte en Conecta Coclé')}&body=${encodeURIComponent('Negocio o referencia de la ficha:\nQué está mal (o si quieres que quitemos la ficha):\n¿Eres el dueño o encargado?:\n')}`}>Reportar por correo</a></p>}
+    {SITIO.correoContacto && <p class="nota">Si el botón no abre tu correo, escribe a <a href={`mailto:${SITIO.correoContacto}`}>{SITIO.correoContacto}</a>.</p>}
+    {!form && !SITIO.whatsappContacto && !SITIO.correoContacto && <p><span class="boton" aria-disabled="true">Formulario de reporte: muy pronto</span></p>}
     <h2>Qué incluir</h2>
     <ul>
       <li>El nombre del negocio o la referencia de la ficha (por ejemplo, <code>cc-2026-001</code>).</li>
