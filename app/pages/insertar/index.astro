@@ -27,9 +27,9 @@ const items = EMBEDDABLE_TOOLS.map(embed => {
       <section>
         <h2>{tool.title.split(':')[0]}</h2>
         <p><strong>Código para copiar:</strong></p>
-        <pre data-snippet={embed.id}><code>{snippet}</code></pre>
+        <pre data-snippet={embed.id} style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%"><code>{snippet}</code></pre>
         <p><strong>Así se ve:</strong></p>
-        <iframe src={embedPath(embed.id)} title={`${embed.heading} de Calcula Panamá`} width="100%" height={embed.height} loading="lazy" style="border:0;max-width:520px" data-demo={embed.id}></iframe>
+        <iframe src={embedPath(embed.id)} title={`${embed.heading} de Calcula Panamá`} width="100%" height={embed.height} loading="lazy" style="border:0;max-width:min(520px,100%);display:block" data-demo={embed.id}></iframe>
       </section>
     ))}
     <h2>Preguntas</h2>
