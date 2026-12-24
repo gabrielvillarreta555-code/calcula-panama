@@ -3,7 +3,7 @@
 Estado: **propuesta, sin implementar.** Necesita autorización del CEO.
 
 ## Qué sería
-Una página `/insertar/` con un código para copiar y pegar. El código muestra una calculadora de Calcula Panamá dentro de un marco (iframe) en la web de otra persona: un contador, una escuela, un medio local o una empresa.
+Una página con un código para copiar y pegar. **Actualización 24-12-2026:** el prototipo se construyó en `app.calculapanama.com/insertar/itbms/`, el origen sin publicidad; ver `PROTOTIPO-INSERTABLE.md`. El código muestra una calculadora de Calcula Panamá dentro de un marco (iframe) en la web de otra persona: un contador, una escuela, un medio local o una empresa.
 
 ## Cómo
 - Cada calculadora insertable tiene una versión ligera en una ruta propia (por ejemplo `/insertar/itbms/`), sin menú ni pie, que solo esa ruta permite mostrar dentro de otras webs (`frame-ancestors *` solo ahí). El resto del sitio sigue sin poder insertarse.

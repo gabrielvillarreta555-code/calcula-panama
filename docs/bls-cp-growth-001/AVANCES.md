@@ -52,3 +52,10 @@ Descartado: rankings de bancos con afiliados, ventanas emergentes, rastreadores 
 - Motivo del rechazo anterior de AdSense: solo visible en el panel del CEO (Sitios › calculapanama.com). Pendiente su captura.
 - PR 89 y 90: esperan el PDF del MEF o que el CEO acepte la captura del 22 dic.
 - Informes semanales y rendimiento de páginas nuevas: esperan el export de Search Console.
+
+## 24 de diciembre de 2026 (madrugada) · Decisiones del CEO del 23-12 a las 22:10
+- Detalle en `docs/bls-cp-growth-002/DECISIONES-CEO-2026-12-23.md`.
+- Reclasificación: PR #100 (7 páginas a la primera etapa; índice académico a la segunda). Sitio compilado idéntico al de `main`.
+- PDF del MEF: `www.mef.gob.pa` sigue respondiendo 403 a esta sesión (curl). Otra herramienta devolvió una copia guardada del PDF, sin texto (es una imagen) y sin los bytes originales: confirma que el archivo existe en la dirección oficial, pero no sirve para la suma SHA-256. Bloqueo: hace falta el PDF que descargue el CEO.
+- Prototipo insertable de ITBMS y su evaluación: `docs/bls-cp-growth-002/PROTOTIPO-INSERTABLE.md`.
+- Investigación del aislamiento de las 15 calculadoras: `docs/bls-cp-growth-002/INVESTIGACION-AISLAMIENTO.md`.
