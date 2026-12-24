@@ -22,8 +22,10 @@ const ICONOS: Record<string, string> = { granos: '🌽', raices: '🥔', frutas:
 const VERIF: Record<string, string> = { visita: 'Visitado en persona', whatsapp: 'Confirmado por WhatsApp', 'sin-verificar': 'Sin verificar todavía' };
 const TIPO_PRODUCTOR: Record<string, string> = { productor: 'Productor', asociacion: 'Asociación o grupo', transportista: 'Transportista', proveedor: 'Proveedor de insumos' };
 const productores = new Map(datos.productores.map(p => [p.id, p]));
-const ofertas = visibles(datos.ofertas, hoy);
-const solicitudes = visibles(datos.solicitudes, hoy);
+type Oferta = (typeof datos.ofertas)[number];
+type Solicitud = (typeof datos.solicitudes)[number];
+const ofertas: Oferta[] = visibles(datos.ofertas, hoy);
+const solicitudes: Solicitud[] = visibles(datos.solicitudes, hoy);
 const dinero = (n: number) => `B/. ${n.toFixed(2)}`;
 const E = ENTREGAS as Record<string, string>;
 const U = UNIDADES as Record<string, string>;
@@ -128,10 +130,10 @@ const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'pro
             );
           })}
           {vista === 'productores' && datos.productores.map(p => (
-            <article class="agro-tarjeta" data-agro-item data-id={p.id} data-grupo={prod(p.productos[0]).grupo} data-productos={p.productos.join(' ')} data-distrito={p.distrito}>
-              <div class="agro-cabeza"><span class="agro-icono" aria-hidden="true">{ICONOS[prod(p.productos[0]).grupo]}</span><div><h2>{p.nombre}</h2><p class="agro-detalle">{TIPO_PRODUCTOR[p.tipo]} · {p.corregimiento}, {p.distrito}</p></div></div>
+            <article class="agro-tarjeta" data-agro-item data-id={p.id} data-grupo={prod(p.productos[0]!).grupo} data-productos={p.productos.join(' ')} data-distrito={p.distrito}>
+              <div class="agro-cabeza"><span class="agro-icono" aria-hidden="true">{ICONOS[prod(p.productos[0]!).grupo]}</span><div><h2>{p.nombre}</h2><p class="agro-detalle">{TIPO_PRODUCTOR[p.tipo]} · {p.corregimiento}, {p.distrito}</p></div></div>
               <p>Ofrece: {p.productos.map(id => prod(id).nombre).join(', ')}</p>
-              <p class="agro-quien"><span class={`agro-sello agro-sello-${p.verificado}`}>{VERIF[p.verificado]}</span> · Entrega: {p.entrega.map(e => E[e].toLowerCase()).join(', ')}</p>
+              <p class="agro-quien"><span class={`agro-sello agro-sello-${p.verificado}`}>{VERIF[p.verificado]}</span> · Entrega: {p.entrega.map(e => (E[e] ?? e).toLowerCase()).join(', ')}</p>
             </article>
           ))}
         </div>
@@ -157,7 +159,7 @@ const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'pro
           </select>
           <div class="agro-dos">
             <div><label for="reg-cantidad">3. ¿Cuánto?</label><input id="reg-cantidad" name="cantidad" type="number" min="1" inputmode="numeric" required /></div>
-            <div><label for="reg-unidad">Unidad</label><select id="reg-unidad" name="unidad">{CATALOGO[0].unidades.map(u => <option value={u}>{U[u]}</option>)}</select></div>
+            <div><label for="reg-unidad">Unidad</label><select id="reg-unidad" name="unidad">{(CATALOGO[0]?.unidades ?? []).map(u => <option value={u}>{U[u]}</option>)}</select></div>
           </div>
           <div class="agro-dos">
             <div><label for="reg-distrito">4. Distrito</label><select id="reg-distrito" name="distrito">{DISTRITOS.map(d => <option value={d}>{d}</option>)}</select></div>
@@ -224,7 +226,7 @@ const esLista = vista === 'disponible' || vista === 'se-busca' || vista === 'pro
     const items = [...document.querySelectorAll<HTMLElement>('[data-agro-item]')];
     const pintar = () => {
       const r = buscar(datos, q.value, { hoy: datos.hoy, distrito: dist.value, tipo: 'todo' });
-      const ids = new Set(vista === 'disponible' ? r.ofertas.map(o => o.id) : vista === 'se-busca' ? r.solicitudes.map(s => s.id) : r.productores.map(p => p.id));
+      const ids = new Set(vista === 'disponible' ? r.ofertas.map((o: { id: string }) => o.id) : vista === 'se-busca' ? r.solicitudes.map((s: { id: string }) => s.id) : r.productores.map((p: { id: string }) => p.id));
       let n = 0;
       for (const it of items) {
         const enGrupo = !grupo || it.dataset.grupo === grupo || (it.dataset.productos ?? '').split(' ').some(id => producto(id)?.grupo === grupo);
