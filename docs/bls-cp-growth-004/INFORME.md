@@ -12,7 +12,7 @@ Fecha: 24-12-2026. Sin cambios en producción. Publicidad apagada. Punto 1 (vigi
 | C. Simuladores con datos personales | Piden ingreso del hogar, salario, gasto mensual, ahorro, gastos fijos o saldo de tarjeta | 8: costo-de-vida, crecimiento-y-salarios, dolarizacion, finanzas-publicas, megaproyectos, perspectivas-2027, sistema-bancario, regiones/penonome | stage2, igual que las demás calculadoras con datos personales |
 | D. Mantener sin publicidad | Páginas índice con poco texto (menos de 400 palabras), información con fecha vencida o página institucional | 7: tema/claves-para-entender (372), tema/estado-y-finanzas-publicas (377), tema/recursos-y-comercio-exterior (378), regiones (317), subsidio-de-combustible-diciembre-2026 (el subsidio terminó el 11-12), pagos-jubilados-css-diciembre-2026 (fechas de diciembre), fotografias-y-metodo | never |
 
-Resultado si se aprueba: stage1 pasaría de 36 a 58 páginas (+22), stage2 de 16 a 24, never de 44 a 22.
+Resultado si se aprueba: stage1 pasaría de 36 a 58 páginas (+22), stage2 de 16 a 24, never de 44 a 14 (las 7 de Economía del grupo D y las 7 legales, institucionales y de ensayo).
 
 Condiciones antes de reclasificar:
 - `economia-de-panama-esta-semana` y `nueva-factura-electrica-2027` deben estar al día; si quedan viejas, vuelven a `never`.
