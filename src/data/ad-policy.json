@@ -197,7 +197,7 @@
     },
     "/guias/pasaporte-panameno-costo-y-requisitos/": {
       "tier": "never",
-      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/cobre-panama/": {
       "tier": "never",
@@ -213,7 +213,7 @@
     },
     "/guias/record-policivo-panama/": {
       "tier": "never",
-      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/costo-de-vida/": {
       "tier": "never",
@@ -241,7 +241,11 @@
     },
     "/guias/becas-ifarhu-2027/": {
       "tier": "never",
-      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
+    "/guias/admision-universidad-de-panama-2027/": {
+      "tier": "never",
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/fotografias-y-metodo/": {
       "tier": "never",
@@ -257,7 +261,7 @@
     },
     "/guias/tarifa-de-agua-idaan/": {
       "tier": "never",
-      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/perspectivas-2027/": {
       "tier": "never",
@@ -273,7 +277,7 @@
     },
     "/guias/permiso-de-construccion-panama/": {
       "tier": "never",
-      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+      "reason": "BLS-CP-EST-001: guía de admisión universitaria sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/tema/claves-para-entender/": {
       "tier": "never",
@@ -286,6 +290,10 @@
     "/vivienda/materiales-para-paredes/": {
       "tier": "never",
       "reason": "BLS-CP-EXP-001: calculadora de materiales (medidas de una pared, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
+    "/educacion/indice-academico-universitario/": {
+      "tier": "never",
+      "reason": "BLS-CP-EST-001: calculadora de índice académico (letras y créditos, sin datos personales) sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
     },
     "/economia/tema/estructura-de-la-economia/": {
       "tier": "never",

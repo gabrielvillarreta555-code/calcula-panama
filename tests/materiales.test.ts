@@ -27,6 +27,20 @@ describe('materiales para paredes', () => {
     expect(wallMaterials({ length: 1, height: 1, openings: 0, faces: 0, waste: 0 }).blocks).toBe(12);
     expect(wallMaterials({ length: 0.5, height: 1, openings: 0, faces: 0, waste: 0 }).blocks).toBe(6);
   });
+  it('casos límite: pared mínima, pared máxima, desperdicio máximo y hueco casi igual a la pared', () => {
+    expect(wallMaterials({ length: 0.1, height: 0.1, openings: 0, faces: 0, waste: 0 }).blocks).toBe(1);
+    const big = wallMaterials({ length: 1000, height: 20, openings: 0, faces: 2, waste: 0 });
+    expect(big.blocks).toBe(240000); expect(big.cementBags).toBe(13200); expect(big.sandM3).toBeCloseTo(20000 * 1.98 * FT3_TO_M3, 6);
+    const max = wallMaterials({ length: 2, height: 2, openings: 0, faces: 1, waste: 50 });
+    expect(max.blocks).toBe(72); expect(max.cement).toBeCloseTo(4 * 0.44 * 1.5, 10);
+    const thin = wallMaterials({ length: 2, height: 2, openings: 3.99, faces: 0, waste: 0 });
+    expect(thin.area).toBeCloseTo(0.01, 10); expect(thin.blocks).toBe(1); expect(thin.cementBags).toBe(1);
+  });
+  it('las unidades del resultado: sacos enteros hacia arriba y arena en pie³ y m³ coherentes', () => {
+    const r = wallMaterials({ length: 4, height: 2.5, openings: 1, faces: 2, waste: 10 });
+    expect(r.blocks).toBe(119); expect(r.cement).toBeCloseTo(6.534, 10); expect(r.cementBags).toBe(7);
+    expect(r.sandFt3).toBeCloseTo(19.602, 10); expect(r.sandM3).toBeCloseTo(19.602 * 0.028316846592, 10);
+  });
   it('rechaza datos imposibles', () => {
     expect(() => wallMaterials({ length: 2, height: 2, openings: 4, faces: 0, waste: 0 })).toThrow('Puertas y ventanas');
     expect(() => wallMaterials({ length: 0, height: 2, openings: 0, faces: 0, waste: 0 })).toThrow('Largo');

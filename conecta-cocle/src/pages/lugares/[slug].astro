@@ -1,0 +1,93 @@
+---
+// Ficha de un lugar tomado de datos públicos (OpenStreetMap). Conecta Coclé no lo ha visitado ni
+// comprobado: la página lo dice arriba, muestra de dónde y cuándo salió cada dato, qué PODRÍA tener
+// por su tipo (sin afirmarlo) y cómo su dueño la reclama o corrige. Sin teléfonos ni datos personales.
+// No se indexa: no es contenido comprobado (BLS-CC-003, sección 11).
+import Base from '../../layouts/Base.astro';
+import { SITIO, ruta } from '../../config.ts';
+import { categoriaPorSlug, sectorPorSlug } from '../../lib/datos.ts';
+import { fechaLarga } from '../../lib/fechas.ts';
+import { enlaceFormulario } from '../../lib/enlaces.ts';
+import { rutaProducto } from '../../lib/comercio.mjs';
+import {
+  fichasPublicas, reglaPorEtiqueta, fuentePublicaPorId, productoPorId, plan, fichaEsVieja, horarioPublico, mapaPublico,
+  enlaceOsm, licenciaOsm, tituloFicha, type FichaPublica
+} from '../../lib/comercio-datos.ts';
+
+export function getStaticPaths() {
+  return fichasPublicas.map(f => ({ params: { slug: f.slug }, props: { f } }));
+}
+interface Props { f: FichaPublica }
+const { f } = Astro.props;
+const regla = reglaPorEtiqueta.get(f.etiqueta)!;
+const cat = categoriaPorSlug.get(f.categoria)!;
+const sec = f.sector ? sectorPorSlug.get(f.sector) : undefined;
+const fuente = fuentePublicaPorId.get(f.fuente)!;
+const vieja = fichaEsVieja(f);
+const horario = horarioPublico(f);
+const posibles = regla.productos.map(id => productoPorId.get(id)!).filter(Boolean);
+const url = new URL(ruta(`lugares/${f.slug}/`), Astro.site).href;
+const reclamar = enlaceFormulario(SITIO.formReclamar, { id: f.id, nombre: f.nombre, url })
+  ?? ruta(`registrar/?ficha=${encodeURIComponent(f.id)}&nombre=${encodeURIComponent(f.nombre)}`);
+const reporte = enlaceFormulario(SITIO.formReporte, { id: f.id, nombre: f.nombre, url }) ?? ruta('reportar/');
+const descripcion = `${f.nombre}, ${regla.clase.toLowerCase()} en ${sec ? `${sec.nombre}, ` : ''}Penonomé, según OpenStreetMap. Dato público sin verificar.`.slice(0, 165);
+---
+<Base titulo={tituloFicha(f)} descripcion={descripcion} noIndexar={false}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={ruta('')}>Inicio</a></li>
+        <li aria-current="page">{f.nombre}</li>
+      </ol>
+    </nav>
+    <h1>{f.nombre}</h1>
+    <ul class="etiquetas" aria-label="Clasificación">
+      <li class="etiqueta">{regla.clase}</li>
+      <li class="etiqueta">{cat.nombre}</li>
+      {sec && <li class="etiqueta">{sec.nombre}</li>}
+    </ul>
+    <p class="marca-publica" data-sello-publico style="margin-top:1rem">
+      <strong>Dato público sin verificar.</strong> Esta ficha viene de OpenStreetMap, un mapa libre que hace la gente. No hemos visitado este lugar ni hablado con sus dueños, y no está registrado ni afiliado a Conecta Coclé.
+      {vieja && <> Además, los datos tienen más de seis meses: pueden haber cambiado.</>}
+    </p>
+
+    <div class="ficha" style="margin-top:1.25rem">
+      <div style="display:grid;gap:1.25rem">
+        <section class="panel" aria-labelledby="t-donde">
+          <h2 id="t-donde">Dónde está</h2>
+          <dl class="datos">
+            {f.direccion && <><dt>Dirección</dt><dd>{f.direccion}</dd></>}
+            <dt>Sector</dt><dd>{sec ? `${sec.nombre}, distrito de Penonomé` : 'Distrito de Penonomé (corregimiento sin confirmar)'}</dd>
+            {horario && <><dt>Horario según OpenStreetMap</dt><dd>{horario}</dd></>}
+            {f.web && <><dt>Página web</dt><dd><a href={f.web} rel="nofollow noopener" target="_blank">{new URL(f.web).hostname}</a></dd></>}
+          </dl>
+        </section>
+        {posibles.length > 0 && (
+          <section class="panel" aria-labelledby="t-podria">
+            <h2 id="t-podria">Qué podría tener</h2>
+            <p class="nota">Por ser {regla.clase.toLowerCase()}, lugares así suelen tener estas cosas. <strong>No sabemos si este lugar las tiene hoy</strong>: pregunta antes de ir.</p>
+            <ul class="lista-simple">
+              {posibles.map(p => <li>{plan.productos.get(p.id)?.generar ? <a href={ruta(rutaProducto(p))}>{p.nombre}</a> : p.nombre}</li>)}
+            </ul>
+          </section>
+        )}
+        <section class="panel" aria-labelledby="t-fuente">
+          <h2 id="t-fuente">De dónde salen estos datos</h2>
+          <p>{fuente.descripcion}. Lo copiamos el <time datetime={f.actualizado}>{fechaLarga(f.actualizado)}</time>.</p>
+          <p class="nota">Datos de mapa <a href={licenciaOsm.url} rel="noopener" target="_blank">{licenciaOsm.credito}</a>, con licencia {licenciaOsm.nombre}. No copiamos teléfonos, correos ni nombres de personas.</p>
+          <p><a href={enlaceOsm(f)} rel="noopener" target="_blank" data-enlace-osm>Ver o corregir este lugar en OpenStreetMap</a></p>
+        </section>
+      </div>
+      <section class="panel contacto" aria-labelledby="t-tuyo" data-reclamar>
+        <h2 id="t-tuyo">¿Es tu negocio?</h2>
+        <p>Reclama esta ficha para corregirla, decir qué vendes y, si quieres, publicar tu WhatsApp. Es gratis.</p>
+        <a class="boton" href={reclamar} {...(reclamar.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})} data-boton-reclamar>Reclamar esta ficha</a>
+        <a class="boton secundario" href={mapaPublico(f)} rel="noopener" target="_blank">Ver en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>
+        <hr style="width:100%;border:0;border-top:1px solid var(--borde)" />
+        <a class="boton secundario" href={reporte}>Reportar un dato incorrecto</a>
+        <p class="nota">¿Prefieres que tu negocio no aparezca? <a href={reporte}>Pídenos que quitemos esta ficha</a> y la retiramos.</p>
+        <p class="nota">Referencia: <code>{f.id}</code></p>
+      </section>
+    </div>
+  </div>
+</Base>

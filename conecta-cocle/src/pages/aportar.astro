@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO, ruta } from '../config.ts';
+const form = SITIO.formAporte;
+const wa = SITIO.whatsappContacto;
+---
+<Base titulo="¿Sabes dónde conseguirlo?" descripcion="Cuéntanos dónde viste un producto o servicio en Penonomé, con su precio y fecha. Revisamos cada aporte antes de publicarlo." canonica="aportar/" actual="aportar">
+  <div class="contenedor prosa">
+    <h1 style="margin-top:1.5rem">¿Sabes dónde conseguirlo?</h1>
+    <p data-consulta hidden>Sobre: <strong data-consulta-texto></strong></p>
+    <p>Si viste dónde venden algo en Penonomé, cuéntanos. Así otra persona no tiene que dar vueltas buscando.</p>
+    <h2>Qué nos sirve</h2>
+    <ul>
+      <li>El producto o servicio que encontraste.</li>
+      <li>El nombre del establecimiento o, si no tiene, cómo se reconoce (por ejemplo, «puesto de hamacas»).</li>
+      <li>Dónde está: mercado o edificio, planta, pasillo, número de local y alguna referencia.</li>
+      <li>El precio que viste y la unidad (por libra, quintal, unidad…), y si venden al por mayor.</li>
+      <li>La fecha de tu visita.</li>
+      <li>Fotos tomadas por ti, solo si tienes derecho a compartirlas y no salen personas.</li>
+    </ul>
+    <p>Revisamos cada aporte a mano antes de publicarlo. Mientras no lo comprobemos, aparece como «pendiente de comprobación».</p>
+    {form
+      ? <p><a class="boton" href={form.replaceAll('{q}', '')} data-form-plantilla={form} rel="noopener" target="_blank">Abrir el formulario<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>
+      : wa
+        ? <p><a class="boton" href={`https://wa.me/${wa}?text=${encodeURIComponent('Quiero aportar dónde conseguir algo en Penonomé: ')}`} rel="nofollow noopener" target="_blank">Contarnos por WhatsApp</a></p>
+        : <p><span class="boton" aria-disabled="true">Formulario de aportes: muy pronto</span></p>}
+    <h2>Lo que no publicamos</h2>
+    <ul>
+      <li>Nombres, teléfonos o fotos de personas.</li>
+      <li>Opiniones, quejas o acusaciones sin pruebas.</li>
+      <li>Fotos o reseñas copiadas de otros sitios.</li>
+    </ul>
+    <p class="nota">¿No encuentras lo que buscas? <a href={ruta('no-encuentro/')}>Pídenos que lo investiguemos</a>. Lee la <a href={ruta('privacidad/')}>política de privacidad</a>.</p>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search).get('q')?.trim();
+    if (q) {
+      const p = document.querySelector<HTMLElement>('[data-consulta]');
+      const t = document.querySelector<HTMLElement>('[data-consulta-texto]');
+      if (p && t) { t.textContent = q; p.hidden = false; }
+      const a = document.querySelector<HTMLAnchorElement>('[data-form-plantilla]');
+      if (a) a.href = a.dataset.formPlantilla!.replaceAll('{q}', encodeURIComponent(q));
+    }
+  </script>
+</Base>

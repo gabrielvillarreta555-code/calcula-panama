@@ -154,6 +154,12 @@ export const GUIDES = [
     description: 'Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel y qué se sabe del concurso 2027.'
   },
   {
+    path: '/guias/admision-universidad-de-panama-2027/',
+    topic: 'Educación',
+    title: 'Admisión a la Universidad de Panamá 2027: fechas, pruebas y resultados',
+    description: 'Cuándo salen los resultados de admisión 2027 de la Universidad de Panamá, qué pruebas se hacen, cuánto cuesta y qué sigue después, con fuentes oficiales.'
+  },
+  {
     path: '/guias/interes-de-tarjeta-de-credito-en-panama/',
     topic: 'Finanzas',
     title: '¿Cuánto interés cobra una tarjeta de crédito en Panamá?',

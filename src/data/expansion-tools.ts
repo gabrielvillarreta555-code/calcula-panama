@@ -1,4 +1,4 @@
-export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'materials';
+export type ToolId = 'unit' | 'discount' | 'savings' | 'grades' | 'energy' | 'car-loan' | 'fuel-trip' | 'car-cost' | 'itbms' | 'split' | 'holidays' | 'card' | 'minwage' | 'mortgage' | 'affordability' | 'rentbuy' | 'materials' | 'academic-index';
 export interface Field {
   key: string; label: string; value?: string; type?: 'date' | 'select';
   options?: { value: string; label: string }[]; optional?: boolean; digits?: number;
@@ -150,7 +150,7 @@ export const expansionTools: Tool[] = [
     ],
     sources: [],
     sourceNote: 'El promedio ponderado es una fórmula matemática estándar y no depende de una norma. La escala, los pesos y el redondeo los fija el reglamento de evaluación de cada centro o universidad: confírmalos con tu docente o con la secretaría académica.',
-    related: [{ title: 'Planear el ahorro para estudiar', path: '/finanzas/meta-de-ahorro/' }, { title: 'Ver todas las herramientas', path: '/herramientas/' }],
+    related: [{ title: 'Calcular el índice académico universitario', path: '/educacion/indice-academico-universitario/' }, { title: 'Becas del IFARHU 2027: promedio y montos', path: '/guias/becas-ifarhu-2027/' }, { title: 'Planear el ahorro para estudiar', path: '/finanzas/meta-de-ahorro/' }, { title: 'Ver todas las herramientas', path: '/herramientas/' }],
     faq: [
       { q: '¿Cómo se calcula un promedio ponderado?', a: 'Multiplica cada nota por su peso, suma los resultados y divide entre la suma de los pesos. Con 80 (40%) y 90 (60%): 80 × 0.4 + 90 × 0.6 = 86.' },
       { q: '¿Qué significa que el objetivo no es alcanzable?', a: 'Que incluso con la nota máxima en todo lo que falta no llegarías a la nota final que buscas con los pesos introducidos. Revisa los pesos o habla con tu docente; el resultado no es una decisión oficial de aprobación.' },
@@ -425,12 +425,40 @@ export const expansionTools: Tool[] = [
     ],
     checkedOn: '2026-12-22',
     sources: [{ title: 'Contraloría General — Base de Costos Directos, Obra Gris V10.4 (25 de enero de 2023)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/2223p2-obra-gris.pdf' }, { title: 'Contraloría General — Base de Costos Directos, Obra Gris V5 (4 de febrero de 2021)', url: 'https://www.contraloria.gob.pa/wp-content/uploads/2023/09/1920p-obra-gris-v5.pdf' }],
-    related: [{ title: 'Calcular la hipoteca', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }],
+    related: [{ title: 'Permiso de construcción: qué piden', path: '/guias/permiso-de-construccion-panama/' }, { title: 'Calcular la hipoteca', path: '/vivienda/calculadora-de-hipoteca/' }, { title: 'Gastos de comprar vivienda', path: '/guias/gastos-de-comprar-vivienda/' }],
     tables: [{ title: 'Cantidades por metro cuadrado', caption: 'Contraloría General de la República, Base de Costos Directos – Obra Gris V10.4. Cantidades netas, sin desperdicio.', headers: ['Trabajo', 'Bloques', 'Cemento', 'Arena'], rows: [['Pared de bloque de 4" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Pared de bloque de 6" sin refuerzo', '12', '0.22 saco', '0.66 pie³'], ['Repello, por cada cara', '—', '0.22 saco', '0.66 pie³']] }],
     faq: [
       { q: '¿Cuántos bloques lleva un metro cuadrado de pared?', a: 'Doce, según la base de costos de obra gris de la Contraloría, tanto para bloque de 4 como de 6 pulgadas sin refuerzo. Es una cantidad neta: si quieres comprar de más por roturas, suma un porcentaje de desperdicio.' },
       { q: '¿Cuánto cemento lleva un metro cuadrado de pared?', a: 'Para levantar la pared, 0.22 saco por metro cuadrado. Si además la repellas, 0.22 saco más por cada cara repellada.' },
       { q: '¿La calculadora incluye columnas y varillas?', a: 'No. Calcula solo la pared de bloque sin refuerzo y su repello. Las columnas, vigas, varillas y el relleno de celdas dependen del diseño del profesional que firma los planos.' },
+    ],
+  },
+  {
+    id: 'academic-index', path: '/educacion/indice-academico-universitario/', category: 'Educación', title: 'Calculadora de índice académico universitario (escala de la UTP)',
+    seoTitle: 'Calculadora de índice académico UTP: escala de 0 a 3',
+    description: 'Calcula tu índice académico del semestre y el acumulado con la escala oficial de la UTP: A vale 3, B 2, C 1, D y F 0, ponderado por créditos.',
+    intro: 'Escribe la letra y los créditos de cada asignatura. Si quieres el índice acumulado, añade tu índice actual y los créditos que ya cursaste. Esta calculadora usa la escala de la Universidad Tecnológica de Panamá (UTP), de 0 a 3; no la atribuye a otras universidades.',
+    fields: [{ key: 'prevIndex', label: 'Índice acumulado actual (opcional)', optional: true, digits: 2 }, { key: 'prevCredits', label: 'Créditos ya cursados (opcional)', optional: true, digits: 1 }],
+    rowLabel: 'Asignatura', rowCount: 3, minRows: 1,
+    rowFields: [{ key: 'letter', label: 'Calificación', type: 'select', options: [{ value: 'A', label: 'A' }, { value: 'B', label: 'B' }, { value: 'C', label: 'C' }, { value: 'D', label: 'D' }, { value: 'F', label: 'F' }] }, { key: 'credits', label: 'Créditos', digits: 1 }],
+    steps: ['Añade una fila por asignatura del semestre con su letra final y sus créditos.', 'Si quieres el índice acumulado, escribe tu índice actual y los créditos que ya cursaste; si lo dejas vacío, verás solo el del semestre.', 'Revisa el resultado con tu historial académico oficial: allí manda el cálculo de tu universidad.'],
+    formula: 'Puntos de calificación = valor de la letra (A = 3, B = 2, C = 1, D y F = 0) × créditos. Índice = suma de puntos ÷ suma de créditos cursados. Acumulado = (índice actual × créditos ya cursados + puntos del semestre) ÷ (créditos ya cursados + créditos del semestre).',
+    example: 'Ejemplo: A en una materia de 4 créditos, B en una de 3 y C en una de 3 dan 12 + 6 + 3 = 21 puntos en 10 créditos, un índice de 2.10, que equivale a B. Con un índice actual de 1.80 en 30 créditos, el acumulado queda en (54 + 21) ÷ 40 = 1.88.',
+    limits: ['Solo aplica la escala de la UTP. No la uses como si fuera la de otra universidad: cada una tiene su reglamento.', 'No sabe cómo cuenta tu universidad una materia repetida, retirada (R) o convalidada. El Estatuto de la UTP permite repetir una materia no fundamental con D para mejorar el índice; si repetiste alguna, escribe solo la calificación que tu universidad cuenta y compara con tu historial.', 'El acumulado supone que tu índice actual ya incluye todos los créditos que escribes como cursados. Si no coincide con tu historial, manda el historial.', 'Muestra el índice redondeado a dos decimales (1.745 se muestra como 1.75) y usa ese mismo valor para la letra y el aviso del 1.00. La UTP puede redondear distinto en su sistema.', 'Entre 1 y 20 asignaturas por cálculo, de 0.5 a 20 créditos cada una. Índice anterior de 0 a 3. Rechaza letras distintas de A, B, C, D y F, créditos en cero o datos vacíos.', 'No guarda tus notas: todo se calcula en tu teléfono o computadora.'],
+    context: [
+      'En la Universidad Tecnológica de Panamá el índice va de 0 a 3. Su Estatuto da a cada letra un valor: A vale 3, B vale 2, C vale 1, y D y F valen 0 (artículo 209 en la edición publicada en la Libreta Estudiantil de 2022). La UTP repitió esa escala y la fórmula en un convenio internacional firmado en noviembre de 2024.',
+      'La fórmula multiplica ese valor por los créditos de cada asignatura y divide la suma entre los créditos cursados (artículo 210 de esa edición). Por eso una materia de 4 créditos pesa más que una de 2.',
+      'El Estatuto también traduce el índice a letras: de 1.00 a 1.74 es C, de 1.75 a 2.49 es B y de 2.50 a 3.00 es A. Con un índice de carrera menor de 1.00 solo te puedes matricular como estudiante condicional los dos períodos siguientes (artículos 211 y 212 de esa edición).',
+      'La Universidad de Panamá usa las mismas letras por rango de nota (A de 91 a 100, B de 81 a 90, C de 71 a 80, D de 61 a 70 y F menos de 61), pero no pudimos confirmar en su Estatuto el valor de cada letra para el índice. Si estudias allí, compara el resultado con tu historial.',
+    ],
+    checkedOn: '2026-12-22',
+    sources: [{ title: 'UTP — Libreta Estudiantil, I semestre de 2022 (Estatuto Universitario, arts. 209 a 212)', url: 'https://utp.ac.pa/sites/default/files/documentos/2022/pdf/libretaestudiantil_isemestre2022.pdf' }, { title: 'UTP — Convenio de intercambio con el Politecnico di Torino (2024), art. 6: escala y fórmula del índice', url: 'https://convenios.utp.ac.pa/sites/default/files/u382/exchange_agreement_between_utp_polito.pdf' }, { title: 'UTP — Estatuto Universitario modificado (CGU 8-5-2025): calificaciones y repetición de materias (arts. 177 y 178)', url: 'https://utp.ac.pa/sites/default/files/documentos/2026/pdf/utp-estatuto-universitario-modificado-cgu-8-5-2025.pdf' }, { title: 'Universidad de Panamá — Reglamento de calificaciones de Nutrición y Dietética (rangos de A a F, 2025)', url: 'https://facmedicina.up.ac.pa/sites/facmedicina/files/2025-10/REGLAMENTO_Calificaciones_Promociones_y_Retiros_Nutricion%20y%20Dietetica_febr%202025.pdf' }],
+    sourceNote: 'Vigencia: el Estatuto de la UTP modificado en 2025 cambió la numeración de sus artículos y no pudimos leer completa su parte sobre el índice. La escala y la fórmula están confirmadas por el convenio de 2024; las equivalencias en letras y la regla del 1.00 vienen de la edición de 2022. Ante cualquier diferencia, manda tu historial académico oficial.',
+    related: [{ title: 'Calcular el promedio de notas', path: '/educacion/promedio-de-notas/' }, { title: 'Becas del IFARHU 2027: promedio y montos', path: '/guias/becas-ifarhu-2027/' }],
+    faq: [
+      { q: '¿Cómo se calcula el índice académico en la UTP?', a: 'Se multiplica el valor de cada letra (A = 3, B = 2, C = 1, D y F = 0) por los créditos de la materia, se suman esos puntos y se dividen entre los créditos cursados. Así lo dicen los artículos 209 y 210 del Estatuto Universitario de la UTP.' },
+      { q: '¿Qué pasa si mi índice baja de 1.00?', a: 'En la UTP, según el artículo 212 de su Estatuto, solo puedes matricularte como estudiante condicional en los dos períodos siguientes. Si al terminar esos dos períodos sigues por debajo de 1.00, quedas separado de esa carrera.' },
+      { q: '¿Sirve para la Universidad de Panamá?', a: 'Las letras se asignan por los mismos rangos de nota, pero no pudimos confirmar en el Estatuto de la UP el valor de cada letra para el índice. Úsala como referencia y compara con tu historial académico.' },
     ],
   },
   {

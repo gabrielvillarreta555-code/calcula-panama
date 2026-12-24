@@ -1,0 +1,17 @@
+[
+  {
+    "id": "lp-mercado-ejemplo",
+    "slug": "mercado-ejemplo",
+    "nombre": "Mercado Ejemplo (ficticio)",
+    "tipo": "mercado",
+    "sector": "penonome-cabecera",
+    "referencias": "Edificio ficticio de dos plantas para probar el sitio",
+    "indicaciones": "Dato de ejemplo: la escalera está junto a la entrada principal.",
+    "plantas": ["Planta baja", "Planta alta"],
+    "ubicacion": { "lat": 8.5190, "lng": -80.3580 },
+    "horario": "Todos los días, 6:00 a. m. a 4:00 p. m. (dato de ejemplo)",
+    "fuentes": ["fp-visita-01"],
+    "actualizado": "2026-12-12",
+    "prueba": true
+  }
+]

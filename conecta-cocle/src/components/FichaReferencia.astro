@@ -1,0 +1,101 @@
+---
+// Ficha de un establecimiento que NO está registrado en Conecta Coclé (BLS-CC-003, sección 5):
+// una referencia editorial con su fuente. No muestra teléfonos ni datos personales y deja claro
+// que no hay afiliación.
+import Base from '../layouts/Base.astro';
+import OfertaCard from './OfertaCard.astro';
+import { SITIO, ruta } from '../config.ts';
+import { categoriaPorSlug, sectorPorSlug } from '../lib/datos.ts';
+import { fechaLarga } from '../lib/fechas.ts';
+import { enlaceFormulario } from '../lib/enlaces.ts';
+import { ofertasEn, lugarPorId, fuentePorId, comoLlegar, mapaDe, establecimientoPorId, type Referencia } from '../lib/comercio-datos.ts';
+
+interface Props { referencia: Referencia }
+const { referencia: r } = Astro.props;
+const e = establecimientoPorId.get(r.id)!;
+const cat = categoriaPorSlug.get(r.categoria)!;
+const sec = sectorPorSlug.get(r.sector)!;
+const u = r.ubicacion;
+const lugar = u.lugar ? lugarPorId.get(u.lugar) : undefined;
+const llegar = comoLlegar(e);
+const mapa = mapaDe(e);
+const loQueHay = ofertasEn(r.id);
+const canonica = `negocios/${r.slug}/`;
+const url = new URL(ruta(canonica), Astro.site).href;
+const reporte = enlaceFormulario(SITIO.formReporte, { id: r.id, nombre: r.nombre, url }) ?? ruta('reportar/');
+const fuenteUbicacion = u.fuente ? fuentePorId.get(u.fuente) : undefined;
+const sinPresencia = r.presencia && !r.presencia.web && !r.presencia.redes && !r.presencia.maps;
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': cat.schema, '@id': `${url}#establecimiento`, name: r.nombre, url,
+    ...(r.descripcion ? { description: r.descripcion } : {}),
+    address: { '@type': 'PostalAddress', ...(u.referencias ? { streetAddress: [lugar?.nombre, u.planta, u.local, u.referencias].filter(Boolean).join(', ') } : {}), addressLocality: sec.nombre === 'Penonomé (cabecera)' ? 'Penonomé' : `${sec.nombre}, Penonomé`, addressRegion: 'Coclé', addressCountry: 'PA' },
+    ...(typeof u.lat === 'number' ? { geo: { '@type': 'GeoCoordinates', latitude: u.lat, longitude: u.lng } } : {}),
+    ...(mapa ? { hasMap: mapa } : {}),
+    dateModified: r.actualizado
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL(ruta(''), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: r.nombre, item: url }
+    ]
+  }
+];
+const descripcion = `${r.nombre}${lugar ? ` en ${lugar.nombre}` : ''}, ${sec.nombre}, Penonomé: qué se consigue, dónde está y cómo llegar. Comprobado el ${fechaLarga(r.actualizado)}.`.slice(0, 165);
+---
+<Base titulo={`${r.nombre} en ${sec.nombre}`} descripcion={descripcion} canonica={canonica} noIndexar={loQueHay.every(o => o.evidencia === 'pendiente')} jsonld={ld}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={ruta('')}>Inicio</a></li>
+        {lugar && <li>{lugar.nombre}</li>}
+        <li aria-current="page">{r.nombre}</li>
+      </ol>
+    </nav>
+    <h1>{r.nombre}</h1>
+    <ul class="etiquetas" aria-label="Clasificación"><li class="etiqueta">{cat.nombre}</li><li class="etiqueta">{sec.nombre}</li></ul>
+    <p class="marca-referencia" style="margin-top:1rem">
+      <strong>Referencia de nuestra investigación.</strong> Este establecimiento no está registrado ni afiliado a Conecta Coclé. Publicamos solo información comercial con su fuente y fecha. Si eres el dueño, puedes <a href={ruta('registrar/')}>registrarlo</a> o <a href={reporte}>pedir correcciones o que lo retiremos</a>.
+    </p>
+
+    <div class="ficha" data-actualizado={r.actualizado} style="margin-top:1.25rem">
+      <div style="display:grid;gap:1.25rem">
+        {loQueHay.length > 0 && (
+          <section class="panel" aria-labelledby="t-hay">
+            <h2 id="t-hay">Qué se consigue aquí</h2>
+            <ol class="ofertas">{loQueHay.map(o => <OfertaCard oferta={o} mostrar="producto" />)}</ol>
+          </section>
+        )}
+        <section class="panel" aria-labelledby="t-donde">
+          <h2 id="t-donde">Dónde está</h2>
+          <dl class="datos">
+            {lugar && <><dt>Edificio o mercado</dt><dd>{lugar.nombre}</dd></>}
+            {u.planta && <><dt>Planta</dt><dd>{u.planta}</dd></>}
+            {u.pasillo && <><dt>Pasillo</dt><dd>{u.pasillo}</dd></>}
+            {u.local && <><dt>Local</dt><dd>{u.local}</dd></>}
+            <dt>Sector</dt><dd>{sec.nombre}, distrito de Penonomé</dd>
+            {u.referencias && <><dt>Referencias</dt><dd>{u.referencias}</dd></>}
+            {llegar && <><dt>Cómo llegar</dt><dd>{llegar}</dd></>}
+            {r.horario && <><dt>Horario</dt><dd>{r.horario.texto}</dd></>}
+          </dl>
+          {fuenteUbicacion && <p class="nota">Ubicación según: {fuenteUbicacion.descripcion} ({fechaLarga(fuenteUbicacion.fecha)}).</p>}
+          {sinPresencia && <p class="nota">No encontramos página web, redes sociales ni ficha en Google Maps de este establecimiento.</p>}
+        </section>
+        {r.descripcion && <section class="panel" aria-labelledby="t-sobre"><h2 id="t-sobre">Sobre este lugar</h2><p>{r.descripcion}</p></section>}
+      </div>
+      <section class="panel contacto" aria-labelledby="t-ir" data-contacto>
+        <h2 id="t-ir">Cómo ir</h2>
+        {mapa ? <a class="boton secundario" href={mapa} rel="noopener" target="_blank">Ver en Google Maps<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a> : <p class="nota">No tenemos coordenadas comprobadas: guíate por las referencias.</p>}
+        <p class="nota">No publicamos teléfonos de establecimientos no registrados. Conecta Coclé no participa en la venta.</p>
+        <hr style="width:100%;border:0;border-top:1px solid var(--borde)" />
+        <p style="margin:0"><strong>¿Algo está mal o cambió?</strong></p>
+        <a class="boton secundario" href={reporte}>Reportar un dato incorrecto</a>
+        <p class="nota">Referencia de la ficha: <code>{r.id}</code> · actualizada el <time datetime={r.actualizado}>{fechaLarga(r.actualizado)}</time></p>
+      </section>
+    </div>
+  </div>
+  <script>
+    import '../scripts/vigencia.ts';
+  </script>
+</Base>

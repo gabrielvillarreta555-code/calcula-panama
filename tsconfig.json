@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "exclude": ["${configDir}/dist", "${configDir}/conecta-cocle"],
   "compilerOptions": {
     "noUncheckedIndexedAccess": true,
     "verbatimModuleSyntax": true

@@ -1,0 +1,25 @@
+---
+// /penonome/mercados/: mercados municipales y lo que se consigue dentro (BLS-CC-003, secciones 3 y 11).
+import Base from '../../../layouts/Base.astro';
+import { ruta } from '../../../config.ts';
+import { lugares, plan, referencias } from '../../../lib/comercio-datos.ts';
+import { sectorPorSlug } from '../../../lib/datos.ts';
+
+export function getStaticPaths() {
+  return plan.hayMercados ? [{ params: { raiz: undefined } }] : [];
+}
+const mercados = lugares.filter(l => l.tipo === 'mercado' && plan.mercados.get(l.id)?.generar);
+---
+<Base titulo="Mercados de Penonomé: qué se consigue dentro" descripcion="Qué se consigue dentro de los mercados de Penonomé, en qué planta y pasillo, con la fecha en que lo comprobamos." canonica="penonome/mercados/" noIndexar={!plan.mercadosIndexar}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href={ruta('')}>Inicio</a></li><li aria-current="page">Mercados</li></ol></nav>
+    <h1>Mercados de Penonomé</h1>
+    <p>Lo que comprobamos dentro de cada mercado, organizado por planta y pasillo.</p>
+    <ul class="mosaico">
+      {mercados.map(l => (
+        <li><a href={ruta(`penonome/mercados/${l.slug}/`)}>{l.nombre}<span class="cuenta">{referencias.filter(r => r.ubicacion.lugar === l.id).length} puestos</span></a></li>
+      ))}
+    </ul>
+    <p class="nota">Sector: {mercados.map(l => sectorPorSlug.get(l.sector)?.nombre).join(', ')}.</p>
+  </div>
+</Base>
