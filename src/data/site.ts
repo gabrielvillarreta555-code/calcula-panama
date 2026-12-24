@@ -130,6 +130,12 @@ export const GUIDES = [
     description: 'Cuántos días de aviso exige el Código de Trabajo, qué pasa si no avisas y qué incluye tu liquidación al renunciar.'
   },
   {
+    path: '/guias/portabilidad-numerica-panama/',
+    topic: 'Trámites',
+    title: 'Portabilidad numérica en Panamá: cambiar de compañía sin perder tu número',
+    description: 'Cómo pedir la portabilidad, qué llevar, cuánto tarda, por qué la rechazan y qué hacer si falla, si la línea no activa o si necesitas recuperar tu número.'
+  },
+  {
     path: '/guias/aviso-de-operacion-panama/',
     topic: 'Trámites',
     title: 'Aviso de operación en Panamá: cómo sacarlo y cuánto cuesta',

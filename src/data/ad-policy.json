@@ -394,6 +394,10 @@
     "/guias/aviso-de-operacion-panama/": {
       "tier": "never",
       "reason": "Guía nueva (BLS-CP-GROWTH-005): sin publicidad hasta que el CEO decida la etapa. Propuesta: primera etapa, no tiene campos de datos personales."
+    },
+    "/guias/portabilidad-numerica-panama/": {
+      "tier": "never",
+      "reason": "Guía nueva (BLS-CP-GROWTH-005): sin publicidad hasta que el CEO decida la etapa. Propuesta: primera etapa, no tiene campos de datos personales."
     }
   }
 }

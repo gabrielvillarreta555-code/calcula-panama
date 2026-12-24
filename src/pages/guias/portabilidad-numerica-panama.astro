@@ -1,0 +1,100 @@
+---
+/**
+ * Portabilidad numérica (BLS-CP-GROWTH-005). Fuentes oficiales de la ASEP leídas el 24-12-2026: presentación
+ * «Portabilidad numérica» (2021), Resolución AN 4805-Telco de 5 de octubre de 2011 (cambios al reglamento) y el
+ * procedimiento de reclamaciones. Prensa: TVN (febrero de 2025) y La Estrella (mayo de 2025). Lo que ninguna fuente
+ * leída explica, como el saldo prepago, se marca como pendiente.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/portabilidad-numerica-panama/')!;
+const checkedOn = '24 de diciembre de 2026';
+
+const times = [
+  { line: 'Celular', total: '1 día hábil', offer: 'La compañía que dejas puede hacerte una contraoferta en 4 horas.' },
+  { line: 'Teléfono fijo', total: '4 días hábiles', offer: 'Contraoferta en 1 día hábil, más 3 días para el cambio físico.' }
+];
+
+const problems = [
+  { what: 'Te rechazaron la solicitud', why: 'Saldo pendiente en tu última factura, documentos incompletos o un teléfono reportado como robado o perdido.', todo: 'Paga el saldo o completa los papeles y vuelve a pedirla en la compañía nueva. En celular te avisan del rechazo en 4 horas como máximo.' },
+  { what: 'La línea no funciona justo después del cambio', why: 'El cambio corta el servicio hasta 30 minutos, entre la 1:00 y las 3:00 de la madrugada.', todo: 'Espera a que pase esa ventana, pon el chip de la compañía nueva y reinicia el teléfono.' },
+  { what: 'Sigue sin activarse al día siguiente', why: 'Puede faltar la activación en la compañía nueva o haber una falla de red.', todo: 'Ve a la compañía nueva, que ahora es la responsable de tu línea, con tu formulario y tu cédula. Pide el número de reclamo por escrito.' },
+  { what: 'La portabilidad se canceló', why: 'Por falla de red, por fraude o porque tú la cancelaste antes de aprobarse.', todo: 'El reglamento dice que vuelves a tu compañía anterior. Confirma ahí que tu número sigue activo.' },
+  { what: 'Alguien cambió tu número sin que lo pidieras', why: 'Una solicitud hecha con fraude es causa de cancelación en el reglamento.', todo: 'Reclama de inmediato en tu compañía anterior y en la nueva, y lleva el caso a la ASEP si no lo resuelven.' }
+];
+
+const sources = [
+  { title: 'Portabilidad numérica', institution: 'Autoridad Nacional de los Servicios Públicos (ASEP), presentación de 2021', url: 'https://asep.gob.pa/wp-content/uploads/presentaciones_telecom_2021/portabilidad_numerica.pdf', detail: 'Es gratis; requisitos; 1 día hábil en celular y 4 en fijo; corte de hasta 30 minutos entre 1:00 y 3:00 a. m.; causas de rechazo.', kind: 'oficial' as const },
+  { title: 'Resolución AN 4805-Telco, cambios al Reglamento de Portabilidad Numérica', institution: 'ASEP, 5 de octubre de 2011', url: 'https://www.asep.gob.pa/wp-content/uploads/portabilidad/normativas/anno_4805_telco(2).pdf', detail: 'Rechazo informado en 4 horas en celular; cancelación por falla de red o fraude; al cancelarse, el cliente vuelve a su compañía anterior.', kind: 'oficial' as const },
+  { title: 'Procedimiento de reclamaciones', institution: 'ASEP', url: 'https://www.asep.gob.pa/wp-content/uploads/transparencia/articulo_9/9_6_seguimiento_documentos/usuario/procedimiento_reclamaciones.pdf', detail: 'Primero se reclama a la compañía, que tiene 30 días calendario para responder; luego a la ASEP, con la prueba del reclamo y tu cédula.', kind: 'oficial' as const },
+  { title: 'Más de 5 millones de líneas han cambiado de compañía sin perder el número', institution: 'TVN Noticias, 26 de febrero de 2025', url: 'https://www.tvn-2.com/nacionales/portabilidad-numerica-millones-lineas-cambio-compania-lineas-telefonicas-asep_1_2179064.html', detail: 'Requisitos vigentes y tasa mensual por línea activa.', kind: 'secundaria' as const },
+  { title: 'Reclamos por anomalías en la prestación de un servicio público', institution: 'La Estrella de Panamá, 26 de mayo de 2025', url: 'https://www.laestrella.com.pa/opinion/columnistas/reclamos-por-anomalias-en-la-prestacion-de-un-servicio-publico-OB13126800', detail: 'Mientras el reclamo está abierto no pagas el monto en disputa ni te pueden cortar el servicio.', kind: 'secundaria' as const }
+];
+const pending = [
+  'Qué pasa con el saldo prepago que te quede: ninguna fuente leída lo explica. Úsalo antes de cambiarte o pregúntalo en tu compañía.',
+  'Cómo recuperar un número que se perdió por suspensión o falta de uso: el reglamento leído no lo trata.',
+  'Si los plazos más cortos que la ASEP propuso en 2021 (1 hora en celular, 2 días en fijo) ya están vigentes: no encontramos la norma que los adopte.',
+  'El teléfono de atención de la ASEP para reclamos de telecomunicaciones.'
+];
+
+const faq = [
+  { q: '¿Cuánto cuesta la portabilidad numérica?', a: 'Cambiarte es gratis. Lo que existe es una tasa muy pequeña que se cobra cada mes por cada línea activa, la tengas portada o no.' },
+  { q: '¿Dónde pido la portabilidad?', a: 'En la compañía a la que te vas, no en la que dejas. Ella llena la solicitud contigo y avisa a tu compañía actual.' },
+  { q: '¿Puedo pasar de prepago a contrato con portabilidad?', a: 'Sí. La portabilidad funciona entre prepago y pospago en cualquier dirección, y también para varias líneas a la vez.' },
+  { q: '¿Qué hago si mi número no activa después de la portabilidad?', a: 'Espera la ventana de cambio de la madrugada y reinicia con el chip nuevo. Si al día siguiente sigue sin servicio, reclama en la compañía nueva y pide el número de reclamo por escrito. Si no lo resuelve en 30 días, lleva el caso a la ASEP.' },
+  { q: '¿Puedo volver a mi compañía anterior con el mismo número?', a: 'Si la portabilidad se cancela antes de completarse, vuelves a tu compañía anterior. Si ya se completó, puedes hacer otra portabilidad hacia ella, con los mismos requisitos.' }
+];
+---
+<EditorialPage title="Portabilidad numérica en Panamá: requisitos y qué hacer si falla" description="Cómo cambiar de compañía de celular sin perder tu número en Panamá: requisitos, 1 día hábil, por qué la rechazan y qué hacer si la línea no activa." canonicalPath={guide.path} kicker="Guía · Trámites" heading={guide.title} lede="Es gratis y se pide en la compañía a la que te vas. En celular tarda 1 día hábil. Si algo falla, aquí tienes qué hacer en cada caso." meta={[`Verificado el ${checkedOn}`, 'Regulador: Autoridad Nacional de los Servicios Públicos (ASEP)']} modified="2026-12-24" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Portabilidad numérica', path: guide.path }]} related={[
+  { label: 'Récord policivo', path: '/guias/record-policivo-panama/', note: 'Otro trámite que pide tu cédula.' },
+  { label: 'Tarifa de agua del IDAAN', path: '/guias/tarifa-de-agua-idaan/', note: 'Otro servicio público regulado.' }
+]}>
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Costo:</strong> gratis.</li>
+      <li><strong>Dónde:</strong> en la compañía a la que te vas.</li>
+      <li><strong>Qué llevar:</strong> tu última factura pagada sin saldo, el formulario de portabilidad y copia de tu cédula (o pasaporte, si eres extranjero).</li>
+      <li><strong>Tiempo:</strong> 1 día hábil en celular y 4 en teléfono fijo.</li>
+      <li><strong>Corte:</strong> hasta 30 minutos, entre la 1:00 y las 3:00 de la madrugada.</li>
+    </ul>
+
+    <h2 id="pasos">Cómo pedirla</h2>
+    <ol>
+      <li>Revisa que tu última factura esté pagada y que tu teléfono no esté reportado como robado o perdido.</li>
+      <li>Ve a la compañía a la que te quieres pasar con tu cédula y tu factura.</li>
+      <li>Llena el formulario. Si es una empresa, lleva el certificado del Registro Público de menos de tres meses y la firma del representante legal.</li>
+      <li>Tu compañía actual puede hacerte una contraoferta: la aceptas o la rechazas.</li>
+      <li>La compañía nueva fija la fecha y hora del cambio y te da el chip.</li>
+    </ol>
+
+    <h2 id="tiempos">Cuánto tarda</h2>
+    <div class="table-wrap">
+      <table id="tabla-tiempos">
+        <thead><tr><th scope="col">Línea</th><th scope="col">Plazo total</th><th scope="col">Contraoferta</th></tr></thead>
+        <tbody>{times.map(t => <tr><th scope="row">{t.line}</th><td>{t.total}</td><td>{t.offer}</td></tr>)}</tbody>
+        <caption>ASEP, presentación de 2021 y Resolución AN 4805-Telco de 2011.</caption>
+      </table>
+    </div>
+
+    <h2 id="si-falla">Qué hacer si algo falla</h2>
+    <div class="table-wrap">
+      <table id="tabla-fallas">
+        <thead><tr><th scope="col">Qué pasó</th><th scope="col">Por qué suele pasar</th><th scope="col">Qué hacer</th></tr></thead>
+        <tbody>{problems.map(p => <tr><th scope="row">{p.what}</th><td>{p.why}</td><td>{p.todo}</td></tr>)}</tbody>
+        <caption>Reglamento de portabilidad de la ASEP (Resolución AN 4805-Telco) y presentación de la ASEP de 2021.</caption>
+      </table>
+    </div>
+
+    <h2 id="reclamo">Cómo reclamar</h2>
+    <ol>
+      <li>Reclama primero en la compañía y guarda la prueba por escrito. Tiene 30 días calendario para responderte.</li>
+      <li>Si no responde o no estás de acuerdo, lleva el reclamo a la <a href="https://www.asep.gob.pa/" target="_blank" rel="noopener noreferrer">ASEP</a> con la prueba del reclamo, la respuesta de la compañía, las facturas y copia de tu cédula.</li>
+      <li>Mientras el reclamo está abierto, no tienes que pagar el monto en disputa y no te pueden cortar el servicio.</li>
+    </ol>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>
