@@ -130,6 +130,12 @@ export const GUIDES = [
     description: 'Cuántos días de aviso exige el Código de Trabajo, qué pasa si no avisas y qué incluye tu liquidación al renunciar.'
   },
   {
+    path: '/guias/aviso-de-operacion-panama/',
+    topic: 'Trámites',
+    title: 'Aviso de operación en Panamá: cómo sacarlo y cuánto cuesta',
+    description: 'Quién necesita aviso de operación, cómo se saca en Panamá Emprende, la tasa de inicio, el impuesto anual sobre el capital y quién está exento.'
+  },
+  {
     path: '/guias/cursos-gratis-inadeh/',
     topic: 'Educación',
     title: 'Cursos gratis del INADEH: cómo inscribirte',
