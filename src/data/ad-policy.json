@@ -227,6 +227,10 @@
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
+    "/guias/licencia-de-conducir-panama/": {
+      "tier": "never",
+      "reason": "BLS-CP-EXP-001: guía de trámites sin publicidad mientras AdSense esté pausado; el CEO decide su etapa al revisarla."
+    },
     "/economia/deuda-publica/": {
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."

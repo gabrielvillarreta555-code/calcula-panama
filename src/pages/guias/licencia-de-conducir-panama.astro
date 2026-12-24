@@ -1,0 +1,96 @@
+---
+/**
+ * Licencia de conducir (BLS-CP-EXP-001, página 4). Trámite nacional de la ATTT, que hoy emite Sertracen.
+ * Costos, vigencia, requisitos y sucursal de Penonomé leídos en sertracen.com.pa el 22-12-2026.
+ * Aviso clave: el contrato de Sertracen vence el 31-12-2026 según la prensa (La Estrella y Panamá América, dic. 2025) y no
+ * encontramos quién emitirá las licencias desde enero de 2027. La página lo dice arriba.
+ */
+import EditorialPage from '../../layouts/EditorialPage.astro';
+import Faq from '../../components/Faq.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import { GUIDES } from '../../data/site';
+
+const guide = GUIDES.find(g => g.path === '/guias/licencia-de-conducir-panama/')!;
+const checkedOn = '22 de diciembre de 2026';
+
+const costs = [
+  { who: 'Mujeres de 16 a 54 años y hombres de 16 a 59', first: 'B/.40.00', renew: 'B/.40.00', dup: 'B/.20.00' },
+  { who: 'Mujeres de 55 a 69 años y hombres de 60 a 69', first: 'B/.36.00', renew: 'B/.36.00', dup: 'B/.20.00' },
+  { who: '70 años o más', first: 'B/.16.00', renew: 'B/.16.00', dup: 'B/.10.00' }
+];
+
+const sources = [
+  { title: 'Costos de licencia', institution: 'Sertracen, página modificada el 8 de octubre de 2024', url: 'https://www.sertracen.com.pa/costos-de-licencia/', detail: 'Costos por edad de primera vez, renovación, duplicado y ampliación. El carné de Senadis o del MINSA no da descuento.', kind: 'oficial' as const },
+  { title: 'Renovación', institution: 'Sertracen, 14 de octubre de 2026', url: 'https://www.sertracen.com.pa/renovacion/', detail: 'Vigencia de hasta 4 años (2 desde los 70), renovación en línea y hasta un año antes.', kind: 'oficial' as const },
+  { title: 'Licencia de conducir primera vez', institution: 'Sertracen, 2 de octubre de 2026', url: 'https://www.sertracen.com.pa/licencia-de-conducir-primera-vez/', detail: 'Requisitos de primera vez y alquiler del vehículo para la prueba.', kind: 'oficial' as const },
+  { title: 'Duplicado', institution: 'Sertracen, 23 de mayo de 2025', url: 'https://www.sertracen.com.pa/duplicado/', detail: 'Duplicado en línea por pérdida o robo, con 72 horas hábiles de verificación.', kind: 'oficial' as const },
+  { title: 'Permiso provisional para conducir', institution: 'Sertracen, 2 de noviembre de 2026', url: 'https://www.sertracen.com.pa/permiso-provisional-para-conducir/', detail: 'Permiso para jóvenes de 16 y 17 años con fianza de B/.25,000.', kind: 'oficial' as const },
+  { title: 'Sucursales', institution: 'Sertracen, 26 de octubre de 2026', url: 'https://www.sertracen.com.pa/sucursales/', detail: 'Sucursal de Penonomé en Plaza El Sol, local 5, vía Interamericana.', kind: 'oficial' as const },
+  { title: 'Servicio de emisión de licencias estaría bajo nueva empresa', institution: 'La Estrella de Panamá, 3 de diciembre de 2025', url: 'https://www.laestrella.com.pa/panama/nacional/servicio-de-emision-de-licencia-de-conducir-estaria-bajo-nueva-empresa-CB18089748', detail: 'El contrato de Sertracen vence el 31 de diciembre de 2026 y la ATTT prepara una licitación para 2027.', kind: 'secundaria' as const },
+  { title: 'Tipos de licencia de conducir en Panamá', institution: 'Telemetro, 17 de enero de 2025, citando a la ATTT', url: 'https://www.telemetro.com/nacionales/attt-cuantos-tipos-licencia-conducir-existen-panama-n6025152', detail: 'Categorías de la A a la I.', kind: 'secundaria' as const }
+];
+const pending = [
+  'Quién emitirá las licencias desde el 1 de enero de 2027 y si cambian costos, sitios o citas.',
+  'El costo del permiso provisional para menores de 16 y 17 años.',
+  'Si el duplicado por robo exige denuncia.',
+  'La multa por manejar con la licencia vencida: no encontramos una fuente oficial.',
+  'La tabla oficial de categorías de la ATTT, que solo está en una imagen.'
+];
+
+const faq = [
+  { q: '¿Cuánto cuesta renovar la licencia de conducir en Panamá?', a: 'B/.40.00 para mujeres de 16 a 54 años y hombres de 16 a 59; B/.36.00 para mujeres de 55 a 69 y hombres de 60 a 69; y B/.16.00 desde los 70 años, según Sertracen.' },
+  { q: '¿Puedo renovar la licencia en línea?', a: 'Sí, en licencia.com.pa, salvo las personas de más de 70 años que lleven más de 5 años sin renovar. Si no tienes la licencia física, hay una espera de 72 horas hábiles.' },
+  { q: '¿Cuántos años dura la licencia?', a: 'Hasta 4 años. Desde los 70 años dura 2 años y se pide un certificado de medicina interna o geriatría. Para extranjeros, hasta que venza su carné de migración, con un máximo de 4 años.' },
+  { q: '¿Dónde saco la licencia en Coclé?', a: 'En la sucursal de Sertracen en Penonomé, Plaza El Sol, local 5, en la vía Interamericana. Atiende de lunes a viernes de 8:00 a. m. a 4:00 p. m. y los sábados de 8:00 a. m. a 12:00 m., pero al 22 de diciembre de 2026 estaba sin pista de manejo.' }
+];
+---
+<EditorialPage title="Licencia de conducir en Panamá: costo y requisitos" description="Cuánto cuesta sacar, renovar o duplicar la licencia de conducir en Panamá, qué piden, cuánto dura y dónde se hace en Coclé, según Sertracen y la ATTT." canonicalPath={guide.path} kicker="Guía · Vehículos" heading={guide.title} lede="La renovación cuesta B/.40 para la mayoría y se puede hacer en línea. Aquí tienes el costo por edad, los requisitos y la vigencia." meta={[`Verificado el ${checkedOn}`, 'Trámite nacional: ATTT y Sertracen']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Licencia de conducir', path: guide.path }]} related={[
+  { label: 'Costo mensual de un auto', path: '/vehiculos/costo-mensual-de-un-auto/', note: 'Seguro, combustible y mantenimiento.' },
+  { label: 'Combustible por viaje', path: '/vehiculos/combustible-por-viaje/', note: 'Cuánto gastas en un recorrido.' }
+]}>
+    <p class="callout"><strong>Cambio en enero de 2027:</strong> según la prensa, el contrato de Sertracen con la ATTT vence el 31 de diciembre de 2026. Al {checkedOn} no encontramos quién emitirá las licencias desde enero. Antes de ir, revisa los anuncios de la <a href="https://www.transito.gob.pa/" target="_blank" rel="noopener noreferrer">ATTT</a>.</p>
+
+    <h2>Lo principal</h2>
+    <ul>
+      <li><strong>Renovación o primera vez:</strong> B/.40.00 para la mayoría; B/.36.00 de 55 o 60 a 69 años; B/.16.00 desde los 70.</li>
+      <li><strong>Duplicado:</strong> B/.20.00 (B/.10.00 desde los 70), en línea por pérdida o robo.</li>
+      <li><strong>Vigencia:</strong> hasta 4 años; 2 años desde los 70.</li>
+      <li><strong>En línea:</strong> renovación y duplicado en licencia.com.pa; ahí también se saca la cita, que es obligatoria.</li>
+      <li><strong>Coclé:</strong> sucursal de Penonomé, Plaza El Sol, vía Interamericana.</li>
+    </ul>
+
+    <h2 id="costos">Costo por edad</h2>
+    <div class="table-wrap">
+      <table id="tabla-licencia">
+        <thead><tr><th scope="col">Edad</th><th scope="col">Primera vez</th><th scope="col">Renovación</th><th scope="col">Duplicado</th></tr></thead>
+        <tbody>{costs.map(c => <tr><th scope="row">{c.who}</th><td>{c.first}</td><td>{c.renew}</td><td>{c.dup}</td></tr>)}</tbody>
+        <caption>Sertracen, costos de licencia (página del 8 de octubre de 2024). La ampliación de categoría cuesta lo mismo que la primera vez. El carné de Senadis o del MINSA no da descuento. Es un trámite nacional.</caption>
+      </table>
+    </div>
+
+    <h2 id="requisitos">Requisitos</h2>
+    <h3>Primera vez</h3>
+    <ul>
+      <li>Cédula original vigente.</li>
+      <li>Curso teórico-práctico de una escuela autorizada por la ATTT (vale 365 días).</li>
+      <li>Tipo de sangre y factor RH de un laboratorio autorizado por el MINSA.</li>
+      <li>Examen de drogas solo para la categoría D (vale 30 días).</li>
+      <li>Pruebas de vista, oído, teórica y práctica.</li>
+      <li>Paz y salvo con la ATTT y no más de 50 puntos en el registro.</li>
+    </ul>
+    <p>Si no llevas vehículo para la prueba práctica en el centro de Juan Díaz, Sertracen alquila uno: sedán B/.20.00 más ITBMS y moto B/.15.00 más ITBMS.</p>
+    <h3>Renovación</h3>
+    <ul>
+      <li>Cédula, la licencia actual, prueba de vista y oído, pago y paz y salvo.</li>
+      <li>Examen de drogas para las categorías E1 a E3, F a I y J. Prueba práctica desde los 85 años.</li>
+      <li>Se puede renovar hasta un año antes de que venza.</li>
+    </ul>
+    <h3>Menores de 16 y 17 años</h3>
+    <p>Pueden sacar un permiso provisional para las categorías A, B y C. El padre, la madre o el tutor debe estar en todo el trámite y firmar que responde por el menor, con una fianza o garantía de B/.25,000.00. Se piden también tipo de sangre, certificado de salud física y mental, examen de drogas y el curso. Vale hasta que venza la fianza o hasta los 18 años.</p>
+
+    <h2 id="cita">Cita y dónde se hace</h2>
+    <p>La cita es obligatoria y se saca en licencia.com.pa. No la necesitan las personas de la tercera edad, jubilados, pensionados ni personas con discapacidad. En Coclé, la única sucursal es la de <strong>Penonomé</strong> (Plaza El Sol, local 5, vía Interamericana), de lunes a viernes de 8:00 a. m. a 4:00 p. m. y sábados de 8:00 a. m. a 12:00 m. Al {checkedOn} Sertracen indicaba que esa sucursal estaba <strong>sin pista de manejo</strong>, así que la prueba práctica de primera vez puede tener que hacerse en otra sede.</p>
+
+    <Faq items={faq} />
+    <OfficialSources sources={sources} checkedOn={checkedOn} pending={pending} />
+</EditorialPage>

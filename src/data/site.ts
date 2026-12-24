@@ -184,6 +184,12 @@ export const GUIDES = [
     description: 'Cuota, intereses y costo total de un auto de B/.25,000 según el abono, la tasa y el plazo, más FECI y seguros.'
   },
   {
+    path: '/guias/licencia-de-conducir-panama/',
+    topic: 'Vehículos',
+    title: 'Licencia de conducir en Panamá: costo y requisitos',
+    description: 'Cuánto cuesta sacar, renovar o duplicar la licencia, qué piden, cuánto dura y dónde se hace en Coclé.'
+  },
+  {
     path: '/guias/como-calcular-los-intereses-de-una-deuda/',
     topic: 'Finanzas',
     title: '¿Cómo calcular los intereses de una deuda bancaria?',
