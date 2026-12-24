@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conecta Agro · prototipo con datos ficticios</title>
+<meta name="claude:search" content="Prototipo de un tablero agropecuario para comprar y vender productos del campo, con datos ficticios marcados. Se busca por producto y distrito, se ven ofertas disponibles, pedidos de compradores y un directorio, y un formulario guiado prepara un mensaje para WhatsApp. Diseño blanco con azul índigo, botones grandes y pensado para teléfonos.">
+<style>/* Conecta Agro: misma identidad que Conecta Coclé («Pregunta y te conecto»), pensada para teléfonos
+   sencillos, sol fuerte y personas mayores: letra grande, botones de 56 px, mucho contraste, sin fuentes ni imágenes externas. */
+:root { --indigo: #3a3ad6; --indigo-hondo: #2626a8; --tinta: #15152a; --gris: #45455c; --fondo: #fff; --fondo-2: #f3f3fb; --borde: #d6d6ea;
+  --verde-wa: #0b7a3e; --aviso: #fff3c4; --aviso-texto: #5c4300; --radio: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 18px; line-height: 1.5; color: var(--tinta); background: var(--fondo); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.contenedor { width: min(960px, 100% - 1.5rem); margin-inline: auto; }
+.estrecho { max-width: 640px; }
+.aviso-prueba { background: var(--aviso); color: var(--aviso-texto); border-bottom: 2px solid #e6c65c; font-size: .9rem; padding: .5rem 0; }
+.encabezado { border-bottom: 1.5px solid var(--borde); padding: .7rem 0; }
+.marca { color: var(--tinta); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+.marca em { font-style: normal; color: var(--indigo); }
+.marca small { display: block; font-weight: 500; font-size: .75rem; color: var(--gris); }
+h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1.08; letter-spacing: -.03em; margin: 1.5rem 0 .6rem; }
+h1 span { display: block; color: var(--indigo); }
+h2 { font-size: 1.5rem; margin: 1rem 0 .5rem; }
+h3 { font-size: 1.15rem; margin: 0; }
+.portada p { color: var(--gris); max-width: 50ch; }
+.botones-grandes { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; margin: 1.25rem 0; }
+.boton-grande { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-height: 110px; padding: 1rem; border: 0; border-radius: 20px;
+  background: var(--indigo); color: #fff; font: inherit; font-weight: 800; font-size: 1.15rem; text-align: left; cursor: pointer; }
+.boton-grande span { font-size: 1.8rem; }
+.boton-grande-claro { background: var(--fondo-2); color: var(--indigo-hondo); border: 2px solid var(--borde); }
+.boton-grande:focus-visible, .boton:focus-visible, .chip:focus-visible, [role=tab]:focus-visible { outline: 3px solid #f0a400; outline-offset: 2px; }
+.nota { font-size: .92rem; color: var(--gris); }
+.volver { background: none; border: 0; color: var(--indigo); font: inherit; font-weight: 700; padding: .75rem 0; min-height: 48px; cursor: pointer; }
+.buscador { background: var(--fondo-2); border-radius: 22px; padding: 1rem; }
+label { display: block; font-weight: 700; margin: .75rem 0 .3rem; }
+.buscador label:first-child { margin-top: 0; }
+input, select { width: 100%; min-height: 56px; font: inherit; padding: .6rem .8rem; border: 2px solid var(--borde); border-radius: 14px; background: #fff; color: var(--tinta); }
+input[type=radio], input[type=checkbox] { width: 26px; min-height: 26px; height: 26px; margin: 0 .6rem 0 0; accent-color: var(--indigo); }
+input[type=range] { padding: 0; min-height: 40px; accent-color: var(--indigo); }
+.fila { display: flex; gap: .5rem; }
+.fila input { flex: 1; }
+.boton { min-height: 56px; padding: .6rem 1.2rem; border: 0; border-radius: 14px; background: var(--indigo); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.boton-ancho { width: 100%; margin-top: 1rem; }
+.boton-whatsapp { background: var(--verde-wa); width: 100%; margin-top: .5rem; }
+.entendi { font-size: .95rem; color: var(--indigo-hondo); margin: .5rem 0 0; min-height: 1.2em; }
+.chips { display: flex; gap: .5rem; overflow-x: auto; padding: .9rem 0 .3rem; }
+.chip { flex: none; min-height: 48px; padding: .4rem .9rem; border-radius: 999px; border: 2px solid var(--borde); background: #fff; font: inherit; font-size: .95rem; font-weight: 700; color: var(--tinta); cursor: pointer; }
+.chip[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.pestanas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin: .8rem 0; background: var(--fondo-2); padding: .3rem; border-radius: 16px; }
+[role=tab] { min-height: 52px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: .95rem; font-weight: 700; color: var(--gris); cursor: pointer; }
+[role=tab][aria-selected=true] { background: #fff; color: var(--indigo-hondo); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+[role=tab] b { display: inline-block; min-width: 1.6em; padding: 0 .3em; border-radius: 999px; background: var(--borde); color: var(--tinta); font-size: .8rem; }
+.lista { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.tarjeta { border: 1.5px solid var(--borde); border-radius: var(--radio); padding: 1rem; background: #fff; }
+.tarjeta-cabeza { display: flex; gap: .75rem; align-items: flex-start; }
+.icono { font-size: 1.9rem; line-height: 1; }
+.detalle { margin: .2rem 0 0; color: var(--gris); font-size: .95rem; }
+.datos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; margin: .9rem 0 .4rem; }
+.datos dt { font-size: .8rem; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+.datos dd { margin: 0; font-weight: 700; }
+.quien { font-size: .92rem; margin: .4rem 0; }
+.sello { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.sello-visita { background: #dcf5e6; color: #0b5a30; }
+.sello-whatsapp { background: #e4e4fb; color: var(--indigo-hondo); }
+.sello-sin-verificar { background: var(--aviso); color: var(--aviso-texto); }
+.vence { font-size: .9rem; color: var(--gris); margin: .3rem 0; }
+.vacio { grid-column: 1 / -1; text-align: center; padding: 2rem 1rem; background: var(--fondo-2); border-radius: var(--radio); }
+.herramientas { margin: 2rem 0; border: 2px dashed var(--borde); border-radius: var(--radio); padding: .8rem 1rem; font-size: .95rem; }
+.herramientas summary { font-weight: 800; cursor: pointer; min-height: 40px; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+legend { font-weight: 700; margin-bottom: .3rem; }
+.opcion { display: flex; align-items: center; font-weight: 500; min-height: 52px; margin: 0; padding: .3rem .6rem; border-radius: 12px; }
+.opcion:hover { background: var(--fondo-2); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.errores { color: #a1001a; font-weight: 700; padding-left: 1.2rem; }
+.resultado { margin: 1.5rem 0; padding: 1rem; background: var(--fondo-2); border-radius: var(--radio); }
+pre { white-space: pre-wrap; font: inherit; background: #fff; border: 1.5px solid var(--borde); border-radius: 12px; padding: .8rem; }
+dialog { border: 0; border-radius: 20px; padding: 1.25rem; width: min(460px, 100% - 2rem); }
+dialog::backdrop { background: rgb(21 21 42 / 55%); }
+.pie { border-top: 1.5px solid var(--borde); margin-top: 2rem; padding: 1rem 0; font-size: .85rem; color: var(--gris); }
+@media (max-width: 380px) { .botones-grandes, .dos { grid-template-columns: 1fr; } .boton-grande { min-height: 80px; } }
+</style>
+</head>
+<body>
+<div class="aviso-prueba" role="note"><div class="contenedor"><strong>Prototipo con datos ficticios.</strong> No está publicado. Ningún nombre, teléfono, cantidad ni precio es real.</div></div>
+<header class="encabezado"><div class="contenedor">
+  <a class="marca" href="#" data-volver>Conecta <em>Agro</em><small>Coclé · del campo a tu mesa</small></a>
+</div></header>
+<main>
+  <section data-vista="portada" class="portada"><div class="contenedor">
+    <h1>Compra y vende del campo <span>sin dar vueltas.</span></h1>
+    <p>Productores, fondas, comerciantes y transportistas de Coclé, en un solo lugar. Sin instalar nada: todo termina en WhatsApp.</p>
+    <div class="botones-grandes">
+      <button type="button" id="ir-comprar" class="boton-grande"><span aria-hidden="true">🛒</span>Quiero comprar</button>
+      <button type="button" id="ir-vender" class="boton-grande"><span aria-hidden="true">🌽</span>Quiero vender</button>
+      <button type="button" id="ir-transporte" class="boton-grande"><span aria-hidden="true">🚚</span>Busco transporte</button>
+      <button type="button" id="ir-registro" class="boton-grande boton-grande-claro"><span aria-hidden="true">🤝</span>Te ayudo a publicar</button>
+    </div>
+    <p class="nota">Si no sabes usar la página, alguien de Conecta te ayuda en persona o por WhatsApp.</p>
+  </div></section>
+
+  <section data-vista="buscar" hidden><div class="contenedor">
+    <button type="button" class="volver" data-volver>← Inicio</button>
+    <form id="form-buscar" class="buscador" role="search">
+      <label for="q">¿Qué buscas o qué tienes?</label>
+      <div class="fila"><input id="q" name="q" type="search" placeholder="Ej.: maíz nuevo en Toabré" autocomplete="off"><button class="boton" type="submit">Buscar</button></div>
+      <label for="distrito">Distrito</label>
+      <select id="distrito"><option value="">Toda Coclé</option></select>
+      <p id="entendi" class="entendi" aria-live="polite"></p>
+    </form>
+    <div id="grupos" class="chips" aria-label="Tipo de producto"></div>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" data-tab="ofertas">Disponible <b id="cuenta-ofertas"></b></button>
+      <button type="button" role="tab" data-tab="solicitudes">Se busca <b id="cuenta-solicitudes"></b></button>
+      <button type="button" role="tab" data-tab="productores">Productores <b id="cuenta-productores"></b></button>
+    </div>
+    <div id="lista" class="lista" aria-live="polite"></div>
+    <details class="herramientas">
+      <summary>Herramientas de prueba (para Dark y Gabriel)</summary>
+      <p>Simula que pasan días para ver cómo caducan las publicaciones que nadie confirma. Hoy simulado: <b id="hoy-simulado"></b></p>
+      <label for="dias">Días después: <b id="dias-valor">0</b></label>
+      <input id="dias" type="range" min="0" max="20" value="0">
+      <p>Ofertas que ya tienen comprador posible (mismo producto y unidad):</p>
+      <ul id="coincidencias"></ul>
+    </details>
+  </div></section>
+
+  <section data-vista="registro" hidden><div class="contenedor estrecho">
+    <button type="button" class="volver" data-volver>← Inicio</button>
+    <h2>Te ayudo a publicar</h2>
+    <p>Cuatro preguntas. Lo puede llenar la persona o quien la ayuda en el mercado o la feria. Nada se publica sin que la persona responda <b>AUTORIZO</b>.</p>
+    <form id="form-registro" class="registro">
+      <fieldset><legend>1. ¿Vende o busca?</legend>
+        <label class="opcion"><input type="radio" name="rol" value="vendo" checked> Vendo</label>
+        <label class="opcion"><input type="radio" name="rol" value="busco"> Busco</label>
+      </fieldset>
+      <label for="reg-producto">2. ¿Qué producto?</label>
+      <select id="reg-producto" name="producto"></select>
+      <div class="dos">
+        <div><label for="reg-cantidad">3. ¿Cuánto?</label><input id="reg-cantidad" name="cantidad" type="number" min="1" inputmode="numeric" required></div>
+        <div><label for="reg-unidad">Unidad</label><select id="reg-unidad" name="unidad"></select></div>
+      </div>
+      <div class="dos">
+        <div><label for="reg-distrito">4. Distrito</label><select id="reg-distrito" name="distrito"></select></div>
+        <div><label for="reg-corregimiento">Corregimiento</label><input id="reg-corregimiento" name="corregimiento" placeholder="Ej.: Pajonal"></div>
+      </div>
+      <fieldset><legend>¿Cómo se entrega? (puede marcar varias)</legend>
+        <label class="opcion"><input type="checkbox" name="entrega" value="finca"> Se recoge en la finca</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="punto"> Se lleva a un punto acordado</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="mercado"> En el mercado de Penonomé</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="transporte"> Con transportista</label>
+      </fieldset>
+      <label for="reg-precio">Precio por unidad (si quiere ponerlo)</label>
+      <input id="reg-precio" name="precio" type="number" min="0" step="0.25" inputmode="decimal" placeholder="Se puede dejar en blanco">
+      <label for="reg-nombre">Nombre para mostrar (puede ser el de la finca)</label>
+      <input id="reg-nombre" name="nombre" placeholder="Ej.: Finca El Guayabo">
+      <ul id="reg-errores" class="errores" aria-live="assertive"></ul>
+      <button class="boton boton-ancho" type="submit">Preparar mensaje</button>
+    </form>
+    <div id="reg-resultado" class="resultado" hidden>
+      <h3>Este es el mensaje para WhatsApp</h3>
+      <pre id="reg-texto"></pre>
+      <button type="button" id="reg-copiar" class="boton boton-whatsapp">Copiar mensaje</button>
+      <p id="reg-copiado" aria-live="polite"></p>
+    </div>
+  </div></section>
+</main>
+<footer class="pie"><div class="contenedor">Conecta Agro es parte de Conecta Coclé (Blue Labs). Prototipo BLS-CC-AGRO-001 · datos ficticios del <span id="fecha-datos"></span>.</div></footer>
+<dialog id="dialogo-mensaje" aria-labelledby="titulo-mensaje">
+  <h3 id="titulo-mensaje">Mensaje listo</h3>
+  <pre id="mensaje-texto"></pre>
+  <p id="mensaje-numero" class="nota"></p>
+  <p class="nota"><strong>Cuídate:</strong> no pagues por adelantado a alguien que no conoces. Conecta Agro no cobra ni maneja pagos.</p>
+  <button type="button" id="cerrar-mensaje" class="boton">Cerrar</button>
+</dialog>
+<script>// Conecta Agro (BLS-CC-AGRO-001): reglas del prototipo, sin dependencias.
+// Se usa igual en las pruebas (node --test) y dentro de la página del prototipo,
+// donde scripts/armar-prototipo.mjs lo copia tal cual quitando las palabras «export».
+//
+// Este archivo NO publica nada y no forma parte de la compilación de Conecta Coclé.
+
+const DISTRITOS = ['Penonomé', 'Antón', 'La Pintada', 'Natá', 'Aguadulce', 'Olá'];
+
+const TIPOS_COMPRADOR = {
+  fonda: 'Fonda',
+  restaurante: 'Restaurante',
+  supermercado: 'Supermercado o minisúper',
+  comerciante: 'Comerciante o revendedor',
+  mayorista: 'Compra al por mayor',
+  hogar: 'Casa o familia',
+  productor: 'Productor que necesita insumos'
+};
+
+const ENTREGAS = {
+  finca: 'Se recoge en la finca',
+  punto: 'Se lleva a un punto acordado',
+  mercado: 'Se entrega en el mercado de Penonomé',
+  transporte: 'Se manda con transportista'
+};
+
+const UNIDADES = {
+  quintal: 'quintal',
+  saco: 'saco',
+  ciento: 'ciento',
+  libra: 'libra',
+  docena: 'docena',
+  cubeta: 'cubeta (30 huevos)',
+  botella: 'botella',
+  galon: 'galón',
+  unidad: 'unidad',
+  cabeza: 'cabeza',
+  racimo: 'racimo',
+  caja: 'caja',
+  viaje: 'viaje'
+};
+
+const PLURALES = {
+  quintal: 'quintales', saco: 'sacos', ciento: 'cientos', libra: 'libras', docena: 'docenas', cubeta: 'cubetas (de 30 huevos)',
+  botella: 'botellas', galon: 'galones', unidad: 'unidades', cabeza: 'cabezas', racimo: 'racimos', caja: 'cajas', viaje: 'viajes'
+};
+
+function cantidadTexto(n, unidad) {
+  return `${n} ${Number(n) === 1 ? (UNIDADES[unidad] ?? unidad) : (PLURALES[unidad] ?? unidad)}`;
+}
+
+// Catálogo inicial. «dias» es cuántos días vive una publicación sin que el productor la confirme:
+// lo perecedero caduca rápido para no mostrar mercancía que ya se vendió o se dañó.
+const CATALOGO = [
+  { id: 'maiz-nuevo', nombre: 'Maíz nuevo (mazorca)', grupo: 'granos', unidades: ['ciento', 'unidad', 'saco'], dias: 3, sinonimos: ['maiz nuevo', 'mazorca', 'mazorcas', 'elote', 'maiz tierno', 'chocolo'] },
+  { id: 'maiz-seco', nombre: 'Maíz seco en grano', grupo: 'granos', unidades: ['quintal', 'saco', 'libra'], dias: 21, sinonimos: ['maiz seco', 'maiz', 'grano', 'maiz en grano', 'maiz para gallinas', 'maiz pilado'] },
+  { id: 'arroz', nombre: 'Arroz en cáscara', grupo: 'granos', unidades: ['quintal', 'saco'], dias: 21, sinonimos: ['arroz', 'arroz en cascara', 'arroz chino'] },
+  { id: 'frijol', nombre: 'Frijol y guandú', grupo: 'granos', unidades: ['quintal', 'libra'], dias: 14, sinonimos: ['frijol', 'frijoles', 'poroto', 'guandu', 'guandú', 'chiricano'] },
+  { id: 'yuca', nombre: 'Yuca', grupo: 'raices', unidades: ['quintal', 'saco', 'libra'], dias: 5, sinonimos: ['yuca', 'yucas'] },
+  { id: 'name', nombre: 'Ñame', grupo: 'raices', unidades: ['quintal', 'saco', 'libra'], dias: 14, sinonimos: ['name', 'ñame', 'ñame diamante', 'name baboso'] },
+  { id: 'otoe', nombre: 'Otoe', grupo: 'raices', unidades: ['quintal', 'saco', 'libra'], dias: 10, sinonimos: ['otoe', 'otoes', 'malanga'] },
+  { id: 'naranja', nombre: 'Naranja', grupo: 'frutas', unidades: ['ciento', 'saco'], dias: 7, sinonimos: ['naranja', 'naranjas', 'naranja de jugo', 'churuquita'] },
+  { id: 'platano', nombre: 'Plátano y guineo', grupo: 'frutas', unidades: ['ciento', 'racimo'], dias: 6, sinonimos: ['platano', 'plátanos', 'guineo', 'guineos', 'banano', 'chira'] },
+  { id: 'frutas', nombre: 'Otras frutas', grupo: 'frutas', unidades: ['ciento', 'unidad', 'caja', 'libra'], dias: 5, sinonimos: ['mango', 'mangos', 'pina', 'piña', 'papaya', 'sandia', 'sandía', 'melon', 'aguacate', 'guanabana', 'maracuya', 'fruta', 'frutas'] },
+  { id: 'hortalizas', nombre: 'Legumbres y hortalizas', grupo: 'hortalizas', unidades: ['libra', 'caja', 'saco', 'quintal'], dias: 4, sinonimos: ['tomate', 'aji', 'ají', 'pimenton', 'cebolla', 'zapallo', 'pepino', 'culantro', 'lechuga', 'repollo', 'habichuela', 'legumbres', 'verduras', 'hortalizas'] },
+  { id: 'huevos', nombre: 'Huevos', grupo: 'aves', unidades: ['cubeta', 'docena'], dias: 7, sinonimos: ['huevo', 'huevos', 'huevos de patio', 'huevos de gallina', 'cubeta de huevos'] },
+  { id: 'aves', nombre: 'Gallinas, pollos y patos', grupo: 'aves', unidades: ['unidad', 'libra'], dias: 7, sinonimos: ['gallina', 'gallinas', 'pollo', 'pollos', 'gallina de patio', 'pato', 'patos', 'pavo', 'aves'] },
+  { id: 'leche', nombre: 'Leche fresca', grupo: 'leche', unidades: ['botella', 'galon'], dias: 2, sinonimos: ['leche', 'leche de vaca', 'leche fresca', 'leche cruda'] },
+  { id: 'queso', nombre: 'Queso y derivados', grupo: 'leche', unidades: ['libra', 'unidad'], dias: 5, sinonimos: ['queso', 'queso blanco', 'queso prensado', 'cuajada', 'mantequilla', 'suero', 'nata'] },
+  { id: 'ganado', nombre: 'Ganado vacuno', grupo: 'ganado', unidades: ['cabeza'], dias: 15, sinonimos: ['ganado', 'novillo', 'novillos', 'vaca', 'vacas', 'ternero', 'terneros', 'toro', 'reses', 'res'] },
+  { id: 'cerdos-ovejas', nombre: 'Cerdos, ovejas y cabras', grupo: 'ganado', unidades: ['cabeza', 'libra'], dias: 15, sinonimos: ['cerdo', 'cerdos', 'puerco', 'puercos', 'oveja', 'ovejas', 'chivo', 'cabra', 'cabras', 'carnero'] },
+  { id: 'semillas', nombre: 'Semillas para sembrar', grupo: 'insumos', unidades: ['libra', 'saco', 'unidad'], dias: 30, sinonimos: ['semilla', 'semillas', 'semilla de maiz', 'semilla de arroz', 'plantones', 'semilla criolla'] },
+  { id: 'fertilizantes', nombre: 'Abonos y fertilizantes', grupo: 'insumos', unidades: ['saco', 'quintal'], dias: 30, sinonimos: ['abono', 'abonos', 'fertilizante', 'fertilizantes', 'urea', '12-24-12', 'gallinaza', 'abono organico'] },
+  { id: 'herramientas', nombre: 'Herramientas agrícolas', grupo: 'insumos', unidades: ['unidad'], dias: 30, sinonimos: ['herramienta', 'herramientas', 'machete', 'coa', 'bomba de mochila', 'fumigadora', 'pala', 'carretilla', 'alambre de puas', 'motoguadana'] },
+  { id: 'transporte', nombre: 'Transporte de carga', grupo: 'servicios', unidades: ['viaje', 'quintal'], dias: 7, sinonimos: ['transporte', 'flete', 'fletes', 'camion', 'camión', 'pickup', 'carga', 'llevar mercancia', 'acarreo', 'transportista'] }
+];
+
+const GRUPOS = {
+  granos: 'Granos', raices: 'Yuca, ñame y otoe', frutas: 'Frutas', hortalizas: 'Legumbres y hortalizas',
+  aves: 'Huevos y aves', leche: 'Leche y queso', ganado: 'Ganado', insumos: 'Semillas, abonos y herramientas', servicios: 'Transporte'
+};
+
+const DIA = 24 * 3600 * 1000;
+
+function normalizar(texto) {
+  return String(texto ?? '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 -]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Fechas como texto AAAA-MM-DD (día en Panamá). Se trabaja en UTC para que las cuentas no dependan del teléfono.
+function aFecha(texto) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto ?? '')) throw new Error(`Fecha inválida: ${texto}`);
+  return new Date(`${texto}T00:00:00Z`);
+}
+function aTexto(fecha) { return fecha.toISOString().slice(0, 10); }
+function sumarDias(texto, dias) { return aTexto(new Date(aFecha(texto).getTime() + dias * DIA)); }
+function diasEntre(desde, hasta) { return Math.round((aFecha(hasta) - aFecha(desde)) / DIA); }
+
+function producto(id) { return CATALOGO.find(p => p.id === id); }
+
+// Una publicación caduca lo que pase primero: la fecha que dio el productor o los días del producto
+// contados desde la última vez que la confirmó. Así una oferta de leche no sigue en pantalla una semana después.
+function caducidad(pub) {
+  const p = producto(pub.producto);
+  if (!p) throw new Error(`Producto desconocido: ${pub.producto}`);
+  const porProducto = sumarDias(pub.actualizado, p.dias);
+  if (!pub.hasta) return porProducto;
+  return pub.hasta < porProducto ? pub.hasta : porProducto;
+}
+
+function estado(pub, hoy) {
+  if (pub.estado === 'vendida' || pub.estado === 'resuelta') return pub.estado;
+  if (pub.estado === 'pausada') return 'pausada';
+  if (pub.desde && hoy < pub.desde) return 'proxima';
+  return hoy > caducidad(pub) ? 'caducada' : 'activa';
+}
+
+function visibles(lista, hoy) {
+  return lista.filter(p => ['activa', 'proxima'].includes(estado(p, hoy)));
+}
+
+// Confirmar una publicación («SIGUE» por WhatsApp) solo mueve la fecha de actualización.
+function confirmar(pub, hoy) { return { ...pub, actualizado: hoy, estado: 'activa' }; }
+
+function textoCaducidad(pub, hoy) {
+  const fin = caducidad(pub);
+  const quedan = diasEntre(hoy, fin);
+  const hace = diasEntre(pub.actualizado, hoy);
+  const actualizado = hace <= 0 ? 'Actualizado hoy' : hace === 1 ? 'Actualizado ayer' : `Actualizado hace ${hace} días`;
+  const vence = quedan < 0 ? 'ya venció' : quedan === 0 ? 'vence hoy' : quedan === 1 ? 'vence mañana' : `vence en ${quedan} días`;
+  return `${actualizado} · ${vence}`;
+}
+
+// Búsqueda por palabras cotidianas: «maiz nuevo en Toabre», «necesito huevos para fonda», «flete a Penonome».
+function interpretar(consulta) {
+  const q = ` ${normalizar(consulta)} `;
+  const productos = [];
+  for (const p of CATALOGO) {
+    let mejor = 0;
+    for (const s of [p.nombre, ...p.sinonimos]) {
+      const n = normalizar(s);
+      if (n && q.includes(` ${n} `)) mejor = Math.max(mejor, n.length);
+    }
+    if (mejor) productos.push({ id: p.id, peso: mejor });
+  }
+  productos.sort((a, b) => b.peso - a.peso);
+  // «maíz nuevo» también contiene «maíz»: si hay un sinónimo más largo dentro del mismo grupo de granos, gana ese.
+  const ids = productos.map(p => p.id);
+  if (ids.includes('maiz-nuevo') && ids.includes('maiz-seco') && !/ seco /.test(q)) ids.splice(ids.indexOf('maiz-seco'), 1);
+  const distrito = DISTRITOS.find(d => q.includes(` ${normalizar(d)} `)) ?? null;
+  const vende = / (vendo|vender|tengo|ofrezco|me sobra|me sobro) /.test(q);
+  const busca = / (compro|comprar|busco|necesito|donde|quien vende|consigo|ocupo) /.test(q);
+  return { productos: ids, distrito, intencion: vende && !busca ? 'vender' : busca && !vende ? 'comprar' : null, texto: q.trim() };
+}
+
+function buscar({ ofertas, solicitudes, productores }, consulta, { hoy, distrito, tipo } = {}) {
+  const i = interpretar(consulta);
+  const d = distrito || i.distrito;
+  const quiere = tipo || (i.intencion === 'vender' ? 'solicitudes' : i.intencion === 'comprar' ? 'ofertas' : 'todo');
+  const casa = pub => {
+    if (i.productos.length && !i.productos.includes(pub.producto)) return false;
+    if (!i.productos.length && i.texto) {
+      const extra = normalizar(`${producto(pub.producto)?.nombre} ${pub.detalle ?? ''} ${pub.corregimiento ?? ''}`);
+      const palabras = i.texto.split(' ').filter(w => w.length > 3 && !['donde', 'necesito', 'busco', 'quien', 'vende', 'compro'].includes(w));
+      if (palabras.length && !palabras.some(w => extra.includes(w))) return false;
+    }
+    return !d || pub.distrito === d;
+  };
+  const ordenar = lista => lista.sort((a, b) => (b.actualizado > a.actualizado ? 1 : b.actualizado < a.actualizado ? -1 : 0));
+  return {
+    interpretacion: { ...i, distrito: d, tipo: quiere },
+    ofertas: quiere === 'solicitudes' ? [] : ordenar(visibles(ofertas, hoy).filter(casa)),
+    solicitudes: quiere === 'ofertas' ? [] : ordenar(visibles(solicitudes, hoy).filter(casa)),
+    productores: productores.filter(p => (!d || p.distrito === d) && (!i.productos.length || p.productos.some(x => i.productos.includes(x))))
+  };
+}
+
+// Coincidencias: para cada oferta activa, las solicitudes activas del mismo producto y unidad.
+// Primero las del mismo distrito. Es lo que permitiría avisar «alguien busca lo que tienes».
+function coincidencias(ofertas, solicitudes, hoy) {
+  const s = visibles(solicitudes, hoy);
+  return visibles(ofertas, hoy).map(o => ({
+    oferta: o.id,
+    solicitudes: s.filter(x => x.producto === o.producto && x.unidad === o.unidad)
+      .sort((a, b) => Number(b.distrito === o.distrito) - Number(a.distrito === o.distrito))
+      .map(x => x.id)
+  })).filter(c => c.solicitudes.length);
+}
+
+// Mensaje de WhatsApp que el comprador manda al productor (o al revés). En el prototipo nunca se abre WhatsApp:
+// los números son ficticios y solo se muestra el texto.
+function mensajeContacto(pub, tipoPub) {
+  const p = producto(pub.producto);
+  const cant = cantidadTexto(pub.cantidad, pub.unidad);
+  if (tipoPub === 'oferta') return `Hola, vi en Conecta Agro su ${p.nombre.toLowerCase()} (${cant}) en ${pub.corregimiento}, ${pub.distrito}. ¿Todavía lo tiene disponible? Ref. ${pub.id}`;
+  return `Hola, vi en Conecta Agro que busca ${p.nombre.toLowerCase()} (${cant}) para ${pub.lugar ?? pub.distrito}. Yo puedo venderle. Ref. ${pub.id}`;
+}
+
+// Registro asistido: la persona responde cuatro preguntas (en persona o por WhatsApp) y sale el mensaje
+// que el equipo de Conecta revisa antes de publicar. Nada se publica sin «autorizo».
+function mensajeRegistro({ rol, producto: prod, cantidad, unidad, distrito, corregimiento, entrega, precio, nombre }) {
+  const p = producto(prod);
+  const errores = [];
+  if (!['vendo', 'busco'].includes(rol)) errores.push('Falta decir si vende o busca.');
+  if (!p) errores.push('Falta el producto.');
+  if (!(Number(cantidad) > 0)) errores.push('Falta la cantidad.');
+  if (p && !p.unidades.includes(unidad)) errores.push(`Para ${p.nombre.toLowerCase()} la unidad debe ser: ${p.unidades.map(u => UNIDADES[u]).join(', ')}.`);
+  if (!DISTRITOS.includes(distrito)) errores.push('Falta el distrito.');
+  if (errores.length) return { errores, texto: '' };
+  const lineas = [
+    'CONECTA-AGRO-1',
+    `${rol === 'vendo' ? 'VENDO' : 'BUSCO'}: ${p.nombre}`,
+    `Cantidad: ${cantidad} ${UNIDADES[unidad]}`,
+    `Lugar: ${corregimiento ? corregimiento + ', ' : ''}${distrito}`,
+    `Entrega: ${(entrega ?? []).map(e => ENTREGAS[e]).join('; ') || 'a conversar'}`,
+    `Precio: ${precio ? 'B/. ' + Number(precio).toFixed(2) + ' por ' + UNIDADES[unidad] : 'a conversar'}`,
+    `Nombre para mostrar: ${nombre || '(sin nombre)'}`,
+    '',
+    'Para publicarlo responde AUTORIZO. Puedes borrarlo cuando quieras respondiendo BORRAR.'
+  ];
+  return { errores: [], texto: lineas.join('\n') };
+}
+
+const TEL_FICTICIO = /^5070000\d{4}$/;
+
+// Reglas de los datos. En el prototipo todo debe ser ficticio; en producción (futura) la regla cambia:
+// teléfono real solo con autorización escrita registrada (código AUT-…), igual que en Conecta Coclé.
+function validar(datos, { hoy, modo = 'prueba' } = {}) {
+  const errores = [];
+  const ids = new Set();
+  const prod = new Set(CATALOGO.map(p => p.id));
+  const productores = new Map((datos.productores ?? []).map(p => [p.id, p]));
+  const revisarId = (x, donde) => {
+    if (!x.id) errores.push(`${donde}: falta id`);
+    else if (ids.has(x.id)) errores.push(`${donde}: id repetido ${x.id}`);
+    ids.add(x.id);
+  };
+  const revisarContacto = (x, donde) => {
+    const c = x.contacto ?? {};
+    if (modo === 'prueba') {
+      if (x.ficticio !== true) errores.push(`${donde} ${x.id}: en el prototipo todo debe llevar ficticio: true`);
+      if (c.whatsapp && !TEL_FICTICIO.test(c.whatsapp)) errores.push(`${donde} ${x.id}: el WhatsApp debe ser ficticio (5070000xxxx)`);
+    } else if (c.whatsapp && !/^AUT-\d{8}-\d{3}$/.test(c.autorizacion ?? '')) {
+      errores.push(`${donde} ${x.id}: un teléfono solo se muestra con autorización registrada (AUT-AAAAMMDD-NNN)`);
+    }
+  };
+  for (const p of datos.productores ?? []) {
+    revisarId(p, 'productor');
+    revisarContacto(p, 'productor');
+    if (!DISTRITOS.includes(p.distrito)) errores.push(`productor ${p.id}: distrito desconocido ${p.distrito}`);
+    for (const x of p.productos ?? []) if (!prod.has(x)) errores.push(`productor ${p.id}: producto desconocido ${x}`);
+    if (p.ubicacionPrivada) errores.push(`productor ${p.id}: la ubicación exacta de la finca no se guarda en datos públicos`);
+  }
+  const revisarPub = (x, donde) => {
+    revisarId(x, donde);
+    const p = producto(x.producto);
+    if (!p) { errores.push(`${donde} ${x.id}: producto desconocido ${x.producto}`); return; }
+    if (!p.unidades.includes(x.unidad)) errores.push(`${donde} ${x.id}: unidad ${x.unidad} no sirve para ${p.id}`);
+    if (!(x.cantidad > 0)) errores.push(`${donde} ${x.id}: cantidad inválida`);
+    if (!DISTRITOS.includes(x.distrito)) errores.push(`${donde} ${x.id}: distrito desconocido ${x.distrito}`);
+    if (x.precio != null && !(x.precio > 0)) errores.push(`${donde} ${x.id}: el precio, si se pone, debe ser mayor que cero`);
+    if (!x.actualizado) errores.push(`${donde} ${x.id}: falta fecha de actualización`);
+    else if (hoy && x.actualizado > hoy) errores.push(`${donde} ${x.id}: fecha de actualización en el futuro`);
+    if (!(x.entrega ?? []).length) errores.push(`${donde} ${x.id}: falta modalidad de entrega`);
+    for (const e of x.entrega ?? []) if (!ENTREGAS[e]) errores.push(`${donde} ${x.id}: entrega desconocida ${e}`);
+    if (x.contactoAutorizado !== true) errores.push(`${donde} ${x.id}: sin contacto autorizado no se publica`);
+  };
+  for (const o of datos.ofertas ?? []) {
+    revisarPub(o, 'oferta');
+    if (!productores.has(o.productor)) errores.push(`oferta ${o.id}: productor ${o.productor} no existe`);
+    if (modo === 'prueba' && o.ficticio !== true) errores.push(`oferta ${o.id}: debe llevar ficticio: true`);
+  }
+  for (const s of datos.solicitudes ?? []) {
+    revisarPub(s, 'solicitud');
+    if (!TIPOS_COMPRADOR[s.comprador]) errores.push(`solicitud ${s.id}: tipo de comprador desconocido ${s.comprador}`);
+    if (modo === 'prueba' && s.ficticio !== true) errores.push(`solicitud ${s.id}: debe llevar ficticio: true`);
+    revisarContacto(s, 'solicitud');
+  }
+  return errores;
+}
+
+const DATOS = {"aviso":"DATOS FICTICIOS PARA PRUEBAS. Ningún nombre, finca, teléfono, cantidad ni precio corresponde a una persona o negocio real. Los teléfonos 5070000xxxx no existen.","hoy":"2026-12-24","productores":[{"id":"p-01","ficticio":true,"nombre":"Finca El Guayabo (ficticia)","tipo":"productor","distrito":"Penonomé","corregimiento":"Toabré","productos":["maiz-nuevo","yuca","name"],"entrega":["finca","transporte"],"contacto":{"whatsapp":"50700000101"},"verificado":"visita","registro":"asistido"},{"id":"p-02","ficticio":true,"nombre":"Huevos de Patio La Loma (ficticio)","tipo":"productor","distrito":"Penonomé","corregimiento":"Pajonal","productos":["huevos","aves"],"entrega":["punto","mercado"],"contacto":{"whatsapp":"50700000102"},"verificado":"whatsapp","registro":"whatsapp"},{"id":"p-03","ficticio":true,"nombre":"Lechería Los Corotúes (ficticia)","tipo":"productor","distrito":"Antón","corregimiento":"San Juan de Dios","productos":["leche","queso"],"entrega":["finca","punto"],"contacto":{"whatsapp":"50700000103"},"verificado":"visita","registro":"asistido"},{"id":"p-04","ficticio":true,"nombre":"Grupo de Productoras Las Lomitas (ficticio)","tipo":"asociacion","distrito":"La Pintada","corregimiento":"Piedras Gordas","productos":["otoe","name","frijol"],"entrega":["transporte","mercado"],"contacto":{"whatsapp":"50700000104"},"verificado":"sin-verificar","registro":"feria"},{"id":"p-05","ficticio":true,"nombre":"Naranjal Cerro Verde (ficticio)","tipo":"productor","distrito":"Penonomé","corregimiento":"Chiguirí Arriba","productos":["naranja","platano"],"entrega":["finca","transporte"],"contacto":{"whatsapp":"50700000105"},"verificado":"visita","registro":"feria"},{"id":"p-06","ficticio":true,"nombre":"Ganadería El Espavé (ficticia)","tipo":"productor","distrito":"Natá","corregimiento":"Capellanía","productos":["ganado","maiz-seco"],"entrega":["finca"],"contacto":{"whatsapp":"50700000106"},"verificado":"whatsapp","registro":"whatsapp"},{"id":"p-07","ficticio":true,"nombre":"Hortalizas Doña Prueba (ficticia)","tipo":"productor","distrito":"Olá","corregimiento":"El Copé","productos":["hortalizas","frutas"],"entrega":["transporte","punto"],"contacto":{"whatsapp":"50700000107"},"verificado":"sin-verificar","registro":"asistido"},{"id":"t-01","ficticio":true,"nombre":"Fletes El Copé–Penonomé (ficticio)","tipo":"transportista","distrito":"Olá","corregimiento":"El Copé","productos":["transporte"],"entrega":["transporte"],"contacto":{"whatsapp":"50700000201"},"verificado":"whatsapp","registro":"whatsapp"},{"id":"t-02","ficticio":true,"nombre":"Pickup Toabré (ficticio)","tipo":"transportista","distrito":"Penonomé","corregimiento":"Toabré","productos":["transporte"],"entrega":["transporte"],"contacto":{"whatsapp":"50700000202"},"verificado":"sin-verificar","registro":"asistido"},{"id":"i-01","ficticio":true,"nombre":"Agroinsumos de Prueba (ficticio)","tipo":"proveedor","distrito":"Aguadulce","corregimiento":"Aguadulce","productos":["semillas","fertilizantes","herramientas"],"entrega":["punto","transporte"],"contacto":{"whatsapp":"50700000301"},"verificado":"visita","registro":"asistido"}],"ofertas":[{"id":"OF-001","ficticio":true,"productor":"p-01","producto":"maiz-nuevo","detalle":"Mazorca blanca, recién cortada","cantidad":8,"unidad":"ciento","precio":14,"distrito":"Penonomé","corregimiento":"Toabré","entrega":["finca","transporte"],"actualizado":"2026-12-23","hasta":"2026-12-27","contactoAutorizado":true},{"id":"OF-002","ficticio":true,"productor":"p-01","producto":"yuca","detalle":"Yuca fresca, sin parafina","cantidad":20,"unidad":"quintal","precio":null,"distrito":"Penonomé","corregimiento":"Toabré","entrega":["finca"],"actualizado":"2026-12-22","contactoAutorizado":true},{"id":"OF-003","ficticio":true,"productor":"p-02","producto":"huevos","detalle":"Huevos de patio, color marrón","cantidad":15,"unidad":"cubeta","precio":6.5,"distrito":"Penonomé","corregimiento":"Pajonal","entrega":["punto","mercado"],"actualizado":"2026-12-24","contactoAutorizado":true},{"id":"OF-004","ficticio":true,"productor":"p-03","producto":"leche","detalle":"Ordeño de la mañana","cantidad":40,"unidad":"botella","precio":null,"distrito":"Antón","corregimiento":"San Juan de Dios","entrega":["finca"],"actualizado":"2026-12-24","contactoAutorizado":true},{"id":"OF-005","ficticio":true,"productor":"p-03","producto":"queso","detalle":"Queso blanco prensado","cantidad":25,"unidad":"libra","precio":3.75,"distrito":"Antón","corregimiento":"San Juan de Dios","entrega":["finca","punto"],"actualizado":"2026-12-21","contactoAutorizado":true},{"id":"OF-006","ficticio":true,"productor":"p-04","producto":"otoe","detalle":"Otoe blanco","cantidad":12,"unidad":"quintal","precio":60,"distrito":"La Pintada","corregimiento":"Piedras Gordas","entrega":["transporte","mercado"],"actualizado":"2026-12-20","contactoAutorizado":true},{"id":"OF-007","ficticio":true,"productor":"p-05","producto":"naranja","detalle":"Naranja de jugo, se cosecha a pedido","cantidad":30,"unidad":"ciento","precio":5,"distrito":"Penonomé","corregimiento":"Chiguirí Arriba","entrega":["finca","transporte"],"actualizado":"2026-12-19","desde":"2026-12-26","contactoAutorizado":true},{"id":"OF-008","ficticio":true,"productor":"p-06","producto":"ganado","detalle":"Novillos de levante","cantidad":6,"unidad":"cabeza","precio":null,"distrito":"Natá","corregimiento":"Capellanía","entrega":["finca"],"actualizado":"2026-12-15","contactoAutorizado":true},{"id":"OF-009","ficticio":true,"productor":"p-07","producto":"hortalizas","detalle":"Ají dulce y culantro","cantidad":3,"unidad":"caja","precio":null,"distrito":"Olá","corregimiento":"El Copé","entrega":["transporte"],"actualizado":"2026-12-16","contactoAutorizado":true},{"id":"OF-010","ficticio":true,"productor":"t-01","producto":"transporte","detalle":"Viajes martes y viernes El Copé → Penonomé, camión pequeño","cantidad":2,"unidad":"viaje","precio":null,"distrito":"Olá","corregimiento":"El Copé","entrega":["transporte"],"actualizado":"2026-12-22","contactoAutorizado":true},{"id":"OF-011","ficticio":true,"productor":"t-02","producto":"transporte","detalle":"Pickup, sale los sábados temprano al mercado de Penonomé","cantidad":1,"unidad":"viaje","precio":null,"distrito":"Penonomé","corregimiento":"Toabré","entrega":["transporte"],"actualizado":"2026-12-23","contactoAutorizado":true},{"id":"OF-012","ficticio":true,"productor":"i-01","producto":"fertilizantes","detalle":"Abono completo en saco","cantidad":50,"unidad":"saco","precio":null,"distrito":"Aguadulce","corregimiento":"Aguadulce","entrega":["punto","transporte"],"actualizado":"2026-12-10","contactoAutorizado":true},{"id":"OF-013","ficticio":true,"productor":"p-01","producto":"maiz-nuevo","detalle":"Esta ya se vendió: el prototipo no la muestra","cantidad":5,"unidad":"ciento","precio":13,"distrito":"Penonomé","corregimiento":"Toabré","entrega":["finca"],"actualizado":"2026-12-17","estado":"vendida","contactoAutorizado":true},{"id":"OF-014","ficticio":true,"productor":"p-03","producto":"leche","detalle":"Esta caducó: lleva días sin confirmarse","cantidad":30,"unidad":"botella","precio":null,"distrito":"Antón","corregimiento":"San Juan de Dios","entrega":["finca"],"actualizado":"2026-12-19","contactoAutorizado":true}],"solicitudes":[{"id":"SO-001","ficticio":true,"comprador":"fonda","nombre":"Fonda de prueba en Penonomé (ficticia)","producto":"yuca","cantidad":2,"unidad":"quintal","frecuencia":"semanal","precio":null,"distrito":"Penonomé","corregimiento":"Penonomé","lugar":"cabecera de Penonomé","entrega":["punto"],"actualizado":"2026-12-23","contacto":{"whatsapp":"50700000401"},"contactoAutorizado":true},{"id":"SO-002","ficticio":true,"comprador":"restaurante","nombre":"Restaurante de prueba en Antón (ficticio)","producto":"huevos","cantidad":10,"unidad":"cubeta","frecuencia":"semanal","precio":6,"distrito":"Antón","corregimiento":"Antón","lugar":"Antón cabecera","entrega":["punto","transporte"],"actualizado":"2026-12-24","contacto":{"whatsapp":"50700000402"},"contactoAutorizado":true},{"id":"SO-003","ficticio":true,"comprador":"supermercado","nombre":"Minisúper de prueba (ficticio)","producto":"maiz-nuevo","cantidad":5,"unidad":"ciento","frecuencia":"una_vez","precio":null,"distrito":"Penonomé","corregimiento":"Penonomé","lugar":"cabecera de Penonomé","entrega":["punto"],"actualizado":"2026-12-23","hasta":"2026-12-30","contacto":{"whatsapp":"50700000403"},"contactoAutorizado":true},{"id":"SO-004","ficticio":true,"comprador":"mayorista","nombre":"Comprador mayorista de prueba (ficticio)","producto":"name","cantidad":40,"unidad":"quintal","frecuencia":"mensual","precio":null,"distrito":"Aguadulce","corregimiento":"Aguadulce","lugar":"Aguadulce","entrega":["transporte"],"actualizado":"2026-12-20","contacto":{"whatsapp":"50700000404"},"contactoAutorizado":true},{"id":"SO-005","ficticio":true,"comprador":"productor","nombre":"Productor de prueba de Río Hato (ficticio)","producto":"semillas","cantidad":2,"unidad":"saco","frecuencia":"una_vez","precio":null,"distrito":"Antón","corregimiento":"Río Hato","lugar":"Río Hato","entrega":["punto"],"actualizado":"2026-12-18","contacto":{"whatsapp":"50700000405"},"contactoAutorizado":true},{"id":"SO-006","ficticio":true,"comprador":"comerciante","nombre":"Puesto de prueba en el mercado (ficticio)","producto":"transporte","cantidad":1,"unidad":"viaje","frecuencia":"semanal","precio":null,"distrito":"Penonomé","corregimiento":"Penonomé","lugar":"de Pajonal al mercado de Penonomé","entrega":["transporte"],"actualizado":"2026-12-22","contacto":{"whatsapp":"50700000406"},"contactoAutorizado":true},{"id":"SO-007","ficticio":true,"comprador":"fonda","nombre":"Fonda de prueba en Natá (ficticia)","producto":"queso","cantidad":10,"unidad":"libra","frecuencia":"semanal","precio":null,"distrito":"Natá","corregimiento":"Natá","lugar":"Natá cabecera","entrega":["punto"],"actualizado":"2026-12-22","contacto":{"whatsapp":"50700000407"},"contactoAutorizado":true},{"id":"SO-008","ficticio":true,"comprador":"hogar","nombre":"Familia de prueba (ficticia)","producto":"aves","cantidad":3,"unidad":"unidad","frecuencia":"una_vez","precio":null,"distrito":"Penonomé","corregimiento":"El Coco","lugar":"El Coco","entrega":["punto"],"actualizado":"2026-12-12","contacto":{"whatsapp":"50700000408"},"contactoAutorizado":true}]};
+document.getElementById('fecha-datos').textContent = DATOS.hoy;
+// Conecta Agro: interfaz del prototipo. Usa las funciones de lib/agro.mjs, que el armado copia antes de este archivo,
+// y los datos ficticios en DATOS. No hace ninguna petición a internet ni abre WhatsApp.
+(() => {
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs = {}, ...hijos) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const h of hijos.flat()) if (h != null && h !== false) n.append(h.nodeType ? h : document.createTextNode(String(h)));
+    return n;
+  };
+  const ICONOS = { granos: '🌽', raices: '🥔', frutas: '🍊', hortalizas: '🥬', aves: '🥚', leche: '🥛', ganado: '🐄', insumos: '🌱', servicios: '🚚' };
+  const VERIF = { visita: 'Visitado en persona', whatsapp: 'Confirmado por WhatsApp', 'sin-verificar': 'Sin verificar todavía' };
+  const productores = new Map(DATOS.productores.map(p => [p.id, p]));
+  const estadoApp = { tab: 'ofertas', q: '', distrito: '', grupo: '', desplazamiento: 0 };
+  const hoy = () => sumarDias(DATOS.hoy, estadoApp.desplazamiento);
+  const dinero = n => `B/. ${Number(n).toFixed(2)}`;
+
+  function tarjeta(pub, tipo) {
+    const p = producto(pub.producto);
+    const quien = tipo === 'oferta' ? productores.get(pub.productor) : null;
+    const est = estado(pub, hoy());
+    return el('article', { class: 'tarjeta' },
+      el('div', { class: 'tarjeta-cabeza' },
+        el('span', { class: 'icono', 'aria-hidden': 'true' }, ICONOS[p.grupo]),
+        el('div', {},
+          el('h3', {}, tipo === 'oferta' ? p.nombre : `Se busca: ${p.nombre.toLowerCase()}`),
+          el('p', { class: 'detalle' }, pub.detalle ?? (pub.nombre ? `${TIPOS_COMPRADOR[pub.comprador]} · ${pub.nombre}` : ''))
+        )
+      ),
+      el('dl', { class: 'datos' },
+        el('div', {}, el('dt', {}, 'Cantidad'), el('dd', {}, cantidadTexto(pub.cantidad, pub.unidad), pub.frecuencia && pub.frecuencia !== 'una_vez' ? ` (${pub.frecuencia})` : '')),
+        el('div', {}, el('dt', {}, 'Precio'), el('dd', {}, pub.precio ? `${dinero(pub.precio)} por ${UNIDADES[pub.unidad]}` : 'A conversar')),
+        el('div', {}, el('dt', {}, 'Dónde'), el('dd', {}, `${pub.corregimiento}, ${pub.distrito}`)),
+        el('div', {}, el('dt', {}, 'Entrega'), el('dd', {}, pub.entrega.map(e => ENTREGAS[e]).join(' · ')))
+      ),
+      quien ? el('p', { class: 'quien' }, `${quien.nombre} · `, el('span', { class: `sello sello-${quien.verificado}` }, VERIF[quien.verificado])) : null,
+      el('p', { class: 'vence' }, est === 'proxima' ? `Disponible desde el ${pub.desde} · ${textoCaducidad(pub, hoy())}` : textoCaducidad(pub, hoy())),
+      el('button', { class: 'boton boton-whatsapp', type: 'button', onclick: () => abrirMensaje(pub, tipo) }, 'Escribir por WhatsApp')
+    );
+  }
+
+  function abrirMensaje(pub, tipo) {
+    const quien = tipo === 'oferta' ? productores.get(pub.productor) : pub;
+    $('#mensaje-texto').textContent = mensajeContacto(pub, tipo);
+    $('#mensaje-numero').textContent = `Número de prueba: +${quien.contacto.whatsapp} (no existe). En la versión real, este botón abriría WhatsApp con el mensaje listo.`;
+    $('#dialogo-mensaje').showModal();
+  }
+
+  function filtrarGrupo(lista) {
+    return estadoApp.grupo ? lista.filter(x => producto(x.producto ?? x.productos?.[0])?.grupo === estadoApp.grupo || x.productos?.some(id => producto(id).grupo === estadoApp.grupo)) : lista;
+  }
+
+  function pintar() {
+    const r = buscar(DATOS, estadoApp.q, { hoy: hoy(), distrito: estadoApp.distrito, tipo: 'todo' });
+    const ofertas = filtrarGrupo(r.ofertas), solicitudes = filtrarGrupo(r.solicitudes), dir = filtrarGrupo(r.productores);
+    $('#cuenta-ofertas').textContent = ofertas.length;
+    $('#cuenta-solicitudes').textContent = solicitudes.length;
+    $('#cuenta-productores').textContent = dir.length;
+    for (const b of document.querySelectorAll('[role=tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === estadoApp.tab));
+    const lista = $('#lista');
+    lista.replaceChildren();
+    const i = r.interpretacion;
+    const entendi = [];
+    if (i.productos.length) entendi.push(i.productos.map(id => producto(id).nombre.toLowerCase()).join(', '));
+    if (i.distrito) entendi.push(`en ${i.distrito}`);
+    $('#entendi').textContent = estadoApp.q ? (entendi.length ? `Busco: ${entendi.join(' ')}` : 'No reconocí el producto; muestro lo que se parece.') : '';
+    if (estadoApp.tab === 'ofertas') ofertas.forEach(o => lista.append(tarjeta(o, 'oferta')));
+    if (estadoApp.tab === 'solicitudes') solicitudes.forEach(s => lista.append(tarjeta(s, 'solicitud')));
+    if (estadoApp.tab === 'productores') dir.forEach(p => lista.append(el('article', { class: 'tarjeta' },
+      el('div', { class: 'tarjeta-cabeza' }, el('span', { class: 'icono', 'aria-hidden': 'true' }, ICONOS[producto(p.productos[0]).grupo]),
+        el('div', {}, el('h3', {}, p.nombre), el('p', { class: 'detalle' }, `${{ productor: 'Productor', asociacion: 'Asociación o grupo', transportista: 'Transportista', proveedor: 'Proveedor de insumos' }[p.tipo]} · ${p.corregimiento}, ${p.distrito}`))),
+      el('p', {}, 'Ofrece: ', p.productos.map(id => producto(id).nombre).join(', ')),
+      el('p', { class: 'quien' }, el('span', { class: `sello sello-${p.verificado}` }, VERIF[p.verificado]), ` · Registro: ${{ asistido: 'con ayuda en persona', whatsapp: 'por WhatsApp', feria: 'en una feria' }[p.registro]}`)
+    )));
+    if (!lista.children.length) lista.append(el('div', { class: 'vacio' },
+      el('p', {}, estadoApp.tab === 'ofertas' ? 'Nadie ha publicado eso todavía.' : estadoApp.tab === 'solicitudes' ? 'Nadie está buscando eso todavía.' : 'No hay productores con eso en el directorio.'),
+      el('button', { class: 'boton', type: 'button', onclick: () => mostrar('registro') }, estadoApp.tab === 'ofertas' ? 'Publicar que lo busco' : 'Publicar que lo tengo')));
+    const c = coincidencias(DATOS.ofertas, DATOS.solicitudes, hoy());
+    $('#coincidencias').replaceChildren(...c.map(x => el('li', {}, `${x.oferta} (${producto(DATOS.ofertas.find(o => o.id === x.oferta).producto).nombre}) → ${x.solicitudes.join(', ')}`)));
+    $('#hoy-simulado').textContent = hoy();
+  }
+
+  function mostrar(vista) {
+    for (const v of document.querySelectorAll('[data-vista]')) v.hidden = v.dataset.vista !== vista;
+    window.scrollTo(0, 0);
+    if (vista === 'registro') $('#reg-producto').focus();
+  }
+
+  // Portada: botones grandes
+  $('#ir-comprar').addEventListener('click', () => { estadoApp.tab = 'ofertas'; mostrar('buscar'); pintar(); $('#q').focus(); });
+  $('#ir-vender').addEventListener('click', () => { estadoApp.tab = 'solicitudes'; mostrar('buscar'); pintar(); });
+  $('#ir-transporte').addEventListener('click', () => { estadoApp.q = 'transporte'; $('#q').value = 'transporte'; estadoApp.tab = 'ofertas'; mostrar('buscar'); pintar(); });
+  $('#ir-registro').addEventListener('click', () => mostrar('registro'));
+  for (const b of document.querySelectorAll('[data-volver]')) b.addEventListener('click', () => mostrar('portada'));
+
+  // Búsqueda
+  $('#form-buscar').addEventListener('submit', e => { e.preventDefault(); estadoApp.q = $('#q').value; const i = interpretar(estadoApp.q); if (i.intencion === 'vender') estadoApp.tab = 'solicitudes'; else if (i.intencion === 'comprar') estadoApp.tab = 'ofertas'; pintar(); });
+  $('#q').addEventListener('input', () => { estadoApp.q = $('#q').value; pintar(); });
+  $('#distrito').addEventListener('change', e => { estadoApp.distrito = e.target.value; pintar(); });
+  for (const b of document.querySelectorAll('[role=tab]')) b.addEventListener('click', () => { estadoApp.tab = b.dataset.tab; pintar(); });
+  const chips = $('#grupos');
+  chips.append(el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', 'data-grupo': '' }, 'Todo'));
+  for (const [id, nombre] of Object.entries(GRUPOS)) chips.append(el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', 'data-grupo': id }, `${ICONOS[id]} ${nombre}`));
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    estadoApp.grupo = b.dataset.grupo;
+    for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b));
+    pintar();
+  });
+
+  // Simulador de días (para probar la caducidad)
+  $('#dias').addEventListener('input', e => { estadoApp.desplazamiento = Number(e.target.value); $('#dias-valor').textContent = e.target.value; pintar(); });
+
+  // Registro asistido
+  const regProducto = $('#reg-producto');
+  for (const [g, nombre] of Object.entries(GRUPOS)) {
+    const og = el('optgroup', { label: nombre });
+    CATALOGO.filter(p => p.grupo === g).forEach(p => og.append(el('option', { value: p.id }, p.nombre)));
+    regProducto.append(og);
+  }
+  const regUnidad = $('#reg-unidad');
+  const ponerUnidades = () => { regUnidad.replaceChildren(...producto(regProducto.value).unidades.map(u => el('option', { value: u }, UNIDADES[u]))); };
+  regProducto.addEventListener('change', ponerUnidades);
+  ponerUnidades();
+  for (const d of DISTRITOS) { $('#reg-distrito').append(el('option', { value: d }, d)); $('#distrito').append(el('option', { value: d }, d)); }
+  $('#form-registro').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const r = mensajeRegistro({
+      rol: f.get('rol'), producto: f.get('producto'), cantidad: f.get('cantidad'), unidad: f.get('unidad'),
+      distrito: f.get('distrito'), corregimiento: f.get('corregimiento')?.trim(), entrega: f.getAll('entrega'),
+      precio: f.get('precio'), nombre: f.get('nombre')?.trim()
+    });
+    $('#reg-errores').replaceChildren(...r.errores.map(x => el('li', {}, x)));
+    $('#reg-resultado').hidden = !r.texto;
+    $('#reg-texto').textContent = r.texto;
+    if (r.texto) $('#reg-resultado').scrollIntoView({ block: 'start' });
+  });
+  $('#reg-copiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#reg-texto').textContent); $('#reg-copiado').textContent = 'Copiado. En la versión real se enviaría por WhatsApp al equipo de Conecta.'; }
+    catch { $('#reg-copiado').textContent = 'No se pudo copiar; selecciona el texto y cópialo.'; }
+  });
+  $('#cerrar-mensaje').addEventListener('click', () => $('#dialogo-mensaje').close());
+
+  mostrar('portada');
+  pintar();
+})();
+</script>
+</body>
+</html>

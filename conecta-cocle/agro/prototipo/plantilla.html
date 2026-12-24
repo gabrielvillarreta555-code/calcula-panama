@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conecta Agro · prototipo con datos ficticios</title>
+<meta name="claude:search" content="Prototipo de un tablero agropecuario para comprar y vender productos del campo, con datos ficticios marcados. Se busca por producto y distrito, se ven ofertas disponibles, pedidos de compradores y un directorio, y un formulario guiado prepara un mensaje para WhatsApp. Diseño blanco con azul índigo, botones grandes y pensado para teléfonos.">
+<style>/*ESTILOS*/</style>
+</head>
+<body>
+<div class="aviso-prueba" role="note"><div class="contenedor"><strong>Prototipo con datos ficticios.</strong> No está publicado. Ningún nombre, teléfono, cantidad ni precio es real.</div></div>
+<header class="encabezado"><div class="contenedor">
+  <a class="marca" href="#" data-volver>Conecta <em>Agro</em><small>Coclé · del campo a tu mesa</small></a>
+</div></header>
+<main>
+  <section data-vista="portada" class="portada"><div class="contenedor">
+    <h1>Compra y vende del campo <span>sin dar vueltas.</span></h1>
+    <p>Productores, fondas, comerciantes y transportistas de Coclé, en un solo lugar. Sin instalar nada: todo termina en WhatsApp.</p>
+    <div class="botones-grandes">
+      <button type="button" id="ir-comprar" class="boton-grande"><span aria-hidden="true">🛒</span>Quiero comprar</button>
+      <button type="button" id="ir-vender" class="boton-grande"><span aria-hidden="true">🌽</span>Quiero vender</button>
+      <button type="button" id="ir-transporte" class="boton-grande"><span aria-hidden="true">🚚</span>Busco transporte</button>
+      <button type="button" id="ir-registro" class="boton-grande boton-grande-claro"><span aria-hidden="true">🤝</span>Te ayudo a publicar</button>
+    </div>
+    <p class="nota">Si no sabes usar la página, alguien de Conecta te ayuda en persona o por WhatsApp.</p>
+  </div></section>
+
+  <section data-vista="buscar" hidden><div class="contenedor">
+    <button type="button" class="volver" data-volver>← Inicio</button>
+    <form id="form-buscar" class="buscador" role="search">
+      <label for="q">¿Qué buscas o qué tienes?</label>
+      <div class="fila"><input id="q" name="q" type="search" placeholder="Ej.: maíz nuevo en Toabré" autocomplete="off"><button class="boton" type="submit">Buscar</button></div>
+      <label for="distrito">Distrito</label>
+      <select id="distrito"><option value="">Toda Coclé</option></select>
+      <p id="entendi" class="entendi" aria-live="polite"></p>
+    </form>
+    <div id="grupos" class="chips" aria-label="Tipo de producto"></div>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" data-tab="ofertas">Disponible <b id="cuenta-ofertas"></b></button>
+      <button type="button" role="tab" data-tab="solicitudes">Se busca <b id="cuenta-solicitudes"></b></button>
+      <button type="button" role="tab" data-tab="productores">Productores <b id="cuenta-productores"></b></button>
+    </div>
+    <div id="lista" class="lista" aria-live="polite"></div>
+    <details class="herramientas">
+      <summary>Herramientas de prueba (para Dark y Gabriel)</summary>
+      <p>Simula que pasan días para ver cómo caducan las publicaciones que nadie confirma. Hoy simulado: <b id="hoy-simulado"></b></p>
+      <label for="dias">Días después: <b id="dias-valor">0</b></label>
+      <input id="dias" type="range" min="0" max="20" value="0">
+      <p>Ofertas que ya tienen comprador posible (mismo producto y unidad):</p>
+      <ul id="coincidencias"></ul>
+    </details>
+  </div></section>
+
+  <section data-vista="registro" hidden><div class="contenedor estrecho">
+    <button type="button" class="volver" data-volver>← Inicio</button>
+    <h2>Te ayudo a publicar</h2>
+    <p>Cuatro preguntas. Lo puede llenar la persona o quien la ayuda en el mercado o la feria. Nada se publica sin que la persona responda <b>AUTORIZO</b>.</p>
+    <form id="form-registro" class="registro">
+      <fieldset><legend>1. ¿Vende o busca?</legend>
+        <label class="opcion"><input type="radio" name="rol" value="vendo" checked> Vendo</label>
+        <label class="opcion"><input type="radio" name="rol" value="busco"> Busco</label>
+      </fieldset>
+      <label for="reg-producto">2. ¿Qué producto?</label>
+      <select id="reg-producto" name="producto"></select>
+      <div class="dos">
+        <div><label for="reg-cantidad">3. ¿Cuánto?</label><input id="reg-cantidad" name="cantidad" type="number" min="1" inputmode="numeric" required></div>
+        <div><label for="reg-unidad">Unidad</label><select id="reg-unidad" name="unidad"></select></div>
+      </div>
+      <div class="dos">
+        <div><label for="reg-distrito">4. Distrito</label><select id="reg-distrito" name="distrito"></select></div>
+        <div><label for="reg-corregimiento">Corregimiento</label><input id="reg-corregimiento" name="corregimiento" placeholder="Ej.: Pajonal"></div>
+      </div>
+      <fieldset><legend>¿Cómo se entrega? (puede marcar varias)</legend>
+        <label class="opcion"><input type="checkbox" name="entrega" value="finca"> Se recoge en la finca</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="punto"> Se lleva a un punto acordado</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="mercado"> En el mercado de Penonomé</label>
+        <label class="opcion"><input type="checkbox" name="entrega" value="transporte"> Con transportista</label>
+      </fieldset>
+      <label for="reg-precio">Precio por unidad (si quiere ponerlo)</label>
+      <input id="reg-precio" name="precio" type="number" min="0" step="0.25" inputmode="decimal" placeholder="Se puede dejar en blanco">
+      <label for="reg-nombre">Nombre para mostrar (puede ser el de la finca)</label>
+      <input id="reg-nombre" name="nombre" placeholder="Ej.: Finca El Guayabo">
+      <ul id="reg-errores" class="errores" aria-live="assertive"></ul>
+      <button class="boton boton-ancho" type="submit">Preparar mensaje</button>
+    </form>
+    <div id="reg-resultado" class="resultado" hidden>
+      <h3>Este es el mensaje para WhatsApp</h3>
+      <pre id="reg-texto"></pre>
+      <button type="button" id="reg-copiar" class="boton boton-whatsapp">Copiar mensaje</button>
+      <p id="reg-copiado" aria-live="polite"></p>
+    </div>
+  </div></section>
+</main>
+<footer class="pie"><div class="contenedor">Conecta Agro es parte de Conecta Coclé (Blue Labs). Prototipo BLS-CC-AGRO-001 · datos ficticios del <span id="fecha-datos"></span>.</div></footer>
+<dialog id="dialogo-mensaje" aria-labelledby="titulo-mensaje">
+  <h3 id="titulo-mensaje">Mensaje listo</h3>
+  <pre id="mensaje-texto"></pre>
+  <p id="mensaje-numero" class="nota"></p>
+  <p class="nota"><strong>Cuídate:</strong> no pagues por adelantado a alguien que no conoces. Conecta Agro no cobra ni maneja pagos.</p>
+  <button type="button" id="cerrar-mensaje" class="boton">Cerrar</button>
+</dialog>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
