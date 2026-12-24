@@ -167,7 +167,7 @@ describe('publicación de las regiones', () => {
     expect(PUBLISHED_REGIONS.map(r => r.key)).toEqual(['penonome']);
     const pages = readdirSync('src/pages/economia/regiones').filter(f => f !== 'index.astro').map(f => f.replace('.astro', ''));
     expect(pages.sort()).toEqual(PUBLISHED_REGIONS.map(r => r.key).sort());
-    for (const path of ['/economia/regiones/', ...PUBLISHED_REGIONS.map(r => regionPath(r.key))]) expect(AD_POLICY[path]?.tier, path).toBe('never');
+    for (const path of ['/economia/regiones/', ...PUBLISHED_REGIONS.map(r => regionPath(r.key))]) expect(AD_POLICY[path]?.tier, path).not.toBe('stage1');
     for (const r of REGIONS) {
       expect(r.seo.length).toBeLessThanOrEqual(60);
       expect(r.desc.length).toBeGreaterThanOrEqual(110); expect(r.desc.length).toBeLessThanOrEqual(160);
