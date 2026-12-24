@@ -9,7 +9,7 @@ Cada ficha de `/lugares/…` tiene dos botones que abren el correo de contacto (
 - **Reportar un dato incorrecto:** asunto «Corrección en Conecta Coclé: <negocio>».
 - **Pídenos que quitemos esta ficha:** asunto «Quitar ficha de Conecta Coclé: <negocio>».
 
-La página `/reportar/` tiene el mismo correo para quien llegue sin ficha. `verificar-seo.mjs` falla si alguna ficha publicada no tiene los dos botones o si el retiro no lleva a un canal real.
+La página `/reportar/` tiene el mismo correo para quien llegue sin ficha. `verificar-seo.mjs` falla si alguna ficha no tiene los dos botones, y en la compilación que se publica (`npm run verificar:publicado`, la que corre el despliegue) también si el retiro no lleva a un correo o formulario real.
 
 ## Cómo se anota
 
