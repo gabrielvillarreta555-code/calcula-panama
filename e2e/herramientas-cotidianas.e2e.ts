@@ -195,9 +195,12 @@ test('quincenas 2027 distingue referencias de calendarios oficiales', async ({ p
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.getByText('El 15 y el último día son fechas de referencia', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'sección de calendarios de pago del MEF' })).toHaveAttribute('href', 'https://www.mef.gob.pa/transparencia/calendario-de-pago-del-sector-publico/');
-  await expect(page.getByText('el MEF aún no ha publicado el calendario de pagos del sector público para 2027', { exact: false })).toBeVisible();
-  await expect(page.locator('#diciembre-2026 + ul')).toContainText('Grupo 1, viernes 11 de diciembre; Grupo 2, lunes 14 de diciembre; Grupo 3, martes 15 de diciembre');
-  await expect(page.locator('#tabla-pagos-gobierno a')).toHaveAttribute('href', /mef\.gob\.pa\/.+Segundo-semestre-del-2026\.pdf$/);
+  await expect(page.getByText('Ya salió el calendario oficial del primer semestre de 2027', { exact: false })).toBeVisible();
+  await expect(page.getByText('el MEF aún no ha publicado', { exact: false })).toHaveCount(0);
+  await expect(page.locator('#enero-2027 + ul')).toContainText('Grupo 1, miércoles 13 de enero; Grupo 2, jueves 14 de enero; Grupo 3, viernes 15 de enero');
+  await expect(page.locator('#enero-2027 + ul')).toContainText('Décimo tercer mes: fecha aproximada, viernes 19 de febrero');
+  await expect(page.locator('#tabla-pagos-gobierno a')).toHaveAttribute('href', /mef\.gob\.pa\/wp-content\/uploads\/2026\/12\/CALENDARIO-DE-PAGO-PRIMER-SEMESTRE-2027\.pdf$/);
+  await expect(page.locator('#tabla-pagos-gobierno-2026 a')).toHaveAttribute('href', /mef\.gob\.pa\/.+Segundo-semestre-del-2026\.pdf$/);
   await expect(page.getByRole('link', { name: 'sección oficial de calendarios de la CSS' })).toHaveAttribute('href', 'https://www.css.gob.pa/descargas/calendarios/');
   await expect(page.getByText('fija un calendario de 2027 solo para su propio personal', { exact: false })).toBeVisible();
 });
@@ -234,6 +237,8 @@ test('calendario 2027: feriados, Carnaval y año escolar con fuente', async ({ p
   await expect(page.locator('#tabla-feriados-2027')).toContainText('martes 9 de febrero');
   await expect(page.locator('#tabla-escolar-2027')).toContainText('1 de marzo al 28 de mayo');
   await expect(page.locator('main a[href="/guias/calendario-de-quincenas-2027/"]').first()).toBeVisible();
+  await expect(page.locator('#pagos-gobierno-2027')).toContainText('en enero la primera quincena se paga el 13, 14 o 15');
+  await expect(page.locator('#pagos-gobierno-2027 a').first()).toHaveAttribute('href', /CALENDARIO-DE-PAGO-PRIMER-SEMESTRE-2027\.pdf$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.locator('a[href="/guias/calendario-2027-panama/"]').first()).toBeVisible();

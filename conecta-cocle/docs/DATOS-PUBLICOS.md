@@ -23,6 +23,9 @@ Idea de Gabriel (21 dic 2026): que el buscador sea útil desde el primer día, a
 - **Corregimiento:** se calcula con los límites de corregimiento de OpenStreetMap. Si el punto no cae en ninguno, la ficha dice «corregimiento sin confirmar»; no se adivina.
 - **Qué «podría tener»:** sale de `src/data/comercio/mapeo-osm.json` (por ejemplo, `shop=agrarian` → maíz, semillas, abono, alimento para animales). El sitio dice siempre «No sabemos si lo tienen hoy: pregunta antes de ir». Estas fichas nunca se mezclan con las ofertas comprobadas ni suben de evidencia.
 - **Indexación:** desde el 23 dic 2026, por decisión de Gabriel, las fichas públicas (`/lugares/…`) se indexan y entran al sitemap, siempre con el sello «dato público sin verificar» y su fuente.
+- **Auditoría (24 dic 2026):** solo se indexan las fichas que aportan información útil. Las duplicadas, las que parecen cerradas, las de nombre poco claro y las de contenido insuficiente siguen visibles, pero con `noindex` y fuera del sitemap. La regla vive en `src/lib/auditoria.mjs`; el informe, en `docs/auditoria/`. Ver `npm run auditar:fichas`.
+- **Freno a importaciones:** `importar:osm` se detiene si la descarga trae establecimientos nuevos. Actualizar los que ya están sí se puede. Sumar nuevos necesita el sí de Gabriel y `--permitir-nuevas`.
+- **Corrección y retiro:** cada ficha tiene «Reportar un dato incorrecto» y «Pídenos que quitemos esta ficha», que abren el correo de contacto con la referencia escrita. Cada pedido se anota en `src/data/solicitudes.json` (ver `docs/SOLICITUDES.md`).
 - **Antigüedad:** a los 6 meses de la descarga, la ficha avisa que puede estar desactualizada.
 
 ### Cómo importar

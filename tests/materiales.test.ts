@@ -48,11 +48,11 @@ describe('materiales para paredes', () => {
     expect(() => wallMaterials({ length: 2, height: 2, openings: 0, faces: 3, waste: 0 })).toThrow('Caras');
     expect(() => wallMaterials({ length: 2, height: 2, openings: 0, faces: 1, waste: 60 })).toThrow('Desperdicio');
   });
-  it('es una herramienta aparte de la guía de permisos, sin publicidad y con fuente oficial', () => {
+  it('es una herramienta aparte de la guía de permisos, apta para publicidad y con fuente oficial', () => {
     const tool = expansionTools.find(t => t.id === 'materials')!;
     expect(tool.path).toBe('/vivienda/materiales-para-paredes/');
     expect(tool.sources.every(s => s.url.startsWith('https://www.contraloria.gob.pa/'))).toBe(true);
     const policy = JSON.parse(readFileSync('src/data/ad-policy.json', 'utf8'));
-    expect(policy.active).toBe(false); expect(policy.pages[tool.path].tier).toBe('never');
+    expect(policy.active).toBe(false); expect(policy.pages[tool.path].tier).toBe('stage1');
   });
 });

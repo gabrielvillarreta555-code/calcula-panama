@@ -8,7 +8,8 @@
  * - Declaración de renta: Código Fiscal, art. 710, según la DGI (mismo dato que la guía de renta 2027).
  * - Año escolar: Decreto Ejecutivo 43 de 5 de agosto de 2026 (Gaceta Oficial 30583-A), según el resumen de TVN;
  *   no se encontró el texto en el sitio del MEDUCA al 22 de diciembre de 2026.
- * Lo que aún no es oficial (pagos del Gobierno, MIDES, PASE-U, días puente) se marca como pendiente, sin fechas.
+ * - Pagos del Gobierno, primer semestre: calendario oficial del MEF y la Contraloría (src/data/public-pay-calendar.ts).
+ * Lo que aún no es oficial (pagos del Gobierno del segundo semestre, MIDES, PASE-U, días puente) se marca como pendiente, sin fechas.
  */
 import EditorialPage from '../../layouts/EditorialPage.astro';
 import AdSlot from '../../components/AdSlot.astro';
@@ -17,7 +18,11 @@ import LegalSources from '../../components/LegalSources.astro';
 import { GUIDES } from '../../data/site';
 import { holidayLabel } from '../../lib/tools/calculations';
 import { easter } from '../../lib/overtime';
+<<<<<<< HEAD
 import { OVERTIME_RULES } from '../../data/overtime-rules';
+=======
+import { PUBLIC_PAY_2027_H1, PUBLIC_PAY_SOURCE_2027_H1 } from '../../data/public-pay-calendar';
+>>>>>>> origin/main
 
 const guide = GUIDES.find(g => g.path === '/guias/calendario-2027-panama/')!;
 const base = import.meta.env.BASE_URL;
@@ -66,6 +71,9 @@ const school = {
 };
 
 const thirteenth = ['2027-04-15', '2027-08-15', '2027-12-15'];
+const govJanuary = PUBLIC_PAY_2027_H1[0]!.dates;
+const govThirteenth = PUBLIC_PAY_2027_H1.find(m => m.thirteenth)!.thirteenth!;
+const day = (iso: string) => Number(iso.slice(8, 10));
 
 type Row = { date: string; what: string; kind: 'Feriado' | 'Pago' | 'Escuela' | 'Impuestos' | 'Fecha' };
 const list: Row[] = [
@@ -90,7 +98,7 @@ const faq = [
   { q: '¿Cuándo es Semana Santa 2027?', a: `El domingo de Pascua es el ${short(easterSunday)}. El viernes santo, ${short(goodFriday)}, es feriado nacional. El jueves santo, ${short(holyThursday)}, no es feriado según el Código de Trabajo, aunque el calendario escolar no tiene clases ese día.` },
   { q: '¿Cuándo empiezan las clases en 2027?', a: `El ${label(school.start)}, según el Decreto Ejecutivo 43 de 2026, que movió el inicio que estaba previsto para el 22 de febrero.` },
   { q: '¿Cuándo pagan el décimo en 2027?', a: 'En el sector privado, el 15 de abril, el 15 de agosto y el 15 de diciembre. El sector público tiene su propio calendario.' },
-  { q: '¿Ya hay fechas de pago del Gobierno, del MIDES y del PASE-U para 2027?', a: 'Al 22 de diciembre de 2026 no encontramos calendarios oficiales de 2027 para esos pagos. Los agregaremos cuando el MEF, el MIDES y el IFARHU los publiquen.' }
+  { q: '¿Ya hay fechas de pago del Gobierno, del MIDES y del PASE-U para 2027?', a: `Del Gobierno, sí para el primer semestre: el MEF y la Contraloría publicaron las fechas de pago de enero a junio por grupo de institución, con el décimo del sector público en fecha aproximada del ${label(govThirteenth)}. Las fechas de julio a diciembre irán en otro calendario, que el MEF suele publicar a mitad de año. Del MIDES y del PASE-U, al 22 de diciembre de 2026 no encontramos calendarios oficiales de 2027; los agregaremos cuando se publiquen.` }
 ];
 ---
 <EditorialPage title="Calendario 2027 de Panamá: feriados, Carnaval y pagos" description="Todas las fechas de 2027 en Panamá: feriados, fines de semana largos, Carnaval, inicio de clases, décimo y renta, con la fuente oficial de cada una." canonicalPath={guide.path} kicker="Guía · Fechas" heading={guide.title} lede="Feriados, Carnaval, Semana Santa, año escolar, décimo y declaración de renta: las fechas de 2027 que ya son oficiales, mes a mes. Lo que todavía no se ha publicado aparece como pendiente." crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Calendario 2027', path: guide.path }]} related={[
@@ -154,9 +162,10 @@ const faq = [
     ))}
 
     <h2 id="pendientes">Fechas que todavía no son oficiales</h2>
-    <p>Al 22 de diciembre de 2026 no encontramos estos calendarios de 2027. Los agregaremos cuando se publiquen, con su fuente:</p>
+    <p id="pagos-gobierno-2027"><strong>Los pagos del Gobierno del primer semestre ya son oficiales.</strong> Según el <a href={PUBLIC_PAY_SOURCE_2027_H1.url}>calendario del MEF y la Contraloría</a>, en enero la primera quincena se paga el {day(govJanuary.grupo1[0])}, {day(govJanuary.grupo2[0])} o {day(govJanuary.grupo3[0])} según el grupo de la institución, y la segunda el {day(govJanuary.grupo1[1])}, {day(govJanuary.grupo2[1])} o {day(govJanuary.grupo3[1])}; los jubilados cobran el {day(govJanuary.jubilados[0])} y el {day(govJanuary.jubilados[1])}. El décimo del sector público figura con fecha aproximada del {label(govThirteenth)}. Todas las fechas de enero a junio están en el <a href={`${base}guias/calendario-de-quincenas-2027/`}>calendario de quincenas y pagos 2027</a>. Consulta: 22 de diciembre de 2026.</p>
+    <p>Al 22 de diciembre de 2026 no encontramos estos otros calendarios de 2027. Los agregaremos cuando se publiquen, con su fuente:</p>
     <ul>
-      <li><strong>Pagos del Gobierno a servidores públicos:</strong> el MEF y la Contraloría publican el calendario por semestre. Mientras tanto, revisa el <a href={`${base}guias/calendario-de-quincenas-2027/`}>calendario de quincenas 2027</a>.</li>
+      <li><strong>Pagos del Gobierno del segundo semestre:</strong> el MEF y la Contraloría publican el calendario por semestre; el de julio a diciembre suele salir a mitad de año.</li>
       <li><strong>Pagos del MIDES</strong> (120 a los 65, Red de Oportunidades, Ángel Guardián) y <strong>PASE-U del IFARHU</strong>: se anuncian pago por pago.</li>
       <li><strong>Días puente:</strong> el Órgano Ejecutivo puede decretarlos durante el año.</li>
     </ul>

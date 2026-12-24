@@ -50,7 +50,7 @@ Descartado: rankings de bancos con afiliados, ventanas emergentes, rastreadores 
 - Inventario exacto y conciliación 94/96: `docs/bls-cp-growth-002/INVENTARIO-MONETIZACION.md`.
 - Propuesta de calculadoras insertables (sin implementar): `docs/bls-cp-growth-002/PROPUESTA-CALCULADORAS-INSERTABLES.md`.
 - Motivo del rechazo anterior de AdSense: solo visible en el panel del CEO (Sitios › calculapanama.com). Pendiente su captura.
-- PR 89 y 90: esperan el PDF del MEF o que el CEO acepte la captura del 22 dic.
+- PR 89 y 90: publicados el 24-12 (ver INFORME-PUBLICACION-PAGOS-2027.md).
 - Informes semanales y rendimiento de páginas nuevas: esperan el export de Search Console.
 
 ## 24 de diciembre de 2026 (madrugada) · Decisiones del CEO del 23-12 a las 22:10

@@ -50,6 +50,16 @@ for (const f of fichas) if (reclamadas.has(f.id)) f.reemplazadaPor = reclamadas.
 const retiradas = new Set(anterior.retiradas ?? []);
 const sinRetiradas = fichas.filter(f => !retiradas.has(f.id));
 
+// Freno (orden de Gabriel, 24 dic 2026): no se suman establecimientos nuevos en masa hasta cerrar la
+// auditoría de las 362 fichas. Actualizar las que ya están sí se puede. Ver docs/auditoria/.
+const yaEstaban = new Set([...anterior.fichas.map(f => f.id), ...retiradas]);
+const nuevas = sinRetiradas.filter(f => !yaEstaban.has(f.id));
+if (nuevas.length && !process.argv.includes('--permitir-nuevas')) {
+  console.error(`✗ La descarga trae ${nuevas.length} establecimientos nuevos. Están en pausa hasta terminar la auditoría.`);
+  console.error('  Para actualizar solo las fichas que ya existen, nada cambia. Para sumar nuevas, hace falta el sí de Gabriel y --permitir-nuevas.');
+  process.exit(1);
+}
+
 const nuevo = {
   fuentes: [{
     id: fuenteId, tipo: 'fuente-publica',
