@@ -10,6 +10,9 @@
   Content-Security-Policy: frame-ancestors 'none'
 /ensayo/*
   Content-Security-Policy: frame-ancestors 'none'
+# Prototipo BLS-CP-GROWTH-002: solo /insertar/* puede mostrarse dentro de otras webs (sin publicidad ni datos).
+/insertar/*
+  Content-Security-Policy: frame-ancestors https:
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

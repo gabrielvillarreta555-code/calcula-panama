@@ -18,10 +18,16 @@ import LegalSources from '../../components/LegalSources.astro';
 import { GUIDES } from '../../data/site';
 import { holidayLabel } from '../../lib/tools/calculations';
 import { easter } from '../../lib/overtime';
+import { OVERTIME_RULES } from '../../data/overtime-rules';
 import { PUBLIC_PAY_2027_H1, PUBLIC_PAY_SOURCE_2027_H1 } from '../../data/public-pay-calendar';
 
 const guide = GUIDES.find(g => g.path === '/guias/calendario-2027-panama/')!;
 const base = import.meta.env.BASE_URL;
+// BLS-CP-GROWTH-001: pago por trabajar el martes de carnaval (Código de Trabajo, arts. 48 y 49), con los recargos ya usados por la calculadora de horas extras.
+const holidayPct = Math.round(OVERTIME_RULES.day.holiday * 100);
+const restDayPct = Math.round(OVERTIME_RULES.day.restDay * 100);
+const exampleDaily = 20;
+const exampleSurcharge = exampleDaily * OVERTIME_RULES.day.holiday;
 const year = 2027;
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -85,6 +91,7 @@ const byMonth = MONTHS.map((month, m) => ({ month, rows: rows.filter(r => Number
 const faq = [
   { q: '¿Cuántos feriados tiene Panamá en 2027?', a: `El Código de Trabajo fija ${holidays.length - holidays.filter(h => h.law.startsWith('art. 47')).length} fiestas y duelos nacionales para 2027. Además, si una fiesta cae en domingo, el lunes siguiente es día de descanso (art. 47); en 2027 eso pasa ${holidays.filter(h => h.law.startsWith('art. 47')).length === 1 ? 'una vez' : `${holidays.filter(h => h.law.startsWith('art. 47')).length} veces`}. El Órgano Ejecutivo puede decretar días libres adicionales durante el año.` },
   { q: '¿Cuándo es el Carnaval 2027?', a: `Del sábado ${short(carnival.saturday)} al martes ${short(carnival.tuesday)}. Solo el martes de carnaval es feriado nacional. El miércoles de ceniza, ${short(carnival.ash)}, no es feriado según el Código de Trabajo.` },
+  { q: '¿Cuánto me pagan si trabajo el martes de carnaval?', a: `El martes de carnaval es fiesta nacional: si trabajas, el artículo 49 del Código de Trabajo manda pagar un recargo del ${holidayPct} % sobre el salario de la jornada ordinaria, además del salario del día. Con un salario diario de B/.${exampleDaily}, el recargo es B/.${exampleSurcharge} y el día suma B/.${exampleDaily + exampleSurcharge}. El sábado, el domingo y el lunes de carnaval no son feriados nacionales.` },
   { q: '¿Cuándo es Semana Santa 2027?', a: `El domingo de Pascua es el ${short(easterSunday)}. El viernes santo, ${short(goodFriday)}, es feriado nacional. El jueves santo, ${short(holyThursday)}, no es feriado según el Código de Trabajo, aunque el calendario escolar no tiene clases ese día.` },
   { q: '¿Cuándo empiezan las clases en 2027?', a: `El ${label(school.start)}, según el Decreto Ejecutivo 43 de 2026, que movió el inicio que estaba previsto para el 22 de febrero.` },
   { q: '¿Cuándo pagan el décimo en 2027?', a: 'En el sector privado, el 15 de abril, el 15 de agosto y el 15 de diciembre. El sector público tiene su propio calendario.' },
@@ -122,6 +129,9 @@ const faq = [
 
     <h2 id="carnaval-2027">Carnaval y Semana Santa 2027</h2>
     <p>Las dos fechas dependen de la Pascua, que en 2027 es el domingo {short(easterSunday)}. El Carnaval va del <strong>sábado {short(carnival.saturday)} al martes {short(carnival.tuesday)}</strong>, y solo el martes de carnaval es feriado nacional. El miércoles de ceniza, {label(carnival.ash)}, no es feriado según el Código de Trabajo. En Semana Santa, el <strong>viernes santo, {label(goodFriday)}</strong>, es feriado nacional; el jueves santo no lo es.</p>
+    <h3 id="trabajar-martes-de-carnaval">Si trabajas el martes de carnaval</h3>
+    <p>El artículo 49 del Código de Trabajo manda pagar el trabajo en una fiesta nacional con un <strong>recargo del {holidayPct} %</strong> sobre el salario de la jornada ordinaria, además del salario del día. Por ejemplo, con un salario diario de B/.{exampleDaily}, el recargo es B/.{exampleSurcharge} y el día trabajado suma <strong>B/.{exampleDaily + exampleSurcharge}</strong>. El sábado, el domingo y el lunes de carnaval no son feriados nacionales; si el domingo es tu día de descanso semanal y trabajas, el artículo 48 fija un recargo del {restDayPct} %. Para tu caso exacto, con horas extras o jornada nocturna, usa la <a href={`${base}calculadoras/horas-extras/`}>calculadora de horas extras</a>.</p>
+    <p>El Órgano Ejecutivo suele decretar el cierre de las oficinas públicas en los días de Carnaval. Al 24 de diciembre de 2026 no hay decreto para 2027; lo agregaremos aquí cuando se publique en la Gaceta Oficial.</p>
 
     <AdSlot name="inArticle" />
 
