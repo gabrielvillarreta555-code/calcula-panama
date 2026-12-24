@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { PUBLIC_PAY_2026_H2, PUBLIC_PAY_2027_H1, PUBLIC_PAY_GROUPS, PUBLIC_PAY_SOURCE, PUBLIC_PAY_SOURCE_2027_H1 } from '../src/data/public-pay-calendar';
 import { holidayLabel } from '../src/lib/tools/calculations';
 
@@ -74,5 +75,19 @@ describe('calendario de pagos del sector público, primer semestre de 2027 (MEF 
   it('la fuente es el PDF oficial del MEF del primer semestre de 2027', () => {
     expect(PUBLIC_PAY_SOURCE_2027_H1.url).toMatch(/^https:\/\/www\.mef\.gob\.pa\/wp-content\/uploads\/2026\/12\/CALENDARIO-DE-PAGO-PRIMER-SEMESTRE-2027\.pdf$/);
     expect(PUBLIC_PAY_SOURCE_2027_H1.consultedOn).toBe('2026-12-22');
+  });
+});
+
+describe('textos de la página del calendario de quincenas 2027', () => {
+  const page = readFileSync('src/pages/guias/calendario-de-quincenas-2027.astro', 'utf8');
+  it('no dice que el calendario no se ha publicado ni da las fechas por seguidas', () => {
+    expect(page).not.toMatch(/aún no se ha publicado|todavía no se ha publicado|días hábiles seguidos/);
+    expect(page).toContain('Las fechas no siempre son días seguidos');
+  });
+  it('los datos confirman que hay fechas no consecutivas y una fecha compartida', () => {
+    const june = PUBLIC_PAY_2027_H1.find(m => m.month === 'junio')!;
+    expect(june.dates.grupo2[0]).toBe(june.dates.grupo3[0]);
+    const feb = PUBLIC_PAY_2027_H1.find(m => m.month === 'febrero')!;
+    expect([feb.dates.grupo2[0], feb.dates.grupo3[0]]).toEqual(['2027-02-12', '2027-02-15']);
   });
 });
