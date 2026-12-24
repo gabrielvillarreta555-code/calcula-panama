@@ -136,6 +136,12 @@ export const GUIDES = [
     description: 'Quién necesita aviso de operación, cómo se saca en Panamá Emprende, la tasa de inicio, el impuesto anual sobre el capital y quién está exento.'
   },
   {
+    path: '/guias/cursos-gratis-inadeh/',
+    topic: 'Educación',
+    title: 'Cursos gratis del INADEH: cómo inscribirte',
+    description: 'Cómo preinscribirte en los cursos gratuitos del INADEH en línea, quién puede inscribirse, cuándo abren los períodos y dónde bajar tu certificado.'
+  },
+  {
     path: '/guias/record-policivo-panama/',
     topic: 'Trámites',
     title: 'Récord policivo en Panamá: cómo sacarlo y validez',
