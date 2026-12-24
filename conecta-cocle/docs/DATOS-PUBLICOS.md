@@ -22,7 +22,7 @@ Idea de Gabriel (21 dic 2026): que el buscador sea útil desde el primer día, a
 - **Qué se copia:** nombre, tipo de comercio (`shop`, `craft`, `amenity`), coordenadas, dirección, horario y web https. **Nunca** teléfono, correo, WhatsApp, operador ni dueño, aunque estén en el mapa (Ley 81 de 2019: los contactos se publican solo con autorización escrita).
 - **Corregimiento:** se calcula con los límites de corregimiento de OpenStreetMap. Si el punto no cae en ninguno, la ficha dice «corregimiento sin confirmar»; no se adivina.
 - **Qué «podría tener»:** sale de `src/data/comercio/mapeo-osm.json` (por ejemplo, `shop=agrarian` → maíz, semillas, abono, alimento para animales). El sitio dice siempre «No sabemos si lo tienen hoy: pregunta antes de ir». Estas fichas nunca se mezclan con las ofertas comprobadas ni suben de evidencia.
-- **Indexación:** las fichas públicas (`/lugares/…`) llevan `noindex` y no entran al sitemap: no son contenido comprobado.
+- **Indexación:** desde el 23 dic 2026, por decisión de Gabriel, las fichas públicas (`/lugares/…`) se indexan y entran al sitemap, siempre con el sello «dato público sin verificar» y su fuente.
 - **Antigüedad:** a los 6 meses de la descarga, la ficha avisa que puede estar desactualizada.
 
 ### Cómo importar

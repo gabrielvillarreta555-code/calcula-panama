@@ -49,7 +49,8 @@ for (const p of paginas) {
   const puedeNoIndexar = rel === '404.html' || rel.startsWith('herramientas/') || rel.startsWith('penonome/') || rel.startsWith('negocios/') || rel.startsWith('lugares/');
   if (modo === 'produccion' && robots !== 'index, follow' && !(puedeNoIndexar && robots === 'noindex, nofollow')) err(`robots inesperado: ${robots}`);
   if (modo === 'produccion' && rel.startsWith('herramientas/') && robots !== 'noindex, nofollow') err('las herramientas internas no se indexan');
-  if (rel.startsWith('lugares/') && robots !== 'noindex, nofollow') err('una ficha pública sin verificar no se indexa');
+  // Desde el 23 dic 2026 (decisión de Gabriel) las fichas públicas se indexan, siempre con su sello «sin verificar».
+  if (modo === 'produccion' && rel.startsWith('lugares/') && robots !== 'index, follow') err('las fichas públicas se indexan');
   if (rel.startsWith('lugares/') && !/data-sello-publico/.test(html)) err('ficha pública sin el aviso «dato público sin verificar»');
   if (modo === 'produccion' && rel === '404.html' && robots !== 'noindex, nofollow') err('404 debe ser noindex');
   if (robots === 'index, follow') indexables.push(canon[0]);

@@ -30,7 +30,7 @@ Esto **no está hecho**: es lo que haría falta si Gabriel decide publicar. Nada
    ```
 
    Va después de la verificación de Calcula para que esa verificación no revise las páginas de Conecta, que tienen sus propias pruebas.
-4. **Avisar a los buscadores:** añadir `Sitemap: https://calculapanama.com/conecta-cocle/sitemap-index.xml` al `robots.txt` de Calcula. Las 362 fichas del mapa ya salen con «no indexar» y fuera del sitemap.
+4. **Avisar a los buscadores:** añadir `Sitemap: https://calculapanama.com/conecta-cocle/sitemap-index.xml` al `robots.txt` de Calcula. Desde el 23 dic 2026 las fichas del mapa también se indexan (decisión de Gabriel), con su sello «sin verificar».
 5. **Enlazar desde Calcula** solo si Gabriel quiere (por ejemplo, desde Vida cotidiana). No es necesario para publicar.
 
 ## Riesgos para Calcula
