@@ -237,6 +237,8 @@ test('calendario 2027: feriados, Carnaval y año escolar con fuente', async ({ p
   await expect(page.locator('#tabla-feriados-2027')).toContainText('martes 9 de febrero');
   await expect(page.locator('#tabla-escolar-2027')).toContainText('1 de marzo al 28 de mayo');
   await expect(page.locator('main a[href="/guias/calendario-de-quincenas-2027/"]').first()).toBeVisible();
+  await expect(page.locator('#pagos-gobierno-2027')).toContainText('en enero la primera quincena se paga el 13, 14 o 15');
+  await expect(page.locator('#pagos-gobierno-2027 a').first()).toHaveAttribute('href', /CALENDARIO-DE-PAGO-PRIMER-SEMESTRE-2027\.pdf$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/guias/calendario-de-quincenas-2027/');
   await expect(page.locator('a[href="/guias/calendario-2027-panama/"]').first()).toBeVisible();
