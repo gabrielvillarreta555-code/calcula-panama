@@ -188,56 +188,56 @@
       "reason": "Artículo original sin campos de usuario."
     },
     "/economia/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/canal-de-panama/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/guias/pasaporte-panameno-costo-y-requisitos/": {
       "tier": "stage1",
       "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/cobre-panama/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/comercio-internacional/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/como-circula-el-dinero/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/guias/record-policivo-panama/": {
       "tier": "stage1",
       "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/costo-de-vida/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/economia/crecimiento-y-salarios/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/economia/desempleo/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/deuda-publica/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/dolarizacion/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/economia/finanzas-publicas/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/guias/becas-ifarhu-2027/": {
       "tier": "stage1",
@@ -252,28 +252,28 @@
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/economia/inversion-extranjera/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/megaproyectos/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/guias/tarifa-de-agua-idaan/": {
       "tier": "stage1",
       "reason": "Guía informativa sin campos de datos personales. Reclasificada por el CEO el 23-12-2026 (BLS-CP-GROWTH-002)."
     },
     "/economia/perspectivas-2027/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/economia/sectores-productivos/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/sistema-bancario/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/guias/permiso-de-construccion-panama/": {
       "tier": "stage1",
@@ -296,28 +296,28 @@
       "reason": "Requiere calculadora aislada: pide calificaciones e índice acumulado, igual que el promedio de notas (BLS-CP-GROWTH-002)."
     },
     "/economia/tema/estructura-de-la-economia/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/tema/recursos-y-comercio-exterior/": {
       "tier": "never",
       "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/economia/tema/trabajo-y-hogares/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/deuda-con-tarjetas-de-credito/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/ley-64-descuentos-de-diciembre/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/nueva-factura-electrica-2027/": {
-      "tier": "never",
-      "reason": "Sección Economía (CP-ECON-002): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/subsidio-de-combustible-diciembre-2026/": {
       "tier": "never",
@@ -332,8 +332,8 @@
       "reason": "Observatorios regionales (CP-REG-001): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
     },
     "/economia/regiones/penonome/": {
-      "tier": "never",
-      "reason": "Observatorios regionales (CP-REG-001): sin publicidad hasta que el CEO decida su etapa; los simuladores aceptan montos del usuario."
+      "tier": "stage2",
+      "reason": "Requiere calculadora aislada: el simulador pide ingreso, salario, gasto, ahorro o saldo de la persona (BLS-CP-GROWTH-005)."
     },
     "/guias/deuda-con-tarjetas-de-credito-en-panama/": {
       "tier": "stage1",
@@ -356,36 +356,36 @@
       "reason": "Artículo original sin campos de usuario (CP-ED-001)."
     },
     "/economia/presupuesto-escolar/": {
-      "tier": "never",
-      "reason": "CP-ECON-004: lote editorial sin publicidad; pendiente de autorización de publicación."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/costo-carrera-universitaria/": {
-      "tier": "never",
-      "reason": "CP-ECON-004: lote editorial sin publicidad; pendiente de autorización de publicación."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/ferias-cocle-productores/": {
-      "tier": "never",
-      "reason": "CP-ECON-004: lote editorial sin publicidad; pendiente de autorización de publicación."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/festival-sombrero-pintao-la-pintada/": {
-      "tier": "never",
-      "reason": "CP-ECON-005: investigación editorial en revisión, sin publicidad."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/pib-provincias-panama/": {
-      "tier": "never",
-      "reason": "CP-ECON-006: investigación sin publicidad."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/transporte-logistica-panama/": {
-      "tier": "never",
-      "reason": "CP-ECON-006: investigación sin publicidad."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/economia-de-panama-esta-semana/": {
-      "tier": "never",
-      "reason": "CP-ECON-006: investigación sin publicidad."
+      "tier": "stage1",
+      "reason": "Economía informativa sin campos de datos personales. Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     },
     "/economia/agricultura-productiva-cocle/": {
-      "tier": "never",
-      "reason": "CP-ECON-006: investigación sin publicidad."
+      "tier": "stage1",
+      "reason": "Economía con simulador de supuestos generales (no pide datos de la persona). Propuesta BLS-CP-GROWTH-005, pendiente de aprobación del CEO."
     }
   }
 }
