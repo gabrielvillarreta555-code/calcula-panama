@@ -50,7 +50,8 @@ jobs:
           SITE_URL: https://calculapanama.com/
           BASE_PATH: /conecta-cocle/
           WHATSAPP_CONTACTO: ${{ vars.CONECTA_WHATSAPP }}
-          CORREO_CONTACTO: ${{ vars.CONECTA_CORREO }}
+          # Correo de Conecta elegido por Gabriel (23 dic 2026): recibe solicitudes y pedidos de privacidad.
+          CORREO_CONTACTO: ${{ vars.CONECTA_CORREO || 'gabrielvillarreta555@gmail.com' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
