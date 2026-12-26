@@ -3,6 +3,8 @@
  * Becas del IFARHU 2027 (BLS-CP-EXP-001, página 5). Reglamento vigente: Resolución No. 024 de 30 de diciembre de 2024 del
  * Consejo Nacional del IFARHU (G.O. 30189 de 2 de enero de 2025), leído en ifarhu.gob.pa el 22-12-2026.
  * La fecha del concurso 2027 no es oficial: se marca como pendiente y se da la de 2026 solo como referencia.
+ * 26-12-2026: documentos que deben entregar los becados de la escuela antes del 1 de febrero de 2027, según la
+ * publicación del IFARHU del 17-12-2026 citada por Telemetro (21 y 22 de diciembre). ifarhu.gob.pa no se pudo abrir.
  */
 import EditorialPage from '../../layouts/EditorialPage.astro';
 import Faq from '../../components/Faq.astro';
@@ -11,6 +13,7 @@ import { GUIDES } from '../../data/site';
 
 const guide = GUIDES.find(g => g.path === '/guias/becas-ifarhu-2027/')!;
 const checkedOn = '22 de diciembre de 2026';
+const updatedOn = '26 de diciembre de 2026';
 const base = import.meta.env.BASE_URL;
 const REGLAMENTO = 'https://www.ifarhu.gob.pa/wp-content/uploads/2026/01/REGLAMENTO-DE-BECAS-2025.pdf';
 
@@ -29,11 +32,14 @@ const rows = [
 const sources = [
   { title: 'Reglamento de becas (Resolución No. 024 de 30 de diciembre de 2024)', institution: 'IFARHU, Consejo Nacional; Gaceta Oficial 30189 de 2 de enero de 2025', url: REGLAMENTO, detail: 'Tipos de beca (art. 10), promedios mínimos, montos mensuales (arts. 12, 13, 18 y 20), requisitos (arts. 3 y 8) y plazo de 30 días para entregar documentos (art. 27).', kind: 'oficial' as const },
   { title: 'El concurso general de becas 2026 del IFARHU tiene fecha', institution: 'La Prensa', url: 'https://www.prensa.com/sociedad/el-concurso-general-de-becas-2026-del-ifarhu-tiene-fecha-inicia-este-12-de-enero/', detail: 'El concurso 2026 se abrió el 12 de enero y cerró el 23 de enero, en línea.', kind: 'secundaria' as const },
+  { title: 'IFARHU solicita tres documentos a estudiantes con becas: conoce cuáles son y la fecha límite', institution: 'Telemetro, 22 de diciembre de 2026', url: 'https://www.telemetro.com/nacionales/ifarhu-solicita-tres-documentos-estudiantes-becas-conoce-cuales-son-y-la-fecha-limite-n6102111', detail: 'Cita la publicación del IFARHU del 17 de diciembre de 2026: tres documentos antes del 1 de febrero de 2027 para becados de primaria, premedia y media; no aplica al PASE-U.', kind: 'secundaria' as const },
+  { title: 'Becados del IFARHU: documentos que deben entregar los estudiantes antes del 1 de febrero de 2027', institution: 'Telemetro, 21 de diciembre de 2026', url: 'https://www.telemetro.com/nacionales/becados-del-ifarhu-documentos-que-deben-entregar-los-estudiantes-antes-del-1-febrero-2027-n6101979', detail: 'Misma lista y plazo; entrega en la sucursal de la región educativa, de lunes a viernes de 8:00 a.m. a 2:00 p.m.', kind: 'secundaria' as const },
   { title: 'Concurso de becas para el próximo año tendrá menos seleccionados', institution: 'Panamá América, 17 de noviembre de 2026', url: 'https://www.panamaamerica.com.pa/sociedad/concurso-de-becas-para-el-proximo-ano-tendra-menos-seleccionados-1282224', detail: 'El IFARHU anunció un tope de seleccionados para 2027; el concurso suele anunciarse en las primeras semanas del año.', kind: 'secundaria' as const }
 ];
 const pending = [
   'La fecha del Concurso Nacional 2027 y cuántos estudiantes se seleccionarán: el IFARHU no la ha anunciado al 22 de diciembre de 2026.',
-  'La lista completa de documentos de cada tipo de beca para 2027 (el reglamento da los requisitos generales).',
+  'La lista completa de documentos para aplicar al concurso de 2027 (el reglamento da los requisitos generales). Lo que deben entregar en febrero quienes ya tienen beca en la escuela está arriba.',
+  'El aviso del IFARHU sobre los documentos de febrero de 2027 no se pudo abrir en ifarhu.gob.pa: se cita según Telemetro, que reproduce su publicación del 17 de diciembre de 2026.',
   'Las carreras prioritarias para 2027, que el IFARHU presentará en el primer trimestre del año.'
 ];
 
@@ -44,7 +50,7 @@ const faq = [
   { q: '¿Pueden aplicar los extranjeros?', a: 'Sí, si tienen más de diez años de residencia certificada por el Servicio Nacional de Migración, y presentan pasaporte y cédula E.' }
 ];
 ---
-<EditorialPage title="Becas del IFARHU 2027: promedio, montos y requisitos" description="Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel, quién puede aplicar y qué se sabe del concurso 2027, según el reglamento vigente." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="El Concurso Nacional pide 4.5 de promedio y paga de B/.45 a B/.150 al mes. La fecha del concurso 2027 todavía no es oficial." meta={[`Verificado el ${checkedOn}`, 'Nacional: IFARHU']} modified="2026-12-22" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Becas del IFARHU', path: guide.path }]} related={[
+<EditorialPage title="Becas del IFARHU 2027: promedio, montos y requisitos" description="Qué promedio piden las becas del IFARHU, cuánto pagan al mes por nivel, quién puede aplicar y qué se sabe del concurso 2027, según el reglamento vigente." canonicalPath={guide.path} kicker="Guía · Educación" heading={guide.title} lede="El Concurso Nacional pide 4.5 de promedio y paga de B/.45 a B/.150 al mes. La fecha del concurso 2027 todavía no es oficial." meta={[`Verificado el ${checkedOn}`, `Actualizado el ${updatedOn}`, 'Nacional: IFARHU']} modified="2026-12-26" crumbs={[{ label: 'Guías', path: '/guias/' }, { label: 'Becas del IFARHU', path: guide.path }]} related={[
   { label: 'Promedio de notas', path: '/educacion/promedio-de-notas/', note: 'Calcula tu promedio antes de aplicar.' },
   { label: 'Calendario 2027', path: '/guias/calendario-2027-panama/', note: 'Inicio de clases y recesos del año escolar.' },
   { label: 'Admisión UP 2027', path: '/guias/admision-universidad-de-panama-2027/', note: 'Resultados, pruebas y costo de la Universidad de Panamá.' }
@@ -77,6 +83,16 @@ const faq = [
       <li><strong>Centro de estudios:</strong> debe estar registrado o acreditado; en la universidad, por el CONEAUPA.</li>
     </ul>
     <p>Además del promedio, el IFARHU puntúa otros criterios: en las becas por mérito el ingreso familiar pesa 5 % y en las socioeconómicas, 15 %. El reglamento no fija un tope de ingreso.</p>
+
+    <h3 id="documentos-febrero-2027">Si ya tienes beca en la escuela: documentos antes del 1 de febrero de 2027</h3>
+    <p>Los estudiantes de primaria, premedia y media con beca, asistencia económica o apoyo económico por discapacidad deben entregar hasta el <strong>lunes 1 de febrero de 2027</strong>:</p>
+    <ul>
+      <li><strong>Boletín final de 2026:</strong> original o copia con sello fresco.</li>
+      <li><strong>Recibo de matrícula de 2027:</strong> o certificación de inscripción del año escolar 2027.</li>
+      <li><strong>Volante de entrega de documentos:</strong> el del segundo trimestre de 2026.</li>
+    </ul>
+    <p>Se entregan en la sucursal del IFARHU de la región educativa del estudiante, de lunes a viernes de 8:00 a.m. a 2:00 p.m. No aplica al PASE-U. Quien no los entregue a tiempo puede perder el beneficio.</p>
+    <p class="muted">Fuente: publicación del IFARHU del 17 de diciembre de 2026, según Telemetro (21 y 22 de diciembre). No se pudo abrir el aviso en ifarhu.gob.pa; confírmalo en tu sucursal.</p>
 
     <h2 id="concurso-2027">Concurso 2027</h2>
     <p>Al {checkedOn} el IFARHU no ha anunciado la fecha. En noviembre de 2026 su director dijo que habrá un tope de seleccionados. Cuando abra, la inscripción se hace en el sitio oficial, <a href="https://www.ifarhu.gob.pa/" target="_blank" rel="noopener noreferrer">ifarhu.gob.pa</a>. Desconfía de quien cobre por inscribirte.</p>
