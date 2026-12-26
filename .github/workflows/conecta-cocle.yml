@@ -31,6 +31,10 @@ jobs:
       - run: npm ci
       - name: Pruebas unitarias (buscador, fechas, enlaces, validación de datos, contraste)
         run: npm test
+      - name: Conecta Agro (prototipo con datos ficticios, no se publica)
+        run: |
+          node --test agro/pruebas/*.prueba.mjs
+          node agro/scripts/armar-prototipo.mjs
       - name: Validar la base de datos (producción y prueba)
         run: npm run validar:datos
       - name: Revisión de tipos
